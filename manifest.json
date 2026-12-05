@@ -1,0 +1,10 @@
+{
+  "name": "Generator SPT Bappeda Kolaka Timur",
+  "short_name": "SPT Onitu",
+  "start_url": "/onitu/",
+  "scope": "/onitu/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary"
+}
