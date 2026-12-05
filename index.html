@@ -1270,7 +1270,7 @@
 
       <!-- Form Tambah / Edit Pegawai -->
       <div class="emp-editor-box" id="addPegawaiBox">
-        <div class="emp-editor-title" id="empFormTitle">Tambah Pegawai Baru</div>
+        <div class="emp-editor-title" id="empFormTitle">Tambah Pegawai</div>
         <input type="hidden" id="editEmpIndex" value="-1" />
         <div class="grid-2">
           <div>
@@ -1972,12 +1972,12 @@
         jabatanEl.value = emp.jabatan || "";
         saveBtn.textContent = "Simpan Perubahan";
       } else {
-        titleEl.textContent = "Tambah Pegawai Baru";
+        titleEl.textContent = "Tambah Pegawai";
         namaEl.value = "";
         nipEl.value = "";
         pangkatEl.value = "";
-        jabatanEl.value = "Staf Bappeda Litbang";
-        saveBtn.textContent = "Simpan & Pilih Pegawai";
+        jabatanEl.value = " ";
+        saveBtn.textContent = "Simpan";
       }
 
       box.classList.add("open");
