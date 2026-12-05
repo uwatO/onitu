@@ -1739,8 +1739,9 @@
 
             <div style="display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr)) !important; gap:14px !important; width:100% !important; margin-top:14px !important; align-items:stretch !important;">
               <div class="field" style="margin:0 !important; width:100% !important; max-width:none !important; box-sizing:border-box !important; padding:14px !important; border-radius:18px !important; background:rgba(120,120,128,0.08) !important; border:1px solid rgba(120,120,128,0.18) !important; display:flex !important; flex-direction:column !important; justify-content:space-between !important;">
-                <label class="field-label" for="lamaHari">Lama Perjalanan</label>
-                <input type="number" id="lamaHari" value="6" min="1" />
+                <label class="field-label" for="lamaHariTampil">Lama Perjalanan</label>
+                <input type="text" id="lamaHariTampil" value="" placeholder="Otomatis dari tanggal berangkat dan kembali" readonly />
+                <input type="hidden" id="lamaHari" value="0" />
               </div>
               <div class="field" style="margin:0 !important; width:100% !important; max-width:none !important; box-sizing:border-box !important; padding:14px !important; border-radius:18px !important; background:rgba(120,120,128,0.08) !important; border:1px solid rgba(120,120,128,0.18) !important; display:flex !important; flex-direction:column !important; justify-content:space-between !important;">
                 <label class="field-label" for="noUrutSpt">Nomor Surat Tugas</label>
@@ -2169,14 +2170,31 @@
     function syncLamaHariFromDates() {
       const bVal = document.getElementById("tglBerangkat").value;
       const kVal = document.getElementById("tglKembali").value;
-      if (bVal && kVal) {
-        const d1 = new Date(`${bVal}T00:00:00`);
-        const d2 = new Date(`${kVal}T00:00:00`);
-        const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-        if (diffDays >= 1) {
-          document.getElementById( "lamaHari" ).value = diffDays;
-        }
+      const angkaEl = document.getElementById("lamaHari");
+      const tampilEl = document.getElementById("lamaHariTampil");
+
+      // Kosongkan hasil jika salah satu tanggal belum dipilih.
+      if (!bVal || !kVal) {
+        angkaEl.value = 0;
+        tampilEl.value = "";
+        return;
       }
+
+      // Gunakan hitungan inklusif: tanggal berangkat dan tanggal kembali dihitung.
+      const d1 = new Date(`${bVal}T00:00:00`);
+      const d2 = new Date(`${kVal}T00:00:00`);
+      const diffDays = Math.round((d2 - d1) / 86400000) + 1;
+
+      if (!Number.isFinite(diffDays) || diffDays < 1) {
+        angkaEl.value = 0;
+        tampilEl.value = "";
+        return;
+      }
+
+      // Simpan angka untuk kebutuhan penyusunan kalimat / PDF,
+      // tetapi tampilkan angka beserta terbilang pada formulir.
+      angkaEl.value = diffDays;
+      tampilEl.value = `Selama ${diffDays} (${angkaKeTerbilang(diffDays)}) Hari`;
     }
 
     // Kelola Dasar Surat Tambahan (Poin 2 dst.)
@@ -2767,6 +2785,8 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     document.getElementById("btnAddDasar").addEventListener("click", () => addDasarItem(""));
     document.getElementById("tglBerangkat").addEventListener("change", syncLamaHariFromDates);
     document.getElementById("tglKembali").addEventListener("change", syncLamaHariFromDates);
+    // Hitung juga saat halaman pertama kali dibuka.
+    syncLamaHariFromDates();
 
     // Pegawai CRUD
     document.getElementById("btnToggleAddPegawai").addEventListener("click", () => {
