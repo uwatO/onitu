@@ -1246,6 +1246,138 @@
     color: #f5f5f7 !important;
   }
 }
+	  /* === OS 27 LIQUID GLASS DATEPICKER === */
+.os27-date-wrap {
+  position: relative;
+  width: 100%;
+}
+.os27-date-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(120, 120, 128, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.os27-date-trigger:hover {
+  border-color: #007aff;
+}
+@media (prefers-color-scheme: dark) {
+  .os27-date-trigger {
+    background: rgba(38, 41, 49, 0.88) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f5f5f7 !important;
+  }
+}
+.os27-cal-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 9999;
+  width: 295px;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #1d1d1f;
+  display: none;
+}
+.os27-cal-popup.open {
+  display: block;
+  animation: calPop 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@keyframes calPop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-color-scheme: dark) {
+  .os27-cal-popup {
+    background: rgba(28, 30, 38, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #f5f5f7;
+  }
+}
+.os27-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.os27-cal-nav {
+  border: none;
+  background: rgba(120, 120, 128, 0.16);
+  color: inherit;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+.os27-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.os27-cal-dow {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.6;
+  padding-bottom: 6px;
+}
+.os27-cal-day {
+  border: none;
+  background: transparent;
+  color: inherit;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.os27-cal-day:hover {
+  background: rgba(10, 132, 255, 0.22);
+}
+.os27-cal-day.active {
+  background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(10, 132, 255, 0.4);
+}
+	  /* Mencegah kalender terpotong batas kartu bawah */
+.glass-card {
+  overflow: visible !important;
+}
+.glass-card:has(.os27-cal-popup.open) {
+  position: relative;
+  z-index: 500;
+}
+
+/* Penyesuaian kartu penandatangan di mode gelap */
+@media (prefers-color-scheme: dark) {
+  .signer-box,
+  .pejabat-box,
+  .segmented-control,
+  .seg-group {
+    background: rgba(38, 41, 49, 0.84) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f5f5f7 !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -2583,5 +2715,97 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     updateDasar1Preview();
     renderPegawaiList();
   </script>
+		<script>
+(function() {
+  const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  const HARI_ID = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+
+  function formatIndo(iso) {
+    if (!iso) return "Pilih tanggal...";
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${String(d).padStart(2, "0")} ${BULAN_ID[m - 1]} ${y}`;
+  }
+
+  function initGlassDate(inputId) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+
+    inp.style.display = "none";
+    const wrap = document.createElement("div");
+    wrap.className = "os27-date-wrap";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "os27-date-trigger";
+    btn.innerHTML = `<span class="lbl">${formatIndo(inp.value)}</span><span>📅</span>`;
+
+    const popup = document.createElement("div");
+    popup.className = "os27-cal-popup";
+
+    wrap.appendChild(btn);
+    wrap.appendChild(popup);
+    inp.parentNode.insertBefore(wrap, inp.nextSibling);
+
+    let viewDate = inp.value ? new Date(inp.value + "T00:00:00") : new Date();
+
+    function renderCal() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let html = `
+        <div class="os27-cal-head">
+          <button type="button" class="os27-cal-nav prev">&#8249;</button>
+          <span>${BULAN_ID[month]} ${year}</span>
+          <button type="button" class="os27-cal-nav next">&#8250;</button>
+        </div>
+        <div class="os27-cal-grid">
+          ${HARI_ID.map(h => `<div class="os27-cal-dow">${h}</div>`).join("")}
+      `;
+
+      for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const active = inp.value === iso ? "active" : "";
+        html += `<button type="button" class="os27-cal-day ${active}" data-iso="${iso}">${d}</button>`;
+      }
+      html += `</div>`;
+      popup.innerHTML = html;
+
+      popup.querySelector(".prev").onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month - 1); renderCal(); };
+      popup.querySelector(".next").onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month + 1); renderCal(); };
+      popup.querySelectorAll(".os27-cal-day").forEach(dayBtn => {
+        dayBtn.onclick = (e) => {
+          e.stopPropagation();
+          inp.value = dayBtn.dataset.iso;
+          btn.querySelector(".lbl").textContent = formatIndo(inp.value);
+          inp.dispatchEvent(new Event("change", { bubbles: true }));
+          popup.classList.remove("open");
+        };
+      });
+    }
+
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll(".os27-cal-popup.open").forEach(p => { if (p !== popup) p.classList.remove("open"); });
+      if (inp.value) viewDate = new Date(inp.value + "T00:00:00");
+      renderCal();
+      popup.classList.toggle("open");
+    };
+
+    const syncLabel = () => { btn.querySelector(".lbl").textContent = formatIndo(inp.value); };
+    inp.addEventListener("change", syncLabel);
+    setInterval(syncLabel, 500);
+  }
+
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".os27-cal-popup.open").forEach(p => p.classList.remove("open"));
+  });
+
+  initGlassDate("tglBerangkat");
+  initGlassDate("tglKembali");
+})();
+</script>
 </body>
 </html>
