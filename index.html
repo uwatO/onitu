@@ -947,36 +947,45 @@
     }
 
     /* Custom Apple Circular Checkbox */
-    .apple-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      border: 1.8px solid var(--text-tertiary);
-      background: var(--glass-input);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: all 0.22s var(--spring);
-    }
+   /* === SAKELAR OS 27 (PENGGANTI LINGKARAN CHECKBOX) === */
+.apple-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 48px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: rgba(120, 120, 128, 0.32) !important;
+  border: 1px solid rgba(120, 120, 128, 0.25) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
 
-    .apple-checkbox:checked {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35);
-    }
+.apple-checkbox::before,
+.apple-checkbox::after {
+  content: "" !important;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transform: none !important;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
 
-    .apple-checkbox:checked::after {
-      content: "";
-      width: 5px;
-      height: 10px;
-      border: solid #ffffff;
-      border-width: 0 2.2px 2.2px 0;
-      transform: rotate(45deg) translate(-0.5px, -0.5px);
-    }
+.apple-checkbox:checked {
+  background: #30d158 !important;
+  border-color: #30d158 !important;
+}
+
+.apple-checkbox:checked::before,
+.apple-checkbox:checked::after {
+  transform: translateX(20px) !important;
+}
 
     .pegawai-info {
       flex: 1;
@@ -1178,6 +1187,65 @@
       z-index: 2;
       cursor: pointer;
     }
+	  /* === OS 27 AUTO DARK LIQUID GLASS === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(10, 132, 255, 0.24) 0%, transparent 46%),
+      radial-gradient(circle at 84% 22%, rgba(94, 92, 230, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 50% 92%, rgba(48, 209, 88, 0.12) 0%, transparent 50%),
+      #07090e !important;
+    color: #f5f5f7 !important;
+  }
+
+  .ambient-canvas {
+    opacity: 0.25 !important;
+  }
+
+  .glass-card,
+  .os27-floating-dock,
+  .top-banner,
+  .header-card {
+    background: rgba(26, 28, 34, 0.76) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    color: #f5f5f7 !important;
+  }
+
+  input,
+  textarea,
+  select,
+  .dasar-item,
+  .emp-item,
+  .pegawai-item,
+  .emp-editor-box {
+    background: rgba(38, 41, 49, 0.84) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    color: #f5f5f7 !important;
+  }
+
+  .section-title-text,
+  .emp-name,
+  label {
+    color: #f5f5f7 !important;
+  }
+
+  .section-subtitle-text,
+  .emp-meta,
+  .emp-sub {
+    color: #98989f !important;
+  }
+
+  .btn-glass {
+    background: rgba(58, 61, 70, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f5f5f7 !important;
+  }
+}
   </style>
 </head>
 <body>
