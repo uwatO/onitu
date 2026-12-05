@@ -1735,36 +1735,36 @@
        </div>
      </div>
 
-      <div class="grid-2" style="margin-top:14px;">
-        <div>
-          <label class="field-label" for="lamaHari">Lama Perjalanan</label>
-          <input type="number" id="lamaHari" value="6" min="1" />
-        </div>
-        <div>
-          <label class="field-label" for="tglDitetapkan">Tanggal Ditetapkan</label>
-          <input type="date" id="tglDitetapkan" class="tgl-indo" value="2026-12-05" />
-      </div>
-
-      <div class="grid-2" style="margin-top:14px;">
-        <div>
-          <label class="field-label" for="noUrutSpt">Nomor SPT</label>
-          <input type="text" id="noUrutSpt" placeholder="Kosongkan jika Belum Ada Nomor SPT" />
-        </div>
-        <div>
-          <label class="field-label" for="tahunAnggaran">Tahun Anggaran</label>
-          <input type="text" id="tahunAnggaran" value="2026" />
-        </div>
-      </div>
-
+<div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:14px;">
+              <div>
+                <label class="field-label" for="lamaHari">Lama Perjalanan</label>
+                <input type="number" id="lamaHari" value="6" min="1" />
+              </div>
+              <div>
+                <label class="field-label" for="noUrutSpt">Nomor SPT</label>
+                <input type="text" id="noUrutSpt" placeholder="Kosongkan jika Belum Ada Nomor SPT" />
+              </div>
+              <div>
+                <label class="field-label" for="tglDitetapkan">Tanggal Ditetapkan</label>
+                <input type="date" id="tglDitetapkan" class="tgl-indo" value="2026-12-05" />
+              </div>
+            </div>
+            <input type="hidden" id="tahunAnggaran" value="2026" />
       <script>
         (function() {
           const bln = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
           function syncTglIndo(el) {
             if (!el || !el.value) return;
             const p = el.value.split("-");
-            if (p.length === 3) {
+         
+      if (p.length === 3) {
       el.setAttribute("data-tanggal", el.id === "tglDitetapkan" ? `     ${bln[parseInt(p[1], 10) - 1]} ${p[0]}` : `${p[2]} ${bln[parseInt(p[1], 10) - 1]} ${p[0]}`);
+      if (el.id === "tglDitetapkan") {
+        const thnEl = document.getElementById("tahunAnggaran");
+        if (thnEl) thnEl.value = p[0];
+      }
     }
+    
           }
           ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
             const el = document.getElementById(id);
