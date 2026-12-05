@@ -1317,7 +1317,7 @@
 
       <div class="field">
         <label class="field-label" for="maksudTugas">Maksud Perjalanan Dinas</label>
-        <textarea id="maksudTugas" placeholder="Ketik uraian kegiatan / maksud perjalanan dinas..."></textarea>
+        <textarea id="maksudTugas" placeholder="Ketikan Maksud Perjalanan Dinas"></textarea>
       </div>
 
       <div class="field" style="margin-top:14px;">
@@ -1392,7 +1392,7 @@
             <option value="Papua Barat">Papua Barat</option>
           </optgroup>
           <optgroup label="Lainnya">
-            <option value="__MANUAL__">-- Ketik Tujuan Manual... --</option>
+            <option value="__MANUAL__">-- Ketikan Tujuan --</option>
           </optgroup>
         </select>
         <input type="text" id="tempatTujuan" value="Kota Kendari" placeholder="Ketik tempat tujuan..." style="display:none; margin-top:7px;" />
@@ -1424,7 +1424,7 @@
       <div class="grid-2" style="margin-top:14px;">
         <div>
           <label class="field-label" for="noUrutSpt">Nomor SPT</label>
-          <input type="text" id="noUrutSpt" placeholder="Kosongkan jika belum dinomor" />
+          <input type="text" id="noUrutSpt" placeholder="Kosongkan jika Belum Ada Nomor SPT" />
         </div>
         <div>
           <label class="field-label" for="tahunAnggaran">Tahun Anggaran</label>
@@ -1515,7 +1515,7 @@
       <!-- Detail Pejabat Penandatangan -->
       <div class="sub-glass-box">
         <div class="sub-box-header">
-          <span class="sub-box-title">Detail Pejabat Penandatangan</span>
+          <span class="sub-box-title">Pejabat Penandatangan</span>
         </div>
         <div class="grid-2">
           <div>
@@ -1708,12 +1708,12 @@
       }
       const [y2, m2, d2] = tglKStr.split("-").map(Number);
       if (y1 === y2 && m1 === m2) {
-        return `${d1} s.d ${d2} ${bulan[m1 - 1]} ${y1}`;
+        return `${d1} s.d. ${d2} ${bulan[m1 - 1]} ${y1}`;
       }
       if (y1 === y2) {
-        return `${d1} ${bulan[m1 - 1]} s.d ${d2} ${bulan[m2 - 1]} ${y1}`;
+        return `${d1} ${bulan[m1 - 1]} s.d. ${d2} ${bulan[m2 - 1]} ${y1}`;
       }
-      return `${d1} ${bulan[m1 - 1]} ${y1} s.d ${d2} ${bulan[m2 - 1]} ${y2}`;
+      return `${d1} ${bulan[m1 - 1]} ${y1} s.d. ${d2} ${bulan[m2 - 1]} ${y2}`;
     }
 
     function getNoSuratLengkap() {
@@ -1733,7 +1733,7 @@
       const tglK = document.getElementById("tglKembali").value;
       const rentangTgl = formatRentangTanggal(tglB, tglK, lama);
 
-      return `${maksud ? maksud + " " : ""}Kegiatan tersebut dilaksanakan di ${tujuan} pada tanggal ${rentangTgl}, selama ${lama} (${terbilang}) hari.`;
+      return `${maksud ? maksud + " " : ""}Kegiatan tersebut dilaksanakan di ${tujuan} pada tanggal ${rentangTgl}, selama ${lama} (${ terbilang }) hari.`;
     }
 
     // =========================================================================
