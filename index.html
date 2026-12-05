@@ -1563,7 +1563,7 @@
       <div class="dasar-item">
         <span class="dasar-num">1.</span>
         <textarea id="dasar1Input" class="dasar-extra-input" placeholder="Masukkan dasar surat poin 1..."></textarea>
-        <button type="button" id="btnResetDasar1" class="btn-glass" title="Kembalikan ke teks default DPA-SKPD">Reset</button>
+        
       </div>
       <div id="dasarExtraList"></div>
     </section>
@@ -2762,10 +2762,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     document.getElementById("dasar1Input").addEventListener("input", () => {
       dasar1ManuallyEdited = true;
     });
-    document.getElementById("btnResetDasar1").addEventListener("click", () => {
-      updateDasar1Preview(true);
-      showToast("Dasar 1 dikembalikan ke default DPA-SKPD");
-    });
+    
     document.getElementById("btnAddDasar").addEventListener("click", () => addDasarItem(""));
     document.getElementById("tglBerangkat").addEventListener("change", syncLamaHariFromDates);
     document.getElementById("tglKembali").addEventListener("change", syncLamaHariFromDates);
