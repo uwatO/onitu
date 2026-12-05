@@ -1378,6 +1378,101 @@
     color: #f5f5f7 !important;
   }
 }
+	  /* === OS 27 LIQUID GLASS DROPDOWN (TEMPAT TUJUAN) === */
+.os27-select-wrap {
+  position: relative;
+  width: 100%;
+}
+.os27-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(120, 120, 128, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1d1d1f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.os27-select-trigger:hover {
+  border-color: #007aff;
+}
+@media (prefers-color-scheme: dark) {
+  .os27-select-trigger {
+    background: rgba(38, 41, 49, 0.88) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f5f5f7 !important;
+  }
+}
+.os27-select-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #1d1d1f;
+  display: none;
+}
+.os27-select-menu.open {
+  display: block;
+  animation: calPop 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (prefers-color-scheme: dark) {
+  .os27-select-menu {
+    background: rgba(28, 30, 38, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: #f5f5f7;
+  }
+}
+.os27-opt-group {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.6;
+  padding: 10px 12px 4px;
+}
+.os27-opt-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s ease;
+}
+.os27-opt-item:hover {
+  background: rgba(10, 132, 255, 0.20);
+}
+.os27-opt-item.active {
+  background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.glass-card:has(.os27-select-menu.open) {
+  position: relative;
+  z-index: 500;
+}
   </style>
 </head>
 <body>
@@ -2805,6 +2900,74 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
   initGlassDate("tglBerangkat");
   initGlassDate("tglKembali");
+})();
+</script>
+		<script>
+(function() {
+  const inputTujuan = document.getElementById("tempatTujuan");
+  if (!inputTujuan) return;
+  const nativeSelect = inputTujuan.parentElement.querySelector("select");
+  if (!nativeSelect) return;
+
+  nativeSelect.style.display = "none";
+
+  const wrap = document.createElement("div");
+  wrap.className = "os27-select-wrap";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "os27-select-trigger";
+
+  const menu = document.createElement("div");
+  menu.className = "os27-select-menu";
+
+  wrap.appendChild(trigger);
+  wrap.appendChild(menu);
+  nativeSelect.parentNode.insertBefore(wrap, nativeSelect.nextSibling);
+
+  function buildMenu() {
+    menu.innerHTML = "";
+    const selectedOpt = nativeSelect.options[nativeSelect.selectedIndex];
+    trigger.innerHTML = `<span>${selectedOpt ? selectedOpt.text : "Pilih Tempat Tujuan..."}</span><span>&#9662;</span>`;
+
+    Array.from(nativeSelect.children).forEach(child => {
+      if (child.tagName === "OPTGROUP") {
+        const grp = document.createElement("div");
+        grp.className = "os27-opt-group";
+        grp.textContent = child.label;
+        menu.appendChild(grp);
+
+        Array.from(child.children).forEach(opt => addOptionBtn(opt));
+      } else if (child.tagName === "OPTION") {
+        addOptionBtn(child);
+      }
+    });
+  }
+
+  function addOptionBtn(opt) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "os27-opt-item" + (opt.selected ? " active" : "");
+    btn.innerHTML = `<span>${opt.text}</span>${opt.selected ? "<span>&#10003;</span>" : ""}`;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      nativeSelect.value = opt.value;
+      nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      buildMenu();
+      menu.classList.remove("open");
+    };
+    menu.appendChild(btn);
+  }
+
+  trigger.onclick = (e) => {
+    e.stopPropagation();
+    document.querySelectorAll(".os27-cal-popup.open").forEach(p => p.classList.remove("open"));
+    buildMenu();
+    menu.classList.toggle("open");
+  };
+
+  document.addEventListener("click", () => menu.classList.remove("open"));
+  buildMenu();
 })();
 </script>
 </body>
