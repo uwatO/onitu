@@ -1262,7 +1262,7 @@
       <div class="pegawai-toolbar">
         <div class="search-wrap">
           <span class="search-icon">&#128269;</span>
-          <input type="text" id="searchPegawai" placeholder="Cari nama, NIP, pangkat, atau jabatan..." />
+          <input type="text" id="searchPegawai" placeholder="Ketika Nama atau NIP Untuk Mencari" />
         </div>
         <button type="button" class="btn-glass btn-glass-primary" id="btnToggleAddPegawai">Tambah Pegawai</button>
         <button type="button" class="btn-glass" id="btnClearAll">Reset Pilihan</button>
@@ -1275,7 +1275,7 @@
         <div class="grid-2">
           <div>
             <label class="field-label" for="newEmpNama">Nama Lengkap &amp; Gelar *</label>
-            <input type="text" id="newEmpNama" placeholder="Contoh: Budi Santoso, S.Kom." />
+            <input type="text" id="newEmpNama" placeholder="Contoh: Bio Kondi, S.Teh" />
           </div>
           <div>
             <label class="field-label" for="newEmpNip">NIP (Kosongkan Jika Non-ASN)</label>
@@ -1285,16 +1285,16 @@
         <div class="grid-2">
           <div>
             <label class="field-label" for="newEmpPangkat">Pangkat / Golongan</label>
-            <input type="text" id="newEmpPangkat" placeholder="Contoh: Penata Muda, Gol. III/a atau -" />
+            <input type="text" id="newEmpPangkat" placeholder="Contoh: Penata Muda, Gol. III/a" />
           </div>
           <div>
             <label class="field-label" for="newEmpJabatan">Jabatan *</label>
-            <input type="text" id="newEmpJabatan" value="Staf Bappeda Litbang" placeholder="Contoh: Staf Bappeda Litbang" />
+            <input type="text" id="newEmpJabatan" value="Staf Bappeda Litbang" placeholder=" " />
           </div>
         </div>
         <div class="emp-editor-actions">
           <button type="button" class="btn-glass" id="btnCancelAddPegawai">Batal</button>
-          <button type="button" class="btn-glass btn-glass-primary" id="btnSaveNewPegawai">Simpan &amp; Pilih Pegawai</button>
+          <button type="button" class="btn-glass btn-glass-primary" id="btnSaveNewPegawai">Simpan</button>
         </div>
       </div>
 
@@ -1972,7 +1972,7 @@
         jabatanEl.value = emp.jabatan || "";
         saveBtn.textContent = "Simpan Perubahan";
       } else {
-        titleEl.textContent = "Tambah Pegawai Baru (Otomatis Tersimpan di Browser)";
+        titleEl.textContent = "Tambah Pegawai Baru";
         namaEl.value = "";
         nipEl.value = "";
         pangkatEl.value = "";
