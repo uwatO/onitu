@@ -1091,7 +1091,16 @@
       border-radius: 26px;
       box-shadow: var(--shadow-dock);
     }
-
+	.os27-floating-dock {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, visibility 0.28s ease;
+  visibility: visible;
+}
+.os27-floating-dock.dock-hidden {
+  transform: translateX(-50%) translateY(140%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
     .dock-status {
       display: flex;
       flex-direction: column;
@@ -1837,9 +1846,10 @@
       </div>
     </section>
   </div>
+  </div><!-- penutup .container utama -->
 
-  <!-- Floating OS 27 Liquid Glass Dock -->
-  <div class="os27-floating-dock" style="left: 50%; transform: translateX(-50%); width: fit-content; max-width: calc(100% - 32px); justify-content: center; padding: 8px; border-radius: 999px;">
+  <!-- Floating OS 27 Liquid Glass Dock: tersembunyi sampai pengguna mencapai bawah halaman -->
+  <div class="os27-floating-dock dock-hidden" style="left: 50%; width: fit-content; max-width: calc(100% - 32px); justify-content: center; padding: 8px; border-radius: 999px;">
     <div class="dock-status" style="display: none;">
       <span class="dock-status-top" id="dockModeSummary"></span>
       <span class="dock-status-sub" id="dockEmpSummary"></span>
@@ -2972,5 +2982,32 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
   buildMenu();
 })();
 </script>
+  <script>
+  // Auto-hide tombol DOWNLOAD: tampil hanya ketika pengguna mencapai bagian bawah halaman.
+  (function () {
+    const dock = document.querySelector('.os27-floating-dock');
+    if (!dock) return;
+
+    function cekPosisiScroll() {
+      const root = document.documentElement;
+      const posisiSekarang = window.scrollY + window.innerHeight;
+      const tinggiTotal = Math.max(root.scrollHeight, document.body.scrollHeight);
+      const sudahDiBawah = (tinggiTotal - posisiSekarang) <= 80;
+      dock.classList.toggle('dock-hidden', !sudahDiBawah);
+    }
+
+    window.addEventListener('scroll', cekPosisiScroll, { passive: true });
+    window.addEventListener('resize', cekPosisiScroll);
+    window.addEventListener('load', cekPosisiScroll);
+
+    // Perbarui posisi jika konten formulir/daftar pegawai berubah tinggi.
+    if ('MutationObserver' in window) {
+      const observer = new MutationObserver(cekPosisiScroll);
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    cekPosisiScroll();
+  })();
+  </script>
 </body>
 </html>
