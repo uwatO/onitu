@@ -2067,7 +2067,7 @@
       const tglK = document.getElementById("tglKembali").value;
       const rentangTgl = formatRentangTanggal(tglB, tglK, lama);
 
-      return `${maksud ? maksud + " " : ""}Kegiatan tersebut dilaksanakan di ${tujuan} pada tanggal ${rentangTgl}, selama ${lama} (${ terbilang }) hari.`;
+      return `${maksud ? maksud + " " : ""}Kegiatan tersebut dilaksanakan di ${tujuan} pada tanggal ${rentangTgl}, Selama ${lama} (${ terbilang }) hari.`;
     }
 
     // =========================================================================
@@ -2194,7 +2194,7 @@
       // Simpan angka untuk kebutuhan penyusunan kalimat / PDF,
       // tetapi tampilkan angka beserta terbilang pada formulir.
       angkaEl.value = diffDays;
-      tampilEl.value = `selama ${diffDays} (${angkaKeTerbilang(diffDays)}) hari`;
+      tampilEl.value = `Selama ${diffDays} (${angkaKeTerbilang(diffDays)}) hari`;
     }
 
     // Kelola Dasar Surat Tambahan (Poin 2 dst.)
