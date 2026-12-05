@@ -1742,8 +1742,7 @@
         </div>
         <div>
           <label class="field-label" for="tglDitetapkan">Tanggal Ditetapkan</label>
-          <input type="text" id="tglDitetapkan" class="tgl-indo" value="     Desember 2026" onfocus="this.type='date'; if(this.showPicker) this.showPicker();" onchange="formatTglDitetapkan(this)" onblur="formatTglDitetapkan(this)" />
-        </div>
+          <input type="date" id="tglDitetapkan" class="tgl-indo" value="2026-12-05" />
       </div>
 
       <div class="grid-2" style="margin-top:14px;">
@@ -1777,22 +1776,10 @@
           });
         })();
       
-		function formatTglDitetapkan(el) {
-  const bulan = [
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-  ];
-  if (el.value && el.value.includes('-')) {
-    const parts = el.value.split('-');
-    const namaBulan = bulan[parseInt(parts[1], 10) - 1];
-    el.type = 'text';
-    el.value = "     " + namaBulan + " " + parts[0];
-  } else {
-    el.type = 'text';
-    if (!el.value) el.value = "     Desember 2026";
-  }
-}
-		  </script>
+		})();
+    </script>
+  </section>
+  
     </section>
 
     <!-- =====================================================================
@@ -2668,7 +2655,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       }
       const signX = 114;
       const signColonX = 145;
-      const rawTglDitetapkan = document.getElementById("tglDitetapkan").value;
+      const rawTglDitetapkan = document.getElementById("tglDitetapkan").getAttribute("data-tanggal") || "";
       const tglDitetapkan = rawTglDitetapkan.trim() ? rawTglDitetapkan : "     Desember 2026";
 
       doc.setFont("helvetica", "normal");
@@ -2878,9 +2865,10 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
   const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
   const HARI_ID = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
 
-  function formatIndo(iso) {
+  function formatIndo(iso, isBulanTahun) {
     if (!iso) return "Pilih tanggal...";
     const [y, m, d] = iso.split("-").map(Number);
+    if (isBulanTahun) return `     ${BULAN_ID[m - 1]} ${y}`;
     return `${String(d).padStart(2, "0")} ${BULAN_ID[m - 1]} ${y}`;
   }
 
@@ -2952,7 +2940,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       popup.classList.toggle("open");
     };
 
-    const syncLabel = () => { btn.querySelector(".lbl").textContent = formatIndo(inp.value); };
+    const syncLabel = () => { btn.querySelector(".lbl").textContent = formatIndo(inp.value, inputId === "tglDitetapkan"); };
     inp.addEventListener("change", syncLabel);
     setInterval(syncLabel, 500);
   }
@@ -2963,6 +2951,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
   initGlassDate("tglBerangkat");
   initGlassDate("tglKembali");
+  initGlassDate("tglDitetapkan");
 })();
 </script>
 		<script>
