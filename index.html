@@ -1727,7 +1727,7 @@
       let maksud = document.getElementById("maksudTugas").value.trim();
       if (maksud && !maksud.endsWith(".")) maksud += ".";
       const tujuan = document.getElementById("tempatTujuan").value.trim() || "-";
-      const lama = parseInt(document.getElementById("lamaHari").value, 10) || 1;
+      const lama = parseInt(document.getElementById( "lamaHari" ).value, 10) || 1;
       const terbilang = angkaKeTerbilang(lama);
       const tglB = document.getElementById("tglBerangkat").value;
       const tglK = document.getElementById("tglKembali").value;
