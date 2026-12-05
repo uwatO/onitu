@@ -3067,6 +3067,45 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
     cekPosisiScroll();
   })();
+  // Set otomatis Tanggal Berangkat, Kembali & Ditetapkan sesuai tanggal perangkat saat halaman dibuka
+document.addEventListener("DOMContentLoaded", function () {
+    const sekarang = new Date();
+    const tahun = sekarang.getFullYear();
+    const bulanIndex = sekarang.getMonth();
+    const tanggal = String(sekarang.getDate()).padStart(2, '0');
+    const bulanAngka = String(bulanIndex + 1).padStart(2, '0');
+
+    const namaBulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const formatISO = `${tahun}-${bulanAngka}-${tanggal}`;
+    const formatBulanTahun = `${namaBulan[bulanIndex]} ${tahun}`;
+
+    const elBerangkat = document.getElementById("tglBerangkat") || document.getElementById("tanggalBerangkat");
+    const elKembali = document.getElementById("tglKembali") || document.getElementById("tanggalKembali");
+    const elDitetapkan = document.getElementById("tglDitetapkan") || document.getElementById("tanggalDitetapkan");
+    const elTahunAnggaran = document.getElementById("tahunAnggaran");
+
+    if (elBerangkat) elBerangkat.value = formatISO;
+    if (elKembali) elKembali.value = formatISO;
+
+    if (elDitetapkan) {
+        elDitetapkan.value = (elDitetapkan.type === "date") ? formatISO : formatBulanTahun;
+    }
+
+    if (elTahunAnggaran) {
+        elTahunAnggaran.value = tahun;
+    }
+
+    [elBerangkat, elKembali, elDitetapkan].forEach(el => {
+        if (el) {
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+    });
+});
   </script>
 </body>
 </html>
