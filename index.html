@@ -1251,18 +1251,20 @@
             <div class="section-subtitle-text"></div>
           </div>
         </div>
-        <span class="badge-count" id="selectedCount">0 dipilih</span>
-      </div>
-
-      <!-- Toolbar Pencarian & Aksi -->
-      <div class="pegawai-toolbar">
-        <div class="search-wrap">
-          <span class="search-icon">&#128269;</span>
-          <input type="text" id="searchPegawai" placeholder="Ketika Nama atau NIP Untuk Mencari" />
-        </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span class="badge-count" id="selectedCount" style="display: none;">0 dipilih</span>
         <button type="button" class="btn-glass btn-glass-primary" id="btnToggleAddPegawai">Tambah Pegawai</button>
         <button type="button" class="btn-glass" id="btnClearAll">Reset Pilihan</button>
       </div>
+    </div>
+
+    <!-- Toolbar Pencarian & Aksi (Disembunyikan) -->
+    <div class="pegawai-toolbar" style="display: none;">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchPegawai" placeholder="Ketikan Nama atau NIP Untuk Mencari" />
+      </div>
+    </div>
 
       <!-- Form Tambah / Edit Pegawai -->
       <div class="emp-editor-box" id="addPegawaiBox">
