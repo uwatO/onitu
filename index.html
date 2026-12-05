@@ -1742,7 +1742,7 @@
         </div>
         <div>
           <label class="field-label" for="tglDitetapkan">Tanggal Ditetapkan</label>
-          <input type="text" id="tglDitetapkan" value="     Desember 2026" placeholder="Contoh:     Desember 2026 atau 4 Desember 2026" />
+          <input type="text" id="tglDitetapkan" class="tgl-indo" value="     Desember 2026" onfocus="this.type='date'; if(this.showPicker) this.showPicker();" onchange="formatTglDitetapkan(this)" onblur="formatTglDitetapkan(this)" />
         </div>
       </div>
 
@@ -1763,9 +1763,11 @@
           function syncTglIndo(el) {
             if (!el || !el.value) return;
             const p = el.value.split("-");
-            if (p.length === 3) el.setAttribute("data-tanggal", `${p[2]} ${bln[parseInt(p[1], 10) - 1]} ${p[0]}`);
+            if (p.length === 3) {
+      el.setAttribute("data-tanggal", el.id === "tglDitetapkan" ? `     ${bln[parseInt(p[1], 10) - 1]} ${p[0]}` : `${p[2]} ${bln[parseInt(p[1], 10) - 1]} ${p[0]}`);
+    }
           }
-          ["tglBerangkat", "tglKembali"].forEach(id => {
+          ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
             const el = document.getElementById(id);
             if (el) {
               syncTglIndo(el);
@@ -1774,7 +1776,23 @@
             }
           });
         })();
-      </script>
+      
+		function formatTglDitetapkan(el) {
+  const bulan = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+  if (el.value && el.value.includes('-')) {
+    const parts = el.value.split('-');
+    const namaBulan = bulan[parseInt(parts[1], 10) - 1];
+    el.type = 'text';
+    el.value = "     " + namaBulan + " " + parts[0];
+  } else {
+    el.type = 'text';
+    if (!el.value) el.value = "     Desember 2026";
+  }
+}
+		  </script>
     </section>
 
     <!-- =====================================================================
