@@ -1484,7 +1484,7 @@
 
       <!-- Opsi Khusus SPT BUPATI -->
       <div class="bupati-subpanel" id="bupatiSignerPresetWrap">
-        <label class="field-label" style="margin-bottom:0; color:var(--accent-blue);">Pilihan Jabatan Penandatangan (SPT BUPATI)</label>
+        <label class="field-label" style="margin-bottom:0; color:var(--accent-blue);">Jabatan Penandatangan</label>
         <input type="hidden" id="bupatiSignerPreset" value="Bupati Kolaka Timur" />
         <div class="bupati-pills">
           <button type="button" class="bupati-pill-btn active" data-jabatan="Bupati Kolaka Timur">Bupati Kolaka Timur</button>
@@ -1569,13 +1569,13 @@
       { nama: "Bustomi Laniaka, S.P., M.P.", nip: "19720807 199803 1 007", pangkat: "Pembina, Gol. IV/a", jabatan: "Kepala Bidang Ekonomi Bappeda Litbang" },
       { nama: "Herawan, S.Kom.", nip: "19820328 201101 1 009", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Bidang Penelitian dan Pengembangan Bappeda Litbang" },
       { nama: "I Made Ariawan, S.Si.", nip: "19811208 201504 1 001", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Sub. Bagian Program Bappeda Litbang" },
-      { nama: "Yusuf Himawan Saputra, S.E.", nip: "19890502 202012 1 006", pangkat: "Penata Muda Tk. I Gol. III/b", jabatan: "Staf Bappeda Litbang" },
       { nama: "Adrianty Latif, S.T., M.P.W.K.", nip: "19851022 201504 2 001", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
       { nama: "Eva Epryanti Pasaeno, S.E.", nip: "19851111 201504 2 001", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
       { nama: "Syukur, S.T., M.P.W.K.", nip: "19881117 201504 1 001", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
       { nama: "Mohamad Sholeh, S.E.", nip: "19910613 201504 1 001", pangkat: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
       { nama: "Mukmin, S.E.", nip: "19850513 201903 1 007", pangkat: "Penata Muda Tk. I, Gol. III/b", jabatan: "Staf Bappeda Litbang" },
       { nama: "Harisman, S.T.", nip: "19791019 201504 1 001", pangkat: "Penata Muda Gol. III/a", jabatan: "Staf Bappeda Litbang" },
+	  { nama: "Yusuf Himawan Saputra, S.E.", nip: "19890502 202012 1 006", pangkat: "Penata Muda Tk. I Gol. III/b", jabatan: "Staf Bappeda Litbang" },
       { nama: "Yudha Balani, S.M.", nip: "19920615 202012 1 014", pangkat: "Penata Muda Tk. I, Gol. III/b", jabatan: "Staf Bappeda Litbang" },
       { nama: "Ratri Puspitasari, S.T.", nip: "19941120 202012 1 018", pangkat: "Penata Muda Gol. III/a", jabatan: "Staf Bappeda Litbang" },
  	  { nama: "Sukma, S.A.B.", nip: "19990320 202506 2 004", pangkat: "Penata Muda Gol. III/a", jabatan: "Staf Bappeda Litbang" },
@@ -1841,7 +1841,7 @@
         const d2 = new Date(`${kVal}T00:00:00`);
         const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
         if (diffDays >= 1) {
-          document.getElementById("lamaHari").value = diffDays;
+          document.getElementById( "lamaHari" ).value = diffDays;
         }
       }
     }
