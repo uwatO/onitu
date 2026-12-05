@@ -1412,7 +1412,10 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  right: 0;
+  right: auto;
+  width: max-content;
+  min-width: 230px;
+  max-width: 100%;
   z-index: 9998;
   max-height: 290px;
   overflow-y: auto;
@@ -1613,7 +1616,8 @@
         <textarea id="maksudTugas" placeholder="Ketikan Maksud Perjalanan Dinas"></textarea>
       </div>
 
-      <div class="field" style="margin-top:14px;">
+     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-top:14px;">
+     <div class="field" style="margin-top:0; padding:14px; border-radius:18px; background:rgba(120,120,128,0.08); border:1px solid rgba(120,120,128,0.18);">
         <label class="field-label" for="tempatTujuanSelect">Tempat Tujuan</label>
         <select id="tempatTujuanSelect">
           <optgroup label="Dalam Daerah (ST.DD)">
@@ -1691,16 +1695,15 @@
         <input type="text" id="tempatTujuan" value="Kota Kendari" placeholder="Ketik tempat tujuan..." style="display:none; margin-top:7px;" />
         <input type="hidden" id="jenisPerjalanan" value="ST.DL" />
       </div>
-
-      <div class="grid-2" style="margin-top:14px;">
-        <div>
-          <label class="field-label" for="tglBerangkat">Tanggal Berangkat</label>
-          <input type="date" id="tglBerangkat" class="tgl-indo" value="2026-12-04" />
-        </div>
-        <div>
-          <label class="field-label" for="tglKembali">Tanggal Kembali</label>
-          <input type="date" id="tglKembali" class="tgl-indo" value="2026-12-06" />
-        </div>
+<div class="field" style="margin-top:0; padding:14px; border-radius:18px; background:rgba(120,120,128,0.08); border:1px solid rgba(120,120,128,0.18);">
+         <label class="field-label" for="tglBerangkat">Tanggal Berangkat</label>
+         <input type="date" id="tglBerangkat" class="tgl-indo" value="2026-12-04" />
+       </div>
+       <div class="field" style="margin-top:0; padding:14px; border-radius:18px; background:rgba(120,120,128,0.08); border:1px solid rgba(120,120,128,0.18);">
+         <label class="field-label" for="tglKembali">Tanggal Kembali</label>
+         <input type="date" id="tglKembali" class="tgl-indo" value="2026-12-06" />
+       </div>
+     </div>
       </div>
 
       <div class="grid-2" style="margin-top:14px;">
