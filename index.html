@@ -10,6 +10,7 @@
        APPLE OS 27 — SPATIAL LIQUID GLASS DESIGN SYSTEM
        ========================================================================= */
     :root {
+      color-scheme: light;
       --bg-base: #eef2f8;
       --mesh-1: rgba(0, 122, 255, 0.20);
       --mesh-2: rgba(94, 92, 230, 0.18);
@@ -49,6 +50,7 @@
     }
 
     [data-theme="dark"] {
+      color-scheme: dark;
       --bg-base: #070b14;
       --mesh-1: rgba(10, 132, 255, 0.24);
       --mesh-2: rgba(94, 92, 230, 0.24);
@@ -86,6 +88,62 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* APPLE OS 27 — MINIMAL GLASS SCROLLBAR */
+    html, body, * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(125, 135, 152, 0.48) transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+      border: 0;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      min-height: 36px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: rgba(125, 135, 152, 0.48);
+      background-clip: padding-box;
+      transition: background 0.2s ease;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 122, 255, 0.78);
+      background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    [data-theme="dark"] *,
+    [data-theme="dark"] html,
+    [data-theme="dark"] body {
+      scrollbar-color: rgba(220, 228, 240, 0.34) transparent;
+    }
+
+    [data-theme="dark"] *::-webkit-scrollbar-thumb {
+      background: rgba(220, 228, 240, 0.34);
+      background-clip: padding-box;
+    }
+
+    [data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+      background: rgba(10, 132, 255, 0.88);
+      background-clip: padding-box;
     }
 
     html {
@@ -188,6 +246,8 @@
 
     .theme-toggle-btn {
       display: inline-flex;
+      flex-shrink: 0;
+      min-height: 34px;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
@@ -204,6 +264,52 @@
     .theme-toggle-btn:hover {
       background: var(--glass-pill-active);
       transform: translateY(-1px);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .theme-toggle-btn:focus-visible {
+      outline: 3px solid rgba(0, 122, 255, 0.35);
+      outline-offset: 3px;
+    }
+
+    html, body, .glass-card, .app-header, .os27-topbar, .os27-floating-dock,
+    input, select, textarea, button, .sub-glass-box, .pegawai-list {
+      transition-property: background-color, color, border-color, box-shadow;
+      transition-duration: 0.28s;
+      transition-timing-function: var(--spring);
+    }
+
+    /* Header tunggal SPT + pengaturan tema dalam satu kartu */
+    .app-title-theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .app-title-wrap {
+      min-width: 0;
+      text-align: left;
+    }
+
+    .app-title-wrap h1 {
+      margin: 0;
+      text-align: left;
+    }
+
+    @media (max-width: 520px) {
+      .app-title-theme-row {
+        gap: 10px;
+      }
+      .app-title-wrap h1 {
+        font-size: 1.02rem;
+        line-height: 1.25;
+      }
+      .theme-toggle-btn {
+        padding: 6px 9px;
+        font-size: 0.70rem;
+      }
     }
 
     /* Hero Spatial Glass Header */
@@ -912,13 +1018,20 @@
       padding: 4px;
     }
 
+    .pegawai-list {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(125, 135, 152, 0.48) transparent;
+    }
+
     .pegawai-list::-webkit-scrollbar {
-      width: 6px;
+      width: 8px;
     }
 
     .pegawai-list::-webkit-scrollbar-thumb {
-      background: rgba(120, 120, 128, 0.3);
+      border: 2px solid transparent;
       border-radius: 999px;
+      background: rgba(125, 135, 152, 0.48);
+      background-clip: padding-box;
     }
 
     .pegawai-row {
@@ -1196,65 +1309,7 @@
       z-index: 2;
       cursor: pointer;
     }
-	  /* === OS 27 AUTO DARK LIQUID GLASS === */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
-
-  body {
-    background:
-      radial-gradient(circle at 18% 12%, rgba(10, 132, 255, 0.24) 0%, transparent 46%),
-      radial-gradient(circle at 84% 22%, rgba(94, 92, 230, 0.22) 0%, transparent 48%),
-      radial-gradient(circle at 50% 92%, rgba(48, 209, 88, 0.12) 0%, transparent 50%),
-      #07090e !important;
-    color: #f5f5f7 !important;
-  }
-
-  .ambient-canvas {
-    opacity: 0.25 !important;
-  }
-
-  .glass-card,
-  .os27-floating-dock,
-  .top-banner,
-  .header-card {
-    background: rgba(26, 28, 34, 0.76) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
-    color: #f5f5f7 !important;
-  }
-
-  input,
-  textarea,
-  select,
-  .dasar-item,
-  .emp-item,
-  .pegawai-item,
-  .emp-editor-box {
-    background: rgba(38, 41, 49, 0.84) !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    color: #f5f5f7 !important;
-  }
-
-  .section-title-text,
-  .emp-name,
-  label {
-    color: #f5f5f7 !important;
-  }
-
-  .section-subtitle-text,
-  .emp-meta,
-  .emp-sub {
-    color: #98989f !important;
-  }
-
-  .btn-glass {
-    background: rgba(58, 61, 70, 0.85) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #f5f5f7 !important;
-  }
-}
+	  
 	  /* === OS 27 LIQUID GLASS DATEPICKER === */
 .os27-date-wrap {
   position: relative;
@@ -1268,8 +1323,8 @@
   padding: 12px 15px;
   border-radius: 14px;
   border: 1px solid rgba(120, 120, 128, 0.25);
-  background: rgba(255, 255, 255, 0.85);
-  color: #1d1d1f;
+  background: var(--glass-input);
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -1278,13 +1333,7 @@
 .os27-date-trigger:hover {
   border-color: #007aff;
 }
-@media (prefers-color-scheme: dark) {
-  .os27-date-trigger {
-    background: rgba(38, 41, 49, 0.88) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #f5f5f7 !important;
-  }
-}
+
 .os27-cal-popup {
   position: absolute;
   top: calc(100% + 8px);
@@ -1293,12 +1342,12 @@
   width: 295px;
   padding: 16px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--glass-surface-elevated);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: #1d1d1f;
+  border: 1px solid var(--border-specular);
+  box-shadow: var(--shadow-spatial);
+  color: var(--text-primary);
   display: none;
 }
 .os27-cal-popup.open {
@@ -1309,14 +1358,7 @@
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@media (prefers-color-scheme: dark) {
-  .os27-cal-popup {
-    background: rgba(28, 30, 38, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    color: #f5f5f7;
-  }
-}
+
 .os27-cal-head {
   display: flex;
   align-items: center;
@@ -1377,7 +1419,7 @@
 }
 
 /* Penyesuaian kartu penandatangan di mode gelap */
-@media (prefers-color-scheme: dark) {
+[data-theme="dark"] {
   .signer-box,
   .pejabat-box,
   .segmented-control,
@@ -1400,8 +1442,8 @@
   padding: 13px 16px;
   border-radius: 14px;
   border: 1px solid rgba(120, 120, 128, 0.25);
-  background: rgba(255, 255, 255, 0.85);
-  color: #1d1d1f;
+  background: var(--glass-input);
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -1410,12 +1452,10 @@
 .os27-select-trigger:hover {
   border-color: #007aff;
 }
-@media (prefers-color-scheme: dark) {
-  .os27-select-trigger {
-    background: rgba(38, 41, 49, 0.88) !important;
-    border-color: rgba(255, 255, 255, 0.16) !important;
-    color: #f5f5f7 !important;
-  }
+[data-theme="dark"] .os27-select-trigger {
+  background: var(--glass-input);
+  border-color: var(--border-input);
+  color: var(--text-primary);
 }
 .os27-select-menu {
   position: absolute;
@@ -1430,25 +1470,23 @@
   overflow-y: auto;
   padding: 8px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--glass-surface-elevated);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  color: #1d1d1f;
+  border: 1px solid var(--border-specular);
+  box-shadow: var(--shadow-spatial);
+  color: var(--text-primary);
   display: none;
 }
 .os27-select-menu.open {
   display: block;
   animation: calPop 0.18s cubic-bezier(0.25, 1, 0.5, 1);
 }
-@media (prefers-color-scheme: dark) {
-  .os27-select-menu {
-    background: rgba(28, 30, 38, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    color: #f5f5f7;
-  }
+[data-theme="dark"] .os27-select-menu {
+  background: var(--glass-surface-elevated);
+  border: 1px solid var(--border-specular);
+  box-shadow: var(--shadow-spatial);
+  color: var(--text-primary);
 }
 .os27-opt-group {
   font-size: 11px;
@@ -1492,35 +1530,18 @@
   <div id="os27Toast" class="os27-toast">Siap</div>
 
   <div class="container">
-    <!-- Top OS 27 Dynamic Bar -->
-    <div class="os27-topbar" style="display: none;">
-      <div class="os27-badges">
-        <span class="os27-pill-badge badge-perjadin">
-          <span class="live-dot"></span>
-          PERJADIN KOLTIM
-        </span>
-        <span class="os27-pill-badge badge-os27">Apple OS 27 UI</span>
-      </div>
-      <button type="button" class="theme-toggle-btn" id="btnThemeToggle" title="Ganti Tampilan Terang / Gelap">
-        <span id="themeIcon">&#9728;&#65039;</span>
-        <span id="themeText">Liquid Light</span>
-      </button>
-    </div>
-
-    <!-- Hero Spatial Glass Header -->
+    <!-- Header tunggal: judul SPT di kiri, pengaturan tema di kanan -->
     <header class="app-header">
-      <div class="hero-top" style="display: flex; justify-content: center; text-align: center;">
-      <div style="width: 100%; text-align: center;">
-        <h1 style="text-align: center; margin: 0 auto;">SURAT PERINTAH TUGAS</h1>
-          
+      <div class="hero-top app-title-theme-row">
+        <div class="app-title-wrap">
+          <h1>SURAT PERINTAH TUGAS</h1>
         </div>
-      <nav class="step-nav-pills" aria-label="Navigasi Langkah" style="display: none;">
-      <nav class="step-nav-pills" aria-label="Navigasi Langkah">
-        <a href="#step3" class="nav-pill"><span class="num">1</span> Dasar Surat</a>
-        <a href="#step4" class="nav-pill"><span class="num">2</span> Pegawai</a>
-        <a href="#step2" class="nav-pill"><span class="num">3</span> Nomor &amp; Jadwal</a>
-        <a href="#step1" class="nav-pill"><span class="num">4</span> Pejabat &amp; TTE</a>
-      </nav>
+        <button type="button" class="theme-toggle-btn" id="btnThemeToggle"
+          title="Beralih Mode Terang / Gelap" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">&#9728;&#65039;</span>
+          <span id="themeText">Mode Terang</span>
+        </button>
+      </div>
     </header>
 
     <!-- =====================================================================
@@ -2670,11 +2691,23 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     // 6. EVENT LISTENERS & INISIALISASI OS 27
     // =========================================================================
     function applyTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      const isDark = theme === "dark";
-      document.getElementById("themeIcon").innerHTML = isDark ? "&#127769;" : "&#9728;&#65039;";
-      document.getElementById("themeText").textContent = isDark ? "Spatial Dark" : "Liquid Light";
-      try { localStorage.setItem(STORAGE_KEY_THEME, theme); } catch (_) {}
+      const selectedTheme = theme === "dark" ? "dark" : "light";
+      const root = document.documentElement;
+      const isDark = selectedTheme === "dark";
+      root.setAttribute("data-theme", selectedTheme);
+      root.style.colorScheme = selectedTheme;
+
+      const themeButton = document.getElementById("btnThemeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      if (themeIcon) themeIcon.textContent = isDark ? "🌙" : "☀️";
+      if (themeText) themeText.textContent = isDark ? "Mode Gelap" : "Mode Terang";
+      if (themeButton) {
+        themeButton.setAttribute("aria-pressed", String(isDark));
+        themeButton.setAttribute("aria-label", isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+        themeButton.title = isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap";
+      }
+      try { localStorage.setItem(STORAGE_KEY_THEME, selectedTheme); } catch (_) {}
     }
 
     document.getElementById("btnThemeToggle").addEventListener("click", () => {
@@ -2811,7 +2844,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     // Jalankan inisialisasi awal (seluruh pegawai default tidak tercentang)
     try {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+      applyTheme(savedTheme === "dark" ? "dark" : "light");
     } catch (_) {}
 
     selectedOrder = [];
