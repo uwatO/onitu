@@ -3091,6 +3091,16 @@
     }
 
     function generateSptPdf() {
+      // Pemeriksaan role di dalam fungsi: menyembunyikan tombol saja tidak cukup.
+      const currentRole = window.onituCurrentProfile?.role;
+      if (currentRole === "viewer") {
+        alert("Akun Viewer hanya memiliki akses melihat. Pembuatan PDF tidak diizinkan.");
+        return;
+      }
+      if (!["super_admin", "admin_bappeda", "operator"].includes(currentRole)) {
+        alert("Sesi atau hak akses tidak valid. Silakan masuk kembali.");
+        return;
+      }
       if (!validateSptBeforePdf()) return;
       const { jsPDF } = window.jspdf;
       const isF4 = pdfPaperSize === "f4";
@@ -3623,6 +3633,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       popup.querySelectorAll(".os27-cal-day").forEach(dayBtn => {
         dayBtn.onclick = (e) => {
           e.stopPropagation();
+          if (btn.disabled || inp.disabled) return;
           inp.value = dayBtn.dataset.iso;
           btn.querySelector(".lbl").textContent = formatIndo(inp.value);
           inp.dispatchEvent(new Event("change", { bubbles: true }));
@@ -3633,6 +3644,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
     btn.onclick = (e) => {
       e.stopPropagation();
+      if (btn.disabled || inp.disabled) return;
       document.querySelectorAll(".os27-cal-popup.open").forEach(p => { if (p !== popup) p.classList.remove("open"); });
       if (inp.value) viewDate = new Date(inp.value + "T00:00:00");
       renderCal();
@@ -4176,6 +4188,32 @@ document.addEventListener("DOMContentLoaded", function () {
           el.style.display = isViewer ? "none" : "";
           el.disabled = isViewer;
         });
+
+      // Viewer hanya dapat melihat; tidak mengubah tanggal atau membuka kalender.
+      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.disabled = isViewer;
+        input.setAttribute("aria-disabled", isViewer ? "true" : "false");
+
+        const wrap = input.nextElementSibling;
+        if (wrap && wrap.classList.contains("os27-date-wrap")) {
+          const trigger = wrap.querySelector(".os27-date-trigger");
+          const popup = wrap.querySelector(".os27-cal-popup");
+          if (trigger) {
+            trigger.disabled = isViewer;
+            trigger.setAttribute("aria-disabled", isViewer ? "true" : "false");
+            trigger.style.cursor = isViewer ? "default" : "";
+            trigger.style.opacity = isViewer ? "0.78" : "";
+          }
+          if (popup) {
+            popup.classList.remove("open");
+            popup.querySelectorAll("button").forEach(button => {
+              button.disabled = isViewer;
+            });
+          }
+        }
+      });
 
       // Viewer hanya dapat melihat; tidak membuat PDF.
       const generateButton = document.getElementById("btnGenerate");
