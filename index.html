@@ -3091,13 +3091,12 @@
     }
 
     function generateSptPdf() {
-      // Pemeriksaan role di dalam fungsi: menyembunyikan tombol saja tidak cukup.
-      const currentRole = window.onituCurrentProfile?.role;
-      if (currentRole === "viewer") {
+      const role = window.onituCurrentProfile?.role;
+      if (role === "viewer") {
         alert("Akun Viewer hanya memiliki akses melihat. Pembuatan PDF tidak diizinkan.");
         return;
       }
-      if (!["super_admin", "admin_bappeda", "operator"].includes(currentRole)) {
+      if (!["super_admin", "admin_bappeda", "operator"].includes(role)) {
         alert("Sesi atau hak akses tidak valid. Silakan masuk kembali.");
         return;
       }
@@ -3628,12 +3627,20 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       html += `</div>`;
       popup.innerHTML = html;
 
-      popup.querySelector(".prev").onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month - 1); renderCal(); };
-      popup.querySelector(".next").onclick = (e) => { e.stopPropagation(); viewDate.setMonth(month + 1); renderCal(); };
+      popup.querySelector(".prev").onclick = (e) => {
+        e.stopPropagation();
+        if (inp.disabled || btn.disabled || window.onituCurrentProfile?.role === "viewer") return;
+        viewDate.setMonth(month - 1); renderCal();
+      };
+      popup.querySelector(".next").onclick = (e) => {
+        e.stopPropagation();
+        if (inp.disabled || btn.disabled || window.onituCurrentProfile?.role === "viewer") return;
+        viewDate.setMonth(month + 1); renderCal();
+      };
       popup.querySelectorAll(".os27-cal-day").forEach(dayBtn => {
         dayBtn.onclick = (e) => {
           e.stopPropagation();
-          if (btn.disabled || inp.disabled) return;
+          if (inp.disabled || btn.disabled || window.onituCurrentProfile?.role === "viewer") return;
           inp.value = dayBtn.dataset.iso;
           btn.querySelector(".lbl").textContent = formatIndo(inp.value);
           inp.dispatchEvent(new Event("change", { bubbles: true }));
@@ -3644,7 +3651,10 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
     btn.onclick = (e) => {
       e.stopPropagation();
-      if (btn.disabled || inp.disabled) return;
+      if (inp.disabled || btn.disabled || window.onituCurrentProfile?.role === "viewer") {
+        popup.classList.remove("open");
+        return;
+      }
       document.querySelectorAll(".os27-cal-popup.open").forEach(p => { if (p !== popup) p.classList.remove("open"); });
       if (inp.value) viewDate = new Date(inp.value + "T00:00:00");
       renderCal();
@@ -4189,25 +4199,31 @@ document.addEventListener("DOMContentLoaded", function () {
           el.disabled = isViewer;
         });
 
-      // Viewer hanya dapat melihat; tidak mengubah tanggal atau membuka kalender.
+      // Kalender tanggal: Viewer hanya dapat melihat dan tidak boleh membuka/mengubah tanggal.
       ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
         const input = document.getElementById(id);
         if (!input) return;
+
         input.disabled = isViewer;
         input.setAttribute("aria-disabled", isViewer ? "true" : "false");
 
-        const wrap = input.nextElementSibling;
-        if (wrap && wrap.classList.contains("os27-date-wrap")) {
+        // Datepicker custom dibuat sebelum login; cari wrapper secara robust.
+        const wrap = input.parentElement?.querySelector(".os27-date-wrap");
+        if (wrap) {
           const trigger = wrap.querySelector(".os27-date-trigger");
           const popup = wrap.querySelector(".os27-cal-popup");
+
           if (trigger) {
             trigger.disabled = isViewer;
             trigger.setAttribute("aria-disabled", isViewer ? "true" : "false");
+            trigger.style.pointerEvents = isViewer ? "none" : "";
+            trigger.style.opacity = isViewer ? "0.72" : "";
             trigger.style.cursor = isViewer ? "default" : "";
-            trigger.style.opacity = isViewer ? "0.78" : "";
           }
+
           if (popup) {
             popup.classList.remove("open");
+            popup.setAttribute("aria-hidden", isViewer ? "true" : "false");
             popup.querySelectorAll("button").forEach(button => {
               button.disabled = isViewer;
             });
