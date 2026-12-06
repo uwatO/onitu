@@ -2742,6 +2742,9 @@
     }
 
     function addDasarItem(initialText = "") {
+      // Viewer tidak boleh menambah poin Dasar Surat.
+      if (window.onituCurrentProfile?.role === "viewer") return;
+
       const list = document.getElementById("dasarExtraList");
       const item = document.createElement("div");
       item.className = "dasar-item";
@@ -2760,7 +2763,11 @@
       delBtn.className = "btn-glass btn-glass-danger";
       delBtn.textContent = "Hapus";
       delBtn.title = "Hapus poin dasar ini";
+      if (window.onituCurrentProfile?.role === "viewer") {
+        delBtn.hidden = true;
+      }
       delBtn.addEventListener("click", () => {
+        if (window.onituCurrentProfile?.role === "viewer") return;
         item.remove();
         refreshDasarNumbers();
       });
@@ -3409,7 +3416,10 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       dasar1ManuallyEdited = true;
     });
     
-    document.getElementById("btnAddDasar").addEventListener("click", () => addDasarItem(""));
+    document.getElementById("btnAddDasar").addEventListener("click", () => {
+      if (window.onituCurrentProfile?.role === "viewer") return;
+      addDasarItem("");
+    });
     document.getElementById("tglBerangkat").addEventListener("change", syncLamaHariFromDates);
     document.getElementById("tglKembali").addEventListener("change", syncLamaHariFromDates);
     // Hitung juga saat halaman pertama kali dibuka.
@@ -4150,6 +4160,22 @@ document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll(".emp-actions").forEach(el => {
         el.style.display = isAdmin ? "" : "none";
       });
+
+      // Dasar Surat: Viewer hanya dapat melihat, tidak menambah atau menghapus.
+      const addDasarButton = document.getElementById("btnAddDasar");
+      if (addDasarButton) addDasarButton.style.display = isViewer ? "none" : "";
+
+      document.querySelectorAll("#step3 .dasar-extra-input, #step3 #dasar1Input")
+        .forEach(el => {
+          el.readOnly = isViewer;
+          el.setAttribute("aria-readonly", isViewer ? "true" : "false");
+        });
+
+      document.querySelectorAll("#dasarExtraList .dasar-item button")
+        .forEach(el => {
+          el.style.display = isViewer ? "none" : "";
+          el.disabled = isViewer;
+        });
 
       // Viewer hanya dapat melihat; tidak membuat PDF.
       const generateButton = document.getElementById("btnGenerate");
