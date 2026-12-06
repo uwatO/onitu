@@ -1895,6 +1895,26 @@
       .onitu-login-card { padding: 24px 20px; border-radius: 25px; }
       #onituSessionIdentity { max-width: 130px; }
     }
+
+    #onituAdminSettingsBtn { border:1px solid var(--border-input); border-radius:999px; padding:7px 11px; cursor:pointer; font:inherit; font-size:.72rem; font-weight:750; color:var(--text-primary); background:var(--glass-pill-bg); }
+    #onituAdminSettingsBtn[hidden] { display:none !important; }
+    .onitu-settings-overlay { position:fixed; inset:0; z-index:10050; display:grid; place-items:center; padding:18px; background:rgba(5,10,20,.62); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .onitu-settings-overlay[hidden] { display:none !important; }
+    .onitu-settings-card { width:min(100%,560px); max-height:min(90vh,820px); overflow:auto; padding:25px; border:1px solid rgba(255,255,255,.2); border-radius:26px; color:var(--text-primary); background:var(--glass-card-bg,rgba(30,36,50,.94)); box-shadow:0 24px 80px rgba(0,0,0,.38); }
+    .onitu-settings-heading { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:20px; }
+    .onitu-settings-heading h2 { margin:5px 0 6px; font-size:1.25rem; }
+    .onitu-settings-heading p,.onitu-settings-eyebrow,.onitu-settings-form small { color:var(--text-secondary); font-size:.78rem; }
+    .onitu-settings-eyebrow { letter-spacing:.14em; font-weight:800; }
+    .onitu-settings-close { width:34px; height:34px; border:0; border-radius:50%; font-size:1.4rem; color:var(--text-primary); background:var(--glass-pill-bg); cursor:pointer; }
+    .onitu-settings-form { display:grid; gap:13px; }
+    .onitu-settings-form label { display:grid; gap:6px; font-size:.82rem; font-weight:700; }
+    .onitu-settings-form input { width:100%; box-sizing:border-box; padding:11px 13px; border:1px solid var(--border-input); border-radius:12px; color:var(--text-primary); background:var(--glass-pill-bg); font:inherit; }
+    .onitu-settings-form small { font-weight:400; }
+    #onituSettingsMessage { min-height:18px; margin:0; color:var(--text-secondary); font-size:.8rem; }
+    .onitu-settings-actions { display:flex; justify-content:flex-end; gap:9px; }
+    .onitu-settings-actions button { padding:10px 15px; border:1px solid var(--border-input); border-radius:999px; color:var(--text-primary); background:var(--glass-pill-bg); font:inherit; font-weight:750; cursor:pointer; }
+    #onituSettingsSave { color:white; background:linear-gradient(135deg,#3978e8,#6558d9); border-color:transparent; }
+    @media(max-width:520px) { .onitu-settings-card { padding:20px; border-radius:22px; } .onitu-settings-actions { flex-wrap:wrap; } }
   </style>
 
 </head>
@@ -1925,6 +1945,25 @@
     </div>
   </section>
 
+  <section id="onituSettingsModal" class="onitu-settings-overlay" hidden aria-label="Pengaturan Tampilan Login">
+    <div class="onitu-settings-card" role="dialog" aria-modal="true" aria-labelledby="onituSettingsTitle">
+      <div class="onitu-settings-heading">
+        <div><span class="onitu-settings-eyebrow">ADMINISTRATOR</span><h2 id="onituSettingsTitle">Pengaturan Tampilan Login</h2><p>Atur identitas yang tampil pada halaman masuk ONITU.</p></div>
+        <button type="button" id="onituSettingsClose" class="onitu-settings-close" aria-label="Tutup">×</button>
+      </div>
+      <form id="onituSettingsForm" class="onitu-settings-form">
+        <label>Judul aplikasi<input id="settingTitle" maxlength="80" required></label>
+        <label>Subjudul<input id="settingSubtitle" maxlength="120"></label>
+        <label>Nama instansi<input id="settingInstitution" maxlength="160"></label>
+        <label>Catatan akses<input id="settingAccessNote" maxlength="200"></label>
+        <label>Teks tombol login<input id="settingButtonLabel" maxlength="50" required></label>
+        <label>URL logo (opsional)<input id="settingLogoUrl" type="url" placeholder="https://..."><small>Gunakan tautan gambar HTTPS. Kosongkan untuk memakai logo bawaan ONITU.</small></label>
+        <p id="onituSettingsMessage" role="status" aria-live="polite"></p>
+        <div class="onitu-settings-actions"><button type="button" id="onituSettingsCancel">Batal</button><button type="submit" id="onituSettingsSave">Simpan Pengaturan</button></div>
+      </form>
+    </div>
+  </section>
+
   <div class="ambient-canvas"></div>
   <div id="os27Toast" class="os27-toast">Siap</div>
 
@@ -1937,6 +1976,7 @@
         </div>
         <div id="onituSessionBar" aria-live="polite">
           <span id="onituSessionIdentity"></span>
+          <button type="button" id="onituAdminSettingsBtn" hidden>⚙ Pengaturan Login</button>
           <button type="button" id="onituLogoutBtn">Keluar</button>
         </div>
       </div>
@@ -3706,6 +3746,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const sessionBar = document.getElementById("onituSessionBar");
     const sessionIdentity = document.getElementById("onituSessionIdentity");
     const logoutButton = document.getElementById("onituLogoutBtn");
+    const settingsButton = document.getElementById("onituAdminSettingsBtn");
+    const settingsModal = document.getElementById("onituSettingsModal");
+    const settingsForm = document.getElementById("onituSettingsForm");
+    const settingsMessage = document.getElementById("onituSettingsMessage");
+    const loginTitle = document.querySelector(".onitu-login-brand h1");
+    const loginSubtitle = document.querySelector(".onitu-login-brand p");
+    const loginFoot = document.querySelector(".onitu-login-foot");
+    const loginLogo = document.querySelector(".onitu-login-mark img");
+    const loginLogoFallback = loginLogo ? loginLogo.src : "";
+    let currentLoginButtonLabel = "Masuk ke ONITU";
+    const settingFields = {
+      title: document.getElementById("settingTitle"),
+      subtitle: document.getElementById("settingSubtitle"),
+      institution: document.getElementById("settingInstitution"),
+      access_note: document.getElementById("settingAccessNote"),
+      button_label: document.getElementById("settingButtonLabel"),
+      logo_url: document.getElementById("settingLogoUrl")
+    };
 
     if (!window.supabase || !window.supabase.createClient) {
       message.textContent = "Layanan login tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.";
@@ -3722,6 +3780,92 @@ document.addEventListener("DOMContentLoaded", function () {
     window.onituSupabase = client;
     window.onituCurrentProfile = null;
 
+    function applyLoginSettings(settings) {
+      if (!settings) return;
+      if (loginTitle) loginTitle.textContent = settings.title || "ONITU CLOUD";
+      if (loginSubtitle) {
+        loginSubtitle.textContent = "";
+        const subtitle = document.createTextNode(settings.subtitle || "Generator Surat Perintah Tugas");
+        const institution = document.createTextNode(settings.institution || "Bappeda Litbang Kabupaten Kolaka Timur");
+        loginSubtitle.append(subtitle, document.createElement("br"), institution);
+      }
+      if (loginFoot) loginFoot.textContent = settings.access_note || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin";
+      currentLoginButtonLabel = settings.button_label || "Masuk ke ONITU";
+      if (submitButton) submitButton.textContent = currentLoginButtonLabel;
+      if (loginLogo) {
+        const url = String(settings.logo_url || "").trim();
+        loginLogo.onerror = function () { loginLogo.src = loginLogoFallback; };
+        loginLogo.src = /^https:\/\//i.test(url) ? url : loginLogoFallback;
+      }
+    }
+
+    async function loadLoginSettings() {
+      try {
+        const { data, error } = await client.from("onitu_app_settings")
+          .select("title,subtitle,institution,access_note,button_label,logo_url").eq("id", 1).maybeSingle();
+        if (error) throw error;
+        if (data) applyLoginSettings(data);
+      } catch (err) {
+        console.warn("Pengaturan tampilan login ONITU belum dapat dimuat:", err.message || err);
+      }
+    }
+
+    function closeSettings() { settingsModal.hidden = true; }
+    async function openSettings() {
+      settingsMessage.textContent = "Memuat pengaturan...";
+      settingsModal.hidden = false;
+      try {
+        const { data, error } = await client.from("onitu_app_settings")
+          .select("title,subtitle,institution,access_note,button_label,logo_url").eq("id", 1).single();
+        if (error) throw error;
+        settingFields.title.value = data.title || "";
+        settingFields.subtitle.value = data.subtitle || "";
+        settingFields.institution.value = data.institution || "";
+        settingFields.access_note.value = data.access_note || "";
+        settingFields.button_label.value = data.button_label || "";
+        settingFields.logo_url.value = data.logo_url || "";
+        settingsMessage.textContent = "Perubahan hanya dapat disimpan oleh Admin.";
+      } catch (err) {
+        settingsMessage.textContent = "Gagal memuat: " + (err.message || "Periksa koneksi dan kebijakan Supabase.");
+      }
+    }
+
+    settingsButton.addEventListener("click", openSettings);
+    document.getElementById("onituSettingsClose").addEventListener("click", closeSettings);
+    document.getElementById("onituSettingsCancel").addEventListener("click", closeSettings);
+    settingsModal.addEventListener("click", function (event) { if (event.target === settingsModal) closeSettings(); });
+    settingsForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const logoUrl = settingFields.logo_url.value.trim();
+      if (logoUrl && !/^https:\/\//i.test(logoUrl)) {
+        settingsMessage.textContent = "URL logo harus diawali https://";
+        return;
+      }
+      const saveButton = document.getElementById("onituSettingsSave");
+      saveButton.disabled = true;
+      settingsMessage.textContent = "Menyimpan pengaturan...";
+      try {
+        const payload = {
+          title: settingFields.title.value.trim(),
+          subtitle: settingFields.subtitle.value.trim(),
+          institution: settingFields.institution.value.trim(),
+          access_note: settingFields.access_note.value.trim(),
+          button_label: settingFields.button_label.value.trim(),
+          logo_url: logoUrl || null,
+          updated_at: new Date().toISOString(),
+          updated_by: window.onituCurrentProfile.id
+        };
+        const { error } = await client.from("onitu_app_settings").update(payload).eq("id", 1);
+        if (error) throw error;
+        applyLoginSettings(payload);
+        settingsMessage.textContent = "Pengaturan berhasil disimpan.";
+      } catch (err) {
+        console.error("Simpan pengaturan login gagal:", err);
+        settingsMessage.textContent = "Gagal menyimpan: " + (err.message || "Periksa hak akses Admin.");
+      } finally { saveButton.disabled = false; }
+    });
+
+    loadLoginSettings();
     let validationInProgress = false;
     let activeUserId = null;
 
@@ -3731,7 +3875,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function setLoading(loading) {
       submitButton.disabled = loading;
-      submitButton.textContent = loading ? "Memeriksa akun..." : "Masuk ke ONITU";
+      submitButton.textContent = loading ? "Memeriksa akun..." : currentLoginButtonLabel;
     }
 
     function lockApplication() {
@@ -3741,6 +3885,8 @@ document.addEventListener("DOMContentLoaded", function () {
       );
       gate.hidden = false;
       sessionBar.classList.remove("visible");
+      settingsButton.hidden = true;
+      closeSettings();
       window.onituCurrentProfile = null;
       activeUserId = null;
     }
@@ -3753,6 +3899,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "onitu-role-operator", "onitu-role-viewer"
       );
       document.body.classList.add("onitu-role-" + profile.role);
+      settingsButton.hidden = !isAdmin;
 
       // Pengelolaan master pegawai hanya untuk Admin.
       const employeeAdminControls = [
