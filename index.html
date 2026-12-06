@@ -445,55 +445,6 @@
       gap: 11px;
     }
 
-    /* Saklar ukuran kertas pada ujung kanan header penandatangan */
-    .paper-size-switch {
-      appearance: none;
-      -webkit-appearance: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      width: 44px;
-      height: 26px;
-      min-width: 44px;
-      padding: 3px;
-      margin: 0;
-      border: 1px solid rgba(128, 128, 128, .28);
-      border-radius: 999px;
-      background: #8e8e93;
-      cursor: pointer;
-      transition: background .22s ease, box-shadow .22s ease;
-      flex-shrink: 0;
-      vertical-align: middle;
-    }
-    .paper-size-switch::before {
-      content: "";
-      display: block;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 3px rgba(0,0,0,.24);
-      transform: translateX(0);
-      transition: transform .22s cubic-bezier(.2,.8,.2,1);
-    }
-    .paper-size-switch[aria-checked="true"] {
-      background: #30d158;
-      border-color: rgba(48, 209, 88, .55);
-    }
-    .paper-size-switch[aria-checked="true"]::before { transform: translateX(18px); }
-    .paper-size-switch:focus-visible {
-      outline: 3px solid rgba(10,132,255,.42);
-      outline-offset: 3px;
-    }
-    @media (max-width: 480px) {
-      .section-header { flex-wrap: nowrap; gap: 8px; }
-      .section-header-left { min-width: 0; gap: 8px; }
-      .section-title-text { font-size: .88rem; }
-      .paper-size-switch { width: 40px; min-width: 40px; height: 24px; }
-      .paper-size-switch::before { width: 16px; height: 16px; }
-      .paper-size-switch[aria-checked="true"]::before { transform: translateX(16px); }
-    }
-
     .step-orb {
   display: inline-flex;
   align-items: center;
@@ -586,16 +537,31 @@
     /* Sub-Capsule untuk Bupati / Wakil Bupati / Plt. Bupati */
     .bupati-subpanel {
       display: none;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(88, 86, 214, 0.06));
-      border: 1px solid rgba(0, 122, 255, 0.22);
-      border-radius: 18px;
-      animation: fadeSlideIn 0.28s var(--spring);
+      position: fixed;
+      top: 116px;
+      left: 50%;
+      transform: translateX(-50%) scale(.97);
+      width: min(360px, calc(100vw - 28px));
+      z-index: 10002;
+      padding: 15px;
+      margin: 0;
+      background: rgba(238, 244, 255, .76);
+      border: 1px solid rgba(255, 255, 255, .62);
+      border-radius: 22px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.5);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      animation: fadeSlideIn 0.22s var(--spring);
     }
 
     .bupati-subpanel.visible {
       display: block;
+    }
+
+    [data-theme="dark"] .bupati-subpanel {
+      background: rgba(25, 34, 52, .82);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 22px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
     }
 
     @keyframes fadeSlideIn {
@@ -605,28 +571,31 @@
 
     .bupati-pills {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 620px) {
-      .bupati-pills {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .bupati-pill-btn {
-      padding: 8px 10px;
-      border-radius: 12px;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 13px;
+      border-radius: 14px;
       border: 1px solid var(--border-input);
-      background: var(--glass-input);
+      background: rgba(255,255,255,.28);
       color: var(--text-primary);
       font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 650;
       cursor: pointer;
       transition: all 0.22s var(--spring);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    [data-theme="dark"] .bupati-pill-btn {
+      background: rgba(8, 14, 26, .42);
     }
 
     .bupati-pill-btn:hover {
@@ -654,6 +623,92 @@
       .tte-switch-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .signature-paper-row {
+      display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(180px,.65fr);
+      gap:14px;
+      align-items:start;
+      margin:14px 0 2px;
+    }
+    .signature-picker-wrap,.paper-picker-wrap{
+      min-width:0;padding:13px;border:1px solid var(--border-specular);
+      border-radius:20px;background:var(--glass-surface-elevated);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),var(--shadow-pill);
+      backdrop-filter:blur(24px) saturate(175%);
+      -webkit-backdrop-filter:blur(24px) saturate(175%);
+    }
+    [data-theme="dark"] .signature-picker-wrap,[data-theme="dark"] .paper-picker-wrap{
+      background:rgba(23,32,49,.62);border-color:rgba(255,255,255,.13);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px rgba(0,0,0,.16);
+    }
+    [data-theme="light"] .signature-picker-wrap,[data-theme="light"] .paper-picker-wrap{
+      background:rgba(255,255,255,.58);border-color:rgba(255,255,255,.72);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 30px rgba(40,60,90,.09);
+    }
+    .signature-picker-wrap>.field-label,.paper-picker-wrap>.field-label{
+      display:block;margin-bottom:10px;color:var(--text-primary);font-weight:750;
+    }
+    .choice-radio-group{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      min-height:46px;
+      align-items:stretch;
+    }
+    .choice-radio-option{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:9px;
+      min-height:44px;
+      padding:9px 13px;
+      border:1px solid var(--border-hairline);
+      border-radius:14px;
+      background:var(--glass-surface);
+      color:var(--text-primary);
+      font-family:inherit;
+      font-size:.82rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:border-color .18s ease,background .18s ease,box-shadow .18s ease;
+      flex:1 1 auto;
+    }
+    .choice-radio-option input{
+      position:absolute;
+      opacity:0;
+      width:1px;
+      height:1px;
+      pointer-events:none;
+    }
+    .choice-radio-dot{
+      width:18px;height:18px;min-width:18px;
+      border:2px solid var(--text-tertiary);
+      border-radius:50%;
+      display:inline-flex;align-items:center;justify-content:center;
+      transition:all .18s ease;
+    }
+    .choice-radio-option.active{
+      border-color:rgba(10,132,255,.58);
+      background:rgba(10,132,255,.10);
+      box-shadow:inset 0 0 0 1px rgba(10,132,255,.10);
+    }
+    .choice-radio-option.active .choice-radio-dot{
+      border-color:#1685f8;
+    }
+    .choice-radio-option.active .choice-radio-dot::after{
+      content:"";width:8px;height:8px;border-radius:50%;background:#1685f8;
+    }
+    .choice-radio-option:focus-within{outline:2px solid rgba(10,132,255,.35);outline-offset:2px}
+    .paper-choice-group{gap:10px}
+    .paper-choice-group .choice-radio-option{min-width:76px;flex:0 1 96px}
+    @media(max-width:620px){
+      .signature-paper-row{grid-template-columns:1fr;gap:12px}
+      .choice-radio-group{gap:8px}
+    }
+    @media(max-width:420px){
+      .choice-radio-option{font-size:.76rem;padding:9px 10px}
     }
 
     .ios-switch-card {
@@ -1034,17 +1089,62 @@
     /* Form Tambah / Edit Pegawai */
     .emp-editor-box {
       display: none;
-      background: var(--glass-surface-elevated);
-      border: 1px solid rgba(0, 122, 255, 0.35);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-pill);
-      animation: fadeSlideIn 0.25s var(--spring);
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(.98);
+      width: min(820px, calc(100vw - 28px));
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      z-index: 10001;
+      background: rgba(238, 244, 255, .76);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, .58);
+      border-radius: 24px;
+      padding: 20px;
+      margin: 0;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.48);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s var(--spring), transform .2s var(--spring);
+    }
+
+    .emp-editor-box::before {
+      content: "";
+      position: fixed;
+      inset: -100vh -100vw;
+      z-index: -1;
+      background: rgba(5, 12, 25, .34);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      pointer-events: auto;
     }
 
     .emp-editor-box.open {
       display: block;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    [data-theme="dark"] .emp-editor-box {
+      background: rgba(25, 34, 52, .78);
+      border-color: rgba(255,255,255,.18);
+      box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    @media (max-width: 600px) {
+      .emp-editor-box {
+        width: calc(100vw - 24px);
+        padding: 16px;
+        border-radius: 20px;
+      }
+      .emp-editor-box .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
     }
 
     .emp-editor-title {
@@ -1594,7 +1694,103 @@
   position: relative;
   z-index: 500;
 }
-  </style>
+  
+    /* V8: Liquid Glass lebih seimbang — mode terang lebih lembut, popup lebih transparan */
+    [data-theme="light"] {
+      --bg-base: #e7edf5;
+      --glass-surface: rgba(246, 249, 255, .48);
+      --glass-surface-elevated: rgba(244, 248, 255, .58);
+      --glass-sub: rgba(235, 241, 250, .46);
+      --glass-input: rgba(245, 248, 253, .62);
+      --glass-input-focus: rgba(255,255,255,.88);
+      --border-specular: rgba(255,255,255,.58);
+    }
+
+    [data-theme="dark"] {
+      --glass-surface: rgba(30, 43, 63, .42);
+      --glass-surface-elevated: rgba(27, 40, 60, .56);
+      --glass-sub: rgba(28, 41, 61, .38);
+      --glass-input: rgba(13, 22, 36, .58);
+    }
+
+    .emp-editor-box {
+      background: rgba(235, 243, 255, .58);
+      border-color: rgba(255,255,255,.42);
+      backdrop-filter: blur(38px) saturate(175%);
+      -webkit-backdrop-filter: blur(38px) saturate(175%);
+      box-shadow: 0 24px 70px rgba(20,35,60,.20), inset 0 1px 0 rgba(255,255,255,.34);
+    }
+    [data-theme="dark"] .emp-editor-box {
+      background: rgba(19, 30, 48, .60);
+      border-color: rgba(255,255,255,.14);
+      box-shadow: 0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+
+    .bupati-subpanel {
+      background: rgba(235, 243, 255, .54);
+      border-color: rgba(255,255,255,.48);
+      backdrop-filter: blur(38px) saturate(180%);
+      -webkit-backdrop-filter: blur(38px) saturate(180%);
+      box-shadow: 0 22px 60px rgba(20,35,60,.20), inset 0 1px 0 rgba(255,255,255,.36);
+    }
+    [data-theme="dark"] .bupati-subpanel {
+      background: rgba(17, 28, 45, .62);
+      border-color: rgba(255,255,255,.15);
+      box-shadow: 0 22px 60px rgba(0,0,0,.44), inset 0 1px 0 rgba(255,255,255,.10);
+    }
+
+    .signature-picker-wrap,
+    .paper-picker-wrap {
+      background: rgba(235, 243, 255, .48);
+      border-color: rgba(255,255,255,.48);
+      backdrop-filter: blur(32px) saturate(175%);
+      -webkit-backdrop-filter: blur(32px) saturate(175%);
+    }
+    [data-theme="dark"] .signature-picker-wrap,
+    [data-theme="dark"] .paper-picker-wrap {
+      background: rgba(17, 29, 47, .52);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .bupati-pill-btn { background: rgba(245, 249, 255, .34); }
+    [data-theme="dark"] .bupati-pill-btn { background: rgba(7, 15, 28, .34); }
+
+
+    /* V9: popup Bupati mengikuti tab SPT Bupati; pilihan A4/F4 simetris */
+    .bupati-subpanel {
+      top:auto;
+      left:auto;
+      right:auto;
+      transform:none;
+      width:min(360px,calc(100vw - 28px));
+      max-width:calc(100vw - 28px);
+    }
+    .paper-choice-group {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      width:100%;
+      align-items:stretch;
+    }
+    .paper-choice-group .choice-radio-option {
+      width:100%;
+      min-width:0;
+      min-height:46px;
+      flex:initial;
+      justify-content:flex-start;
+      box-sizing:border-box;
+    }
+    .paper-picker-wrap { display:flex; flex-direction:column; }
+
+
+    /* V11: popup Bupati tepat selebar tab SPT BUPATI */
+    #bupatiSignerPresetWrap {
+      box-sizing:border-box;
+      transform:none;
+      max-width:calc(100vw - 24px);
+      animation:none;
+    }
+</style>
 </head>
 <body>
   <div class="ambient-canvas"></div>
@@ -1864,7 +2060,7 @@
             <div class="section-subtitle-text"></div>
           </div>
         </div>
-        <button type="button" id="pdfPaperSwitch" class="paper-size-switch" role="switch" aria-checked="false" aria-label="Ukuran kertas PDF: A4" title="A4 / F4"></button>
+        
       </div>
 
       <input type="hidden" id="sptMode" value="BAPPEDA" />
@@ -1894,25 +2090,6 @@
         </div>
       </div>
 
-      <!-- 2 Sakelar Tanda Tangan Basah & Tanda Tangan Elektronik -->
-      <label class="field-label">Jenis Tanda Tangan</label>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <label class="ios-switch-card" for="swTte">
-          <span class="ios-switch-label">Tanda Tangan Elektronik</span>
-          <span class="ios-switch">
-            <input type="checkbox" id="swTte" checked />
-            <span class="ios-slider"></span>
-          </span>
-        </label>
-        <label class="ios-switch-card" for="swBasah">
-          <span class="ios-switch-label">Tanda Tangan Basah</span>
-          <span class="ios-switch">
-            <input type="checkbox" id="swBasah" />
-            <span class="ios-slider"></span>
-          </span>
-        </label>
-      </div>
-
       <!-- Detail Pejabat Penandatangan -->
       <div class="sub-glass-box">
         <div class="sub-box-header">
@@ -1938,6 +2115,40 @@
               <label class="field-label" for="signerNip">NIP Pejabat</label>
               <input type="text" id="signerNip" value="19770515 200112 1 006" />
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan Jenis Tanda Tangan dan Jenis Kertas -->
+      <div class="signature-paper-row">
+        <div class="signature-picker-wrap">
+          <span class="field-label">Jenis Tanda Tangan</span>
+          <div class="choice-radio-group" role="radiogroup" aria-label="Jenis Tanda Tangan">
+            <label class="choice-radio-option active" for="radioTte">
+              <input type="radio" id="radioTte" name="signatureType" value="tte" checked />
+              <span class="choice-radio-dot"></span>
+              <span>Tanda Tangan Elektronik</span>
+            </label>
+            <label class="choice-radio-option" for="radioBasah">
+              <input type="radio" id="radioBasah" name="signatureType" value="basah" />
+              <span class="choice-radio-dot"></span>
+              <span>Tanda Tangan Basah</span>
+            </label>
+          </div>
+          <input type="checkbox" id="swTte" checked hidden />
+          <input type="checkbox" id="swBasah" hidden />
+        </div>
+        <div class="paper-picker-wrap">
+          <span class="field-label">Jenis Kertas</span>
+          <div class="choice-radio-group paper-choice-group" role="radiogroup" aria-label="Jenis Kertas">
+            <label class="choice-radio-option active" for="radioPaperA4">
+              <input type="radio" id="radioPaperA4" name="paperType" value="a4" checked />
+              <span class="choice-radio-dot"></span><span>A4</span>
+            </label>
+            <label class="choice-radio-option" for="radioPaperF4">
+              <input type="radio" id="radioPaperF4" name="paperType" value="f4" />
+              <span class="choice-radio-dot"></span><span>F4</span>
+            </label>
           </div>
         </div>
       </div>
@@ -2167,17 +2378,42 @@
       const wrapPangkatNip = document.getElementById("wrapPangkatNip");
       const namaInput = document.getElementById("signerNama");
 
-      if (isTte) {
-        // Tanda Tangan Elektronik: Jabatan Penandatangan & Nama Pejabat (tanpa gelar)
-        wrapNama.style.display = "block";
-        wrapPangkatNip.style.display = "none";
-        namaInput.value = cfg.noGelar;
-      } else {
-        // Tanda Tangan Basah: Nama Pejabat tanpa gelar hilang; tampil Jabatan, Pangkat/Golongan, NIP
-        wrapNama.style.display = "none";
-        wrapPangkatNip.style.display = (mode === "BUPATI") ? "none" : "block";
-        namaInput.value = cfg.withGelar;
+      // Nama pejabat selalu ditampilkan. TTE menggunakan nama tanpa gelar,
+      // sedangkan tanda tangan basah menggunakan nama lengkap beserta gelar.
+      wrapNama.style.display = "block";
+      wrapPangkatNip.style.display = (!isTte && mode !== "BUPATI") ? "block" : "none";
+      namaInput.value = isTte ? cfg.noGelar : cfg.withGelar;
+      const labelNama = document.getElementById("lblSignerNama");
+      if (labelNama) labelNama.textContent = isTte ? "Nama Pejabat" : "Nama Pejabat (Lengkap dengan Gelar)";
+    }
+
+    function positionBupatiPresetPopup() {
+      const popup = document.getElementById("bupatiSignerPresetWrap");
+      const anchor = document.querySelector('.capsule-btn[data-mode="BUPATI"]');
+      if (!popup || !anchor) return;
+
+      // Portal ke body menghindari transform/backdrop-filter pada parent
+      // yang dapat membuat position:fixed bergeser dan tampak seperti popup ganda.
+      if (popup.parentElement !== document.body) {
+        document.body.appendChild(popup);
       }
+
+      const rect = anchor.getBoundingClientRect();
+      const margin = 12;
+      const popupWidth = Math.min(rect.width, window.innerWidth - margin * 2);
+      const left = Math.max(margin, Math.min(rect.left, window.innerWidth - popupWidth - margin));
+
+      popup.style.position = "fixed";
+      popup.style.top = `${rect.bottom + 8}px`;
+      popup.style.left = `${left}px`;
+      popup.style.right = "auto";
+      popup.style.bottom = "auto";
+      popup.style.width = `${popupWidth}px`;
+      popup.style.maxWidth = `${popupWidth}px`;
+      popup.style.transform = "none";
+      popup.style.animation = "none";
+      popup.style.margin = "0";
+      popup.style.zIndex = "10020";
     }
 
     function applySptMode(mode) {
@@ -2192,6 +2428,7 @@
 
       if (mode === "BUPATI") {
         bupatiPresetWrap.classList.add("visible");
+        positionBupatiPresetPopup();
         document.getElementById("signerJabatan").value = bupatiPresetVal || cfg.jabatan;
       } else {
         bupatiPresetWrap.classList.remove("visible");
@@ -2473,12 +2710,25 @@
 
         const info = document.createElement("div");
         info.className = "pegawai-info";
-        const badgeCustom = emp.isCustom ? `<span class="badge-tag badge-custom">Tambahan</span>` : "";
-        const badgeEdited = "";
-        info.innerHTML = `
-          <div class="pegawai-name">${idx + 1}. ${emp.nama}${badgeCustom}${badgeEdited}</div>
-          <div class="pegawai-meta">NIP. ${emp.nip || "-"} &bull; ${emp.pangkat || "-"} &bull; ${emp.jabatan || "-"}</div>
-        `;
+
+        // Gunakan textContent untuk seluruh data pegawai agar teks dari input
+        // tidak ditafsirkan sebagai HTML atau JavaScript.
+        const nameLine = document.createElement("div");
+        nameLine.className = "pegawai-name";
+        nameLine.textContent = `${idx + 1}. ${emp.nama || "Tanpa Nama"}`;
+        if (emp.isCustom) {
+          const customBadge = document.createElement("span");
+          customBadge.className = "badge-tag badge-custom";
+          customBadge.textContent = "Tambahan";
+          nameLine.appendChild(document.createTextNode(" "));
+          nameLine.appendChild(customBadge);
+        }
+
+        const metaLine = document.createElement("div");
+        metaLine.className = "pegawai-meta";
+        metaLine.textContent = `NIP. ${emp.nip || "-"} • ${emp.pangkat || "-"} • ${emp.jabatan || "-"}`;
+        info.appendChild(nameLine);
+        info.appendChild(metaLine);
 
         const actions = document.createElement("div");
         actions.className = "emp-actions";
@@ -2570,7 +2820,51 @@
       return y;
     }
 
+    function validateSptBeforePdf() {
+      const requiredFields = [
+        ["tempatTujuan", "Tempat tujuan perjalanan wajib diisi."],
+        ["tglBerangkat", "Tanggal berangkat wajib diisi."],
+        ["tglKembali", "Tanggal kembali wajib diisi."],
+        ["signerJabatan", "Jabatan penandatangan wajib diisi."],
+        ["signerNama", "Nama penandatangan wajib diisi."]
+      ];
+
+      if (!Array.isArray(selectedOrder) || selectedOrder.length === 0) {
+        alert("Pilih minimal satu pegawai yang akan ditugaskan.");
+        document.getElementById("pegawaiList")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+
+      for (const [id, message] of requiredFields) {
+        const field = document.getElementById(id);
+        if (!field || !String(field.value || "").trim()) {
+          alert(message);
+          field?.focus();
+          return false;
+        }
+      }
+
+      const startValue = document.getElementById("tglBerangkat").value;
+      const endValue = document.getElementById("tglKembali").value;
+      if (startValue && endValue && endValue < startValue) {
+        alert("Tanggal kembali tidak boleh lebih awal daripada tanggal berangkat.");
+        document.getElementById("tglKembali").focus();
+        return false;
+      }
+
+      const selectedEmployees = selectedOrder
+        .map(index => employees[index])
+        .filter(Boolean);
+      if (selectedEmployees.length !== selectedOrder.length) {
+        alert("Daftar pegawai yang dipilih tidak valid. Silakan pilih ulang pegawai.");
+        return false;
+      }
+
+      return true;
+    }
+
     function generateSptPdf() {
+      if (!validateSptBeforePdf()) return;
       const { jsPDF } = window.jspdf;
       const isF4 = pdfPaperSize === "f4";
       // A4 menggunakan konfigurasi asli; F4 menambah tinggi halaman menjadi 330 mm.
@@ -2836,6 +3130,34 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       syncSignModeUI();
     });
 
+    const signatureRadioTte = document.getElementById("radioTte");
+    const signatureRadioBasah = document.getElementById("radioBasah");
+
+    function syncSignatureRadio() {
+      const isTte = swTteEl.checked;
+      signatureRadioTte.checked = isTte;
+      signatureRadioBasah.checked = !isTte;
+      document.querySelectorAll('[name="signatureType"]').forEach(radio => {
+        radio.closest(".choice-radio-option").classList.toggle("active", radio.checked);
+      });
+    }
+
+    signatureRadioTte.addEventListener("change", () => {
+      swTteEl.checked = true;
+      swBasahEl.checked = false;
+      syncSignModeUI();
+      syncSignatureRadio();
+    });
+    signatureRadioBasah.addEventListener("change", () => {
+      swTteEl.checked = false;
+      swBasahEl.checked = true;
+      syncSignModeUI();
+      syncSignatureRadio();
+    });
+    swTteEl.addEventListener("change", syncSignatureRadio);
+    swBasahEl.addEventListener("change", syncSignatureRadio);
+    syncSignatureRadio();
+
     // Capsule Picker Jenis SPT
     document.querySelectorAll(".capsule-btn").forEach(btn => {
       btn.addEventListener("click", () => applySptMode(btn.dataset.mode));
@@ -2850,8 +3172,29 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
         document.getElementById("bupatiSignerPreset").value = jab;
         if (document.getElementById("sptMode").value === "BUPATI") {
           document.getElementById("signerJabatan").value = jab;
+          document.getElementById("bupatiSignerPresetWrap").classList.remove("visible");
         }
       });
+    });
+
+    // Tutup popup Jabatan Penandatangan saat pengguna mengeklik area di luar popup.
+    // Klik pada pilihan SPT dan tombol jabatan tidak dianggap sebagai klik luar.
+    window.addEventListener("resize", () => {
+      const popup = document.getElementById("bupatiSignerPresetWrap");
+      if (popup && popup.classList.contains("visible")) positionBupatiPresetPopup();
+    });
+    window.addEventListener("scroll", () => {
+      const popup = document.getElementById("bupatiSignerPresetWrap");
+      if (popup && popup.classList.contains("visible")) positionBupatiPresetPopup();
+    }, true);
+
+    document.addEventListener("click", event => {
+      const presetPopup = document.getElementById("bupatiSignerPresetWrap");
+      const clickedInsidePopup = event.target.closest("#bupatiSignerPresetWrap");
+      const clickedSptSelector = event.target.closest(".segmented-capsule");
+      if (!clickedInsidePopup && !clickedSptSelector) {
+        presetPopup.classList.remove("visible");
+      }
     });
 
     document.getElementById("tahunAnggaran").addEventListener("input", () => {
@@ -2882,6 +3225,16 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
     });
 
     document.getElementById("btnCancelAddPegawai").addEventListener("click", closeEmployeeForm);
+
+    // Tutup popup Liquid Glass dengan tombol Escape.
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeEmployeeForm();
+        document.getElementById("bupatiSignerPresetWrap")?.classList.remove("visible");
+        document.getElementById("signaturePopup")?.classList.remove("open");
+        document.getElementById("btnSignaturePopup")?.setAttribute("aria-expanded", "false");
+      }
+    });
 
     document.getElementById("btnSaveNewPegawai").addEventListener("click", () => {
       const editIdx = parseInt(document.getElementById("editEmpIndex").value, 10);
@@ -2945,14 +3298,19 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       showToast("Semua pilihan pegawai direset");
     });
 
-    const pdfPaperSwitch = document.getElementById("pdfPaperSwitch");
-    let pdfPaperSize = "a4"; // OFF = A4 (pilihan awal)
+    let pdfPaperSize = "a4";
     function setPdfPaperSize(size, persist = false) {
       pdfPaperSize = size === "f4" ? "f4" : "a4";
       const isF4Selected = pdfPaperSize === "f4";
-      pdfPaperSwitch.setAttribute("aria-checked", String(isF4Selected));
-      pdfPaperSwitch.setAttribute("aria-label", `Ukuran kertas PDF: ${isF4Selected ? "F4" : "A4"}`);
-      pdfPaperSwitch.title = isF4Selected ? "F4" : "A4";
+      const radioA4 = document.getElementById("radioPaperA4");
+      const radioF4 = document.getElementById("radioPaperF4");
+      if (radioA4 && radioF4) {
+        radioA4.checked = !isF4Selected;
+        radioF4.checked = isF4Selected;
+        document.querySelectorAll('[name="paperType"]').forEach(radio => {
+          radio.closest(".choice-radio-option").classList.toggle("active", radio.checked);
+        });
+      }
       if (persist) {
         try { localStorage.setItem("onitu_pdf_paper_size_v1", pdfPaperSize); } catch (_) {}
       }
@@ -2962,9 +3320,18 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       if (savedPaperSize === "a4" || savedPaperSize === "f4") pdfPaperSize = savedPaperSize;
     } catch (_) {}
     setPdfPaperSize(pdfPaperSize);
-    pdfPaperSwitch.addEventListener("click", () => {
-      setPdfPaperSize(pdfPaperSize === "f4" ? "a4" : "f4", true);
-      showToast(`Ukuran kertas PDF: ${pdfPaperSize.toUpperCase()}`);
+
+    document.getElementById("radioPaperA4").addEventListener("change", () => {
+      if (document.getElementById("radioPaperA4").checked) {
+        setPdfPaperSize("a4", true);
+        showToast("Ukuran kertas PDF: A4");
+      }
+    });
+    document.getElementById("radioPaperF4").addEventListener("change", () => {
+      if (document.getElementById("radioPaperF4").checked) {
+        setPdfPaperSize("f4", true);
+        showToast("Ukuran kertas PDF: F4");
+      }
     });
 
     document.getElementById("btnGenerate").addEventListener("click", generateSptPdf);
