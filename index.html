@@ -445,6 +445,55 @@
       gap: 11px;
     }
 
+    /* Saklar ukuran kertas pada ujung kanan header penandatangan */
+    .paper-size-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 26px;
+      min-width: 44px;
+      padding: 3px;
+      margin: 0;
+      border: 1px solid rgba(128, 128, 128, .28);
+      border-radius: 999px;
+      background: #8e8e93;
+      cursor: pointer;
+      transition: background .22s ease, box-shadow .22s ease;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .paper-size-switch::before {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,.24);
+      transform: translateX(0);
+      transition: transform .22s cubic-bezier(.2,.8,.2,1);
+    }
+    .paper-size-switch[aria-checked="true"] {
+      background: #30d158;
+      border-color: rgba(48, 209, 88, .55);
+    }
+    .paper-size-switch[aria-checked="true"]::before { transform: translateX(18px); }
+    .paper-size-switch:focus-visible {
+      outline: 3px solid rgba(10,132,255,.42);
+      outline-offset: 3px;
+    }
+    @media (max-width: 480px) {
+      .section-header { flex-wrap: nowrap; gap: 8px; }
+      .section-header-left { min-width: 0; gap: 8px; }
+      .section-title-text { font-size: .88rem; }
+      .paper-size-switch { width: 40px; min-width: 40px; height: 24px; }
+      .paper-size-switch::before { width: 16px; height: 16px; }
+      .paper-size-switch[aria-checked="true"]::before { transform: translateX(16px); }
+    }
+
     .step-orb {
   display: inline-flex;
   align-items: center;
@@ -1288,12 +1337,29 @@
       font-size: 0.82rem;
       font-weight: 650;
       color: var(--text-primary);
+      text-align: center;
+      line-height: 1.45;
+      min-width: 240px;
+      max-width: min(90vw, 420px);
+      white-space: normal;
       transition: transform 0.35s var(--spring);
       pointer-events: none;
     }
 
     .os27-toast.show {
       transform: translate(-50%, 0);
+    }
+
+    .os27-toast.pdf-success-toast {
+      text-align: center;
+      padding: 12px 22px;
+      border-radius: 22px;
+    }
+
+    .os27-toast.pdf-success-toast br {
+      display: block;
+      content: "";
+      margin-top: 3px;
     }
 	input[type="date"].tgl-indo {
       position: relative;
@@ -1539,7 +1605,7 @@
     <header class="app-header">
       <div class="hero-top app-title-theme-row">
         <div class="app-title-wrap">
-          <h1><span style="-webkit-text-fill-color: initial; background: none; margin-right: 16px;">🖕</span>SURAT TUGAS</h1>
+          <h1><span style="-webkit-text-fill-color: initial; background: none; margin-right: 16px;">🏛️</span>SURAT TUGAS</h1>
         </div>
         <button type="button" class="theme-toggle-btn" id="btnThemeToggle"
           title="Beralih Mode Terang / Gelap" aria-label="Aktifkan mode gelap" aria-pressed="false">
@@ -1555,7 +1621,7 @@
     <section class="glass-card" id="step3">
       <div class="section-header">
         <div class="section-header-left">
-          <span class="step-orb">🌌</span>
+          <span class="step-orb">📑</span>
           <div>
             <div class="section-title-text">DASAR SURAT</div>
             <div class="section-subtitle-text"></div>
@@ -1578,7 +1644,7 @@
     <section class="glass-card" id="step4">
       <div class="section-header">
         <div class="section-header-left">
-          <span class="step-orb">🐥</span>
+          <span class="step-orb">👥</span>
           <div>
             <div class="section-title-text" id="pegawaiSectionTitle">PELAKSANA TUGAS</div>
             <div class="section-subtitle-text"></div>
@@ -1638,7 +1704,7 @@
     <section class="glass-card" id="step2">
       <div class="section-header">
         <div class="section-header-left">
-          <span class="step-orb">💦</span>
+          <span class="step-orb">📍</span>
           <div>
             <div class="section-title-text">MAKSUD & TUJUAN PERJALANAN</div>
             <div class="section-subtitle-text"></div>
@@ -1781,8 +1847,6 @@
             }
           });
         })();
-      
-		})();
     </script>
   </section>
   
@@ -1794,12 +1858,13 @@
     <section class="glass-card" id="step1">
       <div class="section-header">
         <div class="section-header-left">
-          <span class="step-orb">⚓</span>
+          <span class="step-orb">🖋️</span>
           <div>
             <div class="section-title-text">PENANDATANGAN SURAT TUGAS</div>
             <div class="section-subtitle-text"></div>
           </div>
         </div>
+        <button type="button" id="pdfPaperSwitch" class="paper-size-switch" role="switch" aria-checked="false" aria-label="Ukuran kertas PDF: A4" title="A4 / F4"></button>
       </div>
 
       <input type="hidden" id="sptMode" value="BAPPEDA" />
@@ -1881,7 +1946,7 @@
   </div><!-- penutup .container utama -->
 
   <!-- Floating OS 27 Liquid Glass Dock: tersembunyi sampai pengguna mencapai bawah halaman -->
-  <div class="os27-floating-dock dock-hidden" style="left: 50%; width: fit-content; max-width: calc(100% - 32px); justify-content: center; padding: 8px; border-radius: 999px;">
+  <div class="os27-floating-dock dock-hidden" style="left: 50%; width: fit-content; max-width: calc(100% - 32px); justify-content: center; padding: 8px; border-radius: 999px; gap: 8px;">
     <div class="dock-status" style="display: none;">
       <span class="dock-status-top" id="dockModeSummary"></span>
       <span class="dock-status-sub" id="dockEmpSummary"></span>
@@ -2007,7 +2072,16 @@
 
     function showToast(msg) {
       const toast = document.getElementById("os27Toast");
-      toast.textContent = msg;
+      // HTML hanya digunakan untuk pesan internal yang telah ditentukan aplikasi.
+      if (msg === `SPT BAPPEDA<br>Berhasil Diunduh` ||
+          msg === `SPT SEKDA<br>Berhasil Diunduh` ||
+          msg === `SPT BUPATI<br>Berhasil Diunduh`) {
+        toast.innerHTML = msg;
+        toast.classList.add("pdf-success-toast");
+      } else {
+        toast.textContent = msg;
+        toast.classList.remove("pdf-success-toast");
+      }
       toast.classList.add("show");
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
@@ -2446,7 +2520,7 @@
     // =========================================================================
     // 5. RENDER PDF (FORMAT RESMI PERJADIN)
     // =========================================================================
-    function renderJustifiedText(doc, text, x, startY, maxWidth, lineHeight) {
+    function renderJustifiedText(doc, text, x, startY, maxWidth, lineHeight, pageBottom = 272) {
       const paragraphs = text.split(/\r?\n/);
       let y = startY;
 
@@ -2473,7 +2547,7 @@
         if (currentLine.length > 0) lines.push(currentLine);
 
         lines.forEach((lineWords, lineIdx) => {
-          if (y > 272) {
+          if (y > pageBottom) {
             doc.addPage();
             y = 20;
           }
@@ -2498,7 +2572,12 @@
 
     function generateSptPdf() {
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const isF4 = pdfPaperSize === "f4";
+      // A4 menggunakan konfigurasi asli; F4 menambah tinggi halaman menjadi 330 mm.
+      const doc = isF4
+        ? new jsPDF({ orientation: "portrait", unit: "mm", format: [210, 330] })
+        : new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageBottom = isF4 ? 305 : 272;
 
       const mode = document.getElementById("sptMode").value;
       const isTte = document.getElementById("swTte").checked;
@@ -2592,18 +2671,18 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       doc.text("1.", colNumX, y);
 
       const dasar1 = document.getElementById("dasar1Input").value.trim() || getDefaultDasar1Text();
-      y = renderJustifiedText(doc, dasar1, colBodyX, y, bodyMaxW, lineH) + 1.5;
+      y = renderJustifiedText(doc, dasar1, colBodyX, y, bodyMaxW, lineH, pageBottom) + 1.5;
 
       const extraDasarItems = getExtraDasarList();
       if (extraDasarItems.length > 0) {
         extraDasarItems.forEach((teksDasar, idx) => {
-          if (y > 260) {
+          if (y > (isF4 ? 293 : 260)) {
             doc.addPage();
             y = 20;
           }
           doc.text(`${idx + 2}.`, colNumX, y);
           const gapAfter = idx === extraDasarItems.length - 1 ? 4 : 1.5;
-          y = renderJustifiedText(doc, teksDasar, colBodyX, y, bodyMaxW, lineH) + gapAfter;
+          y = renderJustifiedText(doc, teksDasar, colBodyX, y, bodyMaxW, lineH, pageBottom) + gapAfter;
         });
       } else {
         y += 2.5;
@@ -2632,7 +2711,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
         y += 8;
       } else {
         chosen.forEach((emp, idx) => {
-          if (y > 246) {
+          if (y > (isF4 ? 279 : 246)) {
             doc.addPage();
             y = 20;
           }
@@ -2662,17 +2741,17 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
 
       // Untuk
       y += 1.5;
-      if (y > 235) {
+      if (y > (isF4 ? 268 : 235)) {
         doc.addPage();
         y = 20;
       }
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
 
-      y = renderJustifiedText(doc, buildKalimatUntuk(), colNumX, y, rightM - colNumX, lineH) + 8;
+      y = renderJustifiedText(doc, buildKalimatUntuk(), colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
 
       // Blok Penandatangan
-      if (y > 228) {
+      if (y > (isF4 ? 261 : 228)) {
         doc.addPage();
         y = 20;
       }
@@ -2712,7 +2791,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       }
 
       doc.save(`SPT_${mode}_${kodePerjadin}.pdf`);
-      showToast(`PDF SPT_${mode}_${kodePerjadin}.pdf berhasil diunduh`);
+      showToast(`SPT ${mode}<br>Berhasil Diunduh`);
     }
 
     // =========================================================================
@@ -2728,7 +2807,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       const themeButton = document.getElementById("btnThemeToggle");
       const themeIcon = document.getElementById("themeIcon");
       const themeText = document.getElementById("themeText");
-      if (themeIcon) themeIcon.textContent = isDark ? "🪔" : "🔥";
+      if (themeIcon) themeIcon.textContent = isDark ? "🌙" : "☀️";
       if (themeText) themeText.textContent = isDark ? "Mode Gelap" : "Mode Terang";
       if (themeButton) {
         themeButton.setAttribute("aria-pressed", String(isDark));
@@ -2864,6 +2943,28 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       selectedOrder = [];
       renderPegawaiList(document.getElementById("searchPegawai").value);
       showToast("Semua pilihan pegawai direset");
+    });
+
+    const pdfPaperSwitch = document.getElementById("pdfPaperSwitch");
+    let pdfPaperSize = "a4"; // OFF = A4 (pilihan awal)
+    function setPdfPaperSize(size, persist = false) {
+      pdfPaperSize = size === "f4" ? "f4" : "a4";
+      const isF4Selected = pdfPaperSize === "f4";
+      pdfPaperSwitch.setAttribute("aria-checked", String(isF4Selected));
+      pdfPaperSwitch.setAttribute("aria-label", `Ukuran kertas PDF: ${isF4Selected ? "F4" : "A4"}`);
+      pdfPaperSwitch.title = isF4Selected ? "F4" : "A4";
+      if (persist) {
+        try { localStorage.setItem("onitu_pdf_paper_size_v1", pdfPaperSize); } catch (_) {}
+      }
+    }
+    try {
+      const savedPaperSize = localStorage.getItem("onitu_pdf_paper_size_v1");
+      if (savedPaperSize === "a4" || savedPaperSize === "f4") pdfPaperSize = savedPaperSize;
+    } catch (_) {}
+    setPdfPaperSize(pdfPaperSize);
+    pdfPaperSwitch.addEventListener("click", () => {
+      setPdfPaperSize(pdfPaperSize === "f4" ? "a4" : "f4", true);
+      showToast(`Ukuran kertas PDF: ${pdfPaperSize.toUpperCase()}`);
     });
 
     document.getElementById("btnGenerate").addEventListener("click", generateSptPdf);
