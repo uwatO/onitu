@@ -1923,7 +1923,20 @@
     .onitu-settings-actions { display:flex; justify-content:flex-end; gap:9px; }
     .onitu-settings-actions button { padding:10px 15px; border:1px solid var(--border-input); border-radius:999px; color:var(--text-primary); background:var(--glass-pill-bg); font:inherit; font-weight:750; cursor:pointer; }
     #onituSettingsSave { color:white; background:linear-gradient(135deg,#3978e8,#6558d9); border-color:transparent; }
-    @media(max-width:520px) { .onitu-settings-card { padding:20px; border-radius:22px; } .onitu-settings-actions { flex-wrap:wrap; } }
+    #onituSettingsPreview { color:white; background:linear-gradient(135deg,#1679e8,#3d5fdb); border-color:transparent; }
+    .onitu-login-preview-overlay { position:fixed; inset:0; z-index:10060; display:grid; place-items:center; padding:18px; background:rgba(3,8,18,.78); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+    .onitu-login-preview-overlay[hidden] { display:none !important; }
+    .onitu-login-preview-card { width:min(100%,430px); padding:34px 30px 28px; border:1px solid rgba(255,255,255,.2); border-radius:30px; color:#f7f9ff; background:linear-gradient(145deg,rgba(20,38,72,.97),rgba(14,22,43,.97)); box-shadow:0 28px 90px rgba(0,0,0,.5); text-align:center; }
+    .onitu-login-preview-logo { width:76px; height:76px; object-fit:contain; margin:0 auto 14px; display:block; }
+    .onitu-login-preview-card h2 { margin:0 0 10px; color:#fff; font-size:1.35rem; font-weight:850; }
+    .onitu-login-preview-subtitle { margin:0 0 26px; color:#d5deef; font-size:.88rem; line-height:1.55; }
+    .onitu-login-preview-field { margin:0 0 14px; text-align:left; }
+    .onitu-login-preview-field span { display:block; margin-bottom:7px; color:#e8eef9; font-size:.78rem; font-weight:700; }
+    .onitu-login-preview-input { padding:14px; border:1px solid rgba(255,255,255,.13); border-radius:13px; color:#9aa8bd; background:rgba(7,15,30,.55); font-size:.86rem; }
+    .onitu-login-preview-submit { margin-top:8px; padding:14px; border-radius:13px; color:white; background:linear-gradient(110deg,#087ff4,#5354d9); font-weight:800; }
+    .onitu-login-preview-note { margin:15px 0 0; color:#aab8ce; font-size:.74rem; }
+    .onitu-login-preview-close { margin-top:20px; padding:9px 18px; border:1px solid rgba(255,255,255,.22); border-radius:999px; color:white; background:rgba(255,255,255,.1); font:inherit; font-weight:750; cursor:pointer; }
+    @media(max-width:520px) { .onitu-settings-card { padding:20px; border-radius:22px; } .onitu-settings-actions { flex-wrap:wrap; } .onitu-login-preview-card { padding:28px 22px 24px; } }
   </style>
 
 </head>
@@ -1972,19 +1985,32 @@
           </div>
           <div class="onitu-logo-controls">
             <strong>Logo halaman login</strong>
-            <small>Pilih PNG, JPG, atau WEBP. Ukuran maksimum 10 MB.</small>
+            <small>Pilih PNG, JPG, atau WEBP. Maksimum 10 MB. Logo diunggah sebagai draft hingga disimpan.</small>
             <input id="settingLogoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
             <div class="onitu-logo-buttons">
               <button type="button" id="settingChooseLogo">Pilih Logo</button>
-              <button type="button" id="settingUploadLogo">Unggah &amp; Terapkan</button>
+              <button type="button" id="settingUploadLogo">Unggah Logo</button>
               <button type="button" id="settingResetLogo">Logo Bawaan</button>
             </div>
           </div>
         </div>
         <label>URL logo (opsional)<input id="settingLogoUrl" type="url" placeholder="https://..."><small>Terisi otomatis setelah logo diunggah. Bisa juga menggunakan URL HTTPS eksternal.</small></label>
         <p id="onituSettingsMessage" role="status" aria-live="polite"></p>
-        <div class="onitu-settings-actions"><button type="button" id="onituSettingsCancel">Batal</button><button type="submit" id="onituSettingsSave">Simpan Pengaturan</button></div>
+        <div class="onitu-settings-actions"><button type="button" id="onituSettingsCancel">Batal</button><button type="button" id="onituSettingsPreview">Pratinjau Login</button><button type="submit" id="onituSettingsSave">Simpan Pengaturan</button></div>
       </form>
+    </div>
+  </section>
+
+  <section id="onituLoginPreviewModal" class="onitu-login-preview-overlay" hidden aria-label="Pratinjau halaman login">
+    <div class="onitu-login-preview-card" role="dialog" aria-modal="true" aria-labelledby="onituLoginPreviewTitle">
+      <img id="onituLoginPreviewLogo" class="onitu-login-preview-logo" alt="Pratinjau logo login">
+      <h2 id="onituLoginPreviewTitle">ONITU CLOUD</h2>
+      <p id="onituLoginPreviewSubtitle" class="onitu-login-preview-subtitle">Generator Surat Perintah Tugas<br>Bappeda Litbang Kabupaten Kolaka Timur</p>
+      <div class="onitu-login-preview-field"><span>Email</span><div class="onitu-login-preview-input">Masukkan email</div></div>
+      <div class="onitu-login-preview-field"><span>Password</span><div class="onitu-login-preview-input">Masukkan password</div></div>
+      <div id="onituLoginPreviewButton" class="onitu-login-preview-submit">Masuk ke ONITU</div>
+      <p id="onituLoginPreviewNote" class="onitu-login-preview-note">Akses terbatas untuk pengguna yang telah dibuat oleh Admin</p>
+      <button type="button" id="onituLoginPreviewClose" class="onitu-login-preview-close">Kembali ke Pengaturan</button>
     </div>
   </section>
 
@@ -3773,6 +3799,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const settingsButton = document.getElementById("onituAdminSettingsBtn");
     const settingsModal = document.getElementById("onituSettingsModal");
     const settingsForm = document.getElementById("onituSettingsForm");
+    const previewModal = document.getElementById("onituLoginPreviewModal");
+    const previewButton = document.getElementById("onituSettingsPreview");
+    const previewLogo = document.getElementById("onituLoginPreviewLogo");
+    const previewTitle = document.getElementById("onituLoginPreviewTitle");
+    const previewSubtitle = document.getElementById("onituLoginPreviewSubtitle");
+    const previewButtonLabel = document.getElementById("onituLoginPreviewButton");
+    const previewNote = document.getElementById("onituLoginPreviewNote");
+    const previewClose = document.getElementById("onituLoginPreviewClose");
     const settingsMessage = document.getElementById("onituSettingsMessage");
     const loginTitle = document.querySelector(".onitu-login-brand h1");
     const loginSubtitle = document.querySelector(".onitu-login-brand p");
@@ -3785,8 +3819,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const uploadLogoButton = document.getElementById("settingUploadLogo");
     const resetLogoButton = document.getElementById("settingResetLogo");
     const MAX_LOGO_BYTES = 10 * 1024 * 1024;
-    const LOGO_STORAGE_PATH = "branding/login-logo";
+    const LOGO_STORAGE_FOLDER = "branding";
     let selectedLogoFile = null;
+    let selectedLogoObjectUrl = null;
+    let pendingLogoPath = null;
+    let resetLogoRequested = false;
     let currentLoginButtonLabel = "Masuk ke ONITU";
     const settingFields = {
       title: document.getElementById("settingTitle"),
@@ -3836,6 +3873,58 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    function getDraftSettings() {
+      return {
+        title: settingFields.title.value.trim() || "ONITU CLOUD",
+        subtitle: settingFields.subtitle.value.trim() || "Generator Surat Perintah Tugas",
+        institution: settingFields.institution.value.trim() || "Bappeda Litbang Kabupaten Kolaka Timur",
+        access_note: settingFields.access_note.value.trim() || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin",
+        button_label: settingFields.button_label.value.trim() || "Masuk ke ONITU",
+        logo_url: settingFields.logo_url.value.trim()
+      };
+    }
+
+    function updateLoginPreview() {
+      const draft = getDraftSettings();
+      previewTitle.textContent = draft.title;
+      previewSubtitle.replaceChildren(
+        document.createTextNode(draft.subtitle),
+        document.createElement("br"),
+        document.createTextNode(draft.institution)
+      );
+      previewButtonLabel.textContent = draft.button_label;
+      previewNote.textContent = draft.access_note;
+      const imageUrl = selectedLogoObjectUrl || (draft.logo_url && /^https:\/\//i.test(draft.logo_url) ? draft.logo_url : loginLogoFallback);
+      previewLogo.onerror = function () { previewLogo.src = loginLogoFallback; };
+      previewLogo.src = imageUrl;
+    }
+
+    function releaseSelectedLogoPreview() {
+      if (selectedLogoObjectUrl) URL.revokeObjectURL(selectedLogoObjectUrl);
+      selectedLogoObjectUrl = null;
+    }
+
+    function getStoragePathFromPublicUrl(url) {
+      const marker = "/storage/v1/object/public/onitu-assets/";
+      const text = String(url || "");
+      const index = text.indexOf(marker);
+      if (index < 0) return null;
+      return decodeURIComponent(text.slice(index + marker.length).split("?")[0]);
+    }
+
+    async function discardPendingLogo() {
+      if (pendingLogoPath) {
+        const path = pendingLogoPath;
+        pendingLogoPath = null;
+        const { error } = await client.storage.from("onitu-assets").remove([path]);
+        if (error) console.warn("Logo sementara tidak terhapus:", error.message);
+      }
+      resetLogoRequested = false;
+      selectedLogoFile = null;
+      if (logoFileInput) logoFileInput.value = "";
+      releaseSelectedLogoPreview();
+    }
+
     async function loadLoginSettings() {
       try {
         const { data, error } = await client.from("onitu_app_settings")
@@ -3847,7 +3936,11 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    function closeSettings() { settingsModal.hidden = true; }
+    async function closeSettings() {
+      previewModal.hidden = true;
+      await discardPendingLogo();
+      settingsModal.hidden = true;
+    }
     async function openSettings() {
       settingsMessage.textContent = "Memuat pengaturan...";
       settingsModal.hidden = false;
@@ -3861,10 +3954,11 @@ document.addEventListener("DOMContentLoaded", function () {
         settingFields.access_note.value = data.access_note || "";
         settingFields.button_label.value = data.button_label || "";
         settingFields.logo_url.value = data.logo_url || "";
-        selectedLogoFile = null;
-        if (logoFileInput) logoFileInput.value = "";
+        settingFields.logo_url.dataset.savedUrl = data.logo_url || "";
+        await discardPendingLogo();
         if (logoPreview) logoPreview.src = data.logo_url || loginLogoFallback;
-        settingsMessage.textContent = "Perubahan hanya dapat disimpan oleh Admin.";
+        updateLoginPreview();
+        settingsMessage.textContent = "Ubah identitas, lihat Pratinjau Login, lalu Simpan Pengaturan untuk menerbitkan perubahan.";
       } catch (err) {
         settingsMessage.textContent = "Gagal memuat: " + (err.message || "Periksa koneksi dan kebijakan Supabase.");
       }
@@ -3874,6 +3968,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("onituSettingsClose").addEventListener("click", closeSettings);
     document.getElementById("onituSettingsCancel").addEventListener("click", closeSettings);
     settingsModal.addEventListener("click", function (event) { if (event.target === settingsModal) closeSettings(); });
+    previewButton.addEventListener("click", function () { updateLoginPreview(); previewModal.hidden = false; });
+    previewClose.addEventListener("click", function () { previewModal.hidden = true; });
+    previewModal.addEventListener("click", function (event) { if (event.target === previewModal) previewModal.hidden = true; });
+    Object.values(settingFields).forEach(field => field.addEventListener("input", updateLoginPreview));
 
     chooseLogoButton.addEventListener("click", function () { logoFileInput.click(); });
     logoFileInput.addEventListener("change", function () {
@@ -3893,10 +3991,11 @@ document.addEventListener("DOMContentLoaded", function () {
         settingsMessage.textContent = "Ukuran logo melebihi batas 10 MB.";
         return;
       }
-      const previewUrl = URL.createObjectURL(file);
-      logoPreview.onload = function () { URL.revokeObjectURL(previewUrl); };
-      logoPreview.src = previewUrl;
-      settingsMessage.textContent = "Pratinjau siap. Klik Unggah & Terapkan untuk menyimpan logo.";
+      releaseSelectedLogoPreview();
+      selectedLogoObjectUrl = URL.createObjectURL(file);
+      logoPreview.src = selectedLogoObjectUrl;
+      updateLoginPreview();
+      settingsMessage.textContent = "Pratinjau siap. Klik Unggah & Terapkan untuk mengunggah logo sementara, lalu Simpan Pengaturan untuk menerbitkannya.";
     });
 
     uploadLogoButton.addEventListener("click", async function () {
@@ -3907,27 +4006,29 @@ document.addEventListener("DOMContentLoaded", function () {
       uploadLogoButton.disabled = true;
       chooseLogoButton.disabled = true;
       resetLogoButton.disabled = true;
-      settingsMessage.textContent = "Mengunggah logo ke Supabase Storage...";
+      settingsMessage.textContent = "Mengunggah logo sementara ke Supabase Storage...";
       try {
+        if (pendingLogoPath) {
+          const { error: removePendingError } = await client.storage.from("onitu-assets").remove([pendingLogoPath]);
+          if (removePendingError) console.warn("Logo sementara sebelumnya tidak terhapus:", removePendingError.message);
+        }
+        const extension = selectedLogoFile.type === "image/png" ? "png" : selectedLogoFile.type === "image/webp" ? "webp" : "jpg";
+        const path = `${LOGO_STORAGE_FOLDER}/login-logo-${Date.now()}.${extension}`;
         const { error: uploadError } = await client.storage.from("onitu-assets").upload(
-          LOGO_STORAGE_PATH,
+          path,
           selectedLogoFile,
-          { upsert: true, contentType: selectedLogoFile.type, cacheControl: "3600" }
+          { upsert: false, contentType: selectedLogoFile.type, cacheControl: "3600" }
         );
         if (uploadError) throw uploadError;
-        const { data: publicData } = client.storage.from("onitu-assets").getPublicUrl(LOGO_STORAGE_PATH);
-        const publicUrl = publicData.publicUrl + "?v=" + Date.now();
-        const { error: updateError } = await client.from("onitu_app_settings").update({
-          logo_url: publicUrl,
-          updated_at: new Date().toISOString(),
-          updated_by: window.onituCurrentProfile.id
-        }).eq("id", 1);
-        if (updateError) throw updateError;
-        settingFields.logo_url.value = publicUrl;
-        await loadLoginSettings();
+        const { data: publicData } = client.storage.from("onitu-assets").getPublicUrl(path);
+        pendingLogoPath = path;
+        settingFields.logo_url.value = publicData.publicUrl + "?v=" + Date.now();
         selectedLogoFile = null;
         logoFileInput.value = "";
-        settingsMessage.textContent = "Logo berhasil diunggah dan diterapkan.";
+        releaseSelectedLogoPreview();
+        logoPreview.src = settingFields.logo_url.value;
+        updateLoginPreview();
+        settingsMessage.textContent = "Logo berhasil diunggah sebagai draft. Klik Pratinjau Login, lalu Simpan Pengaturan untuk menerbitkan.";
       } catch (err) {
         console.error("Unggah logo ONITU gagal:", err);
         settingsMessage.textContent = "Gagal mengunggah logo: " + (err.message || "Periksa kebijakan Storage dan koneksi.");
@@ -3939,26 +4040,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     resetLogoButton.addEventListener("click", async function () {
-      resetLogoButton.disabled = true;
-      settingsMessage.textContent = "Mengembalikan logo bawaan...";
-      try {
-        const { error: updateError } = await client.from("onitu_app_settings").update({
-          logo_url: null,
-          updated_at: new Date().toISOString(),
-          updated_by: window.onituCurrentProfile.id
-        }).eq("id", 1);
-        if (updateError) throw updateError;
-        settingFields.logo_url.value = "";
-        await loadLoginSettings();
-        selectedLogoFile = null;
-        logoFileInput.value = "";
-        const { error: removeError } = await client.storage.from("onitu-assets").remove([LOGO_STORAGE_PATH]);
-        if (removeError) console.warn("Logo lama tidak terhapus dari Storage:", removeError.message);
-        settingsMessage.textContent = "Logo bawaan ONITU berhasil dipulihkan.";
-      } catch (err) {
-        console.error("Pemulihan logo bawaan gagal:", err);
-        settingsMessage.textContent = "Gagal memulihkan logo: " + (err.message || "Periksa hak akses Admin.");
-      } finally { resetLogoButton.disabled = false; }
+      if (pendingLogoPath) {
+        const { error } = await client.storage.from("onitu-assets").remove([pendingLogoPath]);
+        if (error) console.warn("Logo draft tidak terhapus:", error.message);
+        pendingLogoPath = null;
+      }
+      resetLogoRequested = true;
+      selectedLogoFile = null;
+      logoFileInput.value = "";
+      releaseSelectedLogoPreview();
+      settingFields.logo_url.value = "";
+      logoPreview.src = loginLogoFallback;
+      updateLoginPreview();
+      settingsMessage.textContent = "Logo bawaan dipilih sebagai draft. Klik Pratinjau Login, lalu Simpan Pengaturan untuk menerapkan.";
     });
 
     settingsForm.addEventListener("submit", async function (event) {
@@ -3982,10 +4076,23 @@ document.addEventListener("DOMContentLoaded", function () {
           updated_at: new Date().toISOString(),
           updated_by: window.onituCurrentProfile.id
         };
-        const { error } = await client.from("onitu_app_settings").update(payload).eq("id", 1);
+        const previousLogoUrl = loginLogo ? loginLogo.src : "";
+        const previousStoragePath = getStoragePathFromPublicUrl(settingFields.logo_url.dataset.savedUrl || "");
+        const { data: savedSettings, error } = await client.from("onitu_app_settings").update(payload).eq("id", 1)
+          .select("title,subtitle,institution,access_note,button_label,logo_url").single();
         if (error) throw error;
-        applyLoginSettings(payload);
-        settingsMessage.textContent = "Pengaturan berhasil disimpan.";
+        applyLoginSettings(savedSettings || payload);
+        const oldPath = getStoragePathFromPublicUrl(previousLogoUrl);
+        if (oldPath && oldPath !== pendingLogoPath && (pendingLogoPath || resetLogoRequested)) {
+          const { error: cleanupError } = await client.storage.from("onitu-assets").remove([oldPath]);
+          if (cleanupError) console.warn("Logo lama tidak terhapus:", cleanupError.message);
+        }
+        pendingLogoPath = null;
+        resetLogoRequested = false;
+        settingFields.logo_url.dataset.savedUrl = savedSettings ? (savedSettings.logo_url || "") : (payload.logo_url || "");
+        releaseSelectedLogoPreview();
+        if (logoPreview) logoPreview.src = (savedSettings && savedSettings.logo_url) || loginLogoFallback;
+        settingsMessage.textContent = "Pengaturan berhasil disimpan dan diterbitkan.";
       } catch (err) {
         console.error("Simpan pengaturan login gagal:", err);
         settingsMessage.textContent = "Gagal menyimpan: " + (err.message || "Periksa hak akses Admin.");
