@@ -5689,5 +5689,91 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
 
+
+
+<!-- ONITU — OCEAN BLUE HOVER: PENANDATANGAN SURAT TUGAS -->
+<style id="onitu-signer-hover-final-style">
+  #signerJabatan:hover,
+  #signerJabatan:focus,
+  #signerNama:hover,
+  #signerNama:focus,
+  #signerPangkat:hover,
+  #signerPangkat:focus,
+  #signerNip:hover,
+  #signerNip:focus,
+  #signerJabatan.onitu-signer-ocean-hover-active,
+  #signerNama.onitu-signer-ocean-hover-active,
+  #signerPangkat.onitu-signer-ocean-hover-active,
+  #signerNip.onitu-signer-ocean-hover-active {
+    border-color: rgba(48, 163, 235, .95) !important;
+    box-shadow:
+      0 0 0 2px rgba(48, 163, 235, .22),
+      0 0 18px rgba(36, 151, 230, .34) !important;
+    outline: 1px solid rgba(48, 163, 235, .35) !important;
+    outline-offset: 0 !important;
+    transition:
+      border-color .22s ease,
+      box-shadow .22s ease,
+      outline-color .22s ease !important;
+  }
+</style>
+
+<script id="onitu-signer-hover-final-script">
+(() => {
+  const selector = [
+    "#signerJabatan",
+    "#signerNama",
+    "#signerPangkat",
+    "#signerNip"
+  ].join(",");
+
+  const activeClass = "onitu-signer-ocean-hover-active";
+
+  // Lepaskan event sebelumnya jika skrip dimuat ulang.
+  window.__onituSignerHoverPermanentHandlers?.forEach(([event, handler]) => {
+    document.removeEventListener(event, handler, true);
+  });
+
+  let activeElement = null;
+
+  const handleEnter = event => {
+    const target = event.target.closest?.(selector);
+    if (!target) return;
+
+    if (activeElement && activeElement !== target) {
+      activeElement.classList.remove(activeClass);
+    }
+
+    target.classList.add(activeClass);
+    activeElement = target;
+  };
+
+  const handleLeave = event => {
+    const target = event.target.closest?.(selector);
+    if (!target) return;
+
+    const nextTarget = event.relatedTarget?.closest?.(selector);
+    if (nextTarget !== target) {
+      target.classList.remove(activeClass);
+      if (activeElement === target) activeElement = null;
+    }
+  };
+
+  const handlers = [
+    ["mouseover", handleEnter],
+    ["mouseout", handleLeave],
+    ["focusin", handleEnter],
+    ["focusout", handleLeave]
+  ];
+
+  handlers.forEach(([event, handler]) => {
+    document.addEventListener(event, handler, true);
+  });
+
+  window.__onituSignerHoverPermanentHandlers = handlers;
+  console.log("ONITU: Hover Ocean Blue Penandatangan aktif.");
+})();
+</script>
+
 </body>
 </html>
