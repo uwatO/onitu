@@ -2350,9 +2350,12 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
 
     <main class="onitu-main" id="onituWorkspace">
       <div class="container">
-        <div class="onitu-topbar">
-          <div class="onitu-topbar-heading" aria-label="ONITU CLOUD"></div>
-          <div class="onitu-topbar-actions">
+        <button type="button" class="onitu-mobile-menu onitu-fixed-mobile-menu" id="onituMobileMenu" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <div id="onituAccountDrawer" class="onitu-account-drawer" aria-label="Kontrol akun">
+          <button type="button" id="onituAccountDrawerHandle" class="onitu-account-drawer-handle" aria-controls="onituAccountDrawerPanel" aria-expanded="false" aria-label="Tarik untuk membuka kontrol akun">
+            <span aria-hidden="true"></span>
+          </button>
+          <div id="onituAccountDrawerPanel" class="onitu-account-drawer-panel">
             <div id="onituSessionBar" aria-live="polite">
               <div class="onitu-session-user">
                 <span id="onituSessionIdentity"></span>
@@ -2365,7 +2368,6 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
     </button>
               </div>
             </div>
-            <button type="button" class="onitu-mobile-menu" id="onituMobileMenu" aria-label="Buka navigasi" aria-expanded="false">☰</button>
           </div>
         </div>
         <section class="onitu-welcome-panel" aria-label="Selamat datang di ONITU">
@@ -5305,6 +5307,132 @@ document.addEventListener("DOMContentLoaded", function () {
     .onitu-paper-slot .choice-radio-option{min-height:40px!important}
   }
 </style>
+
+<style id="onitu-account-drawer-ui">
+  /* Account controls are tucked into a pull-down Liquid Glass drawer. */
+  .onitu-account-drawer{
+    position:fixed;top:0;left:50%;z-index:10030;
+    width:min(460px,calc(100vw - 24px));
+    display:flex;flex-direction:column;align-items:center;
+    transform:translateX(-50%);pointer-events:none;
+  }
+  .onitu-account-drawer-handle{
+    pointer-events:auto;display:flex;align-items:center;justify-content:center;
+    width:min(220px,56vw);height:14px;padding:0;margin:0;
+    border:1px solid rgba(104,122,140,.30);border-top:0;
+    border-radius:0 0 999px 999px;
+    background:linear-gradient(180deg,rgba(106,122,139,.62),rgba(135,151,166,.42));
+    box-shadow:0 3px 10px rgba(12,44,72,.12);
+    cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .onitu-account-drawer-handle span{
+    display:block;width:48px;height:3px;border-radius:99px;
+    background:rgba(255,255,255,.74);box-shadow:0 1px 2px rgba(0,0,0,.12);
+  }
+  .onitu-account-drawer-handle:active{cursor:grabbing}
+  .onitu-account-drawer-panel{
+    box-sizing:border-box;width:100%;max-height:0;margin-top:0;padding:0 16px;
+    overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-8px);
+    border:1px solid transparent;border-radius:0 0 22px 22px;
+    background:var(--glass-surface,rgba(235,244,252,.94));
+    box-shadow:0 12px 34px rgba(12,48,82,0);
+    backdrop-filter:blur(28px) saturate(165%);
+    -webkit-backdrop-filter:blur(28px) saturate(165%);
+    transition:max-height .32s cubic-bezier(.2,.8,.2,1),margin-top .32s ease,
+      padding .32s ease,opacity .22s ease,transform .32s ease,visibility .32s;
+    pointer-events:none;
+  }
+  [data-theme="dark"] .onitu-account-drawer-panel{
+    background:rgba(10,29,51,.94);border-color:rgba(190,220,255,.15);
+  }
+  .onitu-account-drawer.is-open .onitu-account-drawer-panel{
+    max-height:180px;margin-top:7px;padding:14px 16px;
+    visibility:visible;opacity:1;transform:translateY(0);
+    border-color:var(--border-specular,rgba(120,155,190,.26));
+    box-shadow:0 14px 38px rgba(12,48,82,.18),inset 0 1px 0 rgba(255,255,255,.34);
+    pointer-events:auto;
+  }
+  .onitu-account-drawer.is-open .onitu-account-drawer-handle{
+    background:linear-gradient(180deg,rgba(66,139,190,.72),rgba(105,164,202,.62));
+  }
+  #onituSessionBar{
+    display:none;box-sizing:border-box;width:100%;min-height:48px;
+    align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;
+  }
+  #onituSessionBar.visible{display:flex}
+  .onitu-account-drawer .onitu-session-user{flex:1 1 auto;min-width:0}
+  .onitu-account-drawer #onituSessionIdentity{
+    display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:11px;color:var(--text-secondary);font-weight:700;
+  }
+  .onitu-account-drawer .onitu-session-actions{
+    margin-left:auto;display:flex;align-items:center;justify-content:flex-end;
+    gap:8px;flex:0 0 auto;
+  }
+  .onitu-account-drawer #onituThemeLabel{display:inline!important}
+  .onitu-account-drawer #onituLogoutBtn{white-space:nowrap}
+  @media(max-width:600px){
+    .onitu-account-drawer{width:calc(100vw - 22px)}
+    .onitu-account-drawer.is-open .onitu-account-drawer-panel{padding:13px 14px}
+    #onituSessionBar.visible{align-items:stretch;flex-direction:column;gap:10px}
+    .onitu-account-drawer .onitu-session-user{width:100%}
+    .onitu-account-drawer #onituSessionIdentity{max-width:100%;font-size:10px}
+    .onitu-account-drawer .onitu-session-actions{width:100%;margin-left:0;justify-content:flex-end;gap:7px}
+    .onitu-account-drawer #onituThemeToggle{min-height:36px;padding:0 10px;font-size:10px}
+    .onitu-account-drawer #onituLogoutBtn{padding:7px 11px;font-size:10px}
+    .onitu-fixed-mobile-menu{position:fixed!important;top:14px;left:12px;z-index:10031}
+  }
+  @media(min-width:601px){
+    .onitu-fixed-mobile-menu{display:none!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .onitu-account-drawer-panel,.onitu-account-drawer-handle{transition:none!important}
+  }
+</style>
+<script id="onitu-account-drawer-interaction">
+(function(){
+  const drawer=document.getElementById("onituAccountDrawer");
+  const handle=document.getElementById("onituAccountDrawerHandle");
+  const panel=document.getElementById("onituAccountDrawerPanel");
+  if(!drawer||!handle||!panel)return;
+  let startY=null,dragged=false,suppressClick=false;
+  function setOpen(open){
+    drawer.classList.toggle("is-open",open);
+    handle.setAttribute("aria-expanded",String(open));
+    handle.setAttribute("aria-label",open?"Tarik ke atas untuk menutup kontrol akun":"Tarik untuk membuka kontrol akun");
+  }
+  handle.addEventListener("click",function(){
+    if(suppressClick){suppressClick=false;return;}
+    setOpen(!drawer.classList.contains("is-open"));
+  });
+  handle.addEventListener("pointerdown",function(event){
+    startY=event.clientY;dragged=false;
+    try{handle.setPointerCapture(event.pointerId)}catch(_){}
+  });
+  handle.addEventListener("pointermove",function(event){
+    if(startY===null)return;
+    const delta=event.clientY-startY;
+    if(delta>16){dragged=true;setOpen(true)}
+    else if(delta<-16){dragged=true;setOpen(false)}
+  });
+  function finishDrag(){
+    if(dragged)suppressClick=true;
+    startY=null;
+    dragged=false;
+  }
+  handle.addEventListener("pointerup",finishDrag);
+  handle.addEventListener("pointercancel",finishDrag);
+  document.addEventListener("pointerdown",function(event){
+    if(drawer.classList.contains("is-open")&&!drawer.contains(event.target))setOpen(false);
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"&&drawer.classList.contains("is-open"))setOpen(false);
+  });
+  window.addEventListener("onitu:profile-cleared",function(){setOpen(false)});
+  window.addEventListener("onitu:profile-ready",function(){setOpen(false)});
+})();
+</script>
+
 
 
 
