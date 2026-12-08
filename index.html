@@ -2286,8 +2286,8 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       </div>
       <form id="onituSettingsForm" class="onitu-settings-form">
         <label>Judul aplikasi<input id="settingTitle" maxlength="80" required></label>
-        <label>Subjudul<input id="settingSubtitle" maxlength="120"></label>
-        <label>Nama instansi<input id="settingInstitution" maxlength="160"></label>
+        <label>Subjudul<input id="settingSubtitle" maxlength="120" readonly><small>Edit teks ini di GitHub: index.html → TEKS IDENTITAS LOGIN.</small></label>
+        <label>Nama instansi<input id="settingInstitution" maxlength="160" readonly><small>Edit teks ini di GitHub: index.html → TEKS IDENTITAS LOGIN.</small></label>
         <label>Catatan akses<input id="settingAccessNote" maxlength="200"></label>
         <label>Teks tombol login<input id="settingButtonLabel" maxlength="50" required></label>
         <div class="onitu-logo-manager">
@@ -4448,13 +4448,23 @@ document.addEventListener("DOMContentLoaded", function () {
     window.onituSupabase = client;
     window.onituCurrentProfile = null;
 
+    // ============================================================
+    // TEKS IDENTITAS LOGIN — EDIT LANGSUNG DI GITHUB
+    // Ubah dua nilai berikut, lalu Commit changes.
+    // Nilai ini menjadi sumber utama; tidak ditimpa oleh Supabase.
+    // ============================================================
+    const ONITU_LOGIN_BRANDING = {
+      subtitle: "Generator Surat Perintah Sumaku",
+      institution: "PT. TINUSA INDAH MANDIRI"
+    };
+
     function applyLoginSettings(settings) {
       if (!settings) return;
       if (loginTitle) loginTitle.textContent = settings.title || "ONITU CLOUD";
       if (loginSubtitle) {
         loginSubtitle.textContent = "";
-        const subtitle = document.createTextNode(settings.subtitle || "Generator Surat Perintah Tugas");
-        const institution = document.createTextNode(settings.institution || "Bappeda Litbang Kabupaten Kolaka Timur");
+        const subtitle = document.createTextNode(ONITU_LOGIN_BRANDING.subtitle);
+        const institution = document.createTextNode(ONITU_LOGIN_BRANDING.institution);
         loginSubtitle.append(subtitle, document.createElement("br"), institution);
       }
       if (loginFoot) loginFoot.textContent = settings.access_note || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin";
@@ -4475,8 +4485,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function getDraftSettings() {
       return {
         title: settingFields.title.value.trim() || "ONITU CLOUD",
-        subtitle: settingFields.subtitle.value.trim() || "Generator Surat Perintah Tugas",
-        institution: settingFields.institution.value.trim() || "Bappeda Litbang Kabupaten Kolaka Timur",
+        subtitle: ONITU_LOGIN_BRANDING.subtitle,
+        institution: ONITU_LOGIN_BRANDING.institution,
         access_note: settingFields.access_note.value.trim() || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin",
         button_label: settingFields.button_label.value.trim() || "Masuk ke ONITU",
         logo_url: settingFields.logo_url.value.trim()
@@ -4548,8 +4558,8 @@ document.addEventListener("DOMContentLoaded", function () {
           .select("title,subtitle,institution,access_note,button_label,logo_url").eq("id", 1).single();
         if (error) throw error;
         settingFields.title.value = data.title || "";
-        settingFields.subtitle.value = data.subtitle || "";
-        settingFields.institution.value = data.institution || "";
+        settingFields.subtitle.value = ONITU_LOGIN_BRANDING.subtitle;
+        settingFields.institution.value = ONITU_LOGIN_BRANDING.institution;
         settingFields.access_note.value = data.access_note || "";
         settingFields.button_label.value = data.button_label || "";
         settingFields.logo_url.value = data.logo_url || "";
