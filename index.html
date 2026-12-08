@@ -3411,10 +3411,37 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
           nameLine.appendChild(customBadge);
         }
 
-        // Daftar utama hanya menampilkan nama lengkap.
-        // NIP, pangkat/golongan, dan jabatan tetap tersimpan dan dapat
-        // dilihat atau diperbaiki melalui tombol Edit.
+        // Semua role dapat melihat nama pegawai.
+        // Detail identitas hanya ditampilkan untuk Super Admin dan Admin Bappeda.
         info.appendChild(nameLine);
+
+        const canViewEmployeeDetails = [
+          "super_admin",
+          "admin_bappeda"
+        ].includes(window.onituCurrentProfile?.role);
+
+        if (canViewEmployeeDetails) {
+          const appendEmployeeMeta = (label, value) => {
+            const metaLine = document.createElement("div");
+            metaLine.className = "pegawai-meta";
+
+            const metaLabel = document.createElement("strong");
+            metaLabel.className = "pegawai-meta-label";
+            metaLabel.textContent = label + ": ";
+
+            const metaValue = document.createTextNode(
+              value && value !== "-" ? String(value) : "Belum tersedia"
+            );
+
+            metaLine.appendChild(metaLabel);
+            metaLine.appendChild(metaValue);
+            info.appendChild(metaLine);
+          };
+
+          appendEmployeeMeta("NIP", emp.nip);
+          appendEmployeeMeta("Pangkat / Golongan", emp.pangkat);
+          appendEmployeeMeta("Jabatan", emp.jabatan);
+        }
 
         const actions = document.createElement("div");
         actions.className = "emp-actions";
@@ -6248,6 +6275,31 @@ document.addEventListener("DOMContentLoaded", function () {
     #btnGenerate.onitu-sidebar-real-download {
       width: min(120px, 100%) !important;
     }
+  }
+</style>
+
+
+
+<!-- ONITU — DETAIL PEGAWAI UNTUK SUPER ADMIN & ADMIN BAPPEDA -->
+<style id="onitu-employee-details-role-style">
+  #pegawaiList .pegawai-meta {
+    display:block;
+    margin-top:3px;
+    font-size:.72rem;
+    line-height:1.45;
+    color:var(--text-secondary);
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+
+  #pegawaiList .pegawai-meta-label {
+    color:var(--text-tertiary);
+    font-weight:700;
+  }
+
+  #pegawaiList .pegawai-info {
+    flex:1;
+    min-width:0;
   }
 </style>
 
