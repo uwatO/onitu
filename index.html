@@ -3802,7 +3802,7 @@ doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
       const jabSignLines = doc.splitTextToSize(document.getElementById("signerJabatan").value.trim(), rightM - signX);
       doc.text(jabSignLines, signX, y);
       // Sisakan ruang tanda tangan sesuai jenis: TTE lebih rapat, basah lebih lega untuk tanda tangan/cap.
-      const ruangTandaTangan = isBasah ? 25 : 10;
+      const ruangTandaTangan = isBasah ? 20 : 10;
       y += jabSignLines.length * lineH + ruangTandaTangan;
 
       const finalNama = document.getElementById("signerNama").value.trim();
