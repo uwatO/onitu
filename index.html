@@ -5365,19 +5365,21 @@ document.addEventListener("DOMContentLoaded", function () {
   #onituSessionBar.visible{display:flex}
   /* The email receives its own framed glass pill, matching both action buttons. */
   .onitu-account-drawer .onitu-session-user{
-    box-sizing:border-box;display:flex;flex:1 1 auto;align-items:center;
-    min-width:0;max-width:230px;min-height:36px;padding:0 11px;
-    border:1px solid var(--border-input,rgba(120,155,190,.26));
+    box-sizing:border-box;display:flex;flex-direction:row;align-items:center;
+    justify-content:flex-start;flex:1 1 auto;gap:0;
+    min-width:0;max-width:230px;height:36px;min-height:36px;
+    padding:0 11px;border:1px solid var(--border-input,rgba(120,155,190,.26));
     border-radius:999px;background:var(--glass-surface-elevated,var(--glass-surface,rgba(235,244,252,.72)));
     box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
   }
   .onitu-account-drawer #onituSessionIdentity{
-    display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;
-    white-space:nowrap;font-size:10px;color:var(--text-secondary);font-weight:700;
+    display:block;align-self:center;margin:0;max-width:100%;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:10px;line-height:1.2;color:var(--text-secondary);font-weight:700;
   }
-  .onitu-account-drawer #onituSuperAdminDetails{
-    display:block;font-size:8px;line-height:1.2;color:var(--text-tertiary);
-  }
+  /* Hidden account metadata must not create an empty second line in the email frame. */
+  .onitu-account-drawer #onituSuperAdminDetails,
+  .onitu-account-drawer #onituSuperAdminDetails[hidden]{display:none!important}
   .onitu-account-drawer .onitu-session-actions{
     margin-left:auto;display:flex;align-items:center;justify-content:flex-end;
     gap:7px;flex:0 0 auto;
@@ -5400,8 +5402,8 @@ document.addEventListener("DOMContentLoaded", function () {
     .onitu-account-drawer-panel{width:max-content;max-width:100%;padding:9px 9px 0}
     .onitu-account-drawer-handle{height:18px;flex-basis:18px;border-radius:0 0 18px 18px}
     #onituSessionBar.visible{align-items:center;flex-direction:row;gap:6px;min-width:0}
-    .onitu-account-drawer .onitu-session-user{flex:1 1 90px;width:auto;max-width:34vw;min-height:34px;padding:0 8px}
-    .onitu-account-drawer #onituSessionIdentity{font-size:9px}
+    .onitu-account-drawer .onitu-session-user{flex:1 1 90px;flex-direction:row;align-items:center;width:auto;max-width:34vw;height:34px;min-height:34px;padding:0 8px}
+    .onitu-account-drawer #onituSessionIdentity{align-self:center;font-size:9px;line-height:1.2}
     .onitu-account-drawer .onitu-session-actions{width:auto;flex:0 0 auto;margin-left:0;gap:5px}
     .onitu-account-drawer #onituThemeToggle,
     .onitu-account-drawer #onituLogoutBtn{min-height:34px;padding:0 8px;font-size:9px}
