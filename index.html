@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ONITU CLOUD V6 — Integrated Final Preview | ONITU CLOUD — Generator Surat Perintah Tugas</title>
+  <title>Bio Kondi</title>
 <link rel="icon" type="image/webp" sizes="256x256" href="onitu-kumbang.webp?v=20261208-exact?v=20261208-2" />
 <link rel="shortcut icon" type="image/webp" href="onitu-kumbang.webp?v=20261208-exact?v=20261208-2" />
 <link rel="apple-touch-icon" href="onitu-kumbang.webp?v=20261208-exact?v=20261208-2" />
@@ -2316,11 +2316,11 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
     <div class="onitu-login-preview-card" role="dialog" aria-modal="true" aria-labelledby="onituLoginPreviewTitle">
       <img id="onituLoginPreviewLogo" class="onitu-login-preview-logo" alt="Pratinjau logo login">
       <h2 id="onituLoginPreviewTitle">ONITU CLOUD</h2>
-      <p id="onituLoginPreviewSubtitle" class="onitu-login-preview-subtitle">Generator Surat Perintah Tugas<br>Bappeda Litbang Kabupaten Kolaka Timur</p>
+      <p id="onituLoginPreviewSubtitle" class="onitu-login-preview-subtitle">ONITU<br>KONDI</p>
       <div class="onitu-login-preview-field"><span>Email</span><div class="onitu-login-preview-input">Masukkan email</div></div>
       <div class="onitu-login-preview-field"><span>Password</span><div class="onitu-login-preview-input">Masukkan password</div></div>
       <div id="onituLoginPreviewButton" class="onitu-login-preview-submit">Masuk ke ONITU</div>
-      <p id="onituLoginPreviewNote" class="onitu-login-preview-note">Akses terbatas untuk pengguna yang telah dibuat oleh Admin</p>
+      <p id="onituLoginPreviewNote" class="onitu-login-preview-note">Akses terbatas hanya untuk pasaku</p>
       <button type="button" id="onituLoginPreviewClose" class="onitu-login-preview-close">Kembali ke Pengaturan</button>
     </div>
   </section>
@@ -2343,7 +2343,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       </nav>
       <div class="onitu-sidebar-foot">
 
-        <span class="onitu-private-copy"><strong>Workspace pribadi</strong><small>Data tersimpan melalui Supabase</small></span>
+        <span class="onitu-private-copy"><strong>Workspace pribadi</strong><small>Data Tersimpan disakua</small></span>
       </div>
     </aside>
 
@@ -2359,7 +2359,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
               </div>
               <div class="onitu-session-actions">
                 <button type="button" class="onitu-theme-switch" id="onituThemeToggle" aria-label="Ganti tema" title="Ganti tema"><span id="onituThemeIcon">☾</span><span id="onituThemeLabel">Mode Gelap</span></button>
-                <button type="button" id="onituLogoutBtn">Keluar</button><button type="button" class="btn-generate-os27 onitu-topbar-download" id="btnGenerate" style="border-radius: 999px; padding: 9px 15px; white-space: nowrap;">
+                <button type="button" id="onituLogoutBtn">Logout</button><button type="button" class="btn-generate-os27 onitu-topbar-download" id="btnGenerate" style="border-radius: 999px; padding: 9px 15px; white-space: nowrap;">
       <span>UNDUH</span>
     </button>
               </div>
@@ -2369,9 +2369,9 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         </div>
         <section class="onitu-welcome-panel" aria-label="Selamat datang di ONITU">
           <div class="onitu-welcome-copy">
-            <span class="onitu-eyebrow"><i></i> DOCUMENT WORKSPACE</span>
-            <h2>Document<br><em>Workspace.</em></h2>
-            <p>Ruang kerja terpadu untuk menyusun, mengelola, dan mengunduh dokumen Surat Perintah Tugas.</p>
+            <span class="onitu-eyebrow"><i></i> SURAT PERINTAH TUGAS</span>
+            <h2>ONITU<br><em>CLOUD.</em></h2>
+            <p>Ruang kerja terpadu untuk membuat dan mengunduh dokumen Surat Perintah Tugas.</p>
           </div>
           <div class="onitu-welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div><div class="welcome-document"><span></span><span></span><span></span><b>SPT</b></div></div>
         </section>
@@ -4913,7 +4913,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const { error } = await client.auth.signOut();
         if (error) throw error;
         lockApplication();
-        showLoginError("Anda sudah keluar dari ONITU.");
+        showLoginError(" ");
       } catch (err) {
         showLoginError(err.message || "Gagal keluar. Coba kembali.");
       } finally {
