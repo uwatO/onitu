@@ -2399,12 +2399,26 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
 
   <div class="onitu-app-shell">
     <aside class="onitu-sidebar" id="onituSidebar" aria-label="Navigasi utama ONITU">
-      <div class="onitu-sidebar-profile">
-        <label class="onitu-photo-picker" for="onituSidebarPhotoInput" title="Pilih foto profil/instansi">
-          <img id="onituSidebarPhoto" alt="Foto ONITU" hidden><span id="onituSidebarPhotoPlaceholder">＋</span>
-        </label>
-        <input type="file" id="onituSidebarPhotoInput" accept="image/*" hidden>
-        <div class="onitu-brand-copy"><strong>ONITU</strong></div>
+      <div class="onitu-sidebar-profile onitu-koltim-profile">
+        <div class="onitu-koltim-identity" id="onituKoltimIdentity">
+          <!-- Ubah teks di bawah langsung dari index.html GitHub. -->
+          <div class="onitu-koltim-government" id="onituKoltimGovernmentText">PEMERINTAH KAB. KOLAKA TIMUR</div>
+          <div class="onitu-koltim-identity-row">
+            <!-- Ganti file assets/logo-bappeda-koltim.webp untuk mengganti lambang. -->
+            <img
+              class="onitu-koltim-emblem"
+              id="onituSidebarPhoto"
+              src="assets/logo-bappeda-koltim.webp?v=20261208"
+              alt="Lambang Kabupaten Kolaka Timur"
+              width="64"
+              height="72"
+            >
+            <div class="onitu-koltim-unit-name">
+              <span id="onituKoltimAgencyLine1">BAPPEDA</span>
+              <span id="onituKoltimAgencyLine2">LITBANG</span>
+            </div>
+          </div>
+        </div>
       </div>
       <nav class="onitu-nav" aria-label="Menu utama ONITU">
         <div class="onitu-paper-slot" id="onituPaperSlot" aria-label="Pilihan jenis kertas"></div>
@@ -5223,18 +5237,8 @@ document.addEventListener("DOMContentLoaded", function () {
 .onitu-main .app-header{display:none!important}.onitu-welcome-panel{margin-top:30px}
 @media(max-width:760px){.onitu-topbar{align-items:flex-start;padding:14px 0}#onituSessionIdentity{max-width:120px}.onitu-photo-picker{width:54px;height:54px;flex-basis:54px}}
 </style>
-<script id="onitu-sidebar-photo-preview">
-(function(){
- const input=document.getElementById('onituSidebarPhotoInput'),img=document.getElementById('onituSidebarPhoto'),placeholder=document.getElementById('onituSidebarPhotoPlaceholder'),key='onitu_sidebar_photo_v2',defaultPhoto='onitu-kumbang.webp?v=20261208-fixed';
- function show(src){if(!src){img.removeAttribute('src');img.hidden=true;placeholder.hidden=false;return;}img.src=src;img.hidden=false;placeholder.hidden=true;}
- try{const saved=localStorage.getItem(key);show(saved||defaultPhoto);if(!saved)localStorage.setItem(key,defaultPhoto);}catch(e){show(defaultPhoto);}
- input?.addEventListener('change',function(){const f=this.files?.[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{show(r.result);try{localStorage.setItem(key,r.result);}catch(e){alert('Foto terlalu besar untuk disimpan di perangkat ini.');}};r.readAsDataURL(f);});
-  const originalDownload=document.getElementById('btnGenerate');
-  const downloadSlot=document.getElementById('onituDownloadSlot');
-  if(originalDownload && downloadSlot){downloadSlot.appendChild(originalDownload);originalDownload.classList.add('onitu-sidebar-real-download');}
+<!-- Logo BAPPEDA memakai file terpisah agar dapat diganti langsung di GitHub. -->
 
-})();
-</script>
 
 
 <style id="onitu-sidebar-centering-v3">
@@ -6300,6 +6304,106 @@ document.addEventListener("DOMContentLoaded", function () {
   #pegawaiList .pegawai-info {
     flex:1;
     min-width:0;
+  }
+</style>
+
+
+
+<!-- ONITU — IDENTITAS PEMERINTAH KABUPATEN KOLAKA TIMUR -->
+<style id="onitu-koltim-sidebar-identity-style">
+  #onituSidebar .onitu-koltim-profile {
+    display:block !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-height:0 !important;
+    padding:6px 5px 24px !important;
+    margin:0 0 20px !important;
+    border-bottom:1px solid var(--border-hairline) !important;
+    gap:0 !important;
+  }
+
+  #onituKoltimIdentity {
+    box-sizing:border-box;
+    width:100%;
+    padding:8px 8px 9px;
+    border:1px solid rgba(255,255,255,.72);
+    border-radius:11px;
+    background:#E8F3FF;
+    color:#0b111b;
+    box-shadow:0 5px 16px rgba(0,25,60,.10),inset 0 1px 0 rgba(255,255,255,.75);
+  }
+
+  #onituKoltimGovernmentText {
+    width:100%;
+    margin:0 0 7px;
+    color:#111827;
+    text-align:center;
+    white-space:nowrap;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:9px;
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:-.015em;
+  }
+
+  #onituKoltimIdentity .onitu-koltim-identity-row {
+    display:grid;
+    grid-template-columns:64px minmax(0,1fr);
+    align-items:center;
+    gap:8px;
+    width:100%;
+  }
+
+  #onituKoltimIdentity .onitu-koltim-emblem {
+    display:block;
+    box-sizing:border-box;
+    width:64px;
+    height:72px;
+    max-width:100%;
+    object-fit:contain;
+    object-position:center;
+    background:transparent;
+    border:0;
+    border-radius:0;
+  }
+
+  #onituKoltimIdentity .onitu-koltim-unit-name {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+    color:#080D15;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:22px;
+    line-height:.94;
+    font-weight:900;
+    letter-spacing:-.045em;
+    white-space:nowrap;
+    text-shadow:0 1px 1px rgba(0,0,0,.10);
+  }
+
+  #onituKoltimIdentity .onitu-koltim-unit-name span { display:block; }
+
+  @media (max-width:1050px) {
+    #onituKoltimIdentity { padding-left:7px; padding-right:7px; }
+    #onituKoltimIdentity .onitu-koltim-identity-row {
+      grid-template-columns:58px minmax(0,1fr);
+      gap:7px;
+    }
+    #onituKoltimIdentity .onitu-koltim-emblem { width:58px; height:66px; }
+    #onituKoltimIdentity .onitu-koltim-unit-name { font-size:19px; }
+    #onituKoltimGovernmentText { font-size:8px; }
+  }
+
+  @media (max-width:760px) {
+    #onituKoltimIdentity { padding:9px 9px 10px; }
+    #onituKoltimIdentity .onitu-koltim-identity-row {
+      grid-template-columns:68px minmax(0,1fr);
+      gap:9px;
+    }
+    #onituKoltimIdentity .onitu-koltim-emblem { width:68px; height:76px; }
+    #onituKoltimIdentity .onitu-koltim-unit-name { font-size:25px; }
+    #onituKoltimGovernmentText { font-size:10px; }
   }
 </style>
 
