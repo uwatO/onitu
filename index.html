@@ -5551,5 +5551,143 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+
+
+<!-- ONITU OCEAN BLUE HOVER — AUTO DETECT -->
+<script id="onitu-ocean-hover-final-test-script">
+(() => {
+  // 1. Bersihkan skrip dan event sebelumnya
+  [
+    "onitu-ocean-hover-test",
+    "onitu-tempat-tujuan-hover-fix",
+    "onitu-dasar-input-hover-fix",
+    "onitu-dasar-hover-refine",
+    "onitu-ocean-hover-final-test"
+  ].forEach(id => document.getElementById(id)?.remove());
+
+  window.__onituOceanHoverFixHandlers?.forEach(([event, handler]) => {
+    document.removeEventListener(event, handler, true);
+  });
+
+  // 2. Selector standar
+  const targetSelector = [
+    "#step3 .dasar-item textarea",
+    "#step2 #maksudTugas",
+    "#step2 #tempatTujuanSelect",
+    "#step2 #tempatTujuan",
+    "#step2 #noUrutSpt",
+    "#step2 #lamaHariTampil",
+    "#pegawaiList .apple-checkbox",
+    "#onituPaperSlot .choice-radio-option",
+    ".onitu-paper-slot .choice-radio-option",
+    ".paper-picker-wrap .choice-radio-option",
+    ".signature-picker-wrap .choice-radio-option"
+  ].join(",");
+
+  // 3. Cari otomatis kotak Kota Kendari atau kontrol terkait
+  const findKendariBox = (el) => {
+    if (!el || el === document.body || el === document.documentElement) return null;
+
+    const matched = el.closest?.(targetSelector);
+    if (matched) return matched;
+
+    let curr = el;
+    for (let i = 0; i < 4; i++) {
+      if (!curr || curr === document.body) break;
+
+      const text = (curr.innerText || curr.value || "").trim();
+      const idClass = (curr.id || "") + " " +
+        (typeof curr.className === "string" ? curr.className : "");
+      const normalizedIdClass = idClass.toLowerCase();
+
+      const isTujuanRelated =
+        normalizedIdClass.includes("tujuan") ||
+        normalizedIdClass.includes("select") ||
+        normalizedIdClass.includes("dropdown") ||
+        normalizedIdClass.includes("picker") ||
+        normalizedIdClass.includes("control") ||
+        curr.getAttribute?.("role") === "combobox" ||
+        curr.getAttribute?.("role") === "button";
+
+      const rect = curr.getBoundingClientRect?.();
+      const isInputSized =
+        rect && rect.height >= 24 && rect.height <= 75 && rect.width >= 100;
+
+      if (isInputSized && (text.includes("Kota Kendari") || isTujuanRelated)) {
+        return curr;
+      }
+
+      curr = curr.parentElement;
+    }
+
+    return null;
+  };
+
+  // 4. CSS Ocean Blue Liquid Glass
+  const style = document.createElement("style");
+  style.id = "onitu-ocean-hover-final-test";
+  style.textContent = [
+    ".onitu-ocean-hover-active {",
+    "  border-color: rgba(48, 163, 235, .95) !important;",
+    "  box-shadow:",
+    "    0 0 0 2px rgba(48, 163, 235, .22),",
+    "    0 0 18px rgba(36, 151, 230, .34) !important;",
+    "  outline: 1px solid rgba(48, 163, 235, .35) !important;",
+    "  outline-offset: 0 !important;",
+    "  transition:",
+    "    border-color .22s ease,",
+    "    box-shadow .22s ease,",
+    "    outline-color .22s ease !important;",
+    "}",
+    ".choice-radio-option.onitu-ocean-hover-active {",
+    "  background-color: rgba(48, 163, 235, .10) !important;",
+    "}",
+    ".apple-checkbox.onitu-ocean-hover-active {",
+    "  filter: brightness(1.08);",
+    "}"
+  ].join("\n");
+
+  document.head.appendChild(style);
+
+  // 5. Event delegation: termasuk kontrol yang dibuat dinamis
+  let activeEl = null;
+
+  const handleEnter = event => {
+    const target = findKendariBox(event.target);
+
+    if (target && target !== activeEl) {
+      if (activeEl) activeEl.classList.remove("onitu-ocean-hover-active");
+      target.classList.add("onitu-ocean-hover-active");
+      activeEl = target;
+    }
+  };
+
+  const handleLeave = event => {
+    if (!activeEl) return;
+
+    const nextTarget = findKendariBox(event.relatedTarget);
+
+    if (nextTarget !== activeEl) {
+      activeEl.classList.remove("onitu-ocean-hover-active");
+      activeEl = null;
+    }
+  };
+
+  const handlers = [
+    ["mouseover", handleEnter],
+    ["mouseout", handleLeave],
+    ["focusin", handleEnter],
+    ["focusout", handleLeave]
+  ];
+
+  handlers.forEach(([event, handler]) => {
+    document.addEventListener(event, handler, true);
+  });
+
+  window.__onituOceanHoverFixHandlers = handlers;
+  console.log("ONITU Ocean Blue Hover (Auto-Detect) aktif.");
+})();
+</script>
+
 </body>
 </html>
