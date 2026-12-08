@@ -2400,6 +2400,28 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
   <div class="onitu-app-shell">
     <aside class="onitu-sidebar" id="onituSidebar" aria-label="Navigasi utama ONITU">
       
+      <!-- IDENTITAS INSTANSI: edit tiga teks di bawah langsung di GitHub.
+           Untuk mengganti lambang, ganti file assets/logo-bappeda-koltim.webp
+           dengan gambar baru yang memakai nama dan lokasi file yang sama. -->
+      <section id="onitu-instansi-header" aria-label="Identitas Pemerintah Kabupaten Kolaka Timur">
+        <div id="onitu-instansi-government">PEMERINTAH KAB. KOLAKA TIMUR</div>
+        <div class="onitu-instansi-main">
+          <div class="onitu-instansi-logo-box" title="Ganti logo dengan mengganti assets/logo-bappeda-koltim.webp di GitHub">
+            <img
+              src="assets/logo-bappeda-koltim.webp?v=20261209"
+              alt="Lambang Kabupaten Kolaka Timur"
+              width="48"
+              height="52"
+            >
+            <span class="onitu-instansi-logo-hint">Ganti</span>
+          </div>
+          <div class="onitu-instansi-name">
+            <span>BAPPEDA</span>
+            <span>LITBANG</span>
+          </div>
+        </div>
+      </section>
+
       <nav class="onitu-nav" aria-label="Menu utama ONITU">
         <div class="onitu-paper-slot" id="onituPaperSlot" aria-label="Pilihan jenis kertas"></div>
         <div class="onitu-download-slot" id="onituDownloadSlot" aria-label="Unduh PDF">
@@ -6293,6 +6315,120 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- ONITU — IDENTITAS PEMERINTAH KABUPATEN KOLAKA TIMUR -->
 
+
+
+
+<!-- ONITU — HEADER IDENTITAS BAPPEDA LITBANG -->
+<style id="onitu-instansi-header-style">
+  #onitu-instansi-header {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 5px 0 18px;
+    padding: 10px 8px 11px;
+    border: 1px solid rgba(56,178,255,.32);
+    border-radius: 14px;
+    background: rgba(14,42,71,.72);
+    box-shadow:
+      0 4px 16px rgba(0,0,0,.20),
+      inset 0 1px 0 rgba(255,255,255,.08);
+    user-select: none;
+  }
+
+  #onitu-instansi-government {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0 0 9px;
+    padding: 0 1px;
+    color: #e6f4ff;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  #onitu-instansi-header .onitu-instansi-main {
+    display: grid;
+    grid-template-columns: 56px minmax(0,1fr);
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+  }
+
+  #onitu-instansi-header .onitu-instansi-logo-box {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    width: 56px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px dashed rgba(91,192,255,.45);
+    border-radius: 9px;
+    background: rgba(7,25,45,.45);
+  }
+
+  #onitu-instansi-header .onitu-instansi-logo-box img {
+    display: block;
+    width: 48px;
+    height: 52px;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  #onitu-instansi-header .onitu-instansi-logo-hint {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 2px 0;
+    background: rgba(7,25,45,.90);
+    color: #5bc0ff;
+    font-size: 8px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  #onitu-instansi-header .onitu-instansi-name {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: visible;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -.35px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.35);
+  }
+
+  #onitu-instansi-header .onitu-instansi-name span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 760px) {
+    #onitu-instansi-header {
+      margin-bottom: 18px;
+    }
+
+    #onitu-instansi-government {
+      font-size: 8px;
+    }
+
+    #onitu-instansi-header .onitu-instansi-name {
+      font-size: 16px;
+    }
+  }
+</style>
 
 </body>
 </html>
