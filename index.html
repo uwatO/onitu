@@ -2245,34 +2245,35 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         <div class="onitu-login-visual-glow"></div>
         <div class="onitu-login-visual-content">
           <div class="onitu-login-emblem" aria-hidden="true"><img src="onitu-kumbang.webp?v=20261208-exact" alt=""></div>
-          <div class="onitu-login-overline">BIO · KONDI</div>
-          <h1>ONITU<br><span>CLOUD</span></h1>
-          <p>Surat Perintah Tugas</p>
+          <div class="onitu-login-overline" id="onituLoginOverline">BIO · KONDI</div>
+          <h1><span id="onituLoginHeroTitle">ONITU</span><br><span id="onituLoginHeroAccent">CLOUD</span></h1>
+          <p id="onituLoginHeroDescription">Surat Perintah Tugas</p>
           <div class="onitu-login-wave" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-        <div class="onitu-login-visual-foot">Sistem administrasi digital sakua</div>
+        <div class="onitu-login-visual-foot" id="onituLoginVisualFooter">Sistem administrasi digital sakua</div>
       </section>
       <section class="onitu-login-panel">
         <div class="onitu-login-card">
           <div class="onitu-login-brand">
             <div class="onitu-login-mark" aria-hidden="true"><span>O</span></div>
-            <div class="onitu-login-kicker">SELAMAT DATANG</div>
-            <h2>Masuk ke akun Anda</h2>
-            <p>Gunakan akun yang telah diberikan oleh Admin.</p>
+            <div class="onitu-login-kicker" id="onituLoginWelcomeLabel">SELAMAT DATANG</div>
+            <h2 id="onituLoginHeading">Masuk ke akun Anda</h2>
+            <p id="onituLoginBrandSubtitle">Generator Surat Perintah Sumaku<br>PT. TINUSA INDAH MANDIRI</p>
+            <p id="onituLoginDescription">Gunakan akun yang telah diberikan oleh Admin.</p>
           </div>
           <form id="onituLoginForm">
             <div class="onitu-login-field">
-              <label for="onituLoginEmail">Email</label>
+              <label id="onituLoginEmailLabel" for="onituLoginEmail">Email</label>
               <input id="onituLoginEmail" type="email" autocomplete="username" placeholder="nama@email.com" required>
             </div>
             <div class="onitu-login-field">
-              <label for="onituLoginPassword">Password</label>
+              <label id="onituLoginPasswordLabel" for="onituLoginPassword">Password</label>
               <input id="onituLoginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
             </div>
             <button id="onituLoginSubmit" type="submit">Login</button>
             <p id="onituLoginMessage" role="status" aria-live="polite"></p>
           </form>
-          <div class="onitu-login-foot">Akses terbatas untuk pengguna terdaftar</div>
+          <div class="onitu-login-foot" id="onituLoginAccessNote">Akses terbatas untuk pengguna terdaftar</div>
         </div>
       </section>
     </div>
@@ -2285,11 +2286,11 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         <button type="button" id="onituSettingsClose" class="onitu-settings-close" aria-label="Tutup">×</button>
       </div>
       <form id="onituSettingsForm" class="onitu-settings-form">
-        <label>Judul aplikasi<input id="settingTitle" maxlength="80" required></label>
-        <label>Subjudul<input id="settingSubtitle" maxlength="120" readonly><small>Edit teks ini di GitHub: index.html → TEKS IDENTITAS LOGIN.</small></label>
-        <label>Nama instansi<input id="settingInstitution" maxlength="160" readonly><small>Edit teks ini di GitHub: index.html → TEKS IDENTITAS LOGIN.</small></label>
-        <label>Catatan akses<input id="settingAccessNote" maxlength="200"></label>
-        <label>Teks tombol login<input id="settingButtonLabel" maxlength="50" required></label>
+        <label>Judul aplikasi<input id="settingTitle" maxlength="80" readonly><small>Edit teks di GitHub pada blok KONFIGURASI SEMUA TEKS HALAMAN LOGIN.</small></label>
+        <label>Subjudul<input id="settingSubtitle" maxlength="120" readonly><small>Edit teks di GitHub pada blok KONFIGURASI SEMUA TEKS HALAMAN LOGIN.</small></label>
+        <label>Nama instansi<input id="settingInstitution" maxlength="160" readonly><small>Edit teks di GitHub pada blok KONFIGURASI SEMUA TEKS HALAMAN LOGIN.</small></label>
+        <label>Catatan akses<input id="settingAccessNote" maxlength="200" readonly><small>Edit teks di GitHub pada blok KONFIGURASI SEMUA TEKS HALAMAN LOGIN.</small></label>
+        <label>Teks tombol login<input id="settingButtonLabel" maxlength="50" readonly><small>Edit teks di GitHub pada blok KONFIGURASI SEMUA TEKS HALAMAN LOGIN.</small></label>
         <div class="onitu-logo-manager">
           <div class="onitu-logo-preview-wrap">
             <img id="settingLogoPreview" alt="Pratinjau logo login ONITU">
@@ -4448,47 +4449,83 @@ document.addEventListener("DOMContentLoaded", function () {
     window.onituSupabase = client;
     window.onituCurrentProfile = null;
 
-    // ============================================================
-    // TEKS IDENTITAS LOGIN — EDIT LANGSUNG DI GITHUB
-    // Ubah dua nilai berikut, lalu Commit changes.
-    // Nilai ini menjadi sumber utama; tidak ditimpa oleh Supabase.
-    // ============================================================
-    const ONITU_LOGIN_BRANDING = {
+    // =================================================================
+    // KONFIGURASI SEMUA TEKS HALAMAN LOGIN — EDIT LANGSUNG DI GITHUB
+    // Cari judul blok ini di index.html untuk menemukan seluruh tulisan.
+    // Ubah isi tanda kutip sesuai kebutuhan, lalu klik Commit changes.
+    // Semua teks halaman login dibaca dari blok ini, bukan dari Supabase.
+    // =================================================================
+    const ONITU_LOGIN_TEXT = {
+      visualOverline: "BIO · KONDI",
+      heroTitle: "ONITU",
+      heroAccent: "CLOUD",
+      heroDescription: "Surat Perintah Tugas",
+      visualFooter: "Sistem administrasi digital sakua",
+      welcomeLabel: "SELAMAT DATANG",
+      heading: "Masuk ke akun Anda",
       subtitle: "Generator Surat Perintah Sumaku",
-      institution: "PT. TINUSA INDAH MANDIRI"
+      institution: "PT. TINUSA INDAH MANDIRI",
+      description: "Gunakan akun yang telah diberikan oleh Admin.",
+      emailLabel: "Email",
+      emailPlaceholder: "nama@email.com",
+      passwordLabel: "Password",
+      passwordPlaceholder: "Masukkan password",
+      submitButton: "Login",
+      accessNote: "Akses terbatas untuk pengguna terdaftar"
     };
 
-    function applyLoginSettings(settings) {
-      if (!settings) return;
-      if (loginTitle) loginTitle.textContent = settings.title || "ONITU CLOUD";
-      if (loginSubtitle) {
-        loginSubtitle.textContent = "";
-        const subtitle = document.createTextNode(ONITU_LOGIN_BRANDING.subtitle);
-        const institution = document.createTextNode(ONITU_LOGIN_BRANDING.institution);
-        loginSubtitle.append(subtitle, document.createElement("br"), institution);
+    function applyOnituLoginText() {
+      const setText = (id, value) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+      };
+      setText("onituLoginOverline", ONITU_LOGIN_TEXT.visualOverline);
+      setText("onituLoginHeroTitle", ONITU_LOGIN_TEXT.heroTitle);
+      setText("onituLoginHeroAccent", ONITU_LOGIN_TEXT.heroAccent);
+      setText("onituLoginHeroDescription", ONITU_LOGIN_TEXT.heroDescription);
+      setText("onituLoginVisualFooter", ONITU_LOGIN_TEXT.visualFooter);
+      setText("onituLoginWelcomeLabel", ONITU_LOGIN_TEXT.welcomeLabel);
+      setText("onituLoginHeading", ONITU_LOGIN_TEXT.heading);
+      setText("onituLoginDescription", ONITU_LOGIN_TEXT.description);
+      setText("onituLoginEmailLabel", ONITU_LOGIN_TEXT.emailLabel);
+      setText("onituLoginPasswordLabel", ONITU_LOGIN_TEXT.passwordLabel);
+      setText("onituLoginAccessNote", ONITU_LOGIN_TEXT.accessNote);
+
+      const brandSubtitle = document.getElementById("onituLoginBrandSubtitle");
+      if (brandSubtitle) {
+        brandSubtitle.replaceChildren(
+          document.createTextNode(ONITU_LOGIN_TEXT.subtitle),
+          document.createElement("br"),
+          document.createTextNode(ONITU_LOGIN_TEXT.institution)
+        );
       }
-      if (loginFoot) loginFoot.textContent = settings.access_note || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin";
-      currentLoginButtonLabel = settings.button_label || "Masuk ke ONITU";
+      if (emailInput) emailInput.placeholder = ONITU_LOGIN_TEXT.emailPlaceholder;
+      if (passwordInput) passwordInput.placeholder = ONITU_LOGIN_TEXT.passwordPlaceholder;
+      currentLoginButtonLabel = ONITU_LOGIN_TEXT.submitButton;
       if (submitButton) submitButton.textContent = currentLoginButtonLabel;
+    }
+
+    applyOnituLoginText();
+
+    function applyLoginSettings(settings) {
+      const logoUrl = String(settings && settings.logo_url || "").trim();
       if (loginLogo) {
-        const url = String(settings.logo_url || "").trim();
         loginLogo.onerror = function () { loginLogo.src = loginLogoFallback; };
-        loginLogo.src = /^https:\/\//i.test(url) ? url : loginLogoFallback;
+        loginLogo.src = /^https:\/\//i.test(logoUrl) ? logoUrl : loginLogoFallback;
       }
       if (logoPreview) {
-        const previewUrl = String(settings.logo_url || "").trim();
         logoPreview.onerror = function () { logoPreview.src = loginLogoFallback; };
-        logoPreview.src = /^https:\/\//i.test(previewUrl) ? previewUrl : loginLogoFallback;
+        logoPreview.src = /^https:\/\//i.test(logoUrl) ? logoUrl : loginLogoFallback;
       }
     }
 
     function getDraftSettings() {
       return {
-        title: settingFields.title.value.trim() || "ONITU CLOUD",
-        subtitle: ONITU_LOGIN_BRANDING.subtitle,
-        institution: ONITU_LOGIN_BRANDING.institution,
-        access_note: settingFields.access_note.value.trim() || "Akses terbatas untuk pengguna yang telah dibuat oleh Admin",
-        button_label: settingFields.button_label.value.trim() || "Masuk ke ONITU",
+        title: ONITU_LOGIN_TEXT.heroTitle + " " + ONITU_LOGIN_TEXT.heroAccent,
+        subtitle: ONITU_LOGIN_TEXT.subtitle,
+        institution: ONITU_LOGIN_TEXT.institution,
+        access_note: ONITU_LOGIN_TEXT.accessNote,
+        button_label: ONITU_LOGIN_TEXT.submitButton,
         logo_url: settingFields.logo_url.value.trim()
       };
     }
@@ -4537,7 +4574,7 @@ document.addEventListener("DOMContentLoaded", function () {
     async function loadLoginSettings() {
       try {
         const { data, error } = await client.from("onitu_app_settings")
-          .select("title,subtitle,institution,access_note,button_label,logo_url").eq("id", 1).maybeSingle();
+          .select("logo_url").eq("id", 1).maybeSingle();
         if (error) throw error;
         if (data) applyLoginSettings(data);
       } catch (err) {
@@ -4555,13 +4592,13 @@ document.addEventListener("DOMContentLoaded", function () {
       settingsModal.hidden = false;
       try {
         const { data, error } = await client.from("onitu_app_settings")
-          .select("title,subtitle,institution,access_note,button_label,logo_url").eq("id", 1).single();
+          .select("logo_url").eq("id", 1).single();
         if (error) throw error;
-        settingFields.title.value = data.title || "";
-        settingFields.subtitle.value = ONITU_LOGIN_BRANDING.subtitle;
-        settingFields.institution.value = ONITU_LOGIN_BRANDING.institution;
-        settingFields.access_note.value = data.access_note || "";
-        settingFields.button_label.value = data.button_label || "";
+        settingFields.title.value = ONITU_LOGIN_TEXT.heroTitle + " " + ONITU_LOGIN_TEXT.heroAccent;
+        settingFields.subtitle.value = ONITU_LOGIN_TEXT.subtitle;
+        settingFields.institution.value = ONITU_LOGIN_TEXT.institution;
+        settingFields.access_note.value = ONITU_LOGIN_TEXT.accessNote;
+        settingFields.button_label.value = ONITU_LOGIN_TEXT.submitButton;
         settingFields.logo_url.value = data.logo_url || "";
         settingFields.logo_url.dataset.savedUrl = data.logo_url || "";
         await discardPendingLogo();
@@ -4676,11 +4713,6 @@ document.addEventListener("DOMContentLoaded", function () {
       settingsMessage.textContent = "Menyimpan pengaturan...";
       try {
         const payload = {
-          title: settingFields.title.value.trim(),
-          subtitle: settingFields.subtitle.value.trim(),
-          institution: settingFields.institution.value.trim(),
-          access_note: settingFields.access_note.value.trim(),
-          button_label: settingFields.button_label.value.trim(),
           logo_url: logoUrl || null,
           updated_at: new Date().toISOString(),
           updated_by: window.onituCurrentProfile.id
@@ -4688,7 +4720,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const previousLogoUrl = loginLogo ? loginLogo.src : "";
         const previousStoragePath = getStoragePathFromPublicUrl(settingFields.logo_url.dataset.savedUrl || "");
         const { data: savedSettings, error } = await client.from("onitu_app_settings").update(payload).eq("id", 1)
-          .select("title,subtitle,institution,access_note,button_label,logo_url").single();
+          .select("logo_url").single();
         if (error) throw error;
         applyLoginSettings(savedSettings || payload);
         const oldPath = getStoragePathFromPublicUrl(previousLogoUrl);
