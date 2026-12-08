@@ -6578,10 +6578,6 @@ document.addEventListener("DOMContentLoaded", function () {
       alert("Hanya Super Admin dan Admin Bappeda yang dapat mengganti logo.");
       return;
     }
-    if (file.type && file.type !== "image/png") {
-      alert("Format tidak didukung. Silakan pilih gambar PNG.");
-      return;
-    }
     if (file.size > MAX_BYTES) {
       alert("Ukuran gambar melebihi batas 10 MB.");
       return;
