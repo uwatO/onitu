@@ -5382,7 +5382,10 @@ document.addEventListener("DOMContentLoaded", function () {
     .onitu-account-drawer #onituLogoutBtn{padding:7px 11px;font-size:10px}
     .onitu-fixed-mobile-menu{position:fixed!important;top:14px;left:12px;z-index:10031}
   }
-  @media(min-width:601px){
+  @media(max-width:760px){
+    .onitu-fixed-mobile-menu{display:inline-flex!important;position:fixed!important;top:14px;left:12px;z-index:10031}
+  }
+  @media(min-width:761px){
     .onitu-fixed-mobile-menu{display:none!important}
   }
   @media(prefers-reduced-motion:reduce){
