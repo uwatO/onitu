@@ -6376,17 +6376,33 @@ document.addEventListener("DOMContentLoaded", function () {
     white-space: nowrap;
   }
 
-  /* Teks mengikuti mode tema ONITU */
+  /* Ocean Blue–Cyan: gradasi identitas instansi mengikuti logo CLOUD */
   [data-theme="light"] #onitu-instansi-government,
-  [data-theme="light"] #onitu-instansi-header .onitu-instansi-name {
-    color: #111827 !important;
+  [data-theme="light"] #onitu-instansi-header .onitu-instansi-name span {
+    color: transparent !important;
+    background-image: linear-gradient(90deg, #0878c9 0%, #079bd0 58%, #12b8d2 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
     text-shadow: none !important;
   }
 
   [data-theme="dark"] #onitu-instansi-government,
-  [data-theme="dark"] #onitu-instansi-header .onitu-instansi-name {
-    color: #ffffff !important;
-    text-shadow: 0 1px 3px rgba(0,0,0,.22) !important;
+  [data-theme="dark"] #onitu-instansi-header .onitu-instansi-name span {
+    color: transparent !important;
+    background-image: linear-gradient(90deg, #28aaff 0%, #25c2e5 58%, #69e2ed 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  [data-theme="light"] #onitu-instansi-header .onitu-instansi-divider {
+    background: linear-gradient(90deg, rgba(8,120,201,.35), rgba(18,184,210,.8), rgba(8,120,201,.35)) !important;
+  }
+
+  [data-theme="dark"] #onitu-instansi-header .onitu-instansi-divider {
+    background: linear-gradient(90deg, rgba(40,170,255,.35), rgba(105,226,237,.9), rgba(40,170,255,.35)) !important;
   }
 
   @media (max-width: 760px) {
