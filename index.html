@@ -3170,7 +3170,6 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
           .map((emp, index) => previouslySelectedIds.has(emp.id) ? index : -1)
           .filter(index => index >= 0);
         renderPegawaiList(document.getElementById("searchPegawai")?.value || "");
-        showToast(`Master pegawai dimuat: ${employees.length} data`);
       } catch (err) {
         console.error("Gagal memuat master pegawai Supabase:", err);
         employees = [];
