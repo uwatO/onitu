@@ -2192,7 +2192,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
 .onitu-sidebar-profile{min-height:78px!important;gap:10px!important;padding:4px 5px 17px!important;}
 .onitu-sidebar-profile .onitu-brand-copy strong{font-size:17px!important;}
 .onitu-paper-slot{align-items:center!important;padding-left:3px!important;padding-right:3px!important;}
-.onitu-paper-slot .paper-picker-wrap{width:min(174px,100%)!important;max-width:174px!important;margin:0 auto!important;}
+.onitu-paper-slot .paper-picker-wrap{width:min(184px,100%)!important;max-width:184px!important;margin:0 auto!important;box-sizing:border-box!important;}
 .onitu-paper-slot .paper-choice-group{width:100%!important;}
 .onitu-paper-slot .choice-radio-option{min-height:38px!important;padding:7px 10px!important;}
 /* Theme control sits directly beside the sign-out action. */
@@ -5206,20 +5206,30 @@ document.addEventListener("DOMContentLoaded", function () {
     border-top:1px solid var(--border-hairline);
   }
   .onitu-paper-slot .paper-picker-wrap{
-    display:flex!important;flex-direction:column;gap:7px;
-    width:100%;padding:0!important;margin:0!important;
+    display:flex!important;flex-direction:column;gap:4px!important;
+    width:100%;padding:8px 8px 9px!important;margin:0!important;
+    box-sizing:border-box!important;border-radius:15px!important;
   }
   .onitu-paper-slot .field-label{
-    display:block;font-size:10px;font-weight:750;
+    display:block;font-size:12px!important;font-weight:750;
+    line-height:1.3;margin:0 0 2px!important;
     color:var(--text-secondary);text-align:center;
   }
   .onitu-paper-slot .paper-choice-group{
-    display:grid!important;grid-template-columns:1fr 1fr!important;
-    gap:6px!important;width:100%;
+    display:flex!important;flex-direction:column!important;
+    gap:6px!important;width:100%;min-height:0;
   }
   .onitu-paper-slot .choice-radio-option{
-    min-height:34px;justify-content:center;padding:7px 9px!important;
-    border-radius:10px!important;font-size:11px!important;
+    box-sizing:border-box;width:100%;min-height:40px!important;
+    display:flex;align-items:center;justify-content:flex-start!important;
+    gap:10px!important;padding:8px 11px!important;
+    border-radius:11px!important;font-size:13px!important;
+    line-height:1.25;font-weight:700;
+  }
+  .onitu-paper-slot .choice-radio-option.active{
+    border-color:rgba(10,132,255,.72);
+    background:rgba(10,132,255,.13);
+    box-shadow:inset 0 0 0 1px rgba(10,132,255,.10);
   }
   .onitu-download-slot{border-top:0!important;margin-top:0!important;padding-top:6px!important}
   /* Leave the signature-type control in the form; paper size is now in the sidebar. */
