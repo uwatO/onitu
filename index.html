@@ -9,7 +9,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ONITU CLOUD V6 — Integrated Final Preview | ONITU CLOUD — Generator Surat Perintah Tugas</title>
-<link rel="icon" type="image/png" href="logo.png" />
+<link rel="icon" type="image/webp" href="onitu-kumbang.webp" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -2233,6 +2233,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
 }
 </style>
 
+<style id="onitu-beetle-branding">.onitu-login-emblem img{width:86%;height:86%;object-fit:contain;display:block;}</style>
 </head>
 <body>
 
@@ -2241,7 +2242,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       <section class="onitu-login-visual" aria-label="Identitas ONITU CLOUD">
         <div class="onitu-login-visual-glow"></div>
         <div class="onitu-login-visual-content">
-          <div class="onitu-login-emblem" aria-hidden="true"><span>O</span></div>
+          <div class="onitu-login-emblem" aria-hidden="true"><img src="onitu-kumbang.webp" alt=""></div>
           <div class="onitu-login-overline">BAPPEDA LITBANG · KOLAKA TIMUR</div>
           <h1>ONITU<br><span>CLOUD</span></h1>
           <p>Generator Surat Perintah Tugas</p>
@@ -5060,9 +5061,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </style>
 <script id="onitu-sidebar-photo-preview">
 (function(){
- const input=document.getElementById('onituSidebarPhotoInput'),img=document.getElementById('onituSidebarPhoto'),placeholder=document.getElementById('onituSidebarPhotoPlaceholder'),key='onitu_sidebar_photo_v1';
+ const input=document.getElementById('onituSidebarPhotoInput'),img=document.getElementById('onituSidebarPhoto'),placeholder=document.getElementById('onituSidebarPhotoPlaceholder'),key='onitu_sidebar_photo_v2',defaultPhoto='onitu-kumbang.webp';
  function show(src){if(!src){img.removeAttribute('src');img.hidden=true;placeholder.hidden=false;return;}img.src=src;img.hidden=false;placeholder.hidden=true;}
- try{show(localStorage.getItem(key));}catch(e){}
+ try{const saved=localStorage.getItem(key);show(saved||defaultPhoto);if(!saved)localStorage.setItem(key,defaultPhoto);}catch(e){show(defaultPhoto);}
  input?.addEventListener('change',function(){const f=this.files?.[0];if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{show(r.result);try{localStorage.setItem(key,r.result);}catch(e){alert('Foto terlalu besar untuk disimpan di perangkat ini.');}};r.readAsDataURL(f);});
   const originalDownload=document.getElementById('btnGenerate');
   const downloadSlot=document.getElementById('onituDownloadSlot');
