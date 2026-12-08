@@ -6471,6 +6471,18 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   @media (max-width: 760px) {
+    #onitu-instansi-header {
+      margin-bottom: 18px;
+    }
+
+    #onitu-instansi-government {
+      font-size: 8px;
+    }
+
+    #onitu-instansi-header .onitu-instansi-name {
+      font-size: 8.2px;
+    }
+
     #onitu-instansi-logo-area {
       height: 166px;
       min-height: 166px;
@@ -6506,7 +6518,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const STORAGE_PATH = "branding/instansi-sidebar-logo.png";
   const MAX_BYTES = 10 * 1024 * 1024;
   const DEFAULT_IMAGE = image.dataset.fallbackSrc || "assets/logo-bappeda-koltim.webp";
+  const PLACEHOLDER_IMAGE = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><path d="M80 10 137 31v42c0 36-22 62-57 77C45 135 23 109 23 73V31z" fill="none" stroke="#27a9df" stroke-width="5"/><path d="M80 39 88 62l24 1-19 15 7 23-20-14-20 14 7-23-19-15 24-1z" fill="#27a9df" opacity=".9"/><path d="M48 113h64" stroke="#27a9df" stroke-width="5" stroke-linecap="round"/></svg>'
+  );
   let uploading = false;
+
+  function showDefaultImage() {
+    image.onerror = function () {
+      image.onerror = null;
+      image.src = PLACEHOLDER_IMAGE;
+    };
+    image.src = DEFAULT_IMAGE;
+  }
 
   const isAdmin = () =>
     ["super_admin", "admin_bappeda"].includes(window.onituCurrentProfile?.role);
@@ -6530,12 +6553,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const { data } = client.storage.from(BUCKET).getPublicUrl(STORAGE_PATH);
     if (!data?.publicUrl) return;
     const url = data.publicUrl + "?v=" + Date.now();
-    image.onerror = function () {
-      image.onerror = function () {
-        image.style.visibility = "hidden";
-      };
-      image.src = DEFAULT_IMAGE;
-    };
+    image.onerror = showDefaultImage;
     image.src = url;
   }
 
@@ -6560,12 +6578,18 @@ document.addEventListener("DOMContentLoaded", function () {
       alert("Hanya Super Admin dan Admin Bappeda yang dapat mengganti logo.");
       return;
     }
-    if (file.type !== "image/png" && !/\.png$/i.test(file.name)) {
+    if (file.type && file.type !== "image/png") {
       alert("Format tidak didukung. Silakan pilih gambar PNG.");
       return;
     }
     if (file.size > MAX_BYTES) {
       alert("Ukuran gambar melebihi batas 10 MB.");
+      return;
+    }
+    const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+    const fileSignature = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    if (!pngSignature.every((value, index) => fileSignature[index] === value)) {
+      alert("File yang dipilih bukan gambar PNG yang valid.");
       return;
     }
     if (uploading) return;
@@ -6607,12 +6631,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const { data } = client.storage.from(BUCKET).getPublicUrl(STORAGE_PATH);
       if (!data?.publicUrl) throw new Error("URL logo baru tidak berhasil dibuat.");
 
-      image.onerror = null;
+      image.onerror = showDefaultImage;
       image.src = data.publicUrl + "?v=" + Date.now();
       alert("Logo instansi berhasil diperbarui. Perubahan akan tampil untuk semua pengguna ONITU.");
     } catch (error) {
       console.error("ONITU: unggah logo instansi gagal.", error);
-      image.onerror = null;
+      image.onerror = showDefaultImage;
       image.src = previousSrc || DEFAULT_IMAGE;
       alert("Logo belum berhasil diperbarui.\n" + (error.message || "Periksa koneksi dan izin Storage Supabase."));
     } finally {
