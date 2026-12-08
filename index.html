@@ -2412,6 +2412,21 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         </div>
       </section>
 
+      <div id="onitu-instansi-logo-area" aria-label="Logo instansi">
+        <img
+          id="onitu-instansi-logo"
+          src="assets/logo-bappeda-koltim.webp"
+          data-fallback-src="assets/logo-bappeda-koltim.webp"
+          alt="Logo Pemerintah Kabupaten Kolaka Timur"
+          role="button"
+          aria-label="Logo instansi"
+          aria-disabled="true"
+          tabindex="-1"
+          title="Klik logo untuk memilih file PNG (khusus Admin)"
+        >
+        <input id="onitu-instansi-logo-file" type="file" accept="image/png,.png" hidden>
+      </div>
+
       <nav class="onitu-nav" aria-label="Menu utama ONITU">
         <div class="onitu-paper-slot" id="onituPaperSlot" aria-label="Pilihan jenis kertas"></div>
         <div class="onitu-download-slot" id="onituDownloadSlot" aria-label="Unduh PDF">
@@ -6405,20 +6420,216 @@ document.addEventListener("DOMContentLoaded", function () {
     background: linear-gradient(90deg, rgba(40,170,255,.35), rgba(105,226,237,.9), rgba(40,170,255,.35)) !important;
   }
 
+  /* Area logo tanpa bingkai; ukuran tetap di antara identitas dan Arsip SPT. */
+  #onitu-instansi-logo-area {
+    box-sizing: border-box;
+    width: 100%;
+    height: 166px;
+    min-height: 166px;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #onitu-instansi-logo {
+    display: block;
+    width: min(100%, 190px);
+    height: 100%;
+    max-width: 190px;
+    max-height: 166px;
+    margin: 0 auto;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: default;
+    -webkit-user-drag: none;
+  }
+
+  #onitu-instansi-logo[aria-disabled="false"] {
+    cursor: pointer;
+  }
+
+  #onitu-instansi-logo[aria-disabled="false"]:focus-visible {
+    outline: 2px solid rgba(36,166,230,.75);
+    outline-offset: 4px;
+  }
+
+  #onitu-instansi-logo[aria-busy="true"] {
+    opacity: .55;
+    cursor: progress;
+  }
+
   @media (max-width: 760px) {
-    #onitu-instansi-header {
-      margin-bottom: 18px;
+    #onitu-instansi-logo-area {
+      height: 166px;
+      min-height: 166px;
+      margin-bottom: 16px;
     }
-
-    #onitu-instansi-government {
-      font-size: 8px;
-    }
-
-    #onitu-instansi-header .onitu-instansi-name {
-      font-size: 8.2px;
+    #onitu-instansi-logo {
+      width: min(100%, 190px);
+      max-width: 190px;
     }
   }
+
+  @media (max-width: 360px) {
+    #onitu-instansi-logo-area {
+      height: 148px;
+      min-height: 148px;
+    }
+    #onitu-instansi-logo {
+      max-height: 148px;
+      max-width: 174px;
+    }
+  }
+
 </style>
+
+
+<script id="onitu-instansi-logo-manager">
+(() => {
+  const image = document.getElementById("onitu-instansi-logo");
+  const fileInput = document.getElementById("onitu-instansi-logo-file");
+  if (!image || !fileInput) return;
+
+  const BUCKET = "onitu-assets";
+  const STORAGE_PATH = "branding/instansi-sidebar-logo.png";
+  const MAX_BYTES = 10 * 1024 * 1024;
+  const DEFAULT_IMAGE = image.dataset.fallbackSrc || "assets/logo-bappeda-koltim.webp";
+  let uploading = false;
+
+  const isAdmin = () =>
+    ["super_admin", "admin_bappeda"].includes(window.onituCurrentProfile?.role);
+
+  const getClient = () => window.onituSupabase || null;
+
+  function setAdminInteraction() {
+    const allowed = isAdmin();
+    image.setAttribute("aria-disabled", allowed ? "false" : "true");
+    image.setAttribute("tabindex", allowed ? "0" : "-1");
+    image.setAttribute(
+      "aria-label",
+      allowed ? "Klik gambar untuk mengganti logo instansi dengan file PNG" : "Logo instansi"
+    );
+    image.title = allowed ? "Klik gambar untuk memilih PNG" : "Logo instansi";
+  }
+
+  function getSharedLogoUrl() {
+    const client = getClient();
+    if (!client) return;
+    const { data } = client.storage.from(BUCKET).getPublicUrl(STORAGE_PATH);
+    if (!data?.publicUrl) return;
+    const url = data.publicUrl + "?v=" + Date.now();
+    image.onerror = function () {
+      image.onerror = function () {
+        image.style.visibility = "hidden";
+      };
+      image.src = DEFAULT_IMAGE;
+    };
+    image.src = url;
+  }
+
+  image.addEventListener("click", () => {
+    if (!isAdmin() || uploading) return;
+    fileInput.click();
+  });
+
+  image.addEventListener("keydown", event => {
+    if ((event.key === "Enter" || event.key === " ") && isAdmin() && !uploading) {
+      event.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+
+    if (!isAdmin()) {
+      alert("Hanya Super Admin dan Admin Bappeda yang dapat mengganti logo.");
+      return;
+    }
+    if (file.type !== "image/png" && !/\.png$/i.test(file.name)) {
+      alert("Format tidak didukung. Silakan pilih gambar PNG.");
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      alert("Ukuran gambar melebihi batas 10 MB.");
+      return;
+    }
+    if (uploading) return;
+
+    const previewUrl = URL.createObjectURL(file);
+    const previousSrc = image.src;
+    uploading = true;
+    image.setAttribute("aria-busy", "true");
+    image.src = previewUrl;
+
+    try {
+      // Pastikan file benar-benar PNG yang dapat dibaca browser.
+      await new Promise((resolve, reject) => {
+        const probe = new Image();
+        probe.onload = resolve;
+        probe.onerror = () => reject(new Error("File PNG tidak dapat dibaca atau rusak."));
+        probe.src = previewUrl;
+      });
+
+      const client = getClient();
+      if (!client) throw new Error("Koneksi Supabase belum siap. Muat ulang halaman lalu coba lagi.");
+
+      // Jalur tetap membuat logo tersinkron untuk semua pengguna dan perangkat.
+      // Hapus objek lama lebih dahulu, lalu unggah PNG baru ke nama yang sama.
+      const { error: removeError } = await client.storage.from(BUCKET).remove([STORAGE_PATH]);
+      if (removeError) throw removeError;
+
+      const { error: uploadError } = await client.storage.from(BUCKET).upload(
+        STORAGE_PATH,
+        file,
+        {
+          upsert: false,
+          contentType: "image/png",
+          cacheControl: "3600"
+        }
+      );
+      if (uploadError) throw uploadError;
+
+      const { data } = client.storage.from(BUCKET).getPublicUrl(STORAGE_PATH);
+      if (!data?.publicUrl) throw new Error("URL logo baru tidak berhasil dibuat.");
+
+      image.onerror = null;
+      image.src = data.publicUrl + "?v=" + Date.now();
+      alert("Logo instansi berhasil diperbarui. Perubahan akan tampil untuk semua pengguna ONITU.");
+    } catch (error) {
+      console.error("ONITU: unggah logo instansi gagal.", error);
+      image.onerror = null;
+      image.src = previousSrc || DEFAULT_IMAGE;
+      alert("Logo belum berhasil diperbarui.\n" + (error.message || "Periksa koneksi dan izin Storage Supabase."));
+    } finally {
+      URL.revokeObjectURL(previewUrl);
+      uploading = false;
+      image.removeAttribute("aria-busy");
+      setAdminInteraction();
+    }
+  });
+
+  window.addEventListener("onitu:profile-ready", setAdminInteraction);
+  window.addEventListener("onitu:profile-cleared", setAdminInteraction);
+
+  setAdminInteraction();
+  getSharedLogoUrl();
+})();
+</script>
 
 </body>
 </html>
