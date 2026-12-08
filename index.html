@@ -2405,27 +2405,10 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
            dengan gambar baru yang memakai nama dan lokasi file yang sama. -->
       <section id="onitu-instansi-header" aria-label="Identitas Pemerintah Kabupaten Kolaka Timur">
         <div id="onitu-instansi-government">PEMERINTAH KABUPATEN KOLAKA TIMUR</div>
-        <div class="onitu-instansi-main">
-          <a
-            class="onitu-instansi-logo-box"
-            href="https://github.com/uwatO/onitu/upload/main/assets"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Klik untuk membuka halaman upload logo di GitHub"
-            aria-label="Ganti logo BAPPEDA melalui GitHub"
-          >
-            <img
-              src="assets/logo-bappeda-koltim.webp?v=20261209-logo3"
-              alt="Lambang Kabupaten Kolaka Timur"
-              width="48"
-              height="52"
-            >
-            <span class="onitu-instansi-logo-hint">Ganti</span>
-          </a>
-          <div class="onitu-instansi-name">
-            <span>BAPPEDA</span>
-            <span>LITBANG</span>
-          </div>
+        <div class="onitu-instansi-divider" aria-hidden="true"></div>
+        <div class="onitu-instansi-name">
+          <span>BADAN PERENCANAAN PEMBANGUNAN DAERAH,</span>
+          <span>PENELITIAN DAN PENGEMBANGAN</span>
         </div>
       </section>
 
@@ -6327,6 +6310,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- ONITU — HEADER IDENTITAS BAPPEDA LITBANG -->
 <style id="onitu-instansi-header-style">
+  /* Identitas instansi — transparan, tanpa logo dan tanpa bingkai */
   #onitu-instansi-header {
     box-sizing: border-box;
     width: 100%;
@@ -6337,18 +6321,17 @@ document.addEventListener("DOMContentLoaded", function () {
     background: transparent !important;
     box-shadow: none !important;
     user-select: none;
+    text-align: center;
   }
 
   #onitu-instansi-government {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    margin: 0 0 9px;
+    margin: 0;
     padding: 0 1px;
-    color: #e6f4ff;
     text-align: center;
     white-space: nowrap;
-    overflow: visible;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 8px;
     line-height: 1.25;
@@ -6356,99 +6339,44 @@ document.addEventListener("DOMContentLoaded", function () {
     letter-spacing: 0;
   }
 
-  #onitu-instansi-header .onitu-instansi-main {
-    display: grid;
-    grid-template-columns: 56px minmax(0,1fr);
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box {
-    position: relative;
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    box-sizing: border-box;
-    display: flex;
-    width: 56px;
-    height: 64px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box:hover {
-    border: 0 !important;
-    box-shadow: none !important;
-    filter: drop-shadow(0 0 7px rgba(48,163,235,.35));
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box:focus-visible {
-    outline: 2px solid rgba(48,163,235,.9);
-    outline-offset: 2px;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box img {
+  #onitu-instansi-header .onitu-instansi-divider {
     display: block;
-    width: 48px;
-    height: 52px;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-hint {
-    display: none !important;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box {
-    padding: 0;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-box img {
-    pointer-events: none;
-  }
-
-  #onitu-instansi-header .onitu-instansi-logo-hint {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 2px 0;
-    background: rgba(7,25,45,.90);
-    color: #5bc0ff;
-    font-size: 8px;
-    font-weight: 700;
-    text-align: center;
+    width: calc(100% - 18px);
+    height: 1px;
+    margin: 7px auto 6px;
+    border: 0;
+    background: var(--border-hairline, rgba(128,145,165,.28));
+    opacity: .9;
   }
 
   #onitu-instansi-header .onitu-instansi-name {
     display: flex;
+    width: 100%;
     min-width: 0;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
     overflow: visible;
-    color: #fff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    line-height: 1.12;
-    font-weight: 900;
-    letter-spacing: -.35px;
-    text-shadow: 0 2px 6px rgba(0,0,0,.35);
+    font-size: 8.2px;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-align: center;
   }
 
   #onitu-instansi-header .onitu-instansi-name span {
     display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
     white-space: nowrap;
   }
 
-  /* Warna teks identitas mengikuti tema ONITU */
+  /* Teks mengikuti mode tema ONITU */
   [data-theme="light"] #onitu-instansi-government,
   [data-theme="light"] #onitu-instansi-header .onitu-instansi-name {
     color: #111827 !important;
@@ -6458,9 +6386,8 @@ document.addEventListener("DOMContentLoaded", function () {
   [data-theme="dark"] #onitu-instansi-government,
   [data-theme="dark"] #onitu-instansi-header .onitu-instansi-name {
     color: #ffffff !important;
-    text-shadow: 0 2px 6px rgba(0,0,0,.35) !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,.22) !important;
   }
-
 
   @media (max-width: 760px) {
     #onitu-instansi-header {
@@ -6472,7 +6399,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     #onitu-instansi-header .onitu-instansi-name {
-      font-size: 16px;
+      font-size: 8.2px;
     }
   }
 </style>
