@@ -5957,6 +5957,51 @@ document.addEventListener("DOMContentLoaded", function () {
     const rows = archive.querySelector("#onituArchiveRows");
     const status = archive.querySelector("#onituArchiveStatus");
 
+
+    // Seimbangkan jarak antara akhir daftar arsip, garis pemisah,
+    // dan bingkai Jenis Kertas setelah data Supabase dirender.
+    const balanceArchivePaperDivider = () => {
+      const paper = document.getElementById("onituPaperSlot");
+      const picker = paper?.querySelector(".paper-picker-wrap");
+      if (!archive.isConnected || !paper || !picker) return;
+
+      const archiveRect = archive.getBoundingClientRect();
+      const paperRect = paper.getBoundingClientRect();
+      const pickerRect = picker.getBoundingClientRect();
+      const computed = getComputedStyle(paper);
+
+      const currentMargin = parseFloat(computed.marginTop) || 0;
+      const currentPadding = parseFloat(computed.paddingTop) || 0;
+
+      const gapAbove = paperRect.top - archiveRect.bottom;
+      const gapBelow = pickerRect.top - paperRect.top;
+      const shift = (gapAbove - gapBelow) / 2;
+
+      const newMargin = currentMargin - shift;
+      const newPadding = Math.max(0, currentPadding + shift);
+
+      let balanceStyle = document.getElementById("onitu-archive-divider-balance-runtime");
+      if (!balanceStyle) {
+        balanceStyle = document.createElement("style");
+        balanceStyle.id = "onitu-archive-divider-balance-runtime";
+        document.head.appendChild(balanceStyle);
+      }
+
+      balanceStyle.textContent = `
+        #onituPaperSlot {
+          margin-top: ${newMargin.toFixed(2)}px !important;
+          padding-top: ${newPadding.toFixed(2)}px !important;
+        }
+      `;
+
+      console.info("ONITU: jarak arsip dan garis Jenis Kertas diseimbangkan.", {
+        jarakAtasSebelum: gapAbove.toFixed(1) + "px",
+        jarakBawahSebelum: gapBelow.toFixed(1) + "px",
+        marginBaru: newMargin.toFixed(1) + "px",
+        paddingAtasBaru: newPadding.toFixed(1) + "px"
+      });
+    };
+
     const renderRows = () => {
       rows.replaceChildren();
 
@@ -6093,6 +6138,9 @@ document.addEventListener("DOMContentLoaded", function () {
         showEmpty(rows, "Gagal membaca arsip: " + (error.message || String(error)));
       } finally {
         loading = false;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(balanceArchivePaperDivider);
+        });
       }
     };
 
@@ -6102,6 +6150,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const removeArchive = () => {
     document.getElementById(ARCHIVE_ID)?.remove();
+    document.getElementById("onitu-archive-divider-balance-runtime")?.remove();
     delete window.__onituArchiveSidebarReload;
   };
 
@@ -6143,6 +6192,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <style id="onitu-archive-sidebar-spacing-final-style">
   /* 1. BLOK ARSIP SURAT TUGAS: hilangkan garis bawah ganda */
   #onitu-sidebar-archive {
+    margin-top: 110px !important;
     border-bottom: 0 !important;
     padding-bottom: 4px !important;
     margin-bottom: 0 !important;
