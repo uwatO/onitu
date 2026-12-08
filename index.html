@@ -5775,5 +5775,367 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
 
+
+
+<!-- ONITU — ARSIP SURAT TUGAS: SIDEBAR + SUPABASE -->
+<style id="onitu-sidebar-archive-permanent-style">
+  #onitu-sidebar-archive {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    width:100%;
+    min-width:0;
+    margin:20px 0 12px;
+    padding:0 0 13px;
+    border-bottom:1px solid var(--border-hairline);
+  }
+
+  #onitu-sidebar-archive .archive-heading {
+    box-sizing:border-box;
+    width:calc(100% - 6px);
+    min-height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    margin:4px 3px 3px;
+    padding:9px 12px;
+    border:1px solid var(--border-input);
+    border-radius:11px;
+    background:var(--glass-sub);
+    color:var(--text-primary);
+    font-size:13px;
+    font-weight:800;
+    transition:all .22s ease;
+  }
+
+  #onitu-sidebar-archive .archive-heading:hover {
+    border-color:rgba(48,163,235,.65);
+    background:rgba(48,163,235,.07);
+    box-shadow:0 0 0 2px rgba(48,163,235,.10);
+  }
+
+  #onitu-sidebar-archive .archive-heading-icon {
+    font-size:19px;
+    flex-shrink:0;
+  }
+
+  #onitu-sidebar-archive .archive-status {
+    display:none !important;
+  }
+
+  #onitu-sidebar-archive .archive-rows {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    width:100%;
+    max-height:255px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:0 3px 3px;
+    margin-top:2px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(48,163,235,.4) transparent;
+  }
+
+  /* Baris arsip memakai warna dasar yang sama dengan pilihan A4 aktif. */
+  #onitu-sidebar-archive .archive-row {
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-height:34px;
+    padding:6px 9px;
+    border:1px solid rgba(10,132,255,.72);
+    border-radius:9px;
+    background:rgba(10,132,255,.13);
+    color:var(--text-primary);
+    font:550 10.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
+    letter-spacing:.01em;
+    text-align:center;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:inset 0 0 0 1px rgba(10,132,255,.10);
+    transition:
+      background .22s ease,
+      border-color .22s ease,
+      box-shadow .22s ease !important;
+  }
+
+  #onitu-sidebar-archive .archive-row:hover {
+    background:rgba(10,132,255,.21);
+    border-color:rgba(10,132,255,.90);
+    box-shadow:
+      inset 0 0 0 1px rgba(10,132,255,.14),
+      0 0 12px rgba(10,132,255,.14);
+    transform:none;
+  }
+
+  #onitu-sidebar-archive .archive-row:disabled {
+    opacity:.65;
+    cursor:wait;
+  }
+
+  #onitu-sidebar-archive .archive-empty {
+    padding:14px 9px;
+    border:1px dashed var(--border-hairline);
+    border-radius:10px;
+    color:var(--text-secondary);
+    font-size:11px;
+    line-height:1.5;
+    text-align:center;
+    overflow-wrap:anywhere;
+  }
+</style>
+
+<script id="onitu-sidebar-archive-permanent-script">
+(() => {
+  const ARCHIVE_ID = "onitu-sidebar-archive";
+  let archiveItems = [];
+  let loading = false;
+  let lastRefreshAt = 0;
+
+  const getArchiveName = item => {
+    const spt = item.spt || {};
+    const archive = item.archive || {};
+    const fileName = String(archive.file_name || "").trim();
+
+    if (fileName) {
+      return fileName
+        .split(/[\\/]/).pop()
+        .replace(/\.pdf$/i, "")
+        .replace(/_+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    return [
+      spt.mode ? "SPT " + String(spt.mode).toUpperCase() : "SPT",
+      spt.tujuan || ""
+    ].filter(Boolean).join(" — ");
+  };
+
+  const showEmpty = (rows, message) => {
+    rows.replaceChildren();
+    const empty = document.createElement("div");
+    empty.className = "archive-empty";
+    empty.textContent = message;
+    rows.appendChild(empty);
+  };
+
+  const mountArchive = () => {
+    const client = window.onituSupabase;
+    const profile = window.onituCurrentProfile;
+    const nav = document.querySelector(".onitu-nav");
+    const paperSlot = document.getElementById("onituPaperSlot");
+
+    if (!client || !profile || !nav || !paperSlot) {
+      console.warn("ONITU Arsip: sesi atau sidebar belum siap.");
+      return;
+    }
+
+    const existing = document.getElementById(ARCHIVE_ID);
+    if (existing) {
+      window.__onituArchiveSidebarReload?.();
+      return;
+    }
+
+    const archive = document.createElement("section");
+    archive.id = ARCHIVE_ID;
+    archive.innerHTML = [
+      '<div class="archive-heading">',
+      '  <span class="archive-heading-icon">🗂️</span>',
+      '  <span>ARSIP SURAT TUGAS</span>',
+      '</div>',
+      '<div class="archive-status" id="onituArchiveStatus" aria-live="polite"></div>',
+      '<div class="archive-rows" id="onituArchiveRows"></div>'
+    ].join("");
+
+    nav.insertBefore(archive, paperSlot);
+
+    const rows = archive.querySelector("#onituArchiveRows");
+    const status = archive.querySelector("#onituArchiveStatus");
+
+    const renderRows = () => {
+      rows.replaceChildren();
+
+      if (!archiveItems.length) {
+        showEmpty(rows, "Belum ada arsip surat tugas.");
+        return;
+      }
+
+      archiveItems.forEach(item => {
+        const record = item.archive;
+        const button = document.createElement("button");
+        const displayName = getArchiveName(item);
+
+        button.type = "button";
+        button.className = "archive-row";
+        button.textContent = displayName;
+        button.title = displayName;
+        button.setAttribute("aria-label", "Unduh " + displayName);
+
+        button.addEventListener("click", async () => {
+          if (!record.storage_path) {
+            alert("Lokasi file PDF tidak ditemukan pada metadata arsip.");
+            return;
+          }
+
+          const oldText = button.textContent;
+          button.disabled = true;
+          button.textContent = "MENYIAPKAN...";
+
+          try {
+            const { data, error } = await client.storage
+              .from("onitu-spt-pdf")
+              .createSignedUrl(record.storage_path, 60, {
+                download: record.file_name || true
+              });
+
+            if (error) throw error;
+            if (!data || !data.signedUrl) {
+              throw new Error("Supabase tidak memberikan tautan unduhan.");
+            }
+
+            const link = document.createElement("a");
+            link.href = data.signedUrl;
+            link.download = record.file_name || "SPT.pdf";
+            link.rel = "noopener";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+          } catch (error) {
+            console.error("ONITU Arsip: unduh PDF gagal.", error);
+            alert("Gagal mengunduh PDF:\n" + (error.message || String(error)));
+          } finally {
+            button.disabled = false;
+            button.textContent = oldText;
+          }
+        });
+
+        rows.appendChild(button);
+      });
+    };
+
+    const loadArchives = async () => {
+      if (loading) return;
+      if (!window.onituCurrentProfile || !window.onituSupabase) return;
+
+      loading = true;
+      showEmpty(rows, "Mengambil arsip dari Supabase...");
+
+      try {
+        // RLS Supabase tetap menjadi penentu baris arsip yang boleh dibaca akun.
+        const { data: archives, error: archiveError } = await client
+          .from("spt_pdf_archive")
+          .select("*")
+          .limit(500);
+
+        if (archiveError) throw archiveError;
+
+        const archiveRows = archives || [];
+
+        if (!archiveRows.length) {
+          archiveItems = [];
+          status.textContent = "";
+          renderRows();
+          console.info("ONITU Arsip: belum ada PDF tersimpan untuk akun ini.");
+          return;
+        }
+
+        const sptIds = [...new Set(
+          archiveRows.map(row => row.spt_id).filter(Boolean)
+        )];
+
+        let sptRows = [];
+
+        if (sptIds.length) {
+          const { data, error } = await client
+            .from("spt_records")
+            .select("id,nomor_spt,tanggal_spt,tujuan,kode_perjadin,mode")
+            .in("id", sptIds);
+
+          if (error) throw error;
+          sptRows = data || [];
+        }
+
+        const sptMap = new Map(
+          sptRows.map(row => [String(row.id), row])
+        );
+
+        archiveItems = archiveRows.map(row => ({
+          archive:row,
+          spt:sptMap.get(String(row.spt_id)) || null
+        }));
+
+        archiveItems.sort((a, b) => {
+          const dateA = new Date(
+            a.archive.created_at || a.spt?.tanggal_spt || 0
+          ).getTime() || 0;
+          const dateB = new Date(
+            b.archive.created_at || b.spt?.tanggal_spt || 0
+          ).getTime() || 0;
+          return dateB - dateA;
+        });
+
+        status.textContent = "";
+        renderRows();
+
+        console.info("ONITU Arsip Surat Tugas dimuat dari Supabase.", {
+          jumlahArsip:archiveRows.length,
+          jumlahDataSPT:sptRows.length
+        });
+      } catch (error) {
+        console.error("ONITU Arsip: gagal membaca Supabase.", error);
+        archiveItems = [];
+        status.textContent = "";
+        showEmpty(rows, "Gagal membaca arsip: " + (error.message || String(error)));
+      } finally {
+        loading = false;
+      }
+    };
+
+    window.__onituArchiveSidebarReload = loadArchives;
+    loadArchives();
+  };
+
+  const removeArchive = () => {
+    document.getElementById(ARCHIVE_ID)?.remove();
+    delete window.__onituArchiveSidebarReload;
+  };
+
+  const refreshWhenVisible = () => {
+    if (!window.onituCurrentProfile || document.visibilityState === "hidden") return;
+    const now = Date.now();
+    if (now - lastRefreshAt < 5000) return;
+    lastRefreshAt = now;
+    window.__onituArchiveSidebarReload?.();
+  };
+
+  window.addEventListener("onitu:profile-ready", mountArchive);
+  window.addEventListener("onitu:profile-cleared", removeArchive);
+  window.addEventListener("focus", refreshWhenVisible);
+  document.addEventListener("visibilitychange", refreshWhenVisible);
+
+  window.__onituArchiveSidebarCleanup = () => {
+    removeArchive();
+    window.removeEventListener("onitu:profile-ready", mountArchive);
+    window.removeEventListener("onitu:profile-cleared", removeArchive);
+    window.removeEventListener("focus", refreshWhenVisible);
+    document.removeEventListener("visibilitychange", refreshWhenVisible);
+    document.getElementById("onitu-sidebar-archive-permanent-style")?.remove();
+    delete window.__onituArchiveSidebarCleanup;
+  };
+
+  // Tangani sesi yang mungkin sudah tervalidasi sebelum skrip ini dijalankan.
+  if (window.onituCurrentProfile && document.body.classList.contains("onitu-authenticated")) {
+    mountArchive();
+  }
+
+  console.log("ONITU Arsip Surat Tugas siap menunggu sesi Supabase.");
+})();
+</script>
+
 </body>
 </html>
