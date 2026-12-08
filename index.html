@@ -2352,9 +2352,6 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       <div class="container">
         <button type="button" class="onitu-mobile-menu onitu-fixed-mobile-menu" id="onituMobileMenu" aria-label="Buka navigasi" aria-expanded="false">☰</button>
         <div id="onituAccountDrawer" class="onitu-account-drawer" aria-label="Kontrol akun">
-          <button type="button" id="onituAccountDrawerHandle" class="onitu-account-drawer-handle" aria-controls="onituAccountDrawerPanel" aria-expanded="false" aria-label="Tarik untuk membuka kontrol akun">
-            <span aria-hidden="true"></span>
-          </button>
           <div id="onituAccountDrawerPanel" class="onitu-account-drawer-panel">
             <div id="onituSessionBar" aria-live="polite">
               <div class="onitu-session-user">
@@ -2369,6 +2366,9 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
               </div>
             </div>
           </div>
+          <button type="button" id="onituAccountDrawerHandle" class="onitu-account-drawer-handle" aria-controls="onituAccountDrawerPanel" aria-expanded="false" aria-label="Tarik untuk membuka kontrol akun">
+            <span aria-hidden="true"></span>
+          </button>
         </div>
         <section class="onitu-welcome-panel" aria-label="Selamat datang di ONITU">
           <div class="onitu-welcome-copy">
@@ -5316,9 +5316,11 @@ document.addEventListener("DOMContentLoaded", function () {
     display:flex;flex-direction:column;align-items:center;
     transform:translateX(-50%);pointer-events:none;
   }
+  /* Closed: only the small pull tab is visible at the top edge. */
   .onitu-account-drawer-handle{
     pointer-events:auto;display:flex;align-items:center;justify-content:center;
-    width:min(220px,56vw);height:14px;padding:0;margin:0;
+    order:2;flex:0 0 14px;width:min(220px,56vw);height:14px;
+    box-sizing:border-box;padding:0;margin:0;
     border:1px solid rgba(104,122,140,.30);border-top:0;
     border-radius:0 0 999px 999px;
     background:linear-gradient(180deg,rgba(106,122,139,.62),rgba(135,151,166,.42));
@@ -5333,40 +5335,44 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   .onitu-account-drawer-handle:active{cursor:grabbing}
   .onitu-account-drawer-panel{
-    box-sizing:border-box;width:100%;max-height:0;margin-top:0;padding:0 16px;
-    overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-8px);
-    border:1px solid transparent;border-radius:0 0 22px 22px;
+    order:1;box-sizing:border-box;width:100%;max-height:0;margin:0;padding:0 16px;
+    overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-100%);
+    border:1px solid transparent;border-bottom:0;border-radius:0;
     background:var(--glass-surface,rgba(235,244,252,.94));
     box-shadow:0 12px 34px rgba(12,48,82,0);
     backdrop-filter:blur(28px) saturate(165%);
     -webkit-backdrop-filter:blur(28px) saturate(165%);
-    transition:max-height .32s cubic-bezier(.2,.8,.2,1),margin-top .32s ease,
-      padding .32s ease,opacity .22s ease,transform .32s ease,visibility .32s;
+    transition:max-height .36s cubic-bezier(.2,.8,.2,1),padding .32s ease,
+      opacity .22s ease,transform .36s cubic-bezier(.2,.8,.2,1),visibility .32s;
     pointer-events:none;
   }
   [data-theme="dark"] .onitu-account-drawer-panel{
     background:rgba(10,29,51,.94);border-color:rgba(190,220,255,.15);
   }
-  /* When expanded, the handle becomes the top lip of the same glass panel. */
-  .onitu-account-drawer.is-open{align-items:stretch}
-  .onitu-account-drawer.is-open .onitu-account-drawer-handle{
-    box-sizing:border-box;width:100%;height:20px;flex:0 0 20px;
-    border:1px solid var(--border-specular,rgba(120,155,190,.26));
-    border-bottom:0;border-radius:22px 22px 0 0;
-    background:var(--glass-surface,rgba(235,244,252,.94));
-    box-shadow:0 14px 38px rgba(12,48,82,.12);
-  }
-  [data-theme="dark"] .onitu-account-drawer.is-open .onitu-account-drawer-handle{
-    background:rgba(10,29,51,.94);
-    border-color:rgba(190,220,255,.15);
-  }
+  /* Open: the panel drops down and carries its pull tab at the bottom edge. */
+  .onitu-account-drawer.is-open{align-items:center}
   .onitu-account-drawer.is-open .onitu-account-drawer-panel{
-    max-height:180px;margin-top:0;padding:14px 16px;
+    max-height:180px;padding:14px 16px;
     visibility:visible;opacity:1;transform:translateY(0);
     border-color:var(--border-specular,rgba(120,155,190,.26));
-    border-top:0;border-radius:0 0 22px 22px;
-    box-shadow:0 14px 38px rgba(12,48,82,.18),inset 0 1px 0 rgba(255,255,255,.18);
+    border-bottom:0;border-radius:0;
+    box-shadow:0 14px 38px rgba(12,48,82,.14);
     pointer-events:auto;
+  }
+  .onitu-account-drawer.is-open .onitu-account-drawer-handle{
+    box-sizing:border-box;order:2;flex:0 0 24px;
+    width:88%;height:24px;margin-top:0;
+    border:1px solid var(--border-specular,rgba(120,155,190,.26));
+    border-top:0;border-radius:0 0 999px 999px;
+    background:linear-gradient(180deg,rgba(60,128,174,.84),rgba(28,91,139,.88));
+    box-shadow:0 12px 28px rgba(12,48,82,.18);
+  }
+  [data-theme="dark"] .onitu-account-drawer.is-open .onitu-account-drawer-panel{
+    border-color:rgba(190,220,255,.15);
+  }
+  [data-theme="dark"] .onitu-account-drawer.is-open .onitu-account-drawer-handle{
+    border-color:rgba(190,220,255,.15);
+    background:linear-gradient(180deg,rgba(49,113,157,.92),rgba(24,74,113,.96));
   }
   #onituSessionBar{
     display:none;box-sizing:border-box;width:100%;min-height:48px;
@@ -5387,6 +5393,7 @@ document.addEventListener("DOMContentLoaded", function () {
   @media(max-width:600px){
     .onitu-account-drawer{width:calc(100vw - 22px)}
     .onitu-account-drawer.is-open .onitu-account-drawer-panel{padding:13px 14px}
+    .onitu-account-drawer.is-open .onitu-account-drawer-handle{width:88%;height:23px;flex-basis:23px}
     #onituSessionBar.visible{align-items:stretch;flex-direction:column;gap:10px}
     .onitu-account-drawer .onitu-session-user{width:100%}
     .onitu-account-drawer #onituSessionIdentity{max-width:100%;font-size:10px}
