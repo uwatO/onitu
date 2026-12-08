@@ -2406,7 +2406,14 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       <section id="onitu-instansi-header" aria-label="Identitas Pemerintah Kabupaten Kolaka Timur">
         <div id="onitu-instansi-government">PEMERINTAH KAB. KOLAKA TIMUR</div>
         <div class="onitu-instansi-main">
-          <div class="onitu-instansi-logo-box" title="Ganti logo dengan mengganti assets/logo-bappeda-koltim.webp di GitHub">
+          <a
+            class="onitu-instansi-logo-box"
+            href="https://github.com/uwatO/onitu/upload/main/assets"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Klik untuk membuka halaman upload logo di GitHub"
+            aria-label="Ganti logo BAPPEDA melalui GitHub"
+          >
             <img
               src="assets/logo-bappeda-koltim.webp?v=20261209"
               alt="Lambang Kabupaten Kolaka Timur"
@@ -2414,7 +2421,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
               height="52"
             >
             <span class="onitu-instansi-logo-hint">Ganti</span>
-          </div>
+          </a>
           <div class="onitu-instansi-name">
             <span>BAPPEDA</span>
             <span>LITBANG</span>
@@ -6361,6 +6368,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   #onitu-instansi-header .onitu-instansi-logo-box {
     position: relative;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
     box-sizing: border-box;
     display: flex;
     width: 56px;
@@ -6371,6 +6382,17 @@ document.addEventListener("DOMContentLoaded", function () {
     border: 1px dashed rgba(91,192,255,.45);
     border-radius: 9px;
     background: rgba(7,25,45,.45);
+  }
+
+  #onitu-instansi-header .onitu-instansi-logo-box:hover {
+    border-color: rgba(48,163,235,.95);
+    box-shadow: 0 0 0 2px rgba(48,163,235,.14),
+                0 0 14px rgba(48,163,235,.22);
+  }
+
+  #onitu-instansi-header .onitu-instansi-logo-box:focus-visible {
+    outline: 2px solid rgba(48,163,235,.9);
+    outline-offset: 2px;
   }
 
   #onitu-instansi-header .onitu-instansi-logo-box img {
