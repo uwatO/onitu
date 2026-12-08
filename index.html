@@ -6448,6 +6448,20 @@ document.addEventListener("DOMContentLoaded", function () {
     white-space: nowrap;
   }
 
+  /* Warna teks identitas mengikuti tema ONITU */
+  [data-theme="light"] #onitu-instansi-government,
+  [data-theme="light"] #onitu-instansi-header .onitu-instansi-name {
+    color: #111827 !important;
+    text-shadow: none !important;
+  }
+
+  [data-theme="dark"] #onitu-instansi-government,
+  [data-theme="dark"] #onitu-instansi-header .onitu-instansi-name {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,.35) !important;
+  }
+
+
   @media (max-width: 760px) {
     #onitu-instansi-header {
       margin-bottom: 18px;
