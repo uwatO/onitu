@@ -2318,8 +2318,8 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       <img id="onituLoginPreviewLogo" class="onitu-login-preview-logo" alt="Pratinjau logo login">
       <h2 id="onituLoginPreviewTitle">ONITU CLOUD</h2>
       <p id="onituLoginPreviewSubtitle" class="onitu-login-preview-subtitle">ONITU<br>KONDI</p>
-      <div class="onitu-login-preview-field"><span>Email</span><div class="onitu-login-preview-input">Masukkan email</div></div>
-      <div class="onitu-login-preview-field"><span>Password</span><div class="onitu-login-preview-input">Masukkan password</div></div>
+      <div class="onitu-login-preview-field"><span id="onituLoginPreviewEmailLabel">Email</span><div id="onituLoginPreviewEmailPlaceholder" class="onitu-login-preview-input">Masukkan email</div></div>
+      <div class="onitu-login-preview-field"><span id="onituLoginPreviewPasswordLabel">Password</span><div id="onituLoginPreviewPasswordPlaceholder" class="onitu-login-preview-input">Masukkan password</div></div>
       <div id="onituLoginPreviewButton" class="onitu-login-preview-submit">Masuk ke ONITU</div>
       <p id="onituLoginPreviewNote" class="onitu-login-preview-note">Akses terbatas hanya untuk pasaku</p>
       <button type="button" id="onituLoginPreviewClose" class="onitu-login-preview-close">Kembali ke Pengaturan</button>
@@ -4434,21 +4434,6 @@ document.addEventListener("DOMContentLoaded", function () {
       logo_url: document.getElementById("settingLogoUrl")
     };
 
-    if (!window.supabase || !window.supabase.createClient) {
-      message.textContent = "Layanan login tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.";
-      return;
-    }
-
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    });
-    window.onituSupabase = client;
-    window.onituCurrentProfile = null;
-
     // =================================================================
     // KONFIGURASI SEMUA TEKS HALAMAN LOGIN — EDIT LANGSUNG DI GITHUB
     // Cari judul blok ini di index.html untuk menemukan seluruh tulisan.
@@ -4471,7 +4456,22 @@ document.addEventListener("DOMContentLoaded", function () {
       passwordLabel: "Password",
       passwordPlaceholder: "Masukkan password",
       submitButton: "Login",
-      accessNote: "Akses terbatas untuk pengguna terdaftar"
+      accessNote: "Akses terbatas untuk pengguna terdaftar",
+      serviceUnavailable: "Layanan login tidak dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.",
+      checkingAccount: "Memeriksa akun...",
+      invalidCredentials: "Email atau password tidak sesuai.",
+      loginFailed: "Login gagal. Periksa koneksi internet.",
+      profileMissing: "Profil ONITU belum tersedia. Hubungi Admin.",
+      accountDisabled: "Akun Anda sedang dinonaktifkan. Hubungi Admin.",
+      unknownRole: "Role akun belum dikenali. Hubungi Admin.",
+      accountNotVerified: "Akun belum dapat diverifikasi. Silakan hubungi Admin.",
+      logoutFailed: "Gagal keluar. Coba kembali.",
+      sessionCheckFailed: "Tidak dapat memeriksa sesi. Periksa koneksi internet lalu muat ulang.",
+      previewEmailLabel: "Email",
+      previewEmailPlaceholder: "Masukkan email",
+      previewPasswordLabel: "Password",
+      previewPasswordPlaceholder: "Masukkan password",
+      previewClose: "Kembali ke Pengaturan"
     };
 
     function applyOnituLoginText() {
@@ -4490,6 +4490,11 @@ document.addEventListener("DOMContentLoaded", function () {
       setText("onituLoginEmailLabel", ONITU_LOGIN_TEXT.emailLabel);
       setText("onituLoginPasswordLabel", ONITU_LOGIN_TEXT.passwordLabel);
       setText("onituLoginAccessNote", ONITU_LOGIN_TEXT.accessNote);
+      setText("onituLoginPreviewEmailLabel", ONITU_LOGIN_TEXT.previewEmailLabel);
+      setText("onituLoginPreviewPasswordLabel", ONITU_LOGIN_TEXT.previewPasswordLabel);
+      setText("onituLoginPreviewEmailPlaceholder", ONITU_LOGIN_TEXT.previewEmailPlaceholder);
+      setText("onituLoginPreviewPasswordPlaceholder", ONITU_LOGIN_TEXT.previewPasswordPlaceholder);
+      setText("onituLoginPreviewClose", ONITU_LOGIN_TEXT.previewClose);
 
       const brandSubtitle = document.getElementById("onituLoginBrandSubtitle");
       if (brandSubtitle) {
@@ -4506,6 +4511,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     applyOnituLoginText();
+
+    if (!window.supabase || !window.supabase.createClient) {
+      message.textContent = ONITU_LOGIN_TEXT.serviceUnavailable;
+      return;
+    }
+
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
+    window.onituSupabase = client;
+    window.onituCurrentProfile = null;
+
+
 
     function applyLoginSettings(settings) {
       const logoUrl = String(settings && settings.logo_url || "").trim();
@@ -4750,7 +4772,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function setLoading(loading) {
       submitButton.disabled = loading;
-      submitButton.textContent = loading ? "Memeriksa akun..." : currentLoginButtonLabel;
+      submitButton.textContent = loading ? ONITU_LOGIN_TEXT.checkingAccount : currentLoginButtonLabel;
     }
 
     function lockApplication() {
@@ -4898,10 +4920,10 @@ document.addEventListener("DOMContentLoaded", function () {
           .maybeSingle();
 
         if (error) throw error;
-        if (!profile) throw new Error("Profil ONITU belum tersedia. Hubungi Admin.");
-        if (profile.is_active !== true) throw new Error("Akun Anda sedang dinonaktifkan. Hubungi Admin.");
+        if (!profile) throw new Error(ONITU_LOGIN_TEXT.profileMissing);
+        if (profile.is_active !== true) throw new Error(ONITU_LOGIN_TEXT.accountDisabled);
         if (!["super_admin", "admin_bappeda", "operator", "viewer"].includes(profile.role)) {
-          throw new Error("Role akun belum dikenali. Hubungi Admin.");
+          throw new Error(ONITU_LOGIN_TEXT.unknownRole);
         }
 
         profile.email = profile.email || user.email || "";
@@ -4919,7 +4941,7 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Validasi profil ONITU gagal:", err);
         await client.auth.signOut();
         lockApplication();
-        showLoginError(err.message || "Akun belum dapat diverifikasi. Silakan hubungi Admin.");
+        showLoginError(err.message || ONITU_LOGIN_TEXT.accountNotVerified);
       } finally {
         validationInProgress = false;
         setLoading(false);
@@ -4942,8 +4964,8 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Login ONITU gagal:", err);
         showLoginError(
           err.message === "Invalid login credentials"
-            ? "Email atau password tidak sesuai."
-            : (err.message || "Login gagal. Periksa koneksi internet.")
+            ? ONITU_LOGIN_TEXT.invalidCredentials
+            : (err.message || ONITU_LOGIN_TEXT.loginFailed)
         );
         setLoading(false);
       }
@@ -4957,7 +4979,7 @@ document.addEventListener("DOMContentLoaded", function () {
         lockApplication();
         showLoginError(" ");
       } catch (err) {
-        showLoginError(err.message || "Gagal keluar. Coba kembali.");
+        showLoginError(err.message || ONITU_LOGIN_TEXT.logoutFailed);
       } finally {
         logoutButton.disabled = false;
       }
@@ -4984,7 +5006,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (err) {
         console.error("Pemulihan sesi ONITU gagal:", err);
         lockApplication();
-        showLoginError("Tidak dapat memeriksa sesi. Periksa koneksi internet lalu muat ulang.");
+        showLoginError(ONITU_LOGIN_TEXT.sessionCheckFailed);
       }
     })();
   })();
