@@ -6137,5 +6137,69 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
 
+
+
+<!-- ONITU — SIDEBAR ARCHIVE / PAPER / DOWNLOAD SPACING -->
+<style id="onitu-archive-sidebar-spacing-final-style">
+  /* 1. BLOK ARSIP SURAT TUGAS: hilangkan garis bawah ganda */
+  #onitu-sidebar-archive {
+    border-bottom: 0 !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 0 !important;
+  }
+
+  #onitu-sidebar-archive .archive-rows {
+    margin-top: 6px !important;
+    padding-bottom: 5px !important;
+  }
+
+  /* 2. JENIS KERTAS: pertahankan satu garis pemisah di atas */
+  .onitu-paper-slot {
+    margin-top: 0 !important;
+    padding: 11px 8px 10px !important;
+    border-top: 1px solid var(--border-hairline) !important;
+  }
+
+  .onitu-paper-slot .paper-picker-wrap {
+    margin: 0 auto !important;
+  }
+
+  /* 3. AREA TOMBOL UNDUH: seimbangkan jarak kiri, kanan, atas, bawah */
+  .onitu-download-slot {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 12px 12px !important;
+    border-top: 0 !important;
+  }
+
+  #btnGenerate.onitu-sidebar-real-download {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: min(120px, 100%) !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 auto !important;
+    padding: 9px 16px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 760px) {
+    .onitu-download-slot {
+      padding: 9px 10px 11px !important;
+    }
+
+    #btnGenerate.onitu-sidebar-real-download {
+      width: min(120px, 100%) !important;
+    }
+  }
+</style>
+
 </body>
 </html>
