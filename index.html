@@ -5341,13 +5341,15 @@ document.addEventListener("DOMContentLoaded", function () {
     box-sizing:border-box;padding:0;margin:0;
     border:1px solid var(--border-specular,rgba(120,155,190,.26));
     border-top:0;border-radius:0 0 22px 22px;
-    background:var(--glass-surface,rgba(235,244,252,.94));
-    box-shadow:0 12px 28px rgba(12,48,82,.14);
+    background:rgba(246,249,255,.34);
+    box-shadow:0 10px 24px rgba(12,48,82,.10);
+    backdrop-filter:blur(32px) saturate(180%);
+    -webkit-backdrop-filter:blur(32px) saturate(180%);
     cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
   }
   [data-theme="dark"] .onitu-account-drawer-handle{
     border-color:rgba(190,220,255,.15);
-    background:rgba(10,29,51,.94);
+    background:rgba(10,29,51,.38);
   }
   .onitu-account-drawer-handle span{
     display:block;width:48px;height:3px;border-radius:99px;
@@ -5361,14 +5363,14 @@ document.addEventListener("DOMContentLoaded", function () {
     overflow:hidden;visibility:visible;opacity:1;transform:none;
     border:1px solid var(--border-specular,rgba(120,155,190,.26));
     border-bottom:0;border-radius:18px 18px 0 0;
-    background:var(--glass-surface,rgba(235,244,252,.94));
-    box-shadow:0 14px 38px rgba(12,48,82,.14);
-    backdrop-filter:blur(28px) saturate(165%);
+    background:rgba(246,249,255,.34);
+    box-shadow:0 12px 32px rgba(12,48,82,.10);
+    backdrop-filter:blur(32px) saturate(180%);
     -webkit-backdrop-filter:blur(28px) saturate(165%);
     pointer-events:auto;
   }
   [data-theme="dark"] .onitu-account-drawer-panel{
-    background:rgba(10,29,51,.94);border-color:rgba(190,220,255,.15);
+    background:rgba(10,29,51,.38);border-color:rgba(190,220,255,.15);
   }
   #onituSessionBar{
     display:none;box-sizing:border-box;width:100%;min-height:36px;
