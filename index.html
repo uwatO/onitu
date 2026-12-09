@@ -5917,6 +5917,52 @@ document.addEventListener("DOMContentLoaded", function () {
     cursor:wait;
   }
 
+  /* Custom tooltip arsip: satu ukuran untuk kedua tema, warna mengikuti mode ONITU. */
+  #onitu-archive-custom-tooltip {
+    position:fixed;
+    z-index:30000;
+    display:block;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    padding:6px 10px;
+    border:1px solid rgba(92,174,230,.42);
+    border-radius:10px;
+    background:rgba(12,35,58,.84);
+    color:rgba(235,247,255,.96);
+    box-shadow:0 8px 24px rgba(0,12,28,.28), inset 0 1px 0 rgba(255,255,255,.10);
+    backdrop-filter:blur(18px) saturate(165%);
+    -webkit-backdrop-filter:blur(18px) saturate(165%);
+    font:400 10px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
+    letter-spacing:.01em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    pointer-events:none;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(3px);
+    transition:opacity .16s ease, transform .16s ease, visibility .16s ease,
+      background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  [data-theme="dark"] #onitu-archive-custom-tooltip {
+    background:rgba(10,31,53,.88);
+    color:#e8f5ff;
+    border-color:rgba(65,170,235,.48);
+    box-shadow:0 9px 26px rgba(0,8,22,.42), inset 0 1px 0 rgba(210,240,255,.13);
+  }
+  [data-theme="light"] #onitu-archive-custom-tooltip {
+    background:rgba(235,247,255,.91);
+    color:#24445f;
+    border-color:rgba(30,126,190,.34);
+    box-shadow:0 8px 24px rgba(35,75,110,.16), inset 0 1px 0 rgba(255,255,255,.78);
+  }
+  #onitu-archive-custom-tooltip.visible {
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+
+
   #onitu-sidebar-archive .archive-empty {
     padding:14px 9px;
     border:1px dashed var(--border-hairline);
@@ -5935,6 +5981,58 @@ document.addEventListener("DOMContentLoaded", function () {
   let archiveItems = [];
   let loading = false;
   let lastRefreshAt = 0;
+  let archiveCreatorRoles = new Map();
+  let archiveTooltip = null;
+
+  const ensureArchiveTooltip = () => {
+    if (archiveTooltip?.isConnected) return archiveTooltip;
+    archiveTooltip = document.createElement("div");
+    archiveTooltip.id = "onitu-archive-custom-tooltip";
+    archiveTooltip.setAttribute("role", "tooltip");
+    document.body.appendChild(archiveTooltip);
+    return archiveTooltip;
+  };
+
+  const formatArchiveCreatedAt = value => {
+    if (!value) return "Waktu tidak tersedia";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Waktu tidak tersedia";
+    const tanggal = new Intl.DateTimeFormat("id-ID", {
+      day:"2-digit", month:"long", year:"numeric", timeZone:"Asia/Makassar"
+    }).format(date);
+    const jam = new Intl.DateTimeFormat("id-ID", {
+      hour:"2-digit", minute:"2-digit", hourCycle:"h23", timeZone:"Asia/Makassar"
+    }).format(date);
+    return `${tanggal}_${jam} WITA`;
+  };
+
+  const getArchiveTooltipText = item => {
+    const record = item.archive || {};
+    const role = archiveCreatorRoles.get(String(record.created_by || "")) ||
+      (String(record.created_by || "") === String(window.onituCurrentProfile?.id || "")
+        ? window.onituCurrentProfile?.role : "Pengguna");
+    const username = String(role || "Pengguna").replace(/(^|_)([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+    return `${username}-${formatArchiveCreatedAt(record.created_at)}`;
+  };
+
+  const showArchiveTooltip = (button, text) => {
+    const tip = ensureArchiveTooltip();
+    tip.textContent = text;
+    tip.classList.add("visible");
+    const rect = button.getBoundingClientRect();
+    const tipRect = tip.getBoundingClientRect();
+    const left = Math.max(12, Math.min(
+      rect.left + rect.width / 2 - tipRect.width / 2,
+      window.innerWidth - tipRect.width - 12
+    ));
+    const top = rect.top - tipRect.height - 8 >= 8
+      ? rect.top - tipRect.height - 8
+      : Math.min(window.innerHeight - tipRect.height - 8, rect.bottom + 8);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${Math.max(8, top)}px`;
+  };
+
+  const hideArchiveTooltip = () => archiveTooltip?.classList.remove("visible");
 
   const getArchiveName = item => {
     const spt = item.spt || {};
@@ -6058,8 +6156,14 @@ document.addEventListener("DOMContentLoaded", function () {
         button.type = "button";
         button.className = "archive-row";
         button.textContent = displayName;
-        button.title = displayName;
+        // Hilangkan tooltip title bawaan browser; gunakan tooltip metadata khusus ONITU.
+        button.removeAttribute("title");
         button.setAttribute("aria-label", "Unduh " + displayName);
+        const tooltipText = getArchiveTooltipText(item);
+        button.addEventListener("mouseenter", () => showArchiveTooltip(button, tooltipText));
+        button.addEventListener("mouseleave", hideArchiveTooltip);
+        button.addEventListener("focus", () => showArchiveTooltip(button, tooltipText));
+        button.addEventListener("blur", hideArchiveTooltip);
 
         button.addEventListener("click", async () => {
           if (!record.storage_path) {
@@ -6120,6 +6224,23 @@ document.addEventListener("DOMContentLoaded", function () {
         if (archiveError) throw archiveError;
 
         const archiveRows = archives || [];
+
+        // Ambil role pembuat dari profil, tanpa mengubah data arsip atau kebijakan RLS.
+        archiveCreatorRoles = new Map();
+        const creatorIds = [...new Set(archiveRows.map(row => row.created_by).filter(Boolean).map(String))];
+        if (creatorIds.length) {
+          const { data: creatorProfiles, error: creatorProfileError } = await client
+            .from("profiles")
+            .select("id,role")
+            .in("id", creatorIds);
+          if (creatorProfileError) {
+            console.warn("ONITU Arsip: role pembuat tidak dapat dimuat; gunakan fallback.", creatorProfileError);
+          } else {
+            (creatorProfiles || []).forEach(profile => {
+              if (profile.id && profile.role) archiveCreatorRoles.set(String(profile.id), profile.role);
+            });
+          }
+        }
 
         if (!archiveRows.length) {
           archiveItems = [];
@@ -6190,6 +6311,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const removeArchive = () => {
     document.getElementById(ARCHIVE_ID)?.remove();
+    document.getElementById("onitu-archive-custom-tooltip")?.remove();
+    archiveTooltip = null;
     document.getElementById("onitu-archive-divider-balance-runtime")?.remove();
     delete window.__onituArchiveSidebarReload;
   };
