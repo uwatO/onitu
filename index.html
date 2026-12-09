@@ -5128,6 +5128,19 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
+      // Viewer: seluruh kontrol formulir SPT hanya-baca.
+      // Menonaktifkan kontrol di dalam empat panel formulir; role lain dipulihkan
+      // otomatis saat applyRoleRestrictions dipanggil untuk sesi berikutnya.
+      ["#step1", "#step2", "#step3", "#step4"].forEach(selector => {
+        const section = document.querySelector(selector);
+        if (!section) return;
+        section.querySelectorAll("input, textarea, select, button").forEach(control => {
+          if (control.type === "hidden") return;
+          control.disabled = isViewer;
+          control.setAttribute("aria-disabled", isViewer ? "true" : "false");
+        });
+      });
+
       // Viewer hanya dapat melihat; tidak membuat PDF.
       const generateButton = document.getElementById("btnGenerate");
       if (generateButton) generateButton.style.display = isViewer ? "none" : "";
