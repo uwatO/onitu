@@ -2235,7 +2235,11 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
 }
 </style>
 
-<style id="onitu-beetle-branding">.onitu-login-emblem img{width:86%;height:86%;object-fit:contain;display:block;}</style>
+<style id="onitu-beetle-branding">
+.onitu-login-emblem{width:94px!important;height:94px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 38px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important}
+.onitu-login-emblem img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 5px 10px rgba(0,30,55,.22))}
+@media(max-width:760px){.onitu-login-emblem{width:76px!important;height:76px!important;margin-bottom:30px!important}}
+</style>
 
 <style id="onitu-account-drawer-liquid-glass-final">
 /* ONITU — Final Floating Liquid Glass account drawer.
@@ -2312,7 +2316,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       <section class="onitu-login-visual" aria-label="Identitas ONITU CLOUD">
         <div class="onitu-login-visual-glow"></div>
         <div class="onitu-login-visual-content">
-          <div class="onitu-login-emblem" aria-hidden="true"><img src="onitu-kumbang.webp?v=20261208-fixed" alt=""></div>
+          <div class="onitu-login-emblem" role="button" tabindex="0" aria-label="Klik logo ONITU untuk memilih PNG"><img src="onitu-kumbang.webp?v=20261208-fixed" alt="Logo ONITU"></div>
           <div class="onitu-login-overline" id="onituLoginOverline">BIO · KONDI</div>
           <h1><span id="onituLoginHeroTitle">ONITU</span><br><span id="onituLoginHeroAccent">CLOUD</span></h1>
           <p id="onituLoginHeroDescription">Surat Perintah Tugas</p>
@@ -4532,7 +4536,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const loginTitle = document.querySelector(".onitu-login-brand h1");
     const loginSubtitle = document.querySelector(".onitu-login-brand p");
     const loginFoot = document.querySelector(".onitu-login-foot");
-    const loginLogo = document.querySelector(".onitu-login-mark img");
+    const loginLogo = document.querySelector(".onitu-login-emblem img");
     const loginLogoFallback = loginLogo ? loginLogo.src : "";
     const logoPreview = document.getElementById("settingLogoPreview");
     const logoFileInput = document.getElementById("settingLogoFile");
@@ -4881,6 +4885,150 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Simpan pengaturan login gagal:", err);
         settingsMessage.textContent = "Gagal menyimpan: " + (err.message || "Periksa hak akses Admin.");
       } finally { saveButton.disabled = false; }
+    });
+
+
+    // Penggantian langsung logo Login: pilih PNG dari halaman Login.
+    // File ditahan sementara sampai akun Admin berhasil terautentikasi.
+    const directLoginLogoInput = document.createElement("input");
+    directLoginLogoInput.type = "file";
+    directLoginLogoInput.accept = "image/png";
+    directLoginLogoInput.hidden = true;
+    directLoginLogoInput.id = "onituDirectLoginLogoInput";
+    document.body.appendChild(directLoginLogoInput);
+
+    let pendingDirectLoginLogoFile = null;
+    let directLoginLogoUploading = false;
+
+    function isOnituLogoAdmin(profile) {
+      return ["super_admin", "admin_bappeda"].includes(profile && profile.role);
+    }
+
+    async function publishDirectLoginLogo(file) {
+      const profile = window.onituCurrentProfile;
+      if (!isOnituLogoAdmin(profile)) {
+        pendingDirectLoginLogoFile = null;
+        alert("Hanya Super Admin dan Admin Bappeda yang dapat mengganti logo Login.");
+        return;
+      }
+      if (directLoginLogoUploading) return;
+      if (!file || file.type !== "image/png" || file.size > MAX_LOGO_BYTES) {
+        alert("Pilih file PNG yang valid dengan ukuran maksimal 10 MB.");
+        return;
+      }
+
+      const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+      const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+      if (!signature.every((value, index) => bytes[index] === value)) {
+        alert("File yang dipilih bukan PNG yang valid.");
+        return;
+      }
+
+      directLoginLogoUploading = true;
+      loginLogo.setAttribute("aria-busy", "true");
+      const previousLogoUrl = loginLogo ? loginLogo.src : loginLogoFallback;
+      let newPath = null;
+
+      try {
+        const oldSettings = await client.from("onitu_app_settings")
+          .select("logo_url").eq("id", 1).maybeSingle();
+        if (oldSettings.error) throw oldSettings.error;
+
+        newPath = `branding/login-logo-${Date.now()}.png`;
+        const { error: uploadError } = await client.storage.from("onitu-assets").upload(
+          newPath,
+          file,
+          { upsert: false, contentType: "image/png", cacheControl: "3600" }
+        );
+        if (uploadError) throw uploadError;
+
+        const { data: publicData } = client.storage.from("onitu-assets").getPublicUrl(newPath);
+        if (!publicData || !publicData.publicUrl) throw new Error("URL logo baru tidak berhasil dibuat.");
+
+        const newLogoUrl = publicData.publicUrl + "?v=" + Date.now();
+        const { data: savedSettings, error: saveError } = await client.from("onitu_app_settings")
+          .update({
+            logo_url: newLogoUrl,
+            updated_at: new Date().toISOString(),
+            updated_by: profile.id
+          })
+          .eq("id", 1)
+          .select("logo_url")
+          .single();
+
+        if (saveError) throw saveError;
+        applyLoginSettings(savedSettings || { logo_url: newLogoUrl });
+        if (logoPreview) logoPreview.src = newLogoUrl;
+        if (previewLogo) previewLogo.src = newLogoUrl;
+
+        // Hapus logo lama hanya setelah URL baru berhasil tersimpan.
+        const oldUrl = oldSettings.data && oldSettings.data.logo_url || "";
+        const marker = "/storage/v1/object/public/onitu-assets/";
+        const oldIndex = oldUrl.indexOf(marker);
+        if (oldIndex >= 0) {
+          const oldPath = decodeURIComponent(oldUrl.slice(oldIndex + marker.length).split("?")[0]);
+          if (oldPath && oldPath !== newPath) {
+            const { error: cleanupError } = await client.storage.from("onitu-assets").remove([oldPath]);
+            if (cleanupError) console.warn("Logo Login lama belum dapat dibersihkan:", cleanupError.message);
+          }
+        }
+
+        alert("Logo Login berhasil diperbarui. Perubahan akan tampil untuk semua pengguna ONITU.");
+      } catch (error) {
+        console.error("ONITU: unggah logo Login gagal.", error);
+        if (newPath) {
+          const { error: cleanupError } = await client.storage.from("onitu-assets").remove([newPath]);
+          if (cleanupError) console.warn("Logo Login baru yang gagal diterapkan belum dapat dibersihkan:", cleanupError.message);
+        }
+        if (loginLogo) loginLogo.src = previousLogoUrl || loginLogoFallback;
+        alert("Logo Login belum berhasil diperbarui.\n" + (error.message || "Periksa koneksi dan izin Storage Supabase."));
+      } finally {
+        pendingDirectLoginLogoFile = null;
+        directLoginLogoUploading = false;
+        if (loginLogo) loginLogo.removeAttribute("aria-busy");
+      }
+    }
+
+    if (loginLogo) {
+      loginLogo.style.cursor = "pointer";
+      loginLogo.addEventListener("click", () => directLoginLogoInput.click());
+      const loginEmblem = loginLogo.closest(".onitu-login-emblem");
+      if (loginEmblem) {
+        loginEmblem.addEventListener("click", () => directLoginLogoInput.click());
+        loginEmblem.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            directLoginLogoInput.click();
+          }
+        });
+      }
+    }
+
+    directLoginLogoInput.addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
+      directLoginLogoInput.value = "";
+      if (!file) return;
+      if (file.type !== "image/png" || file.size > MAX_LOGO_BYTES) {
+        alert("Pilih gambar PNG dengan ukuran maksimal 10 MB.");
+        return;
+      }
+      if (isOnituLogoAdmin(window.onituCurrentProfile)) {
+        publishDirectLoginLogo(file);
+      } else {
+        pendingDirectLoginLogoFile = file;
+        alert("PNG dipilih. Silakan login menggunakan akun Super Admin atau Admin Bappeda untuk menyimpan logo.");
+      }
+    });
+
+    window.addEventListener("onitu:profile-ready", () => {
+      if (!pendingDirectLoginLogoFile) return;
+      const file = pendingDirectLoginLogoFile;
+      if (isOnituLogoAdmin(window.onituCurrentProfile)) {
+        publishDirectLoginLogo(file);
+      } else {
+        pendingDirectLoginLogoFile = null;
+        alert("Logo tidak disimpan. Akun yang digunakan tidak memiliki hak Admin.");
+      }
     });
 
     loadLoginSettings();
