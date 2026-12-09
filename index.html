@@ -6514,6 +6514,12 @@ document.addEventListener("DOMContentLoaded", function () {
     white-space: nowrap;
   }
 
+  /* Pastikan nomenklatur perangkat daerah tampil utuh, termasuk kata DAERAH, */
+  #onitu-instansi-header .onitu-instansi-name span:first-child {
+    font-size: 7px;
+    letter-spacing: -.10px;
+  }
+
   /* Ocean Blue–Cyan: gradasi identitas instansi mengikuti logo CLOUD */
   [data-theme="light"] #onitu-instansi-government,
   [data-theme="light"] #onitu-instansi-header .onitu-instansi-name span {
@@ -6608,8 +6614,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Pastikan nama perangkat daerah baris pertama utuh pada layar HP. */
     #onitu-instansi-header .onitu-instansi-name span:first-child {
-      font-size: 7.7px;
-      letter-spacing: -.04px;
+      font-size: 6.5px;
+      letter-spacing: -.12px;
     }
 
     #onitu-instansi-logo-area {
