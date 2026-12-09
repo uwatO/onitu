@@ -3411,7 +3411,15 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         cb.type = "checkbox";
         cb.className = "apple-checkbox";
         cb.checked = isChecked;
+        // Viewer hanya dapat melihat daftar pegawai; pilihan tidak boleh diubah.
+        const isViewer = window.onituCurrentProfile?.role === "viewer";
+        cb.disabled = isViewer;
+        cb.setAttribute("aria-disabled", isViewer ? "true" : "false");
         cb.addEventListener("change", () => {
+          if (window.onituCurrentProfile?.role === "viewer") {
+            cb.checked = selectedOrder.includes(idx);
+            return;
+          }
           if (cb.checked) {
             if (!selectedOrder.includes(idx)) selectedOrder.push(idx);
             row.classList.add("selected");
