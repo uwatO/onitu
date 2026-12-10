@@ -127,6 +127,22 @@ header{min-height:0!important;height:100%!important}
  .folder{font-size:34px!important}
 }
 
+
+/* Footer controls: reduce vertical height while keeping the footer anchored at the bottom */
+.screen{grid-template-rows:minmax(40px,7.2%) minmax(38px,5.5%) minmax(0,1fr) minmax(54px,7.6%)!important}
+.footer{height:100%!important;align-items:center!important}
+.paper,.download{
+  height:70%!important;
+  min-height:0!important;
+  align-self:center!important;
+}
+.paper{padding:3px 5px!important}
+.download{padding:3px 8px!important}
+@media(max-height:740px){
+ .screen{grid-template-rows:minmax(36px,7%) minmax(34px,5%) minmax(0,1fr) minmax(50px,7.5%)!important}
+ .paper,.download{height:72%!important}
+}
+
 </style></head>
 <body><main class="screen">
 <header><div class="crest">🏛</div><div class="org">PEMERINTAH KABUPATEN KOLAKA TIMUR<br><b>BAPPEDA LITBANG</b></div><div class="headbtn">☼</div><div class="headbtn">⚙</div></header>
