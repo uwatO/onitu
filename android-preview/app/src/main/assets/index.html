@@ -32,6 +32,15 @@ nav{display:flex;flex-direction:column;gap:1.2vh;padding-top:1vh}
 .choice{border:1px solid #8ceaff;border-radius:24px;padding:8px 10px;white-space:nowrap}.choice.on{background:#087ed0;box-shadow:0 0 12px #00bfff}
 .download{border:1px solid #b9f2ff;border-radius:30px;background:linear-gradient(110deg,#16d9ff,#0064ed);display:flex;align-items:center;justify-content:center;gap:7px;font-size:clamp(11px,3.4vw,15px);font-weight:bold;box-shadow:0 0 20px #00aaff99}
 @media(max-height:700px){.screen{gap:.7vh;padding-top:2vw}.content{gap:.8vh}.card{padding:6px 8px}.cardtitle{margin-bottom:4px}.footer{height:8%;min-height:48px}.nav{border-radius:13px}}
+
+#demoModal{position:fixed;inset:0;background:#00182ddd;z-index:99;display:none;align-items:center;justify-content:center;padding:22px}
+#demoModal.show{display:flex}.modalbox{width:100%;max-width:440px;max-height:82dvh;overflow:auto;border:1px solid #9de8ff99;border-radius:22px;background:linear-gradient(145deg,#164f7dcc,#062747f5);box-shadow:0 15px 50px #0009,inset 0 1px 15px #dff8ff33;padding:18px}
+.modalbox h2{font-size:18px;margin:0 0 14px}.modalbox input,.modalbox textarea,.modalbox select{width:100%;padding:12px;border-radius:12px;border:1px solid #9de8ff88;background:#052b4b;color:#fff;margin:6px 0 12px;font-size:15px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}.modal-actions button{border:1px solid #a9edff;border-radius:22px;padding:10px 16px;background:#087fcb;color:white;font-weight:bold}
+.pickrow{padding:10px;border:1px solid #8edcff66;border-radius:12px;margin:7px 0;background:#0b416877}.pickrow input{width:auto;margin:0 8px 0 0}
+#demoToast{position:fixed;left:7%;right:7%;bottom:12%;z-index:120;background:#062c50ee;border:1px solid #9beaff;border-radius:16px;padding:13px 16px;text-align:center;display:none;box-shadow:0 8px 30px #0009}
+body.lightdemo{filter:brightness(1.25) saturate(.8)}
+.nav,.headbtn,.chipbtn,.choice,.download,.signopts>div,.edit,.inner{cursor:pointer}
 </style></head>
 <body><main class="screen">
 <header><div class="crest">🏛</div><div class="org">PEMERINTAH KABUPATEN<br>KOLAKA TIMUR<br><b>BAPPEDA LITBANG</b></div><div class="headbtn">☼</div><div class="headbtn">⚙</div></header>
@@ -46,4 +55,29 @@ nav{display:flex;flex-direction:column;gap:1.2vh;padding-top:1vh}
 <div class="card sign"><div class="cardtitle"><span class="ico">✎</span>Penandatangan SPT</div><div class="signopts"><div class="selected"><b>BAPPEDA</b><br>Kepala Badan</div><div><b>SEKDA</b><br>Sekretaris Daerah</div><div><b>BUPATI</b><br>Kepala Daerah</div></div></div>
 </div></section>
 <footer class="footer"><div class="paper">Jenis Kertas <span class="choice on">◉ A4</span><span class="choice">◯ F4</span></div><div class="download">⇩　Unduh & Simpan SPT</div></footer>
+
+<div id="demoModal"><div class="modalbox"><h2 id="modalTitle">ONITU</h2><div id="modalBody"></div><div class="modal-actions"><button id="modalCancel" type="button">Tutup</button><button id="modalSave" type="button">Simpan</button></div></div></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $=s=>Array.from(document.querySelectorAll(s));
+let activeModalAction=null,toastTimer;
+function toast(t){const el=$('#demoToast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600)}
+function modal(title,body,save){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;activeModalAction=save||null;$('#demoModal').classList.add('show')}
+function close(){ $('#demoModal').classList.remove('show');activeModalAction=null }
+$('#modalCancel').onclick=close;$('#modalSave').onclick=()=>{if(activeModalAction)activeModalAction();close()};
+$('.nav').forEach((n,i)=>n.addEventListener('click',()=>{ $('.nav').forEach(x=>x.classList.remove('active'));n.classList.add('active');const label=n.innerText.replace(/\n/g,' ');if(i===0){toast('Halaman SPT aktif')}else modal(label,'<p>Menu '+label+' pada prototipe ini masih menggunakan data contoh lokal.</p><p>Integrasi data ONITU/Supabase akan dilakukan pada tahap berikutnya.</p>',()=>toast('Menu '+label+' dipilih'))}));
+$('.headbtn')[0].onclick=()=>{document.body.classList.toggle('lightdemo');toast('Mode tampilan diganti')};
+$('.headbtn')[1].onclick=()=>modal('Pengaturan','<p>Pengaturan tampilan prototipe Android.</p><label class="pickrow"><input type="checkbox" checked> Efek kaca</label><label class="pickrow"><input type="checkbox" checked> Animasi tombol</label>',()=>toast('Pengaturan tampilan disimpan sementara'))};
+$('.dasar .edit').onclick=()=>modal('Pilih Dasar Surat','<label class="pickrow"><input type="radio" name="dasar" checked> DPA-SKPD Bappeda Litbang Kabupaten Kolaka Timur TA 2026</label><label class="pickrow"><input type="radio" name="dasar"> Surat Undangan / Disposisi</label><label class="pickrow"><input type="radio" name="dasar"> Peraturan / Dokumen lainnya</label>',()=>{const v=$('input[name="dasar"]:checked');if(v) $('.dasar .inner').textContent=v.parentElement.textContent.trim();toast('Dasar surat dipilih')});
+$('.dasar .inner').onclick=()=>$('.dasar .edit').click();
+$('.purpose .inner').onclick=()=>modal('Maksud & Tujuan Perjalanan','<textarea id="purposeInput" rows="4" placeholder="Ketik maksud perjalanan...">'+($('.purpose .inner').dataset.value||'')+'</textarea>',()=>{const v=$('#purposeInput').value;$('.purpose .inner').textContent=v||'Ketik maksud perjalanan ...';$('.purpose .inner').dataset.value=v;toast('Maksud perjalanan disimpan')});
+$('.pair .card')[0].querySelector('button').onclick=()=>modal('Pilih Pegawai','<div class="pickrow"><label><input type="checkbox"> Pegawai Contoh 1 — PNS</label></div><div class="pickrow"><label><input type="checkbox"> Pegawai Contoh 2 — PPPK Penuh</label></div><div class="pickrow"><label><input type="checkbox"> Pegawai Contoh 3 — PPPK Paruh</label></div><p>Data ini hanya contoh untuk menguji interaksi.</p>',()=>{const n=$('#modalBody input:checked').length;$('.pair .card')[0].querySelector('.center').innerHTML='<button class="chipbtn"> '+(n?n+' Pegawai Dipilih':'Pilih Pegawai')+'</button>';toast(n+' pegawai contoh dipilih')});
+$('.pair .card')[1].querySelector('button').onclick=()=>modal('Tambah Pegawai','<label>Nama Lengkap<input id="newEmp" placeholder="Nama pegawai"></label><label>Status<select id="empType"><option>PNS</option><option>PPPK Penuh</option><option>PPPK Paruh</option></select></label><p>Penambahan ini belum menyimpan ke database.</p>',()=>{const n=$('#newEmp').value.trim();if(n)toast('Form pegawai '+n+' diuji (belum tersimpan ke Supabase)')});
+$('.detail .inner').onclick=()=>modal('Detail Perjalanan','<label>Tempat Tujuan<input id="dest" value="Kendari"></label><label>Tanggal<input id="date" type="date" value="2026-12-10"></label><label>Lama Perjalanan<select id="duration"><option>1 Hari</option><option>2 Hari</option><option>3 Hari</option><option>4 Hari</option><option>5 Hari</option></select></label>',()=>{const d=$('#dest').value||'Tujuan';const dt=$('#date').value;const dur=$('#duration').value;$('.detail .inner').textContent=d+'　•　'+dt+'　•　'+dur;toast('Detail perjalanan diperbarui')});
+$('.signopts>div').forEach(el=>el.onclick=()=>{$('.signopts>div').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');toast('Penandatangan: '+el.innerText.replace(/\n/g,' '))});
+$('.choice').forEach(el=>el.onclick=()=>{$('.choice').forEach(x=>{x.classList.remove('on');x.textContent=x.textContent.replace('◉','◯')});el.classList.add('on');el.textContent=el.textContent.replace('◯','◉');toast('Jenis kertas '+el.textContent.trim()+' dipilih')});
+$('.download').onclick=()=>modal('Unduh & Simpan SPT','<p>Interaksi tombol berhasil. Namun pembuatan PDF dan penyimpanan arsip belum terhubung pada APK prototipe ini.</p><p>Versi berikutnya akan memakai mesin SPT dan Supabase ONITU yang asli.</p>',()=>toast('Siap untuk tahap integrasi PDF & Supabase'));
+})();
+</script>
 </main></body></html>
