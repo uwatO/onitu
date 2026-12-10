@@ -6956,20 +6956,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   <style id="onitu-employee-modal-scroll-fix">
-    /* Modal pegawai: tanpa scroll internal pada layar normal; scroll hanya untuk layar pendek */
+    /* Akar masalah: pseudo-element backdrop fixed berukuran negatif sangat besar
+       memperluas area scroll modal. Backdrop diganti bayangan, bukan elemen raksasa. */
     .emp-editor-box {
       box-sizing: border-box !important;
       width: min(820px, calc(100vw - 24px)) !important;
       max-width: calc(100vw - 24px) !important;
-      height: auto !important;
+      height: fit-content !important;
       min-height: 0 !important;
       max-height: none !important;
-      overflow-x: hidden !important;
-      overflow-y: hidden !important;
-      overscroll-behavior-x: none;
+      overflow: clip !important;
+      overscroll-behavior: none;
       overflow-wrap: anywhere;
       word-break: normal;
-      padding: 16px !important;
+      padding: 14px !important;
+      box-shadow: 0 0 0 100vmax rgba(5, 12, 25, .34),
+                  0 24px 70px rgba(0, 0, 0, .55),
+                  inset 0 1px 0 rgba(255,255,255,.12) !important;
+    }
+    .emp-editor-box::before {
+      display: none !important;
+      content: none !important;
     }
     .emp-editor-box *,
     .emp-editor-box *::before,
@@ -6978,12 +6985,12 @@ document.addEventListener("DOMContentLoaded", function () {
       min-width: 0;
       max-width: 100%;
     }
-    .emp-editor-box .emp-editor-title { margin-bottom: 8px !important; }
+    .emp-editor-box .emp-editor-title { margin-bottom: 7px !important; }
     .emp-editor-box .grid-2 {
       min-width: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px !important;
-      margin-bottom: 6px;
+      gap: 7px 12px !important;
+      margin-bottom: 5px;
     }
     .emp-editor-box label,
     .emp-editor-box p,
@@ -7000,25 +7007,25 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     .emp-editor-box .emp-editor-actions {
       flex-wrap: wrap;
-      margin-top: 8px !important;
-    }
-    @media (max-width: 600px), (max-height: 620px) {
-      .emp-editor-box {
-        max-height: calc(100dvh - 32px) !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-      }
+      margin-top: 7px !important;
     }
     @media (max-width: 600px) {
       .emp-editor-box {
         width: calc(100vw - 24px) !important;
         max-width: calc(100vw - 24px) !important;
-        padding: 13px !important;
+        padding: 12px !important;
         border-radius: 18px !important;
       }
       .emp-editor-box .grid-2 {
         grid-template-columns: minmax(0, 1fr) !important;
-        gap: 7px !important;
+        gap: 6px !important;
+      }
+    }
+    @media (max-height: 420px) {
+      .emp-editor-box {
+        max-height: calc(100dvh - 24px) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
       }
     }
   </style>
