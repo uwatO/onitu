@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#062c50"><title>ONITU Android Preview</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial, sans-serif;color:#eef8ff;background:#031e38}
+body{background:radial-gradient(ellipse at 68% 20%,#0875b5 0,#06416d 32%,#032c50 68%,#021a31 100%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.screen{height:100dvh;min-height:0;display:flex;flex-direction:column;padding:3.2vw 3.4vw 2.6vw;gap:1.2vh;position:relative;isolation:isolate}
+.screen:before{content:"";position:absolute;z-index:-1;inset:18% -20% auto -20%;height:22%;border:2px solid #20caff88;border-radius:50%;transform:rotate(-10deg);box-shadow:0 0 30px #00baff66,inset 0 0 24px #00baff55}
+header{height:10%;min-height:48px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.crest{width:48px;height:54px;border-radius:13px;background:linear-gradient(145deg,#e7f8ff,#65b9e7);color:#06416a;display:grid;place-items:center;font-size:23px;border:1px solid #d6f4ff;box-shadow:0 0 16px #18bfff55}
+.org{font-size:clamp(9px,2.9vw,13px);line-height:1.28;font-weight:700;flex:1}.org b{font-size:1.13em}
+.headbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,#4d9bc8aa,#092e50cc);border:1px solid #a9e6ff88;box-shadow:inset 0 1px 8px #fff4,0 4px 14px #00172b}
+.brand{height:10%;min-height:55px;display:flex;align-items:center;margin-left:29%;position:relative;flex-shrink:0}
+.brand h1{font-size:clamp(26px,8vw,36px);margin:0;font-weight:800;letter-spacing:.5px}.brand p{margin:0;font-size:clamp(12px,3.7vw,16px)}
+.folder{position:absolute;right:8%;top:0;font-size:48px;filter:drop-shadow(0 6px 9px #001c38)}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:23% 1fr;gap:2.4vw}
+nav{display:flex;flex-direction:column;gap:1.2vh;padding-top:1vh}
+.nav{min-height:0;flex:0 1 17%;border-radius:18px;background:linear-gradient(145deg,#2c6d9a99,#082b4acc);border:1px solid #8bdcff55;box-shadow:inset 0 1px 10px #c8f3ff22,0 7px 15px #001a34;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:clamp(10px,3vw,13px);font-weight:700;padding:4px}
+.nav .ico{font-size:clamp(21px,7vw,29px)}.nav.active{background:linear-gradient(145deg,#17d7ff,#0065ef);box-shadow:0 0 20px #00baffaa,inset 0 1px 8px #fff9;border-color:#8ef1ff}
+.content{display:flex;flex-direction:column;gap:1.25vh;min-height:0}
+.card{border-radius:21px;background:linear-gradient(145deg,#4c91c477,#164d7a9c 60%,#0b3965bb);border:1px solid #a9e4ff88;box-shadow:inset 0 1px 13px #e5f8ff33,0 7px 18px #001a3388;padding:9px 10px;min-height:0;position:relative}
+.cardtitle{font-size:clamp(12px,3.5vw,15px);font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:7px}.cardtitle .ico{font-size:22px}
+.dasar{flex:1.05}.purpose{flex:.64}.pair{flex:1.02;display:grid;grid-template-columns:1fr 1fr;gap:2vw;min-height:0}.pair .card{padding:9px 8px}
+.detail{flex:.62}.sign{flex:.88}
+.inner{border:1px solid #b8eaff88;background:#07345d77;border-radius:15px;padding:8px 10px;font-size:clamp(10px,3.2vw,13px);line-height:1.4}
+.edit{position:absolute;right:10px;top:8px;font-size:19px}
+.chipbtn{border:1px solid #b3edff88;background:linear-gradient(120deg,#16cfff,#0068ed);color:white;border-radius:30px;padding:10px 13px;font-size:clamp(11px,3.2vw,14px);font-weight:bold;box-shadow:0 0 14px #00aaff77;white-space:nowrap}
+.center{text-align:center}.statrow{display:flex;justify-content:space-between;text-align:center;gap:3px;margin:10px 0}.stat{font-size:clamp(8px,2.2vw,10px);white-space:nowrap}.stat b{display:block;font-size:clamp(15px,4.4vw,19px);margin-top:3px}
+.signopts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #b8eaff88;border-radius:15px;overflow:hidden;text-align:center;font-size:clamp(9px,2.7vw,12px)}
+.signopts div{padding:8px 2px}.signopts .selected{background:linear-gradient(120deg,#16cfff,#0068ed);box-shadow:0 0 13px #00baff}
+.footer{height:9%;min-height:55px;display:grid;grid-template-columns:1fr 1.15fr;gap:3vw;flex-shrink:0}
+.paper{border-radius:24px;background:#28618a88;border:1px solid #9cddff88;display:flex;align-items:center;justify-content:space-around;padding:5px;font-size:clamp(10px,3vw,13px);font-weight:bold}
+.choice{border:1px solid #8ceaff;border-radius:24px;padding:8px 10px;white-space:nowrap}.choice.on{background:#087ed0;box-shadow:0 0 12px #00bfff}
+.download{border:1px solid #b9f2ff;border-radius:30px;background:linear-gradient(110deg,#16d9ff,#0064ed);display:flex;align-items:center;justify-content:center;gap:7px;font-size:clamp(11px,3.4vw,15px);font-weight:bold;box-shadow:0 0 20px #00aaff99}
+@media(max-height:700px){.screen{gap:.7vh;padding-top:2vw}.content{gap:.8vh}.card{padding:6px 8px}.cardtitle{margin-bottom:4px}.footer{height:8%;min-height:48px}.nav{border-radius:13px}}
+</style></head>
+<body><main class="screen">
+<header><div class="crest">🏛</div><div class="org">PEMERINTAH KABUPATEN<br>KOLAKA TIMUR<br><b>BAPPEDA LITBANG</b></div><div class="headbtn">☼</div><div class="headbtn">⚙</div></header>
+<section class="brand"><div><h1>ONITU</h1><p>Surat Perintah Tugas</p></div><div class="folder">📁</div></section>
+<section class="workspace"><nav>
+<div class="nav active"><span class="ico">⌂</span>SPT</div><div class="nav"><span class="ico">👥</span>Pegawai</div><div class="nav"><span class="ico">📂</span>Histori &<br>Arsip SPT</div><div class="nav"><span class="ico">🛡</span>User</div>
+</nav><div class="content">
+<div class="card dasar"><div class="cardtitle"><span class="ico">▤</span>Dasar Surat</div><span class="edit">✎</span><div class="inner">1. DPA-SKPD Bappeda Litbang<br>&nbsp;&nbsp; Kabupaten Kolaka Timur TA 2026<br><br>2. Surat Undangan / Disposisi / Peraturan ...　›</div></div>
+<div class="card purpose"><div class="cardtitle"><span class="ico">📍</span>Maksud & Tujuan Perjalanan</div><div class="inner">Ketik maksud perjalanan ...</div></div>
+<div class="pair"><div class="card"><div class="cardtitle"><span class="ico">👥</span>Pegawai yang Ditugaskan</div><div class="center"><button class="chipbtn">Pilih Pegawai</button></div></div><div class="card"><div class="cardtitle"><span class="ico">♟</span>Master Pegawai</div><div class="statrow"><div class="stat">Total<b>38</b></div><div class="stat">PNS<b>16</b></div><div class="stat">PPPK Penuh<b>13</b></div><div class="stat">PPPK Paruh<b>9</b></div></div><div class="center"><button class="chipbtn" style="background:#28618a">＋ Pegawai</button></div></div></div>
+<div class="card detail"><div class="cardtitle"><span class="ico">▦</span>Detail Perjalanan</div><div class="inner">Kendari　•　10 Des 2026　•　1 Hari　›</div></div>
+<div class="card sign"><div class="cardtitle"><span class="ico">✎</span>Penandatangan SPT</div><div class="signopts"><div class="selected"><b>BAPPEDA</b><br>Kepala Badan</div><div><b>SEKDA</b><br>Sekretaris Daerah</div><div><b>BUPATI</b><br>Kepala Daerah</div></div></div>
+</div></section>
+<footer class="footer"><div class="paper">Jenis Kertas <span class="choice on">◉ A4</span><span class="choice">◯ F4</span></div><div class="download">⇩　Unduh & Simpan SPT</div></footer>
+</main></body></html>
