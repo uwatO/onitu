@@ -101,6 +101,32 @@ nav{height:100%;min-height:0;gap:.65vh}
  .choice{padding:5px 6px}
 }
 
+
+/* Master-reference refinement: compact ONITU title/folder and balanced vertical margins */
+.screen{
+  padding-top:1.15vh!important;
+  padding-bottom:1.15vh!important;
+  gap:.42vh!important;
+  grid-template-rows:minmax(40px,7.2%) minmax(38px,5.5%) minmax(0,1fr) minmax(54px,8.2%)!important;
+}
+header{min-height:0!important;height:100%!important}
+.brand{
+  min-height:0!important;height:100%!important;
+  align-items:center!important;
+  transform:translateY(-2px);
+}
+.brand h1{font-size:clamp(23px,6.8vw,31px)!important;line-height:1.02}
+.brand p{font-size:clamp(10px,3.1vw,13px)!important;line-height:1.15}
+.folder{font-size:38px!important;top:-4px!important;right:9%!important}
+.workspace{min-height:0!important;height:100%!important}
+.footer{min-height:0!important;height:100%!important}
+@media(max-height:740px){
+ .screen{padding-top:.8vh!important;padding-bottom:.8vh!important;grid-template-rows:minmax(36px,7%) minmax(34px,5%) minmax(0,1fr) minmax(50px,8%)!important}
+ .brand h1{font-size:clamp(21px,6.2vw,28px)!important}
+ .brand p{font-size:clamp(9px,2.9vw,12px)!important}
+ .folder{font-size:34px!important}
+}
+
 </style></head>
 <body><main class="screen">
 <header><div class="crest">🏛</div><div class="org">PEMERINTAH KABUPATEN<br>KOLAKA TIMUR<br><b>BAPPEDA LITBANG</b></div><div class="headbtn">☼</div><div class="headbtn">⚙</div></header>
