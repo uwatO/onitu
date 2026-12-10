@@ -2536,7 +2536,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         <div class="grid-2">
           <div>
             <label class="field-label" for="newEmpNama">Nama Lengkap &amp; Gelar</label>
-            <input type="text" id="newEmpNama" placeholder=" " />
+            <textarea id="newEmpNama" rows="2" wrap="soft" placeholder=" "></textarea>
           </div>
           <div>
             <label class="field-label" for="newEmpNip">NIP (Kosongkan Jika Non-ASN)</label>
@@ -3352,12 +3352,16 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         saveBtn.textContent = "Simpan";
       }
 
-      const resizeJabatanField = () => {
-        jabatanEl.style.height = "auto";
-        jabatanEl.style.height = Math.min(Math.max(jabatanEl.scrollHeight, 52), 160) + "px";
+      const resizeTextArea = (el) => {
+        el.style.height = "auto";
+        el.style.height = Math.min(Math.max(el.scrollHeight, 52), 160) + "px";
       };
+      const resizeNamaField = () => resizeTextArea(namaEl);
+      const resizeJabatanField = () => resizeTextArea(jabatanEl);
+      namaEl.oninput = resizeNamaField;
       jabatanEl.oninput = resizeJabatanField;
       box.classList.add("open");
+      resizeNamaField();
       resizeJabatanField();
       // Modal fixed tidak perlu menggulir halaman di belakangnya.
       namaEl.focus({ preventScroll: true });
@@ -7011,6 +7015,7 @@ document.addEventListener("DOMContentLoaded", function () {
       width: 100%;
       max-width: 100%;
     }
+    .emp-editor-box #newEmpNama,
     .emp-editor-box #newEmpJabatan {
       display: block !important;
       box-sizing: border-box !important;
