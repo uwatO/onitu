@@ -7067,7 +7067,109 @@ document.addEventListener("DOMContentLoaded", function () {
         overflow-y: auto !important;
       }
     }
-  </style>
+  
+/* ONITU WEB 3-COLUMN LAYOUT — TRIAL 1 (presentation layer only) */
+@media (min-width: 1100px) {
+  .onitu-app-shell { display:block !important; min-height:100vh; }
+  #onituSidebar { display:none !important; }
+  .onitu-main { width:100% !important; min-width:0 !important; padding:0 24px 28px !important; }
+  #onituWebTopbar {
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    width:100%; padding:14px 20px; margin:0 0 18px;
+    border:1px solid rgba(130,205,255,.28); border-radius:0 0 22px 22px;
+    background:linear-gradient(115deg,rgba(4,34,62,.92),rgba(8,83,132,.82));
+    box-shadow:0 10px 30px rgba(0,10,28,.22); backdrop-filter:blur(24px);
+  }
+  #onituWebBrand { display:flex; align-items:center; gap:14px; min-width:280px; }
+  #onituWebBrand #onitu-instansi-logo { width:54px;height:54px;object-fit:contain; }
+  #onituWebBrand #onitu-instansi-header { display:block !important; }
+  #onituWebBrand #onitu-instansi-government {font-weight:800;font-size:13px;}
+  #onituWebBrand .onitu-instansi-name {font-size:12px;}
+  #onituWebTopbar .onitu-account-drawer { position:relative !important; inset:auto !important; margin-left:auto; }
+  #onituWebTopbar .onitu-account-drawer-handle { display:none !important; }
+  #onituWebTopbar #onituAccountDrawerPanel { display:block !important; opacity:1 !important; transform:none !important; position:static !important; }
+  #onituWebTopbar #onituSessionBar { display:flex !important; align-items:center; gap:14px; }
+  #onituWebTopbar .onitu-session-actions { display:flex; gap:8px; }
+  #onituWebWorkspaceHead { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px; }
+  #onituWebWorkspaceHead .onitu-welcome-panel { display:none !important; }
+  #onituWebGrid {
+    display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(280px,.88fr);
+    gap:16px; align-items:start;
+  }
+  #onituWebGrid .glass-card { margin:0 0 16px !important; min-width:0; }
+  #onituWebCol1 {grid-column:1;}
+  #onituWebCol2 {grid-column:2;}
+  #onituWebCol3 {grid-column:3;}
+  #onituWebCol1 #step3 {order:1;}
+  #onituWebCol1 #step2 {order:2;}
+  #onituWebCol2 #step4 {order:1;}
+  #onituWebCol2 #step1 {order:2;}
+  #onituWebCol3 .onitu-web-summary {display:block;}
+  #onituWebFooter {
+    display:flex;align-items:center;justify-content:flex-end;gap:14px;
+    padding:14px 18px;margin:10px 0 0;border:1px solid rgba(130,205,255,.3);
+    border-radius:20px;background:rgba(8,53,86,.72);backdrop-filter:blur(18px);
+  }
+  #onituWebFooter .onitu-paper-slot,#onituWebFooter .onitu-download-slot {display:flex;align-items:center;gap:10px;}
+  #onituWebFooter .onitu-download-slot button {min-width:230px;}
+  #onituWebGrid .section-header {flex-wrap:wrap;}
+}
+@media (max-width:1099px) {
+  #onituWebTopbar {display:none;}
+  #onituWebGrid {display:block;}
+  #onituWebFooter {display:none;}
+}
+</style>
 
-</body>
+
+<script id="onitu-web-3col-trial1">
+(function(){
+  const run=()=>{
+    const aside=document.getElementById('onituSidebar');
+    const main=document.getElementById('onituWorkspace');
+    const container=main&&main.querySelector('.container');
+    if(!aside||!container||document.getElementById('onituWebTopbar')) return;
+    const brand=document.createElement('div'); brand.id='onituWebBrand';
+    const logoArea=aside.querySelector('#onitu-instansi-logo-area');
+    const identity=aside.querySelector('#onitu-instansi-header');
+    if(identity) brand.appendChild(identity);
+    if(logoArea) brand.insertBefore(logoArea,brand.firstChild);
+    const top=document.createElement('header'); top.id='onituWebTopbar';
+    top.appendChild(brand);
+    const account=document.getElementById('onituAccountDrawer');
+    if(account) top.appendChild(account);
+    container.insertBefore(top,container.firstChild);
+    const welcome=container.querySelector('.onitu-welcome-panel');
+    if(welcome) welcome.style.display='none';
+    const sections=['step3','step2','step4','step1'].map(id=>document.getElementById(id)).filter(Boolean);
+    const grid=document.createElement('div');grid.id='onituWebGrid';
+    const cols=[1,2,3].map(n=>{const d=document.createElement('div');d.id='onituWebCol'+n;return d;});
+    cols.forEach(c=>grid.appendChild(c));
+    sections.forEach(el=>{
+      if(el.id==='step3'||el.id==='step2') cols[0].appendChild(el);
+      else cols[1].appendChild(el);
+    });
+    const summary=document.createElement('section');summary.className='glass-card onitu-web-summary';
+    summary.innerHTML='<div class="section-header"><strong>Ringkasan SPT</strong></div><div style="padding:14px"><div>Pegawai ditugaskan: <strong id="webSummaryStaff">0</strong></div><div style="margin-top:10px">Jenis SPT: <strong id="webSummaryMode">BAPPEDA</strong></div><div style="margin-top:10px">Jenis tanda tangan: <strong id="webSummarySign">TTE</strong></div></div>';
+    cols[2].appendChild(summary);
+    container.insertBefore(grid,top.nextSibling);
+    const footer=document.createElement('div');footer.id='onituWebFooter';
+    const paper=aside.querySelector('#onituPaperSlot');const download=aside.querySelector('#onituDownloadSlot');
+    if(paper)footer.appendChild(paper);if(download)footer.appendChild(download);
+    container.appendChild(footer);
+    const update=()=>{
+      const count=document.getElementById('selectedCount');
+      const staff=document.getElementById('webSummaryStaff');
+      if(staff&&count)staff.textContent=count.textContent.trim();
+      const mode=document.getElementById('sptMode');const m=document.getElementById('webSummaryMode');
+      if(m&&mode)m.textContent=mode.value;
+      const sig=document.querySelector('input[name="signatureType"]:checked');const st=document.getElementById('webSummarySign');
+      if(st&&sig)st.textContent=sig.value==='tte'?'TTE':'Tanda Tangan Basah';
+    };
+    document.addEventListener('click',update);document.addEventListener('change',update);
+    update();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
+</script></body>
 </html>
