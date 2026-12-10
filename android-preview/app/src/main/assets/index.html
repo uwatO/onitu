@@ -71,6 +71,36 @@ header{height:7%;min-height:38px}
 #demoToast{position:fixed;left:7%;right:7%;bottom:12%;z-index:120;background:#062c50ee;border:1px solid #9beaff;border-radius:16px;padding:13px 16px;text-align:center;display:none;box-shadow:0 8px 30px #0009}
 body.lightdemo{filter:brightness(1.25) saturate(.8)}
 .nav,.headbtn,.chipbtn,.choice,.download,.signopts>div,.edit,.inner{cursor:pointer}
+
+/* Final viewport fit: reserve a guaranteed footer row inside the physical WebView viewport. */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{padding:0!important}
+.screen{
+  width:100%;height:100dvh;min-height:0;max-height:100dvh;
+  padding: max(5px,env(safe-area-inset-top)) 3.4vw max(5px,env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(40px,7.5%) minmax(42px,7%) minmax(0,1fr) minmax(54px,8.5%);
+  gap:.45vh;overflow:hidden;
+}
+header{height:auto;min-height:0}
+.brand{height:auto;min-height:0;margin-left:29%}
+.workspace{height:100%;min-height:0;flex:none}
+.content{height:100%;min-height:0;overflow:hidden;gap:.55vh}
+nav{height:100%;min-height:0;gap:.65vh}
+.nav{min-height:0;flex:1 1 0}
+.footer{height:auto;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2vw;align-self:stretch;overflow:visible}
+.paper,.download{min-width:0;min-height:0}
+.card{min-height:0;overflow:hidden}
+@media(max-height:760px){
+ .screen{grid-template-rows:minmax(36px,7%) minmax(38px,6.5%) minmax(0,1fr) minmax(50px,8%);gap:.3vh}
+ .content{gap:.4vh}
+ .card{padding:4px 6px}
+ .cardtitle{margin-bottom:2px}
+ .inner{padding:4px 6px}
+ .footer{gap:1.5vw}
+ .choice{padding:5px 6px}
+}
+
 </style></head>
 <body><main class="screen">
 <header><div class="crest">🏛</div><div class="org">PEMERINTAH KABUPATEN<br>KOLAKA TIMUR<br><b>BAPPEDA LITBANG</b></div><div class="headbtn">☼</div><div class="headbtn">⚙</div></header>
