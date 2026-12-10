@@ -1,0 +1,3 @@
+package id.go.kolakatimur.onitu.preview;
+import android.app.Activity;import android.os.Bundle;import android.webkit.WebView;import android.webkit.WebSettings;import android.view.Window;import android.view.WindowManager;
+public class MainActivity extends Activity { @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().requestFeature(Window.FEATURE_NO_TITLE);getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,WindowManager.LayoutParams.FLAG_FULLSCREEN);WebView w=new WebView(this);w.setBackgroundColor(0xff031e38);WebSettings s=w.getSettings();s.setJavaScriptEnabled(false);s.setDefaultTextEncodingName("UTF-8");w.loadUrl("file:///android_asset/index.html");setContentView(w);} }
