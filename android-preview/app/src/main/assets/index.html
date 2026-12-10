@@ -31,7 +31,37 @@ nav{display:flex;flex-direction:column;gap:1.2vh;padding-top:1vh}
 .paper{border-radius:24px;background:#28618a88;border:1px solid #9cddff88;display:flex;align-items:center;justify-content:space-around;padding:5px;font-size:clamp(10px,3vw,13px);font-weight:bold}
 .choice{border:1px solid #8ceaff;border-radius:24px;padding:8px 10px;white-space:nowrap}.choice.on{background:#087ed0;box-shadow:0 0 12px #00bfff}
 .download{border:1px solid #b9f2ff;border-radius:30px;background:linear-gradient(110deg,#16d9ff,#0064ed);display:flex;align-items:center;justify-content:center;gap:7px;font-size:clamp(11px,3.4vw,15px);font-weight:bold;box-shadow:0 0 20px #00aaff99}
-@media(max-height:700px){.screen{gap:.7vh;padding-top:2vw}.content{gap:.8vh}.card{padding:6px 8px}.cardtitle{margin-bottom:4px}.footer{height:8%;min-height:48px}.nav{border-radius:13px}}
+@media(max-height:1800px){
+.screen{height:100dvh;padding:1.0vh 3.4vw 1.0vh;gap:.55vh}
+header{height:8%;min-height:42px}
+.brand{height:8%;min-height:46px}
+.workspace{flex:1;min-height:0}
+nav{gap:.8vh;padding-top:.5vh}
+.nav{flex:1 1 0;border-radius:16px;gap:3px}
+.content{gap:.75vh}
+.card{padding:7px 9px;border-radius:19px}
+.cardtitle{margin-bottom:4px}
+.dasar{flex:1.0}.purpose{flex:.58}.pair{flex:.94}.detail{flex:.55}.sign{flex:.78}
+.inner{padding:6px 9px;line-height:1.3}
+.chipbtn{padding:8px 11px}
+.statrow{margin:6px 0}
+.signopts div{padding:6px 2px}
+.footer{height:7.5%;min-height:48px}
+.paper{padding:4px;font-size:clamp(9px,2.8vw,12px)}
+.choice{padding:6px 8px}
+}
+@media(max-height:740px){
+.screen{padding-top:.4vh;padding-bottom:.4vh;gap:.35vh}
+header{height:7%;min-height:38px}
+.brand{height:7%;min-height:40px}
+.content{gap:.5vh}
+.card{padding:5px 7px}
+.cardtitle{font-size:clamp(11px,3.2vw,14px);margin-bottom:3px}
+.cardtitle .ico{font-size:19px}
+.inner{font-size:clamp(9px,3vw,12px);padding:5px 7px}
+.chipbtn{padding:6px 9px}
+.footer{height:7%;min-height:44px}
+}
 
 #demoModal{position:fixed;inset:0;background:#00182ddd;z-index:99;display:none;align-items:center;justify-content:center;padding:22px}
 #demoModal.show{display:flex}.modalbox{width:100%;max-width:440px;max-height:82dvh;overflow:auto;border:1px solid #9de8ff99;border-radius:22px;background:linear-gradient(145deg,#164f7dcc,#062747f5);box-shadow:0 15px 50px #0009,inset 0 1px 15px #dff8ff33;padding:18px}
