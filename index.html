@@ -6241,6 +6241,14 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   const mountArchive = () => {
+    // Arsip tidak lagi ditampilkan di sidebar dan tidak perlu polling/memuat ulang.
+    // Penyimpanan PDF ke Supabase tetap berjalan melalui saveGeneratedSptToArchive().
+    document.getElementById(ARCHIVE_ID)?.remove();
+    document.getElementById("onitu-archive-custom-tooltip")?.remove();
+    document.getElementById("onitu-archive-divider-balance-runtime")?.remove();
+    delete window.__onituArchiveSidebarReload;
+    return;
+
     const client = window.onituSupabase;
     const profile = window.onituCurrentProfile;
     const nav = document.querySelector(".onitu-nav");
@@ -6531,6 +6539,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <!-- ONITU — SIDEBAR ARCHIVE / PAPER / DOWNLOAD SPACING -->
 <style id="onitu-archive-sidebar-spacing-final-style">
+  /* Arsip SPT disembunyikan dari sidebar; proses penyimpanan PDF tetap aktif. */
+  #onitu-sidebar-archive { display: none !important; }
+
   /* 1. BLOK ARSIP SURAT TUGAS: hilangkan garis bawah ganda */
   #onitu-sidebar-archive {
     margin-top: 110px !important;
