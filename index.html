@@ -3353,8 +3353,8 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       }
 
       box.classList.add("open");
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      namaEl.focus();
+      // Modal fixed tidak perlu menggulir halaman di belakangnya.
+      namaEl.focus({ preventScroll: true });
     }
 
     function closeEmployeeForm() {
@@ -6956,19 +6956,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   <style id="onitu-employee-modal-scroll-fix">
-    /* Form Tambah/Edit Pegawai: ringkas, tanpa scroll horizontal, scroll vertikal seperlunya */
+    /* Modal pegawai: tanpa scroll internal pada layar normal; scroll hanya untuk layar pendek */
     .emp-editor-box {
       box-sizing: border-box !important;
       width: min(820px, calc(100vw - 24px)) !important;
       max-width: calc(100vw - 24px) !important;
       height: auto !important;
       min-height: 0 !important;
-      max-height: 82dvh !important;
+      max-height: none !important;
       overflow-x: hidden !important;
-      overflow-y: auto !important;
-      overscroll-behavior: contain;
-      scrollbar-width: thin;
-      scrollbar-gutter: stable;
+      overflow-y: visible !important;
+      overscroll-behavior-x: none;
       overflow-wrap: anywhere;
       word-break: normal;
       padding: 16px !important;
@@ -6980,9 +6978,7 @@ document.addEventListener("DOMContentLoaded", function () {
       min-width: 0;
       max-width: 100%;
     }
-    .emp-editor-box .emp-editor-title {
-      margin-bottom: 8px !important;
-    }
+    .emp-editor-box .emp-editor-title { margin-bottom: 8px !important; }
     .emp-editor-box .grid-2 {
       min-width: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7002,20 +6998,21 @@ document.addEventListener("DOMContentLoaded", function () {
       width: 100%;
       max-width: 100%;
     }
-    .emp-editor-box textarea {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
     .emp-editor-box .emp-editor-actions {
       flex-wrap: wrap;
       margin-top: 8px !important;
+    }
+    @media (max-width: 600px), (max-height: 620px) {
+      .emp-editor-box {
+        max-height: calc(100dvh - 32px) !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
     }
     @media (max-width: 600px) {
       .emp-editor-box {
         width: calc(100vw - 24px) !important;
         max-width: calc(100vw - 24px) !important;
-        max-height: 78dvh !important;
         padding: 13px !important;
         border-radius: 18px !important;
       }
