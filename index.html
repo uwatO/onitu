@@ -2550,7 +2550,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
           </div>
           <div>
             <label class="field-label" for="newEmpJabatan">Jabatan</label>
-            <textarea id="newEmpJabatan" rows="1" placeholder=" ">Staf Bappeda Litbang</textarea>
+            <textarea id="newEmpJabatan" rows="2" wrap="soft" placeholder=" ">Staf Bappeda Litbang</textarea>
           </div>
         </div>
         <div class="emp-editor-actions">
@@ -3353,8 +3353,8 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
       }
 
       const resizeJabatanField = () => {
-        jabatanEl.style.height = "44px";
-        jabatanEl.style.height = Math.min(jabatanEl.scrollHeight, 160) + "px";
+        jabatanEl.style.height = "auto";
+        jabatanEl.style.height = Math.min(Math.max(jabatanEl.scrollHeight, 52), 160) + "px";
       };
       jabatanEl.oninput = resizeJabatanField;
       box.classList.add("open");
@@ -7012,16 +7012,21 @@ document.addEventListener("DOMContentLoaded", function () {
       max-width: 100%;
     }
     .emp-editor-box #newEmpJabatan {
-      display: block;
-      min-height: 44px;
-      height: 44px;
-      max-height: 160px;
-      line-height: 1.35;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      overflow-y: auto;
-      resize: vertical;
+      display: block !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 52px !important;
+      height: 52px;
+      max-height: 160px !important;
+      padding: 10px 13px !important;
+      line-height: 1.4 !important;
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      resize: vertical !important;
     }
     .emp-editor-box .emp-editor-actions {
       flex-wrap: wrap;
