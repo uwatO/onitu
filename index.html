@@ -2550,7 +2550,7 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
           </div>
           <div>
             <label class="field-label" for="newEmpJabatan">Jabatan</label>
-            <input type="text" id="newEmpJabatan" value="Staf Bappeda Litbang" placeholder=" " />
+            <textarea id="newEmpJabatan" rows="1" placeholder=" ">Staf Bappeda Litbang</textarea>
           </div>
         </div>
         <div class="emp-editor-actions">
@@ -3352,7 +3352,13 @@ body:not(.onitu-authenticated) .onitu-app-shell { display:none !important; }
         saveBtn.textContent = "Simpan";
       }
 
+      const resizeJabatanField = () => {
+        jabatanEl.style.height = "44px";
+        jabatanEl.style.height = Math.min(jabatanEl.scrollHeight, 160) + "px";
+      };
+      jabatanEl.oninput = resizeJabatanField;
       box.classList.add("open");
+      resizeJabatanField();
       // Modal fixed tidak perlu menggulir halaman di belakangnya.
       namaEl.focus({ preventScroll: true });
     }
@@ -7004,6 +7010,18 @@ document.addEventListener("DOMContentLoaded", function () {
     .emp-editor-box textarea {
       width: 100%;
       max-width: 100%;
+    }
+    .emp-editor-box #newEmpJabatan {
+      display: block;
+      min-height: 44px;
+      height: 44px;
+      max-height: 160px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      overflow-y: auto;
+      resize: vertical;
     }
     .emp-editor-box .emp-editor-actions {
       flex-wrap: wrap;
