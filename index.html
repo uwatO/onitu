@@ -1265,10 +1265,10 @@
     ];
 
     // Default awal mengacu pada sheet DATA ISIAN (I Made Ariawan, S.Si. & Yusuf Himawan Saputra, S.E.)
-    let selectedIds = [6, 7];
+    let selectedIds = [];
     let dasarSuratList = [
       "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
-      "Surat Direktorat Jenderal Bina Pemerintah Desa Kementerian Dalam Negeri, Tanggal 5 Juni 2026, Nomor: 100.3.3/3123/BPD, Hal: Undangan sebagai Peserta."
+      ""
     ];
     let jenisSpt = "BUPATI";
     let jenisTtd = "TTE";
@@ -1886,7 +1886,7 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
       unduhPdfSptPersisIndex7();
     }
     // Inisialisasi awal
-    document.getElementById("maksudPerjalanan").value = "Mengikuti kegiatan Workshop Penyusunan dan Pengendalian Evaluasi Dokumen Perencanaan Pembangunan Desa Partisipatif, Integratif dan sesuai Kewenangan Desa";
+    document.getElementById("maksudPerjalanan").value = "";
     updateStatistik();
     renderDasarSurat();
     renderAssignedEmployees();
