@@ -135,6 +135,33 @@ input::placeholder, textarea::placeholder {
   font-size: 0.88rem !important;
   padding: 6px 12px !important;
 }
+/* TAMPILAN VISUAL FORMAT TANGGAL/BULAN/TAHUN (DD/MM/YYYY) */
+.tgl-dmy-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.tgl-dmy-wrap input[type="date"] {
+  color: transparent !important;
+  caret-color: transparent !important;
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+.tgl-dmy-badge {
+  position: absolute;
+  left: 12px;
+  right: 36px;
+  pointer-events: none;
+  z-index: 1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
     /* TOP NAVBAR */
     .topbar {
       display: flex;
@@ -2395,6 +2422,43 @@ loadMasterPegawaiFromSupabase();
     }).format(now);
     el.textContent = `${formatted} • Tahun Anggaran ${now.getFullYear()}`;
   })();
+  function formatKeTanggalBulanTahun(nilaiIso) {
+  if (!nilaiIso) return "";
+  const bagian = nilaiIso.split("-");
+  if (bagian.length !== 3) return nilaiIso;
+  return `${bagian[2]}/${bagian[1]}/${bagian[0]}`;
+}
+
+function sinkronkanTampilanTanggalDmy() {
+  document.querySelectorAll('input[type="date"]').forEach(inp => {
+    let pembungkus = inp.parentElement;
+    if (!pembungkus || !pembungkus.classList.contains("tgl-dmy-wrap")) {
+      pembungkus = document.createElement("div");
+      pembungkus.className = "tgl-dmy-wrap";
+      inp.parentNode.insertBefore(pembungkus, inp);
+      pembungkus.appendChild(inp);
+    }
+    let label = pembungkus.querySelector(".tgl-dmy-badge");
+    if (!label) {
+      label = document.createElement("span");
+      label.className = "tgl-dmy-badge";
+      pembungkus.appendChild(label);
+    }
+    label.textContent = formatKeTanggalBulanTahun(inp.value);
+    if (!inp.dataset.dmyBound) {
+      inp.dataset.dmyBound = "1";
+      inp.addEventListener("change", () => {
+        label.textContent = formatKeTanggalBulanTahun(inp.value);
+      });
+      inp.addEventListener("input", () => {
+        label.textContent = formatKeTanggalBulanTahun(inp.value);
+      });
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", sinkronkanTampilanTanggalDmy);
+window.addEventListener("load", sinkronkanTampilanTanggalDmy);
 </script>
 </body>
 </html>
