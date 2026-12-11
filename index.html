@@ -6,20 +6,20 @@
 	  <title>ONITU — Generator SPT Bappeda Litbang Kab. Kolaka Timur</title>
 	  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 	  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-	  <style>
-		:root {
-		  --bg-deep: #031122;
-		  --bg-mid: #062141;
-		  --card-bg: rgba(9, 34, 68, 0.72);
-		  --card-border: rgba(56, 152, 236, 0.34);
-		  --input-bg: rgba(4, 19, 40, 0.78);
-		  --accent-blue: #1d9bf0;
-		  --accent-cyan: #38bdf8;
-		  --accent-glow: rgba(29, 155, 240, 0.45);
-		  --text-main: #f8fafc;
-		  --text-muted: #94a3b8;
-		  --success-bg: #16a34a;
-		  --danger: #f87171;
+<style>
+  :root {
+    --bg-deep: #f1f5f9;
+    --bg-mid: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --card-border: rgba(148, 163, 184, 0.45);
+    --input-bg: #f8fafc;
+    --accent-blue: #0284c7;
+    --accent-cyan: #0ea5e9;
+    --accent-glow: rgba(14, 165, 233, 0.25);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --success-bg: #16a34a;
+    --danger: #dc2626;
 		}
 
 		* {
@@ -30,7 +30,7 @@
 		}
 
     body {
-      background: radial-gradient(circle at 18% 12%, #0c3b73 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
+      background: radial-gradient(circle at 18% 12%, #ffffff 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
       color: var(--text-main);
       min-height: 100vh;
       padding: 14px 20px 24px;
@@ -794,25 +794,16 @@
     <div class="brand-group">
       <div class="logo-badge">🏛️</div>
       <div class="brand-title">
-        <h1>ONITU</h1>
+        <h1 style="line-height: 1.05;">BIO<br>KONDI</h1>
         <div class="brand-sub">BAPPEDA LITBANG<br>KAB. KOLAKA TIMUR</div>
       </div>
     </div>
 
-    <nav class="breadcrumb">
-      <span>🏠 Dashboard</span>
-      <span>›</span>
-      <span>SPT</span>
-      <span>›</span>
-      <span class="active">Buat SPT Baru</span>
-    </nav>
+    
 
     <div class="top-actions">
-      <input type="text" class="search-pill" placeholder="🔍 Cari arsip / pegawai..." onkeyup="quickSearchModal(this.value)" />
-      <button class="btn-arsip" onclick="muatContohDataIsian()" title="Isi otomatis contoh dari sheet DATA ISIAN">📋 Muat Contoh Data Isian</button>
-      <button class="btn-arsip" onclick="alert('Arsip SPT tersimpan (6 dokumen)')">🗂️ Arsip SPT ( 6 )</button>
-      <div class="icon-circle" title="Pengaturan">⚙️</div>
-      <div class="icon-circle" title="Notifikasi">🔔</div>
+     
+      
       <div class="user-pill"><span class="avatar-sa">SA</span> Super Admin ▾</div>
     </div>
   </header>
@@ -823,7 +814,7 @@
       <div class="doc-icon-box">📄</div>
       <div>
         <h2>Buat Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • ST.DL</span></h2>
-        <div class="page-date">Kamis, 10 Desember 2026 • Tahun Anggaran 2026</div>
+        <div class="page-date" id="pageDate"></div>
       </div>
     </div>
   </section>
@@ -2149,6 +2140,20 @@ loadMasterPegawaiFromSupabase();
   window.addEventListener('onitu:employees-loaded',()=>{if($('v53MasterModal')?.classList.contains('open'))render();});
   window.addEventListener('onitu:profile-cleared',()=>{window.tutupMasterPegawaiV53();window.tutupFormMasterV53();});
 })();
+</script>
+<script>
+  (function updatePageDate() {
+    const el = document.getElementById('pageDate');
+    if (!el) return;
+    const now = new Date();
+    const formatted = new Intl.DateTimeFormat('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(now);
+    el.textContent = `${formatted} • Tahun Anggaran ${now.getFullYear()}`;
+  })();
 </script>
 </body>
 </html>
