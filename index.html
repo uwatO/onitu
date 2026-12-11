@@ -218,6 +218,104 @@ html, body, input, select, textarea, button {
   padding: 9px 16px !important;
   font-size: 0.95rem !important;
 }
+/* PUSATKAN TANDA X AGAR SIMETRIS DI TENGAH LINGKARAN */
+[id*="master"] button[onclick*="tutup"],
+[id*="Master"] button[onclick*="tutup"],
+[id*="modal"] button[onclick*="tutup"],
+[id*="modal"] .close,
+.modal-close,
+.btn-close-modal {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 1.25rem !important;
+  border-radius: 50% !important;
+}
+/* PERBESAR UKURAN FONT NAMA PEGAWAI DI MASTER PEGAWAI */
+[id*="master"] strong,
+[id*="Master"] strong,
+[id*="master"] b,
+[id*="Master"] b,
+[id*="master"] .nama-pegawai,
+[id*="Master"] .nama-pegawai,
+.master-pegawai strong,
+.master-pegawai b {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #0f172a !important;
+}
+/* PERBAIKI TEKS GELAP DI DALAM MODAL PILIH PEGAWAI */
+[id*="modal"] h1,
+[id*="modal"] h2,
+[id*="modal"] h3,
+[id*="modal"] h4,
+[id*="modal"] p,
+[id*="modal"] label,
+[id*="modal"] strong,
+[id*="modal"] span,
+[id*="modal"] div,
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-content h4,
+.modal-content p,
+.modal-content label,
+.modal-content strong,
+.modal-content span,
+.modal-content div {
+  color: #f8fafc !important;
+}
+
+/* Jaga input pencarian & dropdown filter di modal tetap teks gelap di latar putih */
+[id*="modal"] input,
+[id*="modal"] select,
+[id*="modal"] option,
+.modal-content input,
+.modal-content select,
+.modal-content option {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+/* Teks jabatan/NIP sedikit lebih lembut agar hierarki jelas */
+[id*="modal"] small,
+.modal-content small {
+  color: #cbd5e1 !important;
+}
+/* SERAGAMKAN JENIS & UKURAN FONT SELURUH FIELD DETAIL PERJALANAN */
+#detailPerjalanan select,
+#detailPerjalanan input[type="text"],
+#detailPerjalanan input[type="date"],
+#detailPerjalanan .tgl-dmy-badge,
+[id*="detail"] select,
+[id*="detail"] input[type="text"],
+[id*="detail"] input[type="date"],
+[id*="detail"] .tgl-dmy-badge,
+[id*="Detail"] select,
+[id*="Detail"] input[type="text"],
+[id*="Detail"] input[type="date"],
+[id*="Detail"] .tgl-dmy-badge {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: #1e293b !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#detailPerjalanan input::placeholder,
+[id*="detail"] input::placeholder,
+[id*="Detail"] input::placeholder {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Segoe UI", sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 400 !important;
+  color: #64748b !important;
+}
 /* HILANGKAN BADGE "DIPILIH" & LATAR GELAP PADA PEGAWAI YANG DITUGASKAN */
 [data-hide-dipilih="true"],
 .badge-dipilih,
