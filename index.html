@@ -884,14 +884,14 @@ input::placeholder, textarea::placeholder {
 
   const isSuperAdmin = (role === "superadmin");
 
-  // 1. Sembunyikan tombol "+ Tambah Dasar Surat" untuk User biasa
+  // 1. Sembunyikan tombol "Tambah Dasar Surat" untuk User biasa
   const btnTambahDasar = document.querySelector('button[onclick*="tambahDasarSurat"]');
   if (btnTambahDasar) {
     btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
   }
 
   // 2. Sembunyikan tombol "Pegawai" di kartu Master Pegawai untuk User biasa,
-  //    sementara tombol "+ Pilih Pegawai" tetap tampil dan bisa diklik
+  //    sementara tombol "Pilih Pegawai" tetap tampil dan bisa diklik
   document.querySelectorAll(".card-header button, .card-header .btn-primary").forEach(btn => {
     const teks = btn.textContent.replace(/\s+/g, " ").trim();
     if (teks.includes("Pegawai") && !teks.includes("Pilih")) {
@@ -996,15 +996,15 @@ function prosesLogoutOnitu() {
   <div class="brand-group">
     <div class="logo-badge">🏛️</div>
     <div class="brand-title">
-      <h1 style="line-height: 1.05;">BIO<br>KONDI</h1>
-      <div class="brand-sub">BAPPEDA LITBANG<br>KAB. KOLAKA TIMUR</div>
+      <h1 style="line-height: 1.05;">ONITU<br> </h1>
+      <div class="brand-sub">PEMERINTAH KAB. KOLAKA TIMUR<br>BAPPEDA LITBANG</div>
     </div>
   </div>
 
   <div class="page-header-left" style="display: flex; align-items: center; gap: 12px;">
     <div class="doc-icon-box">📄</div>
     <div>
-      <h2 style="font-size: 1.15rem; margin: 0;">Buat Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • Onitu</span></h2>
+      <h2 style="font-size: 1.15rem; margin: 0;">Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • Onitu</span></h2>
       <div class="page-date" id="pageDate" style="font-size: 0.82rem;"></div>
     </div>
   </div>
@@ -1024,7 +1024,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card">
         <div class="card-header">
           <div class="card-title">📋 Dasar Surat</div>
-          <button class="btn-primary" onclick="tambahDasarSurat()">+ Tambah Dasar Surat</button>
+          <button class="btn-primary" onclick="tambahDasarSurat()">Tambah Dasar Surat</button>
         </div>
         <div id="dasarSuratContainer"></div>
       </div>
@@ -1149,7 +1149,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card card-grow">
         <div class="card-header">
           <div class="card-title">👥 Pegawai yang Ditugaskan</div>
-          <button class="btn-primary" onclick="bukaModalPilih()">+ Pilih Pegawai</button>
+          <button class="btn-primary" onclick="bukaModalPilih()">Pilih Pegawai</button>
         </div>
 
         <div class="emp-table-head">
@@ -1219,7 +1219,7 @@ function prosesLogoutOnitu() {
       <!-- MASTER PEGAWAI -->
       <div class="glass-card">
         <div class="card-header">
-          <div class="card-title">👤 Master Pegawai</div>
+          <div class="card-title">👤 Data Pegawai</div>
           <button class="btn-primary" onclick="bukaMasterPegawaiV53()">Pegawai</button>
         </div>
 
@@ -1299,15 +1299,15 @@ function prosesLogoutOnitu() {
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card">
         <div class="card-header">
-          <div class="card-title">📥 Unduh & Simpan SPT</div>
+          <div class="card-title">📥 Unduh</div>
         </div>
-        <label class="field-label">Jenis Kertas</label>
+        <label class="field-label">Paper Size</label>
         <div class="paper-options">
-          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
-          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
+          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">A4</div>
+          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">F4</div>
         </div>
         <button class="btn-download-big" onclick="bukaPratinjauSpt()">
-          ⬇️ Unduh & Simpan SPT
+          Unduh
         </button>
       </div>
     </div>
@@ -1318,8 +1318,8 @@ function prosesLogoutOnitu() {
   <div class="modal-backdrop" id="modalPilihPegawai">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:8px;">
-        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan (<span id="modalTotalLabel">38</span> Pegawai)</div>
-        <button class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">✕ Tutup</button>
+        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan (<span id="modalTotalLabel"></span></div>
+        <button class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2257,7 +2257,7 @@ loadMasterPegawaiFromSupabase();
 <div class="v53-master-overlay" id="v53MasterModal" aria-hidden="true">
   <section class="v53-master-dialog" role="dialog" aria-modal="true" aria-labelledby="v53MasterTitle">
     <header class="v53-master-head"><h2 id="v53MasterTitle">Master Pegawai</h2><button type="button" class="v53-close" onclick="tutupMasterPegawaiV53()" aria-label="Tutup">×</button></header>
-    <div class="v53-master-toolbar"><button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">＋ Tambah Pegawai</button><span id="v53MasterCount">Memuat data...</span></div>
+    <div class="v53-master-toolbar"><button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button><span id="v53MasterCount">Memuat data...</span></div>
     <div class="v53-master-list" id="v53MasterList"><div class="v53-empty">Memuat data pegawai...</div></div>
   </section>
 </div>
