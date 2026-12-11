@@ -819,6 +819,48 @@ input::placeholder, textarea::placeholder {
   </style>
 </head>
 <body>
+<!-- HALAMAN LOGIN SUPER ADMIN -->
+<div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #ffffff 46%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 12px 30px rgba(15,23,42,0.08);text-align:center;">
+    <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:#0284c7;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🏛️</div>
+    <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU — BIO KONDI</h2>
+    <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">Bappeda Litbang Kab. Kolaka Timur<br><strong>Login Khusus Super Admin</strong></p>
+
+    <div style="text-align:left;margin-bottom:12px;">
+      <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
+      <input type="text" id="loginSaUser" placeholder="Masukkan username..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;" />
+    </div>
+
+    <div style="text-align:left;margin-bottom:16px;">
+      <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Password</label>
+      <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;" />
+    </div>
+
+    <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:600;font-size:0.95rem;cursor:pointer;">Masuk sebagai Super Admin</button>
+    <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;">Username atau password Super Admin salah.</div>
+  </div>
+</div>
+
+<script>
+  const SUPER_ADMIN_USER = "uwato";
+  const SUPER_ADMIN_PASS = "simbune";
+
+  if (sessionStorage.getItem("onitu_superadmin_login") === "true") {
+    document.getElementById("loginSuperAdmin").style.display = "none";
+  }
+
+  function prosesLoginSuperAdmin() {
+    const u = document.getElementById("loginSaUser").value.trim();
+    const p = document.getElementById("loginSaPass").value;
+    if (u === SUPER_ADMIN_USER && p === SUPER_ADMIN_PASS) {
+      sessionStorage.setItem("onitu_superadmin_login", "true");
+      document.getElementById("loginSuperAdmin").style.display = "none";
+      document.getElementById("loginSaError").style.display = "none";
+    } else {
+      document.getElementById("loginSaError").style.display = "block";
+    }
+  }
+</script>
 
   <!-- TOP NAVIGATION -->
 <header class="topbar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px;">
