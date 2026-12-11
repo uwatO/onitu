@@ -94,6 +94,47 @@ input::placeholder, textarea::placeholder {
   background: #fee2e2 !important;
   color: #b91c1c !important;
 }
+/* PERBESAR TEKS & BARIS DAFTAR PEGAWAI DI MODAL MASTER PEGAWAI */
+[id*="masterPegawai"] > div,
+[id*="masterPegawai"] li,
+[id*="masterPegawai"] tr,
+[id*="modalMaster"] > div,
+[id*="modalMaster"] li,
+[id*="modalMaster"] tr,
+.modal-body > div > div,
+.modal-body li {
+  padding: 12px 16px !important;
+  margin-bottom: 8px !important;
+  gap: 12px !important;
+}
+[id*="masterPegawai"] strong,
+[id*="modalMaster"] strong,
+.modal-body strong {
+  font-size: 1.05rem !important;
+  line-height: 1.4 !important;
+}
+[id*="masterPegawai"] small,
+[id*="masterPegawai"] .text-xs,
+[id*="masterPegawai"] .text-sm,
+[id*="modalMaster"] small,
+.modal-body small {
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
+}
+[id*="masterPegawai"] h4,
+[id*="masterPegawai"] h3,
+[id*="modalMaster"] h4,
+[id*="modalMaster"] h3 {
+  font-size: 1rem !important;
+  margin-top: 14px !important;
+  margin-bottom: 8px !important;
+}
+[id*="masterPegawai"] button,
+[id*="modalMaster"] button,
+.modal-body button {
+  font-size: 0.88rem !important;
+  padding: 6px 12px !important;
+}
     /* TOP NAVBAR */
     .topbar {
       display: flex;
@@ -848,8 +889,8 @@ input::placeholder, textarea::placeholder {
 <div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #ffffff 46%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
   <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 12px 30px rgba(15,23,42,0.08);text-align:center;">
     <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:#0284c7;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🏛️</div>
-    <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">WELCOME ONITU</h2>
-    <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">🗿<br><strong>Login Khusus Onitu</strong></p>
+    <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU — BIO KONDI</h2>
+    <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">Bappeda Litbang Kab. Kolaka Timur<br><strong>Login Khusus Super Admin</strong></p>
 
     <div style="text-align:left;margin-bottom:12px;">
       <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
@@ -861,7 +902,7 @@ input::placeholder, textarea::placeholder {
       <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;background:#ffffff;color:#0f172a;" />
     </div>
 
-    <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:600;font-size:0.95rem;cursor:pointer;">Masuk sebagai Onitu</button>
+    <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:600;font-size:0.95rem;cursor:pointer;">Masuk sebagai Super Admin</button>
     <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;">Username atau password Super Admin salah.</div>
   </div>
 </div>
@@ -884,14 +925,14 @@ input::placeholder, textarea::placeholder {
 
   const isSuperAdmin = (role === "superadmin");
 
-  // 1. Sembunyikan tombol "Tambah Dasar Surat" untuk User biasa
+  // 1. Sembunyikan tombol "+ Tambah Dasar Surat" untuk User biasa
   const btnTambahDasar = document.querySelector('button[onclick*="tambahDasarSurat"]');
   if (btnTambahDasar) {
     btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
   }
 
   // 2. Sembunyikan tombol "Pegawai" di kartu Master Pegawai untuk User biasa,
-  //    sementara tombol "Pilih Pegawai" tetap tampil dan bisa diklik
+  //    sementara tombol "+ Pilih Pegawai" tetap tampil dan bisa diklik
   document.querySelectorAll(".card-header button, .card-header .btn-primary").forEach(btn => {
     const teks = btn.textContent.replace(/\s+/g, " ").trim();
     if (teks.includes("Pegawai") && !teks.includes("Pilih")) {
@@ -996,21 +1037,21 @@ function prosesLogoutOnitu() {
   <div class="brand-group">
     <div class="logo-badge">🏛️</div>
     <div class="brand-title">
-      <h1 style="line-height: 1.05;">ONITU<br> </h1>
-      <div class="brand-sub">PEMERINTAH KAB. KOLAKA TIMUR<br>BAPPEDA LITBANG</div>
+      <h1 style="line-height: 1.05;">BIO<br>KONDI</h1>
+      <div class="brand-sub">BAPPEDA LITBANG<br>KAB. KOLAKA TIMUR</div>
     </div>
   </div>
 
   <div class="page-header-left" style="display: flex; align-items: center; gap: 12px;">
-    <div class="card-title"></div>
+    <div class="doc-icon-box">📄</div>
     <div>
-      <h2 style="font-size: 1.15rem; margin: 0;">Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • Onitu</span></h2>
+      <h2 style="font-size: 1.15rem; margin: 0;">Buat Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • ST.DL</span></h2>
       <div class="page-date" id="pageDate" style="font-size: 0.82rem;"></div>
     </div>
   </div>
 
   <div class="top-actions" style="display: flex; align-items: center; gap: 8px;">
-  <div class="user-pill" onclick="klikMenuAkun()" style="cursor: pointer;"><span class="avatar-sa" id="activeAvatar"></span> <span id="activeRoleLabel">BIO KONDI</span> </div>
+  <div class="user-pill" onclick="klikMenuAkun()" style="cursor: pointer;"><span class="avatar-sa" id="activeAvatar">SA</span> <span id="activeRoleLabel">Super Admin</span> ▾</div>
   <button type="button" onclick="prosesLogoutOnitu()" title="Keluar / Ganti Akun" style="padding: 7px 14px; border-radius: 999px; border: 1px solid #fecaca; background: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.82rem; cursor: pointer;">Keluar</button>
 </div>
 </header>
@@ -1024,7 +1065,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card">
         <div class="card-header">
           <div class="card-title">📋 Dasar Surat</div>
-          <button class="btn-primary" onclick="tambahDasarSurat()">Tambah Dasar Surat</button>
+          <button class="btn-primary" onclick="tambahDasarSurat()">+ Tambah Dasar Surat</button>
         </div>
         <div id="dasarSuratContainer"></div>
       </div>
@@ -1032,9 +1073,9 @@ function prosesLogoutOnitu() {
       <!-- 2. MAKSUD & TUJUAN PERJALANAN -->
       <div class="glass-card card-grow">
         <div class="card-header">
-          <div class="card-title">📍 Maksud Perjalanan</div>
+          <div class="card-title">📍 Maksud & Tujuan Perjalanan</div>
         </div>
-        <label class="field-label"> </label>
+        <label class="field-label">Maksud Perjalanan</label>
         <textarea id="maksudPerjalanan" class="glass-textarea" placeholder="Tuliskan maksud dan tujuan perjalanan dinas secara rinci..."></textarea>
       </div>
 
@@ -1046,9 +1087,9 @@ function prosesLogoutOnitu() {
           </div>
           <div class="form-grid-2">
             <div>
-              <label class="field-label">Tempat Tujuan</label>
+              <label class="field-label">Tempat Tujuan (Dalam / Luar Daerah / Luar Prov.)</label>
               <select id="tempatTujuan" class="glass-select" onchange="updateKodePerjadin()">
-                <optgroup label="Dalam Daerah Kab. Kolaka Timur">
+                <optgroup label="Dalam Daerah Kab. Kolaka Timur (ST.DL)">
                   <option value="Kec. Uluiwoi">Kec. Uluiwoi</option>
                   <option value="Kec. Mowewe">Kec. Mowewe</option>
                   <option value="Kec. Tinondo">Kec. Tinondo</option>
@@ -1127,7 +1168,7 @@ function prosesLogoutOnitu() {
               <input type="date" id="tglKembali" class="glass-input" value="2026-12-10" onchange="hitungLamaHari()" />
             </div>
             <div>
-              <label class="field-label">Lama Perjalanan</label>
+              <label class="field-label">Lama Perjalanan (Otomatis)</label>
               <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
             </div>
             <div>
@@ -1135,7 +1176,7 @@ function prosesLogoutOnitu() {
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
             </div>
             <div>
-              <label class="field-label">Tanggal Surat Tugas</label>
+              <label class="field-label">Tanggal Ditetapkan</label>
               <input type="date" id="tglDitetapkan" class="glass-input" value="2026-12-10" />
             </div>
           </div>
@@ -1149,7 +1190,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card card-grow">
         <div class="card-header">
           <div class="card-title">👥 Pegawai yang Ditugaskan</div>
-          <button class="btn-primary" onclick="bukaModalPilih()">Pilih Pegawai</button>
+          <button class="btn-primary" onclick="bukaModalPilih()">+ Pilih Pegawai</button>
         </div>
 
         <div class="emp-table-head">
@@ -1161,7 +1202,7 @@ function prosesLogoutOnitu() {
         <div class="emp-list" id="assignedEmployeesList"></div>
 
         <div class="selected-counter-bar">
-          <span id="selectedCountText">2 Dipilih</span>
+          <span id="selectedCountText">2 Pegawai Dipilih</span>
           <button style="background:transparent; border:none; color:#f87171; font-weight:700; font-size:12px; cursor:pointer;" onclick="kosongkanPilihan()">Reset</button>
         </div>
       </div>
@@ -1170,7 +1211,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card card-bottom-sym">
         <div>
           <div class="card-header">
-            <div class="card-title">✒️ Pejabat Penandatangan SPT</div>
+            <div class="card-title">✒️ Penandatanganan SPT</div>
           </div>
 
           <div class="signer-tabs">
@@ -1190,7 +1231,7 @@ function prosesLogoutOnitu() {
 
           <div class="form-grid-2" style="margin-bottom:9px;">
             <div>
-              <label class="field-label">Penandatangan</label>
+              <label class="field-label">Pejabat Penandatangan</label>
               <select id="selectPejabat" class="glass-select" onchange="syncNipPejabat()"></select>
             </div>
             <div>
@@ -1204,10 +1245,10 @@ function prosesLogoutOnitu() {
           <label class="field-label">Jenis Tanda Tangan</label>
           <div class="tte-grid">
             <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
-              Tanda Tangan Elektronik
+              ⊞ Tanda Tangan Elektronik (TTE)
             </div>
             <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
-              Tanda Tangan Basah
+              ✒️ Tanda Tangan Basah
             </div>
           </div>
         </div>
@@ -1219,7 +1260,7 @@ function prosesLogoutOnitu() {
       <!-- MASTER PEGAWAI -->
       <div class="glass-card">
         <div class="card-header">
-          <div class="card-title">👤 Data Pegawai</div>
+          <div class="card-title">👤 Master Pegawai</div>
           <button class="btn-primary" onclick="bukaMasterPegawaiV53()">Pegawai</button>
         </div>
 
@@ -1299,15 +1340,15 @@ function prosesLogoutOnitu() {
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card">
         <div class="card-header">
-          <div class="card-title">📥 Unduh</div>
+          <div class="card-title">📥 Unduh & Simpan SPT</div>
         </div>
-        <label class="field-label">Paper Size</label>
+        <label class="field-label">Jenis Kertas</label>
         <div class="paper-options">
-          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">A4</div>
-          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">F4</div>
+          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
+          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
         </div>
         <button class="btn-download-big" onclick="bukaPratinjauSpt()">
-          Unduh
+          ⬇️ Unduh & Simpan SPT
         </button>
       </div>
     </div>
@@ -1318,8 +1359,8 @@ function prosesLogoutOnitu() {
   <div class="modal-backdrop" id="modalPilihPegawai">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:8px;">
-        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan (<span id="modalTotalLabel"></span></div>
-        <button class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
+        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan (<span id="modalTotalLabel">38</span> Pegawai)</div>
+        <button class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">✕ Tutup</button>
       </div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1351,7 +1392,7 @@ function prosesLogoutOnitu() {
       <div style="display:flex; flex-direction:column; gap:9px;">
         <div>
           <label class="field-label">Nama Lengkap & Gelar</label>
-          <input type="text" id="newNama" class="glass-input" placeholder="Contoh: ." />
+          <input type="text" id="newNama" class="glass-input" placeholder="Contoh: BIO KONDI, S.Pd." />
         </div>
         <div>
           <label class="field-label">NIP / NI PPPK</label>
@@ -1567,7 +1608,7 @@ const masterPegawaiSeed = masterPegawai.map(p => ({ ...p }));
         `).join("");
       }
 
-      document.getElementById("selectedCountText").textContent = `${terpilih.length} Dipilih`;
+      document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
     }
 
     function togglePilihPegawai(id) {
@@ -2188,7 +2229,9 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
       const signX = 114;
       const signColonX = 145;
       const valTetap = document.getElementById("tglDitetapkan").value;
-      const tglTetap = valTetap ? formatTanggalIndo(valTetap) : "     Desember 2026";
+      const namaBulanSpt = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const dTetap = valTetap ? new Date(valTetap) : new Date();
+const tglTetap = isNaN(dTetap.getTime()) ? "        Desember 2026" : `        ${namaBulanSpt[dTetap.getMonth()]} ${dTetap.getFullYear()}`;
 if (!jenisSpt || !daftarPejabat[jenisSpt]) {
       alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
       return;
@@ -2257,7 +2300,7 @@ loadMasterPegawaiFromSupabase();
 <div class="v53-master-overlay" id="v53MasterModal" aria-hidden="true">
   <section class="v53-master-dialog" role="dialog" aria-modal="true" aria-labelledby="v53MasterTitle">
     <header class="v53-master-head"><h2 id="v53MasterTitle">Master Pegawai</h2><button type="button" class="v53-close" onclick="tutupMasterPegawaiV53()" aria-label="Tutup">×</button></header>
-    <div class="v53-master-toolbar"><button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button><span id="v53MasterCount">Memuat data...</span></div>
+    <div class="v53-master-toolbar"><button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">＋ Tambah Pegawai</button><span id="v53MasterCount">Memuat data...</span></div>
     <div class="v53-master-list" id="v53MasterList"><div class="v53-empty">Memuat data pegawai...</div></div>
   </section>
 </div>
