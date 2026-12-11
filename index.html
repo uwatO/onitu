@@ -69,6 +69,31 @@ input::placeholder, textarea::placeholder {
   background: #fee2e2 !important;
   color: #b91c1c !important;
 }
+/* PERBAIKAN KOTAK GELAP TERSISA (DASAR SURAT, FOOTER PEGAWAI, STATISTIK MASTER) */
+.dasar-row, .dasar-box, .dasar-list > div,
+.pegawai-footer, .selected-bar, .table-bottom,
+.master-grid > div, .stat-box, .stat-item, .kpi-card {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.master-grid > div *, .stat-box *, .stat-item *, .kpi-card * {
+  color: #0f172a !important;
+}
+.stat-badge, .stat-badge-warn, .badge-asn, .badge-aktif {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #7dd3fc !important;
+}
+.btn-trash, .btn-del-dasar, .dasar-row button {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.pegawai-footer button, .selected-bar button {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
     /* TOP NAVBAR */
     .topbar {
       display: flex;
@@ -850,13 +875,34 @@ input::placeholder, textarea::placeholder {
     catch { return []; }
   }
 
-  function terapkanSesiLogin(role, nama) {
-    document.getElementById("loginSuperAdmin").style.display = "none";
-    const label = document.getElementById("activeRoleLabel");
-    const avatar = document.getElementById("activeAvatar");
-    if (label) label.textContent = role === "superadmin" ? "Super Admin" : nama;
-    if (avatar) avatar.textContent = role === "superadmin" ? "SA" : nama.slice(0, 2).toUpperCase();
+ function terapkanSesiLogin(role, nama) {
+  document.getElementById("loginSuperAdmin").style.display = "none";
+  const label = document.getElementById("activeRoleLabel");
+  const avatar = document.getElementById("activeAvatar");
+  if (label) label.textContent = role === "superadmin" ? "Super Admin" : nama;
+  if (avatar) avatar.textContent = role === "superadmin" ? "SA" : nama.slice(0, 2).toUpperCase();
+
+  const isSuperAdmin = (role === "superadmin");
+
+  // 1. Sembunyikan tombol "+ Tambah Dasar Surat" untuk User biasa
+  const btnTambahDasar = document.querySelector('button[onclick*="tambahDasarSurat"]');
+  if (btnTambahDasar) {
+    btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
   }
+
+  // 2. Sembunyikan tombol "Pegawai" di kartu Master Pegawai untuk User biasa,
+  //    sementara tombol "+ Pilih Pegawai" tetap tampil dan bisa diklik
+  document.querySelectorAll(".card-header button, .card-header .btn-primary").forEach(btn => {
+    const teks = btn.textContent.replace(/\s+/g, " ").trim();
+    if (teks.includes("Pegawai") && !teks.includes("Pilih")) {
+      btn.style.display = isSuperAdmin ? "" : "none";
+      btn.disabled = !isSuperAdmin;
+    }
+  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => terapkanSesiLogin(role, nama));
+   }
+}
 
   const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
   if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
@@ -921,7 +967,7 @@ input::placeholder, textarea::placeholder {
 </script>
 
   <!-- TOP NAVIGATION -->
-<header class="topbar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px;">
+<header class="topbar" style="position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 12px 20px; margin: -14px -20px 14px -20px; border-bottom: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
   <div class="brand-group">
     <div class="logo-badge">🏛️</div>
     <div class="brand-title">
