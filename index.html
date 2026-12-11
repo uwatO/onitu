@@ -218,6 +218,54 @@ html, body, input, select, textarea, button {
   padding: 9px 16px !important;
   font-size: 0.95rem !important;
 }
+/* HILANGKAN BADGE "DIPILIH" & LATAR GELAP PADA PEGAWAI YANG DITUGASKAN */
+[data-hide-dipilih="true"],
+.badge-dipilih,
+.status-dipilih {
+  display: none !important;
+}
+
+/* Ubah latar baris pegawai terpilih menjadi terang lembut */
+[id*="terpilih"] > div,
+[id*="Terpilih"] > div,
+[id*="assigned"] > div,
+[id*="Assigned"] > div,
+.pegawai-terpilih-item,
+.assigned-item {
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+}
+[id*="terpilih"] > div *,
+[id*="Terpilih"] > div *,
+[id*="assigned"] > div *,
+[id*="Assigned"] > div * {
+  color: #0f172a !important;
+}
+
+/* Cerahkan bilah "4 Pegawai Dipilih | Reset" */
+.pegawai-footer,
+.selected-bar,
+.table-bottom,
+[class*="selected-bar"],
+[class*="pegawai-footer"] {
+  background: #f1f5f9 !important;
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+.pegawai-footer button,
+.selected-bar button,
+.table-bottom button,
+[class*="selected-bar"] button,
+[class*="pegawai-footer"] button {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+}
 	/* SEMBUNYIKAN TEKS HEADER "STATUS" & "AKSI" SERTA JAGA POSISI BADGE "DIPILIH" */
 .aksi-col,
 .col-aksi,
@@ -2617,6 +2665,16 @@ function rapikanKolomPegawaiTerpilih() {
 document.addEventListener("DOMContentLoaded", rapikanKolomPegawaiTerpilih);
 window.addEventListener("load", rapikanKolomPegawaiTerpilih);
 setInterval(rapikanKolomPegawaiTerpilih, 500);
+function bersihkanDipilihDanGelap() {
+  document.querySelectorAll("span, div, button, label").forEach(el => {
+    if (el.children.length === 0 && el.textContent.trim() === "Dipilih") {
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", bersihkanDipilihDanGelap);
+window.addEventListener("load", bersihkanDipilihDanGelap);
+setInterval(bersihkanDipilihDanGelap, 500);
 </script>
 </body>
 </html>
