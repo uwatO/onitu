@@ -1032,7 +1032,7 @@
       <div class="glass-card">
         <div class="card-header">
           <div class="card-title">👤 Master Pegawai</div>
-          <button class="btn-primary" onclick="bukaModalTambahPegawai()">+ Tambah Pegawai</button>
+          <button class="btn-primary" onclick="bukaMasterPegawaiV53()">Pegawai</button>
         </div>
 
         <div class="stats-grid">
@@ -1316,10 +1316,18 @@
     }
 
     function updateStatistik() {
+      const isPppkPenuh = p => {
+        const s = String(p?.extra_data?.employee_group || p?.status || "");
+        return s === "PPPK Penuh Waktu";
+      };
+      const isPppkParuh = p => {
+        const s = String(p?.extra_data?.employee_group || p?.status || "");
+        return s === "PPPK Paruh Waktu";
+      };
       document.getElementById("statTotal").textContent = masterPegawai.length;
-      document.getElementById("statPns").textContent = masterPegawai.filter(p => p.status === "PNS").length;
-      document.getElementById("statPppkPenuh").textContent = masterPegawai.filter(p => p.status === "PPPK Penuh Waktu").length;
-      document.getElementById("statPppkParuh").textContent = masterPegawai.filter(p => p.status === "PPPK Paruh Waktu").length;
+      document.getElementById("statPns").textContent = masterPegawai.filter(p => !isPppkPenuh(p) && !isPppkParuh(p)).length;
+      document.getElementById("statPppkPenuh").textContent = masterPegawai.filter(isPppkPenuh).length;
+      document.getElementById("statPppkParuh").textContent = masterPegawai.filter(isPppkParuh).length;
     }
 
     function renderDasarSurat() {
@@ -1894,5 +1902,91 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
     updateKodePerjadin();
     hitungLamaHari();
   </script>
+  <!-- MASTER PEGAWAI V53: daftar berkelompok, tambah, edit, nonaktifkan -->
+<div class="v53-master-overlay" id="v53MasterModal" aria-hidden="true">
+  <section class="v53-master-dialog" role="dialog" aria-modal="true" aria-labelledby="v53MasterTitle">
+    <header class="v53-master-head"><h2 id="v53MasterTitle">Master Pegawai</h2><button type="button" class="v53-close" onclick="tutupMasterPegawaiV53()" aria-label="Tutup">×</button></header>
+    <div class="v53-master-toolbar"><button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">＋ Tambah Pegawai</button><span id="v53MasterCount">Memuat data...</span></div>
+    <div class="v53-master-list" id="v53MasterList"><div class="v53-empty">Memuat data pegawai...</div></div>
+  </section>
+</div>
+<div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
+  <form class="v53-form-card" id="v53EmployeeForm">
+    <header><strong id="v53FormTitle">Tambah Pegawai</strong><button type="button" class="v53-close" onclick="tutupFormMasterV53()">×</button></header>
+    <input type="hidden" id="v53EditIndex" value="-1">
+    <div class="v53-form-grid">
+      <label>Nama Lengkap &amp; Gelar<input id="v53Nama" type="text" autocomplete="off" required></label>
+      <label>NIP (Kosongkan jika Non-ASN)<input id="v53Nip" type="text" autocomplete="off"></label>
+      <label>Kelompok jabatan<select id="v53Group"><option>Kepala Badan</option><option>Sekretaris</option><option>Kepala Bidang</option><option>Kepala Sub Bagian</option><option>Fungsional Perencana</option><option>Pelaksana/Staf PNS</option><option>PPPK Penuh Waktu</option><option>PPPK Paruh Waktu</option></select></label>
+      <label>Pangkat/Golongan<input id="v53Pangkat" type="text" placeholder="Pangkat / golongan"></label>
+      <label class="v53-wide">Jabatan<input id="v53Jabatan" type="text" placeholder="Jabatan"></label>
+    </div>
+    <footer><button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Batal</button><button type="submit" class="btn-primary" id="v53SaveBtn">Simpan</button></footer>
+  </form>
+</div>
+<style id="v53-master-style">
+  .v53-master-overlay,.v53-form-overlay{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(8,20,36,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .v53-master-overlay.open,.v53-form-overlay.open{display:flex}
+  .v53-master-dialog{width:min(900px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.32);border-radius:22px;background:rgba(222,237,249,.94);color:#101b2a;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+  .v53-master-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px}.v53-master-head h2{margin:0;font-size:19px;font-weight:850}
+  .v53-close{width:34px;height:34px;border:1px solid rgba(90,120,150,.25);border-radius:50%;background:rgba(255,255,255,.5);color:#243448;font-size:23px;cursor:pointer}
+  .v53-master-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px 12px}.v53-master-toolbar span{font-size:11px;color:#5c6c7d}
+  .v53-master-list{overflow:auto;padding:0 14px 16px}.v53-group{margin:0 0 10px;padding:12px 13px 8px;border:1px solid rgba(102,135,164,.2);border-radius:16px;background:rgba(255,255,255,.47)}
+  .v53-group h3{margin:0 0 8px;font-size:12px;font-weight:850;color:#172638}.v53-emp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid rgba(80,110,140,.13)}
+  .v53-emp-name{font-size:11px;font-weight:800;color:#172638;overflow-wrap:anywhere}.v53-emp-meta{margin-top:3px;font-size:9px;line-height:1.45;color:#566779;overflow-wrap:anywhere}
+  .v53-actions{display:flex;gap:6px}.v53-actions button{padding:7px 10px;border:1px solid rgba(90,120,150,.24);border-radius:9px;background:rgba(255,255,255,.5);color:#1d3044;font-size:10px;font-weight:750;cursor:pointer}.v53-actions .danger{color:#b74652}
+  .v53-empty{padding:24px;text-align:center;color:#526477;font-size:12px}
+  .v53-form-card{width:min(680px,96vw);padding:17px;border-radius:20px;background:rgba(235,245,252,.98);color:#172638;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .v53-form-card header,.v53-form-card footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.v53-form-card header strong{font-size:14px}.v53-form-card footer{justify-content:flex-end;margin:14px 0 0}
+  .v53-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v53-form-grid label{display:flex;flex-direction:column;gap:5px;font-size:10px;color:#526477}
+  .v53-form-grid input,.v53-form-grid select{width:100%;min-width:0;box-sizing:border-box;height:39px;padding:0 10px;border:1px solid rgba(90,120,150,.26);border-radius:9px;background:#fff;color:#172638;font:12px system-ui}
+  .v53-wide{grid-column:1/-1}@media(max-width:560px){.v53-master-dialog{max-height:94vh}.v53-emp-row{grid-template-columns:1fr}.v53-actions{justify-content:flex-end}.v53-form-grid{grid-template-columns:1fr}.v53-wide{grid-column:auto}}
+</style>
+
+<script id="v53-master-logic">
+(() => {
+  const groups=["Kepala Badan","Sekretaris","Kepala Bidang","Kepala Sub Bagian","Fungsional Perencana","Pelaksana/Staf PNS","PPPK Penuh Waktu","PPPK Paruh Waktu"];
+  const $=id=>document.getElementById(id);
+  const getGroup=emp=>{
+    const saved=String(emp?.extra_data?.employee_group||"").trim(); if(groups.includes(saved))return saved;
+    const status=String(emp?.status||""); if(groups.includes(status))return status;
+    const j=String(emp?.jabatan||"").toLowerCase(),p=String(emp?.pangkatGol||"").toUpperCase().trim();
+    if(j.includes("kepala bappeda")||j.includes("kepala badan"))return groups[0]; if(j.includes("sekretaris"))return groups[1]; if(j.includes("kepala bidang"))return groups[2]; if(j.includes("kepala sub"))return groups[3]; if(j.includes("perencana"))return groups[4];
+    if(/^GOL\.?\s*(IX|V|III)(\s|$)/.test(p))return groups[6]; if(["-","–","—"].includes(p))return groups[7]; return groups[5];
+  };
+  window.bukaMasterPegawaiV53=()=>{ $('v53MasterModal').classList.add('open');$('v53MasterModal').setAttribute('aria-hidden','false');render();};
+  window.tutupMasterPegawaiV53=()=>{$('v53MasterModal').classList.remove('open');$('v53MasterModal').setAttribute('aria-hidden','true');};
+  window.tutupFormMasterV53=()=>{$('v53FormOverlay').classList.remove('open');$('v53FormOverlay').setAttribute('aria-hidden','true');};
+  function render(){
+    const list=$('v53MasterList');
+    const data=Array.isArray(masterPegawai)?masterPegawai:[]; let total=0; list.innerHTML='';
+    groups.forEach(group=>{let rows=data.map((emp,index)=>({emp,index})).filter(x=>getGroup(x.emp)===group);
+      if(group===groups[6]){const rank=["IX","V","III"];rows.sort((a,b)=>{let ra=rank.findIndex(r=>String(a.emp.pangkatGol||"").toUpperCase().includes(r)),rb=rank.findIndex(r=>String(b.emp.pangkatGol||"").toUpperCase().includes(r));return (ra<0?99:ra)-(rb<0?99:rb)||String(a.emp.nip||"").localeCompare(String(b.emp.nip||""),"id",{numeric:true});});}
+      else rows.sort((a,b)=>String(a.emp.nip||"").localeCompare(String(b.emp.nip||""),"id",{numeric:true}));
+      if(!rows.length)return;total+=rows.length;const section=document.createElement('section');section.className='v53-group';const h=document.createElement('h3');h.textContent=group;section.append(h);
+      rows.forEach(({emp,index})=>{const row=document.createElement('div');row.className='v53-emp-row';const ident=document.createElement('div');const name=document.createElement('div');name.className='v53-emp-name';name.textContent=emp.nama||'Tanpa Nama';const meta=document.createElement('div');meta.className='v53-emp-meta';meta.textContent=`NIP: ${emp.nip||'-'} • ${emp.pangkatGol||'-'} • ${emp.jabatan||'-'}`;ident.append(name,meta);
+        const actions=document.createElement('div');actions.className='v53-actions';const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.onclick=()=>window.bukaFormMasterV53(index);const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Hapus';del.onclick=()=>hapus(index);actions.append(edit,del);row.append(ident,actions);section.append(row);});list.append(section);
+    }); $('v53MasterCount').textContent=total+' pegawai aktif';if(!total)list.innerHTML='<div class="v53-empty">Belum ada pegawai aktif.</div>';
+  }
+  window.bukaFormMasterV53=index=>{const emp=index>=0?masterPegawai[index]:null;$('v53EditIndex').value=String(index);$('v53FormTitle').textContent=emp?'Edit Data Pegawai':'Tambah Pegawai';$('v53Nama').value=emp?.nama||'';$('v53Nip').value=emp&&emp.nip!=='-'?emp.nip:'';$('v53Group').value=emp?getGroup(emp):groups[5];$('v53Pangkat').value=emp&&emp.pangkatGol!=='-'?emp.pangkatGol:'';$('v53Jabatan').value=emp?.jabatan||'';$('v53FormOverlay').classList.add('open');$('v53FormOverlay').setAttribute('aria-hidden','false');};
+  async function hapus(index){const emp=masterPegawai[index];if(!emp)return;if(!confirm(`Nonaktifkan pegawai "${emp.nama}" dari daftar aktif? Data tetap tersimpan di Supabase.`))return;
+    if(window.onituSupabase && typeof loadMasterPegawaiFromSupabase==="function"){if(!emp.supabaseId){alert('ID Supabase pegawai tidak ditemukan.');return;}const {data,error}=await window.onituSupabase.from('employees').update({is_active:false,updated_at:new Date().toISOString()}).eq('id',emp.supabaseId).select('id').single();if(error||!data){alert('Gagal menonaktifkan pegawai: '+(error?.message||'Periksa izin RLS.'));return;}await loadMasterPegawaiFromSupabase();}
+    else{masterPegawai.splice(index,1);selectedIds=selectedIds.filter(id=>id!==emp.id);updateStatistik();renderAssignedEmployees();if(typeof renderModalPegawai==="function")renderModalPegawai();}render();
+  }
+  $('v53EmployeeForm').addEventListener('submit',async e=>{e.preventDefault();const index=Number($('v53EditIndex').value),old=index>=0?masterPegawai[index]:null;const nama=$('v53Nama').value.trim(),nip=$('v53Nip').value.trim()||'-',group=$('v53Group').value,pangkat=$('v53Pangkat').value.trim()||'-',jabatan=$('v53Jabatan').value.trim()||'Staf Bappeda Litbang';if(!nama){alert('Nama pegawai wajib diisi.');return;}
+    const btn=$('v53SaveBtn');btn.disabled=true;btn.textContent='Menyimpan...';try{
+      if(window.onituSupabase && typeof loadMasterPegawaiFromSupabase==="function"){const client=window.onituSupabase;const prev=old?.extra_data&&typeof old.extra_data==='object'?old.extra_data:{};const payload={nama,nip:nip==='-'?null:nip,pangkat_golongan:pangkat==='-'?null:pangkat,jabatan,is_active:true,extra_data:{...prev,source:prev.source||'ONITU_CLOUD',employee_group:group,status_kepegawaian:group===groups[6]||group===groups[7]?group:'PNS'},updated_at:new Date().toISOString()};
+        if(old){if(!old.supabaseId)throw new Error('ID Supabase pegawai tidak ditemukan.');const {data,error}=await client.from('employees').update(payload).eq('id',old.supabaseId).select('id').single();if(error)throw error;if(!data?.id)throw new Error('Perubahan ditolak oleh kebijakan akses.');}
+        else{const {data:maxRow,error:maxError}=await client.from('employees').select('urutan').order('urutan',{ascending:false}).limit(1).maybeSingle();if(maxError)throw maxError;const {data,error}=await client.from('employees').insert({...payload,urutan:Number(maxRow?.urutan||0)+1,created_at:new Date().toISOString()}).select('id').single();if(error)throw error;if(!data?.id)throw new Error('Supabase tidak mengembalikan ID pegawai.');}
+        await loadMasterPegawaiFromSupabase();
+      }else if(old){Object.assign(old,{nama,nip,pangkatGol:pangkat,jabatan,status:group,extra_data:{...(old.extra_data||{}),employee_group:group}});updateStatistik();renderAssignedEmployees();if(typeof renderModalPegawai==="function")renderModalPegawai();}
+      else{const id=masterPegawai.length?Math.max(...masterPegawai.map(x=>x.id))+1:1;masterPegawai.push({id,nama,nip,status:group,pangkatGol:pangkat,jabatan,extra_data:{employee_group:group}});updateStatistik();renderAssignedEmployees();if(typeof renderModalPegawai==="function")renderModalPegawai();}
+      window.tutupFormMasterV53();render();
+    }catch(err){alert('Gagal menyimpan data pegawai: '+(err.message||'Periksa koneksi dan izin RLS.'));}finally{btn.disabled=false;btn.textContent='Simpan';}
+  });
+  window.addEventListener('onitu:employees-loaded',()=>{if($('v53MasterModal')?.classList.contains('open'))render();});
+  window.addEventListener('onitu:profile-cleared',()=>{window.tutupMasterPegawaiV53();window.tutupFormMasterV53();});
+})();
+</script>
 </body>
 </html>
