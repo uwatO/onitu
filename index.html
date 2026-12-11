@@ -1211,7 +1211,7 @@
     // =========================================================================
     // GABUNGAN LENGKAP 5 SHEET (DATA ISIAN, MASTER PEGAWAI, SPT BAPPEDA, SPT BUPATI, SPT SEKDA)
     // =========================================================================
-    const masterPegawai = [
+    let masterPegawai = [
       // PNS (16 Orang)
       { id: 1, nama: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Bappeda Litbang Kab. Kolaka Timur" },
       { id: 2, nama: "Made Sudiarta, S.P., M.P.", nip: "19770818 200212 1 007", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Bappeda Litbang Kab. Kolaka Timur" },
@@ -1256,7 +1256,7 @@
       { id: 37, nama: "Resni", nip: "19980508 202521 2 083", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
       { id: 38, nama: "Ida Auliana", nip: "20020930 202521 2 124", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" }
     ];
-
+const masterPegawaiSeed = masterPegawai.map(p => ({ ...p }));
     // Daftar 12 Kecamatan Dalam Daerah dari Sheet MASTER PEGAWAI
     const kecamatanDalamDaerah = [
       "Kec. Uluiwoi", "Kec. Mowewe", "Kec. Tinondo", "Kec. Lalolae",
@@ -1438,11 +1438,7 @@
       }).join("");
     }
 
-    function bukaModalTambahPegawai() {
-      document.getElementById("modalTambahPegawai").classList.add("open");
-    }
-
-    function simpanPegawaiBaru() {
+    async function simpanPegawaiBaru() {
       const nama = document.getElementById("newNama").value.trim();
       const nip = document.getElementById("newNip").value.trim() || "-";
       const status = document.getElementById("newStatus").value;
@@ -1454,6 +1450,51 @@
         return;
       }
 
+      // Jika ONITU sudah login, penyimpanan dilakukan ke Supabase (bukan hanya di memori browser).
+      const client = window.onituSupabase;
+      const profile = window.onituCurrentProfile;
+      if (client) {
+        try {
+          const { data: maxRow, error: maxError } = await client
+            .from("employees")
+            .select("urutan")
+            .order("urutan", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (maxError) throw maxError;
+
+          const payload = {
+            nama,
+            nip: nip === "-" ? null : nip,
+            pangkat_golongan: pangkatGol === "-" ? null : pangkatGol,
+            jabatan,
+            is_active: true,
+            urutan: Number(maxRow?.urutan || 0) + 1,
+            extra_data: { source: "ONITU_5_SHEET", status_kepegawaian: status },
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          };
+          const { data, error } = await client.from("employees").insert(payload).select("id").single();
+          if (error) throw error;
+          await loadMasterPegawaiFromSupabase();
+          const created = masterPegawai.find(p => p.supabaseId === data?.id);
+          if (created && !selectedIds.includes(created.id)) selectedIds.push(created.id);
+          renderAssignedEmployees();
+          renderModalPegawai();
+          tutupModal("modalTambahPegawai");
+          document.getElementById("newNama").value = "";
+          document.getElementById("newNip").value = "";
+          document.getElementById("newPangkatGol").value = "";
+          document.getElementById("newJabatan").value = "";
+          return;
+        } catch (err) {
+          console.error("Gagal menyimpan pegawai ke Supabase:", err);
+          alert("Gagal menyimpan pegawai ke Supabase: " + (err.message || "Periksa koneksi dan kebijakan RLS."));
+          return;
+        }
+      }
+
+      // Mode fallback untuk pratinjau lokal sebelum lapisan login ONITU diintegrasikan.
       const newId = masterPegawai.length ? Math.max(...masterPegawai.map(p => p.id)) + 1 : 1;
       masterPegawai.push({ id: newId, nama, nip, status, pangkatGol, jabatan });
       selectedIds.push(newId);
@@ -1461,6 +1502,115 @@
       renderAssignedEmployees();
       tutupModal("modalTambahPegawai");
     }
+
+    // =========================================================================
+    // ADAPTOR MASTER PEGAWAI — ONITU 5 SHEET <-> SUPABASE employees
+    // Tidak mengubah struktur HTML/CSS atau posisi kotak pada tampilan 5 Sheet.
+    // ID lokal tetap dipakai UI; UUID database disimpan terpisah pada supabaseId.
+    // =========================================================================
+    let masterPegawaiLoadInProgress = false;
+    let masterPegawaiRefreshAt = 0;
+
+    function normalisasiStatusPegawai(row, seedByNip) {
+      const extra = row && row.extra_data && typeof row.extra_data === "object" ? row.extra_data : {};
+      const raw = String(
+        extra.employee_group || extra.status_kepegawaian || extra.status || extra.employee_status || extra.jenis_kepegawaian || ""
+      ).trim();
+      const allowed = ["PNS", "PPPK Penuh Waktu", "PPPK Paruh Waktu"];
+      if (allowed.includes(raw)) return raw;
+      const nipKey = String(row.nip || "").replace(/\s+/g, "");
+      const seeded = nipKey ? seedByNip.get(nipKey) : null;
+      return seeded?.status || "Belum diklasifikasikan";
+    }
+
+    async function loadMasterPegawaiFromSupabase() {
+      const client = window.onituSupabase;
+      if (!client || masterPegawaiLoadInProgress) return false;
+      masterPegawaiLoadInProgress = true;
+
+      // Simpan pilihan berdasarkan NIP/nama, bukan ID lokal yang dapat berubah saat refresh.
+      const previouslySelected = masterPegawai
+        .filter(p => selectedIds.includes(p.id))
+        .map(p => ({ nip: String(p.nip || "").replace(/\s+/g, ""), nama: String(p.nama || "").trim().toLowerCase() }));
+      const seedByNip = new Map(masterPegawaiSeed.map(p => [String(p.nip || "").replace(/\s+/g, ""), p]));
+
+      try {
+        const { data, error } = await client
+          .from("employees")
+          .select("id,nama,nip,pangkat_golongan,jabatan,unit_kerja,is_active,urutan,extra_data")
+          .eq("is_active", true)
+          .order("urutan", { ascending: true })
+          .order("nama", { ascending: true });
+        if (error) throw error;
+
+        const rows = (data || []).map((row, index) => {
+          const nip = row.nip == null ? "-" : String(row.nip).trim() || "-";
+          const seeded = seedByNip.get(String(nip).replace(/\s+/g, ""));
+          return {
+            id: index + 1,
+            supabaseId: row.id,
+            nama: String(row.nama || "").trim(),
+            nip,
+            status: normalisasiStatusPegawai(row, seedByNip),
+            pangkatGol: row.pangkat_golongan == null ? "-" : String(row.pangkat_golongan).trim() || "-",
+            jabatan: String(row.jabatan || "Staf Bappeda Litbang").trim(),
+            unit_kerja: String(row.unit_kerja || "").trim(),
+            extra_data: row.extra_data || {},
+            isCustom: Boolean(row.extra_data && row.extra_data.isCustom),
+            isEdited: Boolean(row.extra_data && row.extra_data.isEdited),
+            _seedMatched: Boolean(seeded)
+          };
+        });
+
+        masterPegawai = rows;
+        selectedIds = rows
+          .filter(p => previouslySelected.some(old =>
+            (old.nip && old.nip === String(p.nip || "").replace(/\s+/g, "")) ||
+            old.nama === String(p.nama || "").trim().toLowerCase()
+          ))
+          .map(p => p.id);
+
+        updateStatistik();
+        renderAssignedEmployees();
+        renderModalPegawai();
+        console.info(`Master pegawai ONITU: ${rows.length} data aktif berhasil dimuat dari Supabase.`);
+        return true;
+      } catch (err) {
+        console.error("Gagal memuat master pegawai dari Supabase. Data contoh dipertahankan:", err);
+        return false;
+      } finally {
+        masterPegawaiLoadInProgress = false;
+      }
+    }
+
+    // Menunggu profil tervalidasi dari lapisan autentikasi ONITU.
+    window.addEventListener("onitu:profile-ready", () => {
+      loadMasterPegawaiFromSupabase();
+    });
+
+    // Muat ulang saat pengguna kembali ke aplikasi; pembatasan 5 detik mencegah query berulang.
+    function refreshMasterPegawaiWhenVisible() {
+      if (document.visibilityState === "hidden") return;
+      const now = Date.now();
+      if (now - masterPegawaiRefreshAt < 5000) return;
+      masterPegawaiRefreshAt = now;
+      loadMasterPegawaiFromSupabase();
+    }
+    window.addEventListener("focus", refreshMasterPegawaiWhenVisible);
+    document.addEventListener("visibilitychange", refreshMasterPegawaiWhenVisible);
+
+    // API kecil untuk tahap integrasi berikutnya dan pengujian manual.
+    window.onituFiveSheetMaster = {
+      refresh: loadMasterPegawaiFromSupabase,
+      getRows: () => masterPegawai.map(p => ({ ...p }))
+    };
+    window.addEventListener("onitu:profile-cleared", () => {
+      masterPegawai = masterPegawaiSeed.map(p => ({ ...p }));
+      selectedIds = [6, 7];
+      updateStatistik();
+      renderAssignedEmployees();
+      renderModalPegawai();
+	  });
 
     function resetFormUser() {
       document.getElementById("usrUsername").value = "";
@@ -1898,6 +2048,12 @@ if (!jenisSpt || !daftarPejabat[jenisSpt]) {
       unduhPdfSptPersisIndex7();
     }
     // Inisialisasi awal
+	const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
+if (window.supabase && !window.onituSupabase) {
+  window.onituSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+loadMasterPegawaiFromSupabase();
     document.getElementById("maksudPerjalanan").value = "";
     updateStatistik();
     renderDasarSurat();
