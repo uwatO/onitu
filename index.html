@@ -218,6 +218,27 @@ html, body, input, select, textarea, button {
   padding: 9px 16px !important;
   font-size: 0.95rem !important;
 }
+	/* SEMBUNYIKAN TEKS HEADER "STATUS" & "AKSI" SERTA JAGA POSISI BADGE "DIPILIH" */
+.aksi-col,
+.col-aksi,
+.status-col,
+.col-status,
+.btn-hapus,
+.btn-trash,
+[data-hide-aksi="true"] {
+  display: none !important;
+}
+
+/* Pastikan baris pegawai terpilih memakai tata letak sejajar kiri-kanan */
+[id*="terpilih"] > div,
+[id*="Terpilih"] > div,
+[id*="assigned"] > div,
+[id*="Assigned"] > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
 .topbar .avatar-sa {
   width: 28px !important;
   height: 28px !important;
@@ -2573,6 +2594,29 @@ function sinkronkanTampilanTanggalDmy() {
 
 document.addEventListener("DOMContentLoaded", sinkronkanTampilanTanggalDmy);
 window.addEventListener("load", sinkronkanTampilanTanggalDmy);
+function rapikanKolomPegawaiTerpilih() {
+  document.querySelectorAll("div, span, button, th, td, label").forEach(el => {
+    if (el.children.length === 0) {
+      const txt = el.textContent.trim();
+      if (txt === "Aksi" || txt === "Status") {
+        el.style.setProperty("display", "none", "important");
+      }
+    }
+    const htmlStr = (el.innerHTML || "").toLowerCase();
+    const aria = (el.getAttribute("aria-label") || "").toLowerCase();
+    const title = (el.getAttribute("title") || "").toLowerCase();
+    if (
+      el.tagName === "BUTTON" &&
+      (htmlStr.includes("trash") || htmlStr.includes("tong") || title.includes("hapus") || aria.includes("hapus"))
+    ) {
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", rapikanKolomPegawaiTerpilih);
+window.addEventListener("load", rapikanKolomPegawaiTerpilih);
+setInterval(rapikanKolomPegawaiTerpilih, 500);
 </script>
 </body>
 </html>
