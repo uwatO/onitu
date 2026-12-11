@@ -37,7 +37,38 @@
       display: flex;
       flex-direction: column;
     }
-
+/* OVERRIDE TEMA TERANG KONTRAS TINGGI */
+.brand-sub, .page-date, label, .card-title, th, td, .stat-label, small, span {
+  color: #1e293b !important;
+}
+.badge-draft {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #7dd3fc !important;
+}
+input, select, textarea {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #94a3b8 !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #64748b !important;
+}
+.stat-card, .dasar-item, .summary-bar, .table-footer {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.stat-value, .stat-num {
+  color: #0f172a !important;
+}
+.btn-primary, .avatar-sa, .logo-badge {
+  color: #ffffff !important;
+}
+.btn-danger, .btn-reset {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+}
     /* TOP NAVBAR */
     .topbar {
       display: flex;
@@ -790,34 +821,27 @@
 <body>
 
   <!-- TOP NAVIGATION -->
-  <header class="topbar">
-    <div class="brand-group">
-      <div class="logo-badge">🏛️</div>
-      <div class="brand-title">
-        <h1 style="line-height: 1.05;">BIO<br>KONDI</h1>
-        <div class="brand-sub">BAPPEDA LITBANG<br>KAB. KOLAKA TIMUR</div>
-      </div>
+<header class="topbar" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px;">
+  <div class="brand-group">
+    <div class="logo-badge">🏛️</div>
+    <div class="brand-title">
+      <h1 style="line-height: 1.05;">BIO<br>KONDI</h1>
+      <div class="brand-sub">BAPPEDA LITBANG<br>KAB. KOLAKA TIMUR</div>
     </div>
+  </div>
 
-    
-
-    <div class="top-actions">
-     
-      
-      <div class="user-pill"><span class="avatar-sa">SA</span> Super Admin ▾</div>
+  <div class="page-header-left" style="display: flex; align-items: center; gap: 12px;">
+    <div class="doc-icon-box">📄</div>
+    <div>
+      <h2 style="font-size: 1.15rem; margin: 0;">Buat Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • ST.DL</span></h2>
+      <div class="page-date" id="pageDate" style="font-size: 0.82rem;"></div>
     </div>
-  </header>
+  </div>
 
-  <!-- PAGE HEADER -->
-  <section class="page-header">
-    <div class="page-header-left">
-      <div class="doc-icon-box">📄</div>
-      <div>
-        <h2>Buat Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • ST.DL</span></h2>
-        <div class="page-date" id="pageDate"></div>
-      </div>
-    </div>
-  </section>
+  <div class="top-actions">
+    <div class="user-pill"><span class="avatar-sa">SA</span> Super Admin ▾</div>
+  </div>
+</header>
 
   <!-- MAIN 3-COLUMN WORKSPACE -->
   <main class="workspace-grid">
