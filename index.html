@@ -994,7 +994,7 @@
               <strong>SEKDA</strong>
               <span>Sekretaris Daerah</span>
             </button>
-            <button class="signer-tab active" onclick="setJenisSpt('BUPATI', this)">
+            <button class="signer-tab" onclick="setJenisSpt('BUPATI', this)">
               <strong>BUPATI</strong>
               <span>Kepala Daerah</span>
             </button>
@@ -1270,7 +1270,7 @@
       "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
       ""
     ];
-    let jenisSpt = "BUPATI";
+    let jenisSpt = "";
     let jenisTtd = "TTE";
     let jenisKertas = "A4";
     let kodePerjadin = "ST.DL";
@@ -1285,8 +1285,9 @@
         { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "Rismanto Runda, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
       ],
       BUPATI: [
-        { label: "Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
-        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" }
+        { label: "Bupati Kolaka Timur", namaTte: "", namaBasah: "", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
+        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
+        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
       ]
     };
 
@@ -1848,7 +1849,10 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
       const signColonX = 145;
       const valTetap = document.getElementById("tglDitetapkan").value;
       const tglTetap = valTetap ? formatTanggalIndo(valTetap) : "     Desember 2026";
-
+if (!jenisSpt || !daftarPejabat[jenisSpt]) {
+      alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
+      return;
+    }
       const idxPejabat = document.getElementById("selectPejabat").value || 0;
       const pejabat = daftarPejabat[jenisSpt][idxPejabat];
       const namaPenandatangan = jenisTtd === "TTE" ? pejabat.namaTte : pejabat.namaBasah;
@@ -1867,7 +1871,7 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
       const ruangTandaTangan = isBasah ? 20 : 10;
       y += jabSignLines.length * lineH + ruangTandaTangan;
 
-      doc.text(namaPenandatangan || "-", signX, y);
+      doc.text(namaPenandatangan || "", signX, y);
       y += lineH;
 
       if (isBasah && jenisSpt !== "BUPATI") {
@@ -1898,7 +1902,8 @@ function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
     updateStatistik();
     renderDasarSurat();
     renderAssignedEmployees();
-    setJenisSpt("BUPATI", document.querySelectorAll(".signer-tab")[2]);
+    document.getElementById("selectPejabat").innerHTML = `<option value="">-- Pilih Penandatangan SPT --</option>`;
+    document.getElementById("nipPejabat").value = "";
     updateKodePerjadin();
     hitungLamaHari();
   </script>
