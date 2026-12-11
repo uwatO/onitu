@@ -845,20 +845,78 @@ input::placeholder, textarea::placeholder {
   const SUPER_ADMIN_USER = "uwato";
   const SUPER_ADMIN_PASS = "simbune";
 
-  if (sessionStorage.getItem("onitu_superadmin_login") === "true") {
-    document.getElementById("loginSuperAdmin").style.display = "none";
+  function getDaftarUser() {
+    try { return JSON.parse(localStorage.getItem("onitu_users") || "[]"); }
+    catch { return []; }
   }
+
+  function terapkanSesiLogin(role, nama) {
+    document.getElementById("loginSuperAdmin").style.display = "none";
+    const label = document.getElementById("activeRoleLabel");
+    const avatar = document.getElementById("activeAvatar");
+    if (label) label.textContent = role === "superadmin" ? "Super Admin" : nama;
+    if (avatar) avatar.textContent = role === "superadmin" ? "SA" : nama.slice(0, 2).toUpperCase();
+  }
+
+  const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+  if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
 
   function prosesLoginSuperAdmin() {
     const u = document.getElementById("loginSaUser").value.trim();
     const p = document.getElementById("loginSaPass").value;
+    const err = document.getElementById("loginSaError");
+
     if (u === SUPER_ADMIN_USER && p === SUPER_ADMIN_PASS) {
-      sessionStorage.setItem("onitu_superadmin_login", "true");
-      document.getElementById("loginSuperAdmin").style.display = "none";
-      document.getElementById("loginSaError").style.display = "none";
-    } else {
-      document.getElementById("loginSaError").style.display = "block";
+      const sesi = { role: "superadmin", nama: "Super Admin" };
+      sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
+      terapkanSesiLogin(sesi.role, sesi.nama);
+      return;
     }
+
+    const userCocok = getDaftarUser().find(x => x.username === u && x.password === p && x.aktif);
+    if (userCocok) {
+      const sesi = { role: "user", nama: userCocok.nama || userCocok.username };
+      sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
+      terapkanSesiLogin(sesi.role, sesi.nama);
+    } else {
+      err.textContent = "Username/password salah atau akun tidak aktif.";
+      err.style.display = "block";
+    }
+  }
+
+  function bukaModalUser() {
+    const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+    if (!sesi || sesi.role !== "superadmin") {
+      alert("Hanya Super Admin yang dapat menambah user.");
+      return;
+    }
+    document.getElementById("modalTambahUser").style.display = "flex";
+  }
+
+  function tutupModalUser() {
+    document.getElementById("modalTambahUser").style.display = "none";
+  }
+
+  function simpanUserBaru() {
+    const modal = document.getElementById("modalTambahUser");
+    const inputs = modal.querySelectorAll("input");
+    const username = inputs[0]?.value.trim();
+    const nama = inputs[1]?.value.trim();
+    const pass = inputs[2]?.value;
+    const aktif = inputs[3]?.checked;
+    const konfirm = inputs[4]?.value;
+
+    if (!username || !pass) return alert("Username dan Password wajib diisi.");
+    if (pass !== konfirm) return alert("Konfirmasi Password tidak cocok.");
+    if (username === SUPER_ADMIN_USER) return alert("Username sudah dipakai Super Admin.");
+
+    const daftar = getDaftarUser().filter(x => x.username !== username);
+    daftar.push({ username, nama: nama || username, password: pass, aktif: !!aktif });
+    localStorage.setItem("onitu_users", JSON.stringify(daftar));
+
+    inputs[0].value = ""; inputs[1].value = ""; inputs[2].value = ""; inputs[4].value = "";
+    tutupModalUser();
+    alert("User '" + username + "' berhasil disimpan.");
   }
 </script>
 
@@ -881,7 +939,7 @@ input::placeholder, textarea::placeholder {
   </div>
 
   <div class="top-actions">
-    <div class="user-pill"><span class="avatar-sa">SA</span> Super Admin ▾</div>
+    <div class="user-pill" onclick="bukaModalUser()" style="cursor: pointer;"><span class="avatar-sa" id="activeAvatar">SA</span> <span id="activeRoleLabel">Super Admin</span> ▾</div>
   </div>
 </header>
 
@@ -1125,44 +1183,46 @@ input::placeholder, textarea::placeholder {
         </div>
       </div>
 
-      <!-- TAMBAH USER -->
-      <div class="glass-card card-grow">
-        <div class="card-header">
-          <div class="card-title">👤 Tambah User</div>
-          <span style="color:#94a3b8; font-size:12px;">✕</span>
-        </div>
-        <div class="form-grid-2" style="margin-bottom:8px;">
-          <div>
-            <label class="field-label">User</label>
-            <input type="text" id="usrUsername" class="glass-input" placeholder="Masukkan username ..." />
-          </div>
-          <div>
-            <label class="field-label">Nama Lengkap</label>
-            <input type="text" id="usrFullname" class="glass-input" placeholder="Masukkan nama lengkap ..." />
-          </div>
-          <div>
-            <label class="field-label">Password</label>
-            <input type="password" id="usrPass" class="glass-input" value="........" />
-          </div>
-          <div>
-            <label class="field-label">Status</label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="usrAktif" checked />
-              <span>Aktif</span>
-            </label>
-          </div>
-        </div>
-        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:auto;">
-          <div style="flex:1;">
-            <label class="field-label">Konfirmasi Password</label>
-            <input type="password" id="usrConfirm" class="glass-input" value="........" />
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-ghost" onclick="resetFormUser()">Batal</button>
-            <button class="btn-primary" onclick="simpanUser()">Simpan</button>
-          </div>
-        </div>
+      <!-- MODAL TAMBAH USER -->
+<div id="modalTambahUser" style="display:none; position:fixed; inset:0; z-index:9990; background:rgba(15,23,42,0.45); align-items:center; justify-content:center; padding:20px;">
+  <div class="glass-card" style="width:100%; max-width:460px; box-shadow:0 16px 36px rgba(15,23,42,0.18);">
+    <div class="card-header">
+      <div class="card-title">👤 Tambah User</div>
+      <span onclick="tutupModalUser()" style="color:#475569; font-size:16px; cursor:pointer; font-weight:bold; padding:2px 6px;">✕</span>
+    </div>
+    <div class="form-grid-2" style="margin-bottom:8px;">
+      <div>
+        <label class="field-label">User</label>
+        <input type="text" id="usrUsername" class="glass-input" placeholder="Masukkan username ..." />
       </div>
+      <div>
+        <label class="field-label">Nama Lengkap</label>
+        <input type="text" id="usrFullname" class="glass-input" placeholder="Masukkan nama lengkap ..." />
+      </div>
+      <div>
+        <label class="field-label">Password</label>
+        <input type="password" id="usrPass" class="glass-input" placeholder="Masukkan password ..." />
+      </div>
+      <div>
+        <label class="field-label">Status</label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="usrAktif" checked />
+          <span>Aktif</span>
+        </label>
+      </div>
+    </div>
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:auto;">
+      <div style="flex:1;">
+        <label class="field-label">Konfirmasi Password</label>
+        <input type="password" id="usrConfirm" class="glass-input" placeholder="Ulangi password ..." />
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" onclick="resetFormUser(); tutupModalUser();" style="padding:9px 14px; border-radius:10px; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; font-weight:600; cursor:pointer;">Batal</button>
+        <button type="button" class="btn-primary" onclick="simpanUserBaru(); tutupModalUser();">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
 
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card">
