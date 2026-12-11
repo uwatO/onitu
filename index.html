@@ -1002,7 +1002,7 @@ function prosesLogoutOnitu() {
   </div>
 
   <div class="page-header-left" style="display: flex; align-items: center; gap: 12px;">
-    <div class="doc-icon-box">📄</div>
+    <div class="card-title"></div>
     <div>
       <h2 style="font-size: 1.15rem; margin: 0;">Surat Perintah Tugas (SPT) <span class="badge-draft" id="badgeKodeSpt">Draft • Onitu</span></h2>
       <div class="page-date" id="pageDate" style="font-size: 0.82rem;"></div>
@@ -1032,9 +1032,9 @@ function prosesLogoutOnitu() {
       <!-- 2. MAKSUD & TUJUAN PERJALANAN -->
       <div class="glass-card card-grow">
         <div class="card-header">
-          <div class="card-title">📍 Maksud & Tujuan Perjalanan</div>
+          <div class="card-title">📍 Maksud Perjalanan</div>
         </div>
-        <label class="field-label">Maksud Perjalanan</label>
+        <label class="field-label"> </label>
         <textarea id="maksudPerjalanan" class="glass-textarea" placeholder="Tuliskan maksud dan tujuan perjalanan dinas secara rinci..."></textarea>
       </div>
 
@@ -1127,7 +1127,7 @@ function prosesLogoutOnitu() {
               <input type="date" id="tglKembali" class="glass-input" value="2026-12-10" onchange="hitungLamaHari()" />
             </div>
             <div>
-              <label class="field-label">Lama Perjalanan (Otomatis)</label>
+              <label class="field-label">Lama Perjalanan</label>
               <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
             </div>
             <div>
@@ -1135,7 +1135,7 @@ function prosesLogoutOnitu() {
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
             </div>
             <div>
-              <label class="field-label">Tanggal Ditetapkan</label>
+              <label class="field-label">Tanggal Surat Tugas</label>
               <input type="date" id="tglDitetapkan" class="glass-input" value="2026-12-10" />
             </div>
           </div>
@@ -1161,7 +1161,7 @@ function prosesLogoutOnitu() {
         <div class="emp-list" id="assignedEmployeesList"></div>
 
         <div class="selected-counter-bar">
-          <span id="selectedCountText">2 Pegawai Dipilih</span>
+          <span id="selectedCountText">2 Dipilih</span>
           <button style="background:transparent; border:none; color:#f87171; font-weight:700; font-size:12px; cursor:pointer;" onclick="kosongkanPilihan()">Reset</button>
         </div>
       </div>
@@ -1170,7 +1170,7 @@ function prosesLogoutOnitu() {
       <div class="glass-card card-bottom-sym">
         <div>
           <div class="card-header">
-            <div class="card-title">✒️ Penandatanganan SPT</div>
+            <div class="card-title">✒️ Pejabat Penandatangan SPT</div>
           </div>
 
           <div class="signer-tabs">
@@ -1190,7 +1190,7 @@ function prosesLogoutOnitu() {
 
           <div class="form-grid-2" style="margin-bottom:9px;">
             <div>
-              <label class="field-label">Pejabat Penandatangan</label>
+              <label class="field-label">Penandatangan</label>
               <select id="selectPejabat" class="glass-select" onchange="syncNipPejabat()"></select>
             </div>
             <div>
@@ -1204,10 +1204,10 @@ function prosesLogoutOnitu() {
           <label class="field-label">Jenis Tanda Tangan</label>
           <div class="tte-grid">
             <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
-              ⊞ Tanda Tangan Elektronik (TTE)
+              Tanda Tangan Elektronik
             </div>
             <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
-              ✒️ Tanda Tangan Basah
+              Tanda Tangan Basah
             </div>
           </div>
         </div>
@@ -1567,7 +1567,7 @@ const masterPegawaiSeed = masterPegawai.map(p => ({ ...p }));
         `).join("");
       }
 
-      document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
+      document.getElementById("selectedCountText").textContent = `${terpilih.length} Dipilih`;
     }
 
     function togglePilihPegawai(id) {
