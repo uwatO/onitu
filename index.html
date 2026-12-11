@@ -903,7 +903,32 @@ input::placeholder, textarea::placeholder {
     document.addEventListener("DOMContentLoaded", () => terapkanSesiLogin(role, nama));
    }
 }
+function klikMenuAkun() {
+  const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+  if (sesi && sesi.role === "superadmin") {
+    bukaModalUser();
+  }
+}
 
+function prosesLogoutOnitu() {
+  sessionStorage.removeItem("onitu_sesi");
+  const uInput = document.getElementById("loginSaUser");
+  const pInput = document.getElementById("loginSaPass");
+  const err = document.getElementById("loginSaError");
+  if (uInput) uInput.value = "";
+  if (pInput) pInput.value = "";
+  if (err) err.style.display = "none";
+
+  const btnTambahDasar = document.querySelector('button[onclick*="tambahDasarSurat"]');
+  if (btnTambahDasar) btnTambahDasar.style.display = "";
+  document.querySelectorAll(".card-header button, .card-header .btn-primary").forEach(btn => {
+    btn.style.display = "";
+    btn.disabled = false;
+  });
+
+  const gate = document.getElementById("loginSuperAdmin");
+  if (gate) gate.style.display = "flex";
+}
   const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
   if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
 
@@ -984,9 +1009,10 @@ input::placeholder, textarea::placeholder {
     </div>
   </div>
 
-  <div class="top-actions">
-    <div class="user-pill" onclick="bukaModalUser()" style="cursor: pointer;"><span class="avatar-sa" id="activeAvatar">SA</span> <span id="activeRoleLabel">Super Admin</span> ▾</div>
-  </div>
+  <div class="top-actions" style="display: flex; align-items: center; gap: 8px;">
+  <div class="user-pill" onclick="klikMenuAkun()" style="cursor: pointer;"><span class="avatar-sa" id="activeAvatar">SA</span> <span id="activeRoleLabel">Super Admin</span> ▾</div>
+  <button type="button" onclick="prosesLogoutOnitu()" title="Keluar / Ganti Akun" style="padding: 7px 14px; border-radius: 999px; border: 1px solid #fecaca; background: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.82rem; cursor: pointer;">Keluar</button>
+</div>
 </header>
 
   <!-- MAIN 3-COLUMN WORKSPACE -->
