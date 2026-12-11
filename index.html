@@ -135,6 +135,55 @@ input::placeholder, textarea::placeholder {
   font-size: 0.88rem !important;
   padding: 6px 12px !important;
 }
+/* PERBESAR UKURAN HEADER ATAS SEPERTI GAMBAR KE-2 */
+.topbar {
+  padding: 14px 20px 16px 20px !important;
+  gap: 18px !important;
+}
+.topbar .logo-badge {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.55rem !important;
+  border-radius: 14px !important;
+}
+.topbar .brand-title h1 {
+  font-size: 1.45rem !important;
+  line-height: 1.02 !important;
+}
+.topbar .brand-sub {
+  font-size: 0.85rem !important;
+  line-height: 1.25 !important;
+}
+.topbar .doc-icon-box {
+  width: 46px !important;
+  height: 46px !important;
+  font-size: 1.45rem !important;
+  border-radius: 12px !important;
+}
+.topbar .page-header-left h2 {
+  font-size: 1.4rem !important;
+}
+.topbar .badge-draft {
+  font-size: 0.85rem !important;
+  padding: 4px 12px !important;
+}
+.topbar .page-date {
+  font-size: 0.94rem !important;
+  margin-top: 2px !important;
+}
+.topbar .user-pill {
+  padding: 9px 16px !important;
+  font-size: 0.95rem !important;
+}
+.topbar .avatar-sa {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 0.8rem !important;
+}
+.topbar .top-actions button {
+  padding: 9px 18px !important;
+  font-size: 0.95rem !important;
+}
 /* TAMPILAN VISUAL FORMAT TANGGAL/BULAN/TAHUN (DD/MM/YYYY) */
 .tgl-dmy-wrap {
   position: relative;
@@ -1006,7 +1055,7 @@ function prosesLogoutOnitu() {
     const err = document.getElementById("loginSaError");
 
     if (u === SUPER_ADMIN_USER && p === SUPER_ADMIN_PASS) {
-      const sesi = { role: "superadmin", nama: "Super Admin" };
+      const sesi = { role: "superadmin", nama: "uwato" };
       sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
       terapkanSesiLogin(sesi.role, sesi.nama);
       return;
