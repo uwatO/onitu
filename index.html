@@ -756,7 +756,13 @@ td:nth-child(3),
     }
 
     /* DASAR SURAT LIST */
-    .dasar-item {
+    #dasarList, .dasar-list {
+  max-height: 175px; /* Tinggi tetap untuk ±2-3 baris agar ukuran panel tidak berubah */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+     .dasar-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2752,11 +2758,12 @@ function rapikanKolomPegawaiTerpilih() {
     const aria = (el.getAttribute("aria-label") || "").toLowerCase();
     const title = (el.getAttribute("title") || "").toLowerCase();
     if (
-      el.tagName === "BUTTON" &&
-      (htmlStr.includes("trash") || htmlStr.includes("tong") || title.includes("hapus") || aria.includes("hapus"))
-    ) {
-      el.style.setProperty("display", "none", "important");
-    }
+        el.tagName === "BUTTON" &&
+        !el.closest(".dasar-item") &&
+        (htmlStr.includes("trash") || htmlStr.includes("tong") || title.includes("hapus") || aria.includes("hapus"))
+      ) {
+        el.style.setProperty("display", "none", "important");
+      }
   });
 }
 
