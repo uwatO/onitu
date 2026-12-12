@@ -1682,23 +1682,23 @@ function prosesLogoutOnitu() {
     <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin-bottom:14px;">
       <div style="min-width:0;">
         <label class="field-label" style="color:#20364f; font-weight:600;">User</label>
-        <input type="text" id="usrUsername" class="glass-input" placeholder="Masukkan username ..." style="width:100%; box-sizing:border-box;" />
+        <input type="text" id="usrUsername" class="glass-input" autocomplete="off" placeholder="Masukkan username ..." style="width:100%; box-sizing:border-box;" />
       </div>
       <div style="min-width:0;">
         <label class="field-label" style="color:#20364f; font-weight:600;">Nama Lengkap</label>
-        <input type="text" id="usrFullname" class="glass-input" placeholder="Masukkan nama lengkap ..." style="width:100%; box-sizing:border-box;" />
+        <input type="text" id="usrFullname" class="glass-input" autocomplete="off" placeholder="Masukkan nama lengkap ..." style="width:100%; box-sizing:border-box;" />
       </div>
       <div style="min-width:0;">
         <label class="field-label" style="color:#20364f; font-weight:600;">Password</label>
         <div style="position:relative;">
-          <input type="password" id="usrPass" class="glass-input" placeholder="Masukkan password ..." style="width:100%; box-sizing:border-box; padding-right:66px;" />
+          <input type="password" id="usrPass" class="glass-input" autocomplete="new-password" placeholder="Masukkan password ..." style="width:100%; box-sizing:border-box; padding-right:66px;" />
           <button type="button" onclick="togglePasswordVisibility('usrPass', this)" aria-label="Tampilkan password" title="Tampilkan password" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:18px; cursor:pointer; padding:5px 4px; line-height:1;">👁</button>
         </div>
       </div>
       <div style="min-width:0;">
         <label class="field-label" style="color:#20364f; font-weight:600;">Konfirmasi Password</label>
         <div style="position:relative;">
-          <input type="password" id="usrConfirm" class="glass-input" placeholder="Ulangi password ..." style="width:100%; box-sizing:border-box; padding-right:66px;" />
+          <input type="password" id="usrConfirm" class="glass-input" autocomplete="new-password" placeholder="Ulangi password ..." style="width:100%; box-sizing:border-box; padding-right:66px;" />
           <button type="button" onclick="togglePasswordVisibility('usrConfirm', this)" aria-label="Tampilkan konfirmasi password" title="Tampilkan konfirmasi password" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:18px; cursor:pointer; padding:5px 4px; line-height:1;">👁</button>
         </div>
       </div>
