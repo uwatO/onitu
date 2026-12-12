@@ -2650,6 +2650,47 @@ loadMasterPegawaiFromSupabase();
   .v53-form-grid input,.v53-form-grid select{width:100%;min-width:0;box-sizing:border-box;height:39px;padding:0 10px;border:1px solid rgba(90,120,150,.26);border-radius:9px;background:#fff;color:#172638;font:12px system-ui}
   .v53-wide{grid-column:1/-1}@media(max-width:560px){.v53-master-dialog{max-height:94vh}.v53-emp-row{grid-template-columns:1fr}.v53-actions{justify-content:flex-end}.v53-form-grid{grid-template-columns:1fr}.v53-wide{grid-column:auto}}
 </style>
+<style id="onitu-dasar-surat-delete-fix">
+  #dasarSuratContainer .dasar-item{
+    display:flex!important;
+    align-items:center!important;
+    gap:8px!important;
+  }
+  #dasarSuratContainer .dasar-item .dasar-input-inline{
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  #dasarSuratContainer .dasar-item .dasar-hapus-btn{
+    display:inline-flex!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:34px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+    margin-left:2px!important;
+    border:1px solid #fecaca!important;
+    border-radius:9px!important;
+    background:#fee2e2!important;
+    color:#b91c1c!important;
+    font-size:17px!important;
+    line-height:1!important;
+    cursor:pointer!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  #dasarSuratContainer .dasar-item .dasar-hapus-btn:active{
+    transform:scale(.96);
+  }
+  @media(max-width:700px){
+    #dasarSuratContainer .dasar-item .dasar-hapus-btn{
+      flex-basis:36px!important;width:36px!important;height:36px!important;
+    }
+  }
+  #dasarSuratContainer .dasar-item:first-child .dasar-hapus-btn {
+  display: none !important;
+}
+</style>
 
 <script id="v53-master-logic">
 (() => {
