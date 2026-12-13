@@ -94,32 +94,6 @@
       justify-self: start;
     }
 
-    .logo-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 0;
-      background: transparent !important;
-      color: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      box-shadow: none !important;
-      border: none !important;
-      flex-shrink: 0;
-      overflow: visible;
-    }
-    .logo-badge img,
-    .logo-badge svg {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-      background: transparent !important;
-    }
-
     .onitu-brand-stack {
       display: flex;
       flex-direction: column;
@@ -1072,14 +1046,6 @@
         padding: 3px 16px;
         margin: 0 -14px 8px -14px;
       }
-      .logo-badge {
-        width: 28px;
-        height: 28px;
-        font-size: 14px;
-        background: transparent !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
       .brand-instansi-utama {
         font-size: 11px;
       }
@@ -1137,8 +1103,9 @@
         min-height: 0;
         justify-content: space-between;
       }
-      .col-stack:nth-child(3) > .glass-card:last-child {
-        margin-top: auto;
+      .col-stack:nth-child(3) > .glass-card.card-grow {
+        flex: 1 1 0;
+        min-height: 0;
       }
       .glass-input, .glass-select, .glass-textarea {
         padding: 5px 9px;
@@ -2066,7 +2033,6 @@
         <span class="tl-dot tl-yellow"></span>
         <span class="tl-dot tl-green"></span>
       </div>
-      <div class="logo-badge">🏛️</div>
       <div class="onitu-brand-stack">
         <div class="brand-instansi-utama">BAPPEDA LITBANG KABUPATEN KOLAKA TIMUR</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
@@ -2287,7 +2253,7 @@
     <!-- KOLOM KANAN -->
     <div class="col-stack">
       <!-- MASTER PEGAWAI -->
-      <div class="glass-card master-style-card">
+      <div class="glass-card master-style-card card-grow">
         <div class="card-header">
           <div class="card-title">👤 Master Pegawai</div>
           <button type="button" class="btn-primary" id="btnKelolaPegawai" onclick="bukaMasterPegawaiV53()">Pegawai</button>
@@ -2365,7 +2331,7 @@
         </div>
       </div>
 
-      <!-- UNDUH & SIMPAN SPT (DI BAWAH TAMBAH USER) -->
+      <!-- UNDUH & SIMPAN SPT (TEPAT DI BAWAH TAMBAH USER) -->
       <div class="glass-card master-style-card">
         <div class="card-header">
           <div class="card-title">📥 Unduh SPT</div>
@@ -3795,8 +3761,8 @@
 
         const rect = anchorEl.getBoundingClientRect();
         let left = matchAnchorWidth ? rect.left : rect.left + (rect.width - popW) / 2;
-        if (left + popW > window.innerWidth - MARGIN) left = window.innerWidth - popW - MARGIN;
-        if (left < MARGIN) left = MARGIN;
+        if (left + popW > window.innerWidth - margin) left = window.innerWidth - popW - margin;
+        if (left < margin) left = margin;
 
         let top;
         if (preferredSide === "above") {
@@ -3804,7 +3770,7 @@
           if (top < MARGIN) top = rect.bottom + 6;
         } else {
           top = rect.bottom + 6;
-          if (top + popH > window.innerHeight - MARGIN) {
+          if (top + popH > window.innerHeight - margin) {
             top = Math.max(MARGIN, rect.top - popH - 6);
           }
         }
