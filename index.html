@@ -96,16 +96,27 @@
     .logo-badge {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #ffffff;
+      border-radius: 0;
+      background: transparent !important;
+      color: inherit;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 16px;
-      box-shadow: 0 3px 10px rgba(0, 139, 199, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: none !important;
+      border: none !important;
       flex-shrink: 0;
+      overflow: visible;
+    }
+    .logo-badge img,
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent !important;
     }
 
     .onitu-brand-stack {
@@ -1088,6 +1099,9 @@
         width: 28px;
         height: 28px;
         font-size: 14px;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
       }
       .brand-instansi-utama {
         font-size: 11px;
@@ -1561,6 +1575,358 @@
       }
     }
 
+  
+    /* =========================================================================
+       APPLE OS 27 SPATIAL LIQUID GLASS THEME (LIGHT & DARK MODE)
+       ========================================================================= */
+    :root {
+      --os27-font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --os27-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 251, 255, 0.84) 55%, rgba(232, 245, 254, 0.78) 100%);
+      --os27-glass-sub: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 251, 255, 0.88) 100%);
+      --os27-specular: inset 0 1px 0.5px rgba(255, 255, 255, 0.98), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      --os27-border: rgba(132, 178, 212, 0.55);
+      --os27-shadow: 0 14px 34px rgba(15, 42, 68, 0.10), 0 2px 8px rgba(15, 42, 68, 0.05);
+      --os27-accent: #007aff;
+      --os27-accent-grad: linear-gradient(135deg, #007aff 0%, #0ea5e9 55%, #38bdf8 100%);
+    }
+
+    body, button, input, select, textarea {
+      font-family: var(--os27-font) !important;
+      letter-spacing: -0.011em;
+    }
+
+    /* macOS / OS 27 Window Traffic Lights */
+    .os27-traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(148, 184, 212, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .os27-traffic-lights .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(255, 255, 255, 0.8);
+    }
+    .os27-traffic-lights .tl-red { background: #ff5f57; border: 0.5px solid #e0443e; }
+    .os27-traffic-lights .tl-yellow { background: #febc2e; border: 0.5px solid #d89e24; }
+    .os27-traffic-lights .tl-green { background: #28c840; border: 0.5px solid #1aab29; }
+
+    /* OS 27 Segmented Light/Dark Switch */
+    .os27-theme-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(226, 238, 248, 0.82);
+      border: 1px solid rgba(133, 177, 207, 0.55);
+      box-shadow: inset 0 1px 2px rgba(15, 42, 68, 0.08);
+      gap: 2px;
+    }
+    .os27-theme-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.85, 0.3, 1);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .os27-theme-btn:hover {
+      color: #0f172a;
+    }
+    .os27-theme-btn.active {
+      background: #ffffff;
+      color: #007aff;
+      box-shadow: 0 2px 6px rgba(15, 42, 68, 0.14), inset 0 1px 0 #ffffff;
+    }
+
+    /* Spatial Liquid Glass Surfaces (Light Mode Enhancement) */
+    .topbar {
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgba(240, 248, 255, 0.76), rgba(255, 255, 255, 0.84)) !important;
+      backdrop-filter: blur(28px) saturate(1.75) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.75) !important;
+      border-bottom: 1px solid rgba(148, 190, 220, 0.52) !important;
+      box-shadow: 0 8px 24px rgba(18, 52, 84, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .glass-card,
+    .master-style-card {
+      background: var(--os27-glass-bg) !important;
+      backdrop-filter: blur(28px) saturate(1.65) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.65) !important;
+      border: 1px solid var(--os27-border) !important;
+      box-shadow: var(--os27-shadow), var(--os27-specular) !important;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .master-style-card .stat-box,
+    .stat-box {
+      background: var(--os27-glass-sub) !important;
+      border: 1px solid rgba(148, 190, 220, 0.58) !important;
+      box-shadow: 0 3px 10px rgba(15, 42, 68, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .btn-primary,
+    .btn-download-big,
+    .signer-tab.active,
+    .tte-option.active {
+      background: var(--os27-accent-grad) !important;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+
+    /* =========================================================================
+       MODE GELAP — APPLE OS 27 OBSIDIAN SPATIAL LIQUID GLASS
+       ========================================================================= */
+    html[data-theme="dark"] {
+      background: #060b14 !important;
+      color-scheme: dark;
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 700px 420px at 10% 4%, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%),
+        radial-gradient(ellipse 620px 460px at 92% 10%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 72%),
+        radial-gradient(ellipse 540px 380px at 50% 96%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 75%),
+        linear-gradient(145deg, #050912 0%, #0a1220 50%, #0d1829 100%) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] * {
+      scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.65);
+    }
+    html[data-theme="dark"] *::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.65);
+    }
+    html[data-theme="dark"] *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.6), rgba(2, 132, 199, 0.55));
+      border: 2px solid rgba(15, 23, 42, 0.85);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: linear-gradient(120deg, rgba(15, 24, 40, 0.82), rgba(20, 33, 54, 0.76), rgba(15, 24, 40, 0.82)) !important;
+      border-bottom: 1px solid rgba(148, 197, 233, 0.18) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+
+    html[data-theme="dark"] .os27-traffic-lights {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="dark"] .onitu-brand-stack {
+      border-left-color: rgba(148, 197, 233, 0.22);
+    }
+
+    html[data-theme="dark"] .brand-instansi-utama,
+    html[data-theme="dark"] .page-header-left h2,
+    html[data-theme="dark"] .card-title,
+    html[data-theme="dark"] .stat-num,
+    html[data-theme="dark"] .emp-name,
+    html[data-theme="dark"] .modal-emp-name,
+    html[data-theme="dark"] .v53-emp-name,
+    html[data-theme="dark"] .v53-master-head h2,
+    html[data-theme="dark"] .onitu-cal-title {
+      color: #f8fafc !important;
+    }
+
+    html[data-theme="dark"] .onitu-header-year,
+    html[data-theme="dark"] .onitu-header-date,
+    html[data-theme="dark"] label.field-label,
+    html[data-theme="dark"] .stat-label,
+    html[data-theme="dark"] .selected-counter-bar,
+    html[data-theme="dark"] .modal-emp-meta,
+    html[data-theme="dark"] .v53-emp-meta,
+    html[data-theme="dark"] .onitu-cal-weekdays span {
+      color: #94a3b8 !important;
+    }
+
+    html[data-theme="dark"] .os27-theme-switch {
+      background: rgba(15, 23, 42, 0.82);
+      border-color: rgba(148, 197, 233, 0.24);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .os27-theme-btn {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .os27-theme-btn:hover {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .os27-theme-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.22));
+      color: #38bdf8;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-theme="dark"] .btn-logout {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(185, 28, 28, 0.16));
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #fca5a5;
+    }
+
+    html[data-theme="dark"] .glass-card,
+    html[data-theme="dark"] .master-style-card {
+      background: linear-gradient(155deg, rgba(22, 34, 54, 0.76) 0%, rgba(15, 25, 42, 0.72) 55%, rgba(12, 20, 35, 0.80) 100%) !important;
+      border: 1px solid rgba(148, 197, 233, 0.18) !important;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0.5px rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+    }
+
+    html[data-theme="dark"] .master-style-card .stat-box,
+    html[data-theme="dark"] .stat-box,
+    html[data-theme="dark"] .dasar-item,
+    html[data-theme="dark"] .emp-row,
+    html[data-theme="dark"] .assigned-empty-state {
+      background: linear-gradient(180deg, rgba(30, 45, 70, 0.62) 0%, rgba(20, 32, 52, 0.58) 100%) !important;
+      border-color: rgba(148, 197, 233, 0.16) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .glass-input,
+    html[data-theme="dark"] .glass-select,
+    html[data-theme="dark"] .glass-textarea,
+    html[data-theme="dark"] .pejabat-picker-btn,
+    html[data-theme="dark"] .dasar-input-inline,
+    html[data-theme="dark"] .tgl-dmy-wrap input[type="date"] {
+      background: rgba(11, 19, 33, 0.78) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .glass-select option,
+    html[data-theme="dark"] .glass-select optgroup {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    html[data-theme="dark"] .glass-input[readonly],
+    html[data-theme="dark"] .pejabat-picker-btn:disabled,
+    html[data-theme="dark"] .pejabat-picker-btn.pejabat-terkunci {
+      background: rgba(15, 23, 42, 0.55) !important;
+      color: #94a3b8 !important;
+      border-color: rgba(148, 197, 233, 0.14) !important;
+    }
+
+    html[data-theme="dark"] .tgl-dmy-badge {
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .tgl-dmy-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.88) brightness(1.1);
+    }
+
+    html[data-theme="dark"] .signer-tabs {
+      background: rgba(11, 19, 33, 0.76) !important;
+      border-color: rgba(148, 197, 233, 0.2) !important;
+    }
+
+    html[data-theme="dark"] .signer-tab {
+      color: #94a3b8;
+    }
+
+    html[data-theme="dark"] .signer-tab.active {
+      color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .tte-option,
+    html[data-theme="dark"] .paper-pill,
+    html[data-theme="dark"] .btn-ghost {
+      background: rgba(24, 37, 58, 0.82) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .tte-option.active,
+    html[data-theme="dark"] .paper-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .stat-badge-asn {
+      background: rgba(14, 165, 233, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    html[data-theme="dark"] .stat-badge-aktif {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+    html[data-theme="dark"] .stat-badge-warn {
+      background: rgba(234, 179, 8, 0.2);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.32);
+    }
+
+    html[data-theme="dark"] #statusSyncInfo {
+      color: #94a3b8 !important;
+    }
+
+    /* Dark Mode untuk Semua Popover */
+    html[data-theme="dark"] .onitu-cal-popover,
+    html[data-theme="dark"] #modalPilihPegawai.calendar-popover .modal-box,
+    html[data-theme="dark"] #modalPilihPejabat.calendar-popover .modal-box,
+    html[data-theme="dark"] #v53MasterModal .v53-master-dialog,
+    html[data-theme="dark"] #v53FormOverlay .v53-form-card {
+      background: linear-gradient(155deg, rgba(20, 32, 52, 0.96), rgba(12, 21, 36, 0.95)) !important;
+      border: 1px solid rgba(148, 197, 233, 0.24) !important;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] #modalPilihPegawai .modal-emp-item,
+    html[data-theme="dark"] #modalPilihPejabat .modal-emp-item,
+    html[data-theme="dark"] .v53-group,
+    html[data-theme="dark"] .v53-form-grid label {
+      background: rgba(28, 43, 68, 0.72) !important;
+      border-color: rgba(148, 197, 233, 0.18) !important;
+      color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] #modalPilihPegawai .modal-emp-item.checked,
+    html[data-theme="dark"] #modalPilihPejabat .modal-emp-item.checked {
+      background: rgba(14, 165, 233, 0.22) !important;
+      border-color: #38bdf8 !important;
+    }
+
+    html[data-theme="dark"] .v53-form-grid input,
+    html[data-theme="dark"] .v53-form-grid select,
+    html[data-theme="dark"] .onitu-cal-nav-btn,
+    html[data-theme="dark"] .v53-actions button {
+      background: rgba(11, 19, 33, 0.85) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .onitu-cal-day {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .onitu-cal-day:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    html[data-theme="dark"] .onitu-cal-day.is-muted {
+      color: #64748b;
+    }
+    html[data-theme="dark"] .v53-group h3,
+    html[data-theme="dark"] .onitu-cal-foot-btn {
+      color: #38bdf8 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1590,6 +1956,11 @@
   <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="brand-group">
+      <div class="os27-traffic-lights" aria-hidden="true" title="OS 27 Spatial Liquid Glass">
+        <span class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+      </div>
       <div class="logo-badge">🏛️</div>
       <div class="onitu-brand-stack">
         <div class="brand-instansi-utama">BAPPEDA LITBANG KABUPATEN KOLAKA TIMUR</div>
@@ -1603,6 +1974,10 @@
     </div>
 
     <div class="onitu-header-actions">
+      <div class="os27-theme-switch" role="group" aria-label="Pilih Tema Tampilan">
+        <button type="button" class="os27-theme-btn active" id="btnThemeLight" onclick="setOnituTheme('light')" title="Mode Terang (Spatial Bright)">☀️ Terang</button>
+        <button type="button" class="os27-theme-btn" id="btnThemeDark" onclick="setOnituTheme('dark')" title="Mode Gelap (Obsidian Glass)">🌙 Gelap</button>
+      </div>
       <div class="onitu-header-date" id="pageDate"></div>
       <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
     </div>
@@ -2792,9 +3167,10 @@
             const origH = img.naturalHeight || img.height;
             const ratio = Math.min(1, maxDim / Math.max(origW, origH));
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(origW * ratio);
-            canvas.height = Math.round(origH * ratio);
+            canvas.width = Math.max(1, Math.round(origW * ratio));
+            canvas.height = Math.max(1, Math.round(origH * ratio));
             const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = "high";
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -3465,6 +3841,52 @@
       window.addEventListener("resize", () => {
         requestAnimationFrame(syncAllOpenPopovers);
       });
+    })();
+
+
+    /* =========================================================================
+       PENGATUR LOGO HEADER TRANSPARAN (PNG / SVG / DATA URL + UKURAN)
+       ========================================================================= */
+    function setOnituHeaderLogo(src, options = {}) {
+      const badge = document.querySelector(".logo-badge");
+      if (!badge || !src) return;
+
+      const widthPx = options.width || options.size || null;
+      const heightPx = options.height || options.size || null;
+
+      if (widthPx) {
+        badge.style.width = typeof widthPx === "number" ? `${widthPx}px` : String(widthPx);
+      }
+      if (heightPx) {
+        badge.style.height = typeof heightPx === "number" ? `${heightPx}px` : String(heightPx);
+      }
+
+      const altText = options.alt || "Logo Instansi";
+      badge.innerHTML = `<img src="${String(src).replace(/"/g, "&quot;")}" alt="${String(altText).replace(/"/g, "&quot;")}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
+    }
+
+    window.setOnituHeaderLogo = setOnituHeaderLogo;
+
+    /* =========================================================================
+       PENGATUR TEMA APPLE OS 27 (MODE TERANG / MODE GELAP)
+       ========================================================================= */
+    function setOnituTheme(mode) {
+      const theme = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("onitu_os27_theme", theme); } catch (_) {}
+
+      const btnLight = document.getElementById("btnThemeLight");
+      const btnDark = document.getElementById("btnThemeDark");
+      if (btnLight) btnLight.classList.toggle("active", theme === "light");
+      if (btnDark) btnDark.classList.toggle("active", theme === "dark");
+    }
+
+    (() => {
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("onitu_os27_theme") || "light";
+      } catch (_) {}
+      setOnituTheme(savedTheme);
     })();
 
 </script>
