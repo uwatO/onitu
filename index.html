@@ -1,6 +1,3934 @@
 <!DOCTYPE html>
 <html lang="id">
+<head><!DOCTYPE html>
+<html lang="id">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONITU MU</title>
+  <link rel="icon" type="image/webp" href="https://uwato.github.io/onitu/onitu-kumbang.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg-deep: #dcebf5;
+      --bg-mid: #f7fbff;
+      --card-bg: rgba(250, 253, 255, 0.72);
+      --card-border: rgba(133, 177, 207, 0.52);
+      --input-bg: rgba(255, 255, 255, 0.85);
+      --accent-blue: #078ecb;
+      --accent-cyan: #48c4ed;
+      --accent-glow: rgba(35, 169, 224, 0.28);
+      --text-main: #132b42;
+      --text-muted: #536f86;
+      --danger: #dc2626;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ui);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      background: #eaf4fb;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 620px 360px at 8% 2%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 560px 430px at 94% 8%, rgba(142, 214, 244, 0.34) 0%, rgba(142, 214, 244, 0) 72%),
+        linear-gradient(135deg, #f9fcff 0%, #eaf4fb 48%, #dcebf5 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 0 16px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(92, 153, 188, 0.76) rgba(220, 238, 248, 0.68);
+    }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: rgba(220, 238, 248, 0.62); border-radius: 99px; }
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(118, 190, 221, 0.92), rgba(61, 145, 190, 0.86));
+      border: 2px solid rgba(239, 248, 253, 0.86);
+      border-radius: 99px;
+    }
+
+    /* TOP NAVBAR (46px) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto minmax(120px, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 4px 20px;
+      margin: 0 -20px 10px -20px;
+      background: linear-gradient(110deg, rgba(255, 255, 255, 0.86), rgba(232, 246, 255, 0.78), rgba(255, 255, 255, 0.86));
+      border-bottom: 1px solid rgba(132, 177, 207, 0.48);
+      box-shadow: 0 5px 16px rgba(42, 91, 126, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(24px) saturate(1.5);
+      -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-self: start;
+    }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 0;
+      background: transparent !important;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: none !important;
+      border: none !important;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+    .logo-badge img,
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent !important;
+    }
+
+    .onitu-brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      border-left: 1px solid rgba(132, 177, 207, 0.5);
+      padding-left: 8px;
+    }
+
+    .brand-instansi-utama {
+      font-size: 11.5px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #142d45;
+      white-space: nowrap;
+    }
+
+    .onitu-header-year {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.1;
+    }
+
+    .page-header-left {
+      justify-self: center;
+      text-align: center;
+    }
+
+    .page-header-left h2 {
+      font-size: 14.5px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #142d45;
+      margin: 0;
+    }
+
+    .onitu-header-actions {
+      justify-self: end;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .onitu-header-date {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .btn-logout {
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 153, 165, 0.7);
+      background: linear-gradient(135deg, #fff4f5, #ffe2e8);
+      color: #b83d50;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn-logout:hover { filter: brightness(0.96); }
+
+    /* WORKSPACE 3-COLUMN GRID */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 0.94fr;
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+      min-width: 0;
+    }
+
+    /* GLASS CARD */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 251, 255, 0.72) 50%, rgba(225, 242, 252, 0.62) 100%);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 28px rgba(40, 77, 105, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .card-grow { flex: 1; }
+    .card-bottom-sym { min-height: 275px; justify-content: space-between; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #142d45;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: linear-gradient(135deg, #087fb9 0%, #079fd5 50%, #38bdf8 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 139, 199, 0.26);
+      transition: 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.8);
+      color: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .btn-ghost:hover { background: #ffffff; }
+
+    /* FORM INPUTS */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .glass-input, .glass-select, .glass-textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(128, 169, 197, 0.65);
+      border-radius: 11px;
+      padding: 9px 12px;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .glass-input:focus, .glass-select:focus, .glass-textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+
+    .glass-select.pejabat-terkunci {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: none;
+      background-color: #f1f5f9;
+      color: #334155;
+      pointer-events: none;
+    }
+
+    .glass-input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    /* KUNCI TINGGI KARTU DASAR SURAT & SAMAKAN DENGAN MAKSUD PERJALANAN */
+    .card-dasar-locked,
+    .card-maksud-locked {
+      height: 205px;
+      flex: 0 0 205px;
+      overflow: hidden;
+    }
+
+    .glass-textarea {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      resize: none;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+    }
+
+    /* CUSTOM CALENDAR POPOVER */
+    .onitu-cal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      display: none;
+      background: rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .onitu-cal-backdrop.open {
+      display: block;
+    }
+    .onitu-cal-popover {
+      position: fixed;
+      z-index: 10061;
+      width: 268px;
+      padding: 12px 13px 11px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.96));
+      border: 1px solid rgba(133, 177, 207, 0.65);
+      box-shadow: 0 18px 36px rgba(15, 42, 68, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      color: #132b42;
+      animation: calPopUp 0.14s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    @keyframes calPopUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .onitu-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .onitu-cal-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .onitu-cal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .onitu-cal-nav-btn {
+      width: 26px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 169, 197, 0.55);
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+    .onitu-cal-nav-btn:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+    .onitu-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    .onitu-cal-weekdays span {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 2px 0;
+    }
+    .onitu-cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .onitu-cal-day {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.14s;
+    }
+    .onitu-cal-day:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    .onitu-cal-day.is-muted {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .onitu-cal-day.is-today:not(.is-selected) {
+      border-color: #38bdf8;
+      color: #0284c7;
+      font-weight: 800;
+    }
+    .onitu-cal-day.is-selected {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+    }
+    .onitu-cal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(128, 169, 197, 0.35);
+    }
+    .onitu-cal-foot-btn {
+      border: none;
+      background: transparent;
+      color: #0284c7;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .onitu-cal-foot-btn:hover {
+      background: #e0f2fe;
+    }
+
+    /* INPUT TANGGAL & POPUP KALENDER RAPI */
+    .tgl-dmy-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border-radius: 11px;
+      transition: box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .tgl-dmy-wrap:focus-within {
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .tgl-dmy-wrap input[type="date"] {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      caret-color: transparent !important;
+      user-select: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      padding-right: 32px;
+      border-color: rgba(128, 169, 197, 0.68);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .tgl-dmy-wrap input[type="date"]:hover {
+      border-color: #38bdf8;
+      background: #ffffff;
+    }
+    .tgl-dmy-wrap input[type="date"]:focus {
+      box-shadow: none;
+      border-color: #0284c7;
+    }
+    .tgl-dmy-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.72;
+      width: 16px;
+      height: 16px;
+      padding: 2px;
+      border-radius: 5px;
+      transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+    .tgl-dmy-wrap input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+      background-color: rgba(14, 165, 233, 0.12);
+      transform: scale(1.05);
+    }
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-text,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-month-field,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-day-field,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-year-field {
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      background: transparent !important;
+    }
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-day-field:focus,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-month-field:focus,
+    .tgl-dmy-wrap input[type="date"]::-webkit-datetime-edit-year-field:focus {
+      background-color: transparent !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    .tgl-dmy-badge {
+      position: absolute;
+      left: 12px;
+      right: 34px;
+      pointer-events: none;
+      z-index: 3;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* DASAR SURAT */
+    #dasarSuratContainer {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dasar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(135, 174, 199, 0.5);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .dasar-input-inline {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #0f172a;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 3px 5px;
+      border-radius: 6px;
+      transition: 0.15s;
+    }
+    .icon-btn.del { color: #dc2626; }
+    .icon-btn.del:hover { background: #fee2e2; }
+
+    /* PEGAWAI YANG DITUGASKAN */
+    .emp-list {
+      flex: 1;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+
+    .assigned-empty-state {
+      display: flex;
+      align-items: center;
+      min-height: 64px;
+      padding: 14px;
+      border: 1px dashed rgba(113, 145, 173, 0.45);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.55);
+      color: #536779;
+      font-size: 12.5px;
+    }
+
+    .emp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(135, 174, 199, 0.48);
+      border-radius: 11px;
+      padding: 8px 12px;
+      transition: 0.18s;
+    }
+    .emp-row:hover {
+      background: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 4px 12px rgba(35, 110, 150, 0.1);
+    }
+
+    .emp-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .selected-counter-bar {
+      margin-top: 8px;
+      padding: 4px 2px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* PENANDATANGANAN SPT */
+    .signer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid rgba(135, 174, 199, 0.5);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .signer-tab {
+      background: transparent;
+      border: none;
+      color: #475569;
+      padding: 7px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s;
+    }
+    .signer-tab.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+    .signer-tab strong { display: block; font-size: 12px; }
+    .signer-tab span { font-size: 10.5px; opacity: 0.92; }
+
+    .tte-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tte-option {
+      background: #ffffff;
+      border: 1px solid rgba(135, 174, 199, 0.55);
+      border-radius: 11px;
+      height: 38px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      transition: 0.18s;
+      white-space: nowrap;
+    }
+    .tte-option.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    /* MASTER PEGAWAI STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(135, 174, 199, 0.48);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-badge-asn, .stat-badge-aktif, .stat-badge-warn {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .stat-badge-asn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .stat-badge-aktif { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .stat-badge-warn { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
+
+    /* UNDUH & SIMPAN SPT */
+    .paper-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .paper-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid rgba(135, 174, 199, 0.55);
+      border-radius: 11px;
+      height: 38px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .paper-pill.active {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .btn-download-big {
+      width: 100%;
+      height: 44px;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+      transition: 0.18s;
+    }
+    .btn-download-big:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 20, 36, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: rgba(235, 245, 253, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 20px;
+      color: #172638;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-list {
+      overflow-y: auto;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .modal-emp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(102, 135, 164, 0.28);
+      border-radius: 13px;
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .modal-emp-item:hover { background: #ffffff; }
+    .modal-emp-item.checked {
+      border-color: #0284c7;
+      background: rgba(224, 242, 254, 0.85);
+    }
+
+    .modal-emp-name { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+    .modal-emp-meta { font-size: 12.5px; color: #475569; margin-top: 2px; }
+    .emp-separator { padding: 0 5px; color: #0284c7; font-weight: 700; }
+
+    .employee-switch {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 24px;
+      padding: 3px;
+      border: 1px solid rgba(90, 120, 150, 0.42);
+      border-radius: 999px;
+      background: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: 0.18s;
+    }
+    .employee-switch span {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .employee-switch.active { background: #0284c7; border-color: #0284c7; }
+    .employee-switch.active span { transform: translateX(18px); }
+
+    /* MODAL MASTER PEGAWAI V53 */
+    .v53-master-overlay, .v53-form-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(8, 20, 36, 0.58);
+      backdrop-filter: blur(12px);
+    }
+    .v53-master-overlay.open, .v53-form-overlay.open { display: flex; }
+
+    #v53MasterModal.v53-master-overlay {
+      z-index: 10020;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 96px 14px 10px;
+    }
+    .v53-master-dialog {
+      position: fixed;
+      width: min(468px, calc(100vw - 28px));
+      max-width: 468px;
+      max-height: calc(100vh - 106px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(133, 177, 207, 0.58);
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(242, 249, 255, 0.94));
+      color: #172638;
+      box-shadow: 0 20px 44px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transform-origin: top center;
+      animation: calPopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    .v53-master-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 10px;
+    }
+    .v53-master-head h2 { margin: 0; font-size: 18px; font-weight: 800; }
+    .v53-master-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 0 16px 14px;
+    }
+    .v53-group {
+      margin-bottom: 12px;
+      padding: 12px 14px 8px;
+      border: 1px solid rgba(102, 135, 164, 0.24);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .v53-group h3 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #0369a1; }
+    .v53-emp-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+      border-top: 1px solid rgba(80, 110, 140, 0.14);
+    }
+    .v53-emp-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .v53-emp-meta { margin-top: 3px; font-size: 12px; color: #475569; }
+    .v53-actions { display: flex; gap: 6px; }
+    .v53-actions button {
+      padding: 6px 12px;
+      border: 1px solid rgba(90, 120, 150, 0.3);
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v53-actions .danger { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+    .v53-master-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 12px 20px;
+      border-top: 1px solid rgba(80, 110, 140, 0.16);
+    }
+    #v53FormOverlay.v53-form-overlay {
+      z-index: 10050;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 96px 14px 10px;
+    }
+    .v53-form-card {
+      position: fixed;
+      width: min(468px, calc(100vw - 28px));
+      max-width: 468px;
+      max-height: calc(100vh - 106px);
+      overflow-y: auto;
+      padding: 16px 18px 14px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(242, 249, 255, 0.94));
+      border: 1px solid rgba(133, 177, 207, 0.58);
+      color: #172638;
+      box-shadow: 0 20px 44px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transform-origin: top center;
+      animation: calPopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    .v53-form-card header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .v53-form-card header .card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #142d45;
+    }
+    .v53-form-card footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(80, 110, 140, 0.18);
+    }
+    .v53-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 10px;
+    }
+    .v53-form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(143, 187, 216, 0.52);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .v53-form-grid input, .v53-form-grid select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid rgba(128, 169, 197, 0.65);
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      transition: 0.18s;
+    }
+    .v53-form-grid input:focus, .v53-form-grid select:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .v53-wide { grid-column: 1 / -1; }
+
+    /* DESKTOP SINGLE-SCREEN FIT (>= 1200px) */
+    @media (min-width: 1200px) {
+      html, body {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+      }
+      body {
+        padding: 0 14px 10px;
+      }
+      .topbar {
+        min-height: 40px;
+        padding: 3px 16px;
+        margin: 0 -14px 8px -14px;
+      }
+      .logo-badge {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .brand-instansi-utama {
+        font-size: 11px;
+      }
+      .page-header-left h2 {
+        font-size: 13.5px;
+      }
+      .workspace-grid {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: calc(100vh - 50px);
+        gap: 10px;
+        align-items: stretch;
+      }
+      .col-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100%;
+        min-height: 0;
+      }
+      .glass-card {
+        padding: 9px 12px;
+        border-radius: 14px;
+        min-height: 0;
+      }
+      .card-header {
+        margin-bottom: 6px;
+      }
+      .card-title {
+        font-size: 12.5px;
+        gap: 6px;
+      }
+      .btn-primary, .btn-ghost {
+        padding: 4px 11px;
+        font-size: 11px;
+      }
+      .card-dasar-locked,
+      .card-maksud-locked {
+        height: auto;
+        flex: 1 1 0;
+        min-height: 76px;
+        overflow: hidden;
+      }
+      #detailPerjalanan.card-bottom-sym {
+        flex: 0 0 auto;
+        min-height: 0;
+        justify-content: flex-start;
+      }
+      .col-stack:nth-child(2) > .glass-card.card-grow {
+        flex: 1 1 0;
+        min-height: 0;
+      }
+      .col-stack:nth-child(2) > .glass-card.card-bottom-sym {
+        flex: 0 0 auto;
+        min-height: 0;
+        justify-content: space-between;
+      }
+      .col-stack:nth-child(3) > .glass-card:last-child {
+        margin-top: auto;
+      }
+      .glass-input, .glass-select, .glass-textarea {
+        padding: 5px 9px;
+        font-size: 11.5px;
+        border-radius: 8px;
+      }
+      .tgl-dmy-wrap {
+        border-radius: 8px;
+      }
+      .tgl-dmy-wrap input[type="date"] {
+        padding-right: 28px;
+      }
+      .tgl-dmy-badge {
+        left: 9px;
+        right: 28px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      label.field-label {
+        font-size: 10.5px;
+        margin-bottom: 2px;
+      }
+      .form-grid-2 {
+        gap: 5px 8px;
+      }
+      .dasar-item {
+        padding: 4px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+      }
+      .dasar-input-inline {
+        font-size: 11px;
+      }
+      .emp-row {
+        padding: 5px 9px;
+        border-radius: 8px;
+      }
+      .emp-name {
+        font-size: 11.5px;
+      }
+      .selected-counter-bar {
+        margin-top: 4px;
+        font-size: 11px;
+      }
+      .stats-grid {
+        gap: 6px;
+      }
+      .stat-box {
+        padding: 5px 9px;
+        border-radius: 9px;
+      }
+      .stat-label {
+        font-size: 10px;
+        margin-bottom: 2px;
+      }
+      .stat-num {
+        font-size: 15px;
+      }
+      .stat-badge-asn, .stat-badge-aktif, .stat-badge-warn {
+        font-size: 9px;
+        padding: 1px 6px;
+      }
+      .signer-tabs {
+        margin-bottom: 6px;
+        padding: 2px;
+        border-radius: 9px;
+      }
+      .signer-tab {
+        padding: 3px 2px;
+      }
+      .signer-tab strong {
+        font-size: 11px;
+      }
+      .signer-tab span {
+        font-size: 9.5px;
+      }
+      .tte-grid {
+        gap: 7px;
+      }
+      .tte-option, .paper-pill {
+        height: 28px;
+        font-size: 10.5px;
+        border-radius: 8px;
+      }
+      .btn-download-big {
+        height: 32px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+      .paper-options {
+        margin-bottom: 6px;
+        gap: 7px;
+      }
+      #modalTambahUser .form-grid-2 {
+        margin-bottom: 6px !important;
+      }
+      .emp-list,
+      #dasarSuratContainer,
+      .glass-textarea {
+        max-height: none;
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: 4px;
+        overflow: hidden;
+      }
+    }
+
+    /* POPUP GAYA KALENDER / FLOATING POPOVER UNTUK PILIH PEGAWAI */
+    #modalPilihPegawai.calendar-popover {
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 96px 14px 10px;
+    }
+
+    #modalPilihPegawai.calendar-popover .modal-box {
+      position: fixed;
+      width: min(468px, calc(100vw - 28px));
+      max-width: 468px;
+      max-height: calc(100vh - 106px);
+      padding: 16px 18px 14px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(242, 249, 255, 0.94));
+      border: 1px solid rgba(133, 177, 207, 0.58);
+      box-shadow: 0 20px 44px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transform-origin: top center;
+      animation: calPopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+
+    @keyframes calPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    #modalPilihPegawai.calendar-popover .modal-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 8px 0;
+      gap: 8px;
+    }
+
+    #modalPilihPegawai.calendar-popover .modal-emp-item {
+      padding: 10px 14px;
+      gap: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(143, 187, 216, 0.52);
+    }
+
+    #modalPilihPegawai.calendar-popover .modal-emp-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    #modalPilihPegawai.calendar-popover .modal-emp-meta {
+      font-size: 11px;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    /* FIELD TRIGGER & FLOATING POPOVER PEJABAT PENANDATANGAN */
+    .pejabat-picker-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+      border: 1px solid rgba(128, 169, 197, 0.68);
+      border-radius: 11px;
+      padding: 9px 12px;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .pejabat-picker-btn:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+    }
+    .pejabat-picker-btn:disabled,
+    .pejabat-picker-btn.pejabat-terkunci {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: default;
+      border-color: rgba(135, 174, 199, 0.45);
+    }
+    .pejabat-picker-btn .picker-chevron {
+      font-size: 11px;
+      color: #0284c7;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .pejabat-picker-btn:disabled .picker-chevron,
+    .pejabat-picker-btn.pejabat-terkunci .picker-chevron {
+      opacity: 0.35;
+      color: #64748b;
+    }
+
+    #modalPilihPejabat.calendar-popover {
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 96px 14px 10px;
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-box {
+      position: fixed;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(242, 249, 255, 0.96));
+      border: 1px solid rgba(133, 177, 207, 0.65);
+      box-shadow: 0 14px 32px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      transform-origin: bottom center;
+      animation: calPopUp 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    #modalPilihPejabat.calendar-popover .card-header {
+      margin-bottom: 4px !important;
+      gap: 6px;
+    }
+
+    #modalPilihPejabat.calendar-popover .card-title {
+      font-size: 11px !important;
+    }
+
+    #modalPilihPejabat.calendar-popover .btn-ghost {
+      padding: 2px 7px !important;
+      font-size: 9.5px !important;
+      border-radius: 999px;
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 4px 0 !important;
+      gap: 4px !important;
+      padding-right: 2px;
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-emp-item {
+      padding: 5px 7px !important;
+      gap: 6px !important;
+      border-radius: 8px !important;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(143, 187, 216, 0.52);
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-emp-name {
+      font-size: 10.5px !important;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-emp-meta {
+      font-size: 9px !important;
+      line-height: 1.15;
+      margin-top: 1px !important;
+    }
+
+    #modalPilihPejabat.calendar-popover .employee-switch {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 16px;
+      padding: 2px;
+    }
+
+    #modalPilihPejabat.calendar-popover .employee-switch span {
+      width: 10px;
+      height: 10px;
+    }
+
+    #modalPilihPejabat.calendar-popover .employee-switch.active span {
+      transform: translateX(14px);
+    }
+
+    @media (min-width: 1200px) {
+      .pejabat-picker-btn {
+        padding: 5px 9px;
+        font-size: 11.5px;
+        border-radius: 8px;
+      }
+    }
+
+    /* PENYERAGAMAN GAYA KARTU & SUB-KOTAK SEPERTI MASTER PEGAWAI */
+    .master-style-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 250, 255, 0.82) 55%, rgba(226, 243, 253, 0.74) 100%);
+      border: 1px solid rgba(143, 187, 216, 0.58);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(34, 78, 108, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .master-style-card .stat-box {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 252, 255, 0.86) 100%);
+      border: 1px solid rgba(152, 193, 220, 0.62);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(24, 66, 98, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    /* GAYA POPOVER TERPADU UNTUK SEMUA POPUP ONITU */
+    :root {
+      --onitu-popover-radius: 16px;
+      --onitu-popover-padding: 12px 14px;
+      --onitu-popover-width: min(468px, calc(100vw - 28px));
+      --onitu-popover-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(242, 249, 255, 0.96));
+      --onitu-popover-border: 1px solid rgba(133, 177, 207, 0.65);
+      --onitu-popover-shadow: 0 18px 38px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    #onituCalBackdrop,
+    #modalPilihPegawai.calendar-popover,
+    #modalPilihPejabat.calendar-popover,
+    #v53MasterModal.v53-master-overlay,
+    #v53FormOverlay.v53-form-overlay {
+      background: rgba(15, 23, 42, 0.22) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+    }
+
+    .onitu-cal-popover,
+    #modalPilihPegawai.calendar-popover .modal-box,
+    #modalPilihPejabat.calendar-popover .modal-box,
+    #v53MasterModal .v53-master-dialog,
+    #v53FormOverlay .v53-form-card {
+      position: fixed !important;
+      width: var(--onitu-popover-width);
+      max-width: var(--onitu-popover-width);
+      padding: var(--onitu-popover-padding) !important;
+      border-radius: var(--onitu-popover-radius) !important;
+      background: var(--onitu-popover-bg) !important;
+      border: var(--onitu-popover-border) !important;
+      box-shadow: var(--onitu-popover-shadow) !important;
+      color: #132b42 !important;
+      animation: onituPopoverFade 0.15s cubic-bezier(0.2, 0.85, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    .onitu-cal-popover {
+      width: 276px !important;
+      max-width: calc(100vw - 16px) !important;
+      z-index: 10061 !important;
+    }
+
+    #modalPilihPejabat.calendar-popover .modal-box {
+      width: auto;
+      max-width: calc(100vw - 16px);
+      overflow-y: auto;
+    }
+
+    #modalPilihPegawai .card-header,
+    #modalPilihPejabat .card-header,
+    #v53MasterModal .v53-master-head,
+    #v53FormOverlay .v53-form-card header {
+      padding: 0 0 8px 0 !important;
+      margin: 0 0 8px 0 !important;
+      border-bottom: 1px solid rgba(128, 169, 197, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #v53MasterModal .v53-master-head h2 {
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      color: #142d45 !important;
+    }
+
+    #v53MasterModal .v53-master-list {
+      padding: 0 2px !important;
+    }
+
+    #v53MasterModal .v53-master-footer,
+    #v53FormOverlay .v53-form-card footer {
+      padding: 8px 0 0 0 !important;
+      margin-top: 8px !important;
+      border-top: 1px solid rgba(128, 169, 197, 0.32);
+    }
+
+    @keyframes onituPopoverFade {
+      from {
+        opacity: 0;
+        transform: translateY(5px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* APPLE OS 27 SPATIAL LIQUID GLASS THEME (LIGHT & DARK MODE) */
+    :root {
+      --os27-font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --os27-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 251, 255, 0.84) 55%, rgba(232, 245, 254, 0.78) 100%);
+      --os27-glass-sub: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 251, 255, 0.88) 100%);
+      --os27-specular: inset 0 1px 0.5px rgba(255, 255, 255, 0.98), inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+      --os27-border: rgba(132, 178, 212, 0.55);
+      --os27-shadow: 0 14px 34px rgba(15, 42, 68, 0.10), 0 2px 8px rgba(15, 42, 68, 0.05);
+      --os27-accent: #007aff;
+      --os27-accent-grad: linear-gradient(135deg, #007aff 0%, #0ea5e9 55%, #38bdf8 100%);
+    }
+
+    body, button, input, select, textarea {
+      font-family: var(--os27-font) !important;
+      letter-spacing: -0.011em;
+    }
+
+    .os27-traffic-lights {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(148, 184, 212, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      margin-right: 2px;
+      flex-shrink: 0;
+    }
+    .os27-traffic-lights .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(255, 255, 255, 0.8);
+    }
+    .os27-traffic-lights .tl-red { background: #ff5f57; border: 0.5px solid #e0443e; }
+    .os27-traffic-lights .tl-yellow { background: #febc2e; border: 0.5px solid #d89e24; }
+    .os27-traffic-lights .tl-green { background: #28c840; border: 0.5px solid #1aab29; }
+
+    .os27-theme-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(226, 238, 248, 0.82);
+      border: 1px solid rgba(133, 177, 207, 0.55);
+      box-shadow: inset 0 1px 2px rgba(15, 42, 68, 0.08);
+      gap: 2px;
+    }
+    .os27-theme-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.85, 0.3, 1);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .os27-theme-btn:hover {
+      color: #0f172a;
+    }
+    .os27-theme-btn.active {
+      background: #ffffff;
+      color: #007aff;
+      box-shadow: 0 2px 6px rgba(15, 42, 68, 0.14), inset 0 1px 0 #ffffff;
+    }
+
+    .topbar {
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgba(240, 248, 255, 0.76), rgba(255, 255, 255, 0.84)) !important;
+      backdrop-filter: blur(28px) saturate(1.75) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.75) !important;
+      border-bottom: 1px solid rgba(148, 190, 220, 0.52) !important;
+      box-shadow: 0 8px 24px rgba(18, 52, 84, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .glass-card,
+    .master-style-card {
+      background: var(--os27-glass-bg) !important;
+      backdrop-filter: blur(28px) saturate(1.65) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(1.65) !important;
+      border: 1px solid var(--os27-border) !important;
+      box-shadow: var(--os27-shadow), var(--os27-specular) !important;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .master-style-card .stat-box,
+    .stat-box {
+      background: var(--os27-glass-sub) !important;
+      border: 1px solid rgba(148, 190, 220, 0.58) !important;
+      box-shadow: 0 3px 10px rgba(15, 42, 68, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+
+    .btn-primary,
+    .btn-download-big,
+    .signer-tab.active,
+    .tte-option.active {
+      background: var(--os27-accent-grad) !important;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+
+    /* MODE GELAP — APPLE OS 27 OBSIDIAN SPATIAL LIQUID GLASS */
+    html[data-theme="dark"] {
+      background: #060b14 !important;
+      color-scheme: dark;
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 700px 420px at 10% 4%, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%),
+        radial-gradient(ellipse 620px 460px at 92% 10%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 72%),
+        radial-gradient(ellipse 540px 380px at 50% 96%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 75%),
+        linear-gradient(145deg, #050912 0%, #0a1220 50%, #0d1829 100%) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] * {
+      scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.65);
+    }
+    html[data-theme="dark"] *::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.65);
+    }
+    html[data-theme="dark"] *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.6), rgba(2, 132, 199, 0.55));
+      border: 2px solid rgba(15, 23, 42, 0.85);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: linear-gradient(120deg, rgba(15, 24, 40, 0.82), rgba(20, 33, 54, 0.76), rgba(15, 24, 40, 0.82)) !important;
+      border-bottom: 1px solid rgba(148, 197, 233, 0.18) !important;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+
+    html[data-theme="dark"] .os27-traffic-lights {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    html[data-theme="dark"] .onitu-brand-stack {
+      border-left-color: rgba(148, 197, 233, 0.22);
+    }
+
+    html[data-theme="dark"] .brand-instansi-utama,
+    html[data-theme="dark"] .page-header-left h2,
+    html[data-theme="dark"] .card-title,
+    html[data-theme="dark"] .stat-num,
+    html[data-theme="dark"] .emp-name,
+    html[data-theme="dark"] .modal-emp-name,
+    html[data-theme="dark"] .v53-emp-name,
+    html[data-theme="dark"] .v53-master-head h2,
+    html[data-theme="dark"] .onitu-cal-title {
+      color: #f8fafc !important;
+    }
+
+    html[data-theme="dark"] .onitu-header-year,
+    html[data-theme="dark"] .onitu-header-date,
+    html[data-theme="dark"] label.field-label,
+    html[data-theme="dark"] .stat-label,
+    html[data-theme="dark"] .selected-counter-bar,
+    html[data-theme="dark"] .modal-emp-meta,
+    html[data-theme="dark"] .v53-emp-meta,
+    html[data-theme="dark"] .onitu-cal-weekdays span {
+      color: #94a3b8 !important;
+    }
+
+    html[data-theme="dark"] .os27-theme-switch {
+      background: rgba(15, 23, 42, 0.82);
+      border-color: rgba(148, 197, 233, 0.24);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="dark"] .os27-theme-btn {
+      color: #94a3b8;
+    }
+    html[data-theme="dark"] .os27-theme-btn:hover {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .os27-theme-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.22));
+      color: #38bdf8;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    html[data-theme="dark"] .btn-logout {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(185, 28, 28, 0.16));
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #fca5a5;
+    }
+
+    html[data-theme="dark"] .glass-card,
+    html[data-theme="dark"] .master-style-card {
+      background: linear-gradient(155deg, rgba(22, 34, 54, 0.76) 0%, rgba(15, 25, 42, 0.72) 55%, rgba(12, 20, 35, 0.80) 100%) !important;
+      border: 1px solid rgba(148, 197, 233, 0.18) !important;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0.5px rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+    }
+
+    html[data-theme="dark"] .master-style-card .stat-box,
+    html[data-theme="dark"] .stat-box,
+    html[data-theme="dark"] .dasar-item,
+    html[data-theme="dark"] .emp-row,
+    html[data-theme="dark"] .assigned-empty-state {
+      background: linear-gradient(180deg, rgba(30, 45, 70, 0.62) 0%, rgba(20, 32, 52, 0.58) 100%) !important;
+      border-color: rgba(148, 197, 233, 0.16) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .glass-input,
+    html[data-theme="dark"] .glass-select,
+    html[data-theme="dark"] .glass-textarea,
+    html[data-theme="dark"] .pejabat-picker-btn,
+    html[data-theme="dark"] .dasar-input-inline,
+    html[data-theme="dark"] .tgl-dmy-wrap input[type="date"] {
+      background: rgba(11, 19, 33, 0.78) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .glass-select option,
+    html[data-theme="dark"] .glass-select optgroup {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    html[data-theme="dark"] .glass-input[readonly],
+    html[data-theme="dark"] .pejabat-picker-btn:disabled,
+    html[data-theme="dark"] .pejabat-picker-btn.pejabat-terkunci {
+      background: rgba(15, 23, 42, 0.55) !important;
+      color: #94a3b8 !important;
+      border-color: rgba(148, 197, 233, 0.14) !important;
+    }
+
+    html[data-theme="dark"] .tgl-dmy-badge {
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .tgl-dmy-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.88) brightness(1.1);
+    }
+
+    html[data-theme="dark"] .signer-tabs {
+      background: rgba(11, 19, 33, 0.76) !important;
+      border-color: rgba(148, 197, 233, 0.2) !important;
+    }
+
+    html[data-theme="dark"] .signer-tab {
+      color: #94a3b8;
+    }
+
+    html[data-theme="dark"] .signer-tab.active {
+      color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .tte-option,
+    html[data-theme="dark"] .paper-pill,
+    html[data-theme="dark"] .btn-ghost {
+      background: rgba(24, 37, 58, 0.82) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .tte-option.active,
+    html[data-theme="dark"] .paper-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .stat-badge-asn {
+      background: rgba(14, 165, 233, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    html[data-theme="dark"] .stat-badge-aktif {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+    html[data-theme="dark"] .stat-badge-warn {
+      background: rgba(234, 179, 8, 0.2);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.32);
+    }
+
+    html[data-theme="dark"] .onitu-cal-popover,
+    html[data-theme="dark"] #modalPilihPegawai.calendar-popover .modal-box,
+    html[data-theme="dark"] #modalPilihPejabat.calendar-popover .modal-box,
+    html[data-theme="dark"] #v53MasterModal .v53-master-dialog,
+    html[data-theme="dark"] #v53FormOverlay .v53-form-card {
+      background: linear-gradient(155deg, rgba(20, 32, 52, 0.96), rgba(12, 21, 36, 0.95)) !important;
+      border: 1px solid rgba(148, 197, 233, 0.24) !important;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] #modalPilihPegawai .modal-emp-item,
+    html[data-theme="dark"] #modalPilihPejabat .modal-emp-item,
+    html[data-theme="dark"] .v53-group,
+    html[data-theme="dark"] .v53-form-grid label {
+      background: rgba(28, 43, 68, 0.72) !important;
+      border-color: rgba(148, 197, 233, 0.18) !important;
+      color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] #modalPilihPegawai .modal-emp-item.checked,
+    html[data-theme="dark"] #modalPilihPejabat .modal-emp-item.checked {
+      background: rgba(14, 165, 233, 0.22) !important;
+      border-color: #38bdf8 !important;
+    }
+
+    html[data-theme="dark"] .v53-form-grid input,
+    html[data-theme="dark"] .v53-form-grid select,
+    html[data-theme="dark"] .onitu-cal-nav-btn,
+    html[data-theme="dark"] .v53-actions button {
+      background: rgba(11, 19, 33, 0.85) !important;
+      border-color: rgba(148, 197, 233, 0.24) !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .onitu-cal-day {
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .onitu-cal-day:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    html[data-theme="dark"] .onitu-cal-day.is-muted {
+      color: #64748b;
+    }
+    html[data-theme="dark"] .v53-group h3,
+    html[data-theme="dark"] .onitu-cal-foot-btn {
+      color: #38bdf8 !important;
+    }
+
+    /* PERBAIKAN TAMPILAN IPAD (POTRET & LANSKAP) — TANPA TERPOTONG */
+    @media (max-width: 1199px) {
+      html,
+      body {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100dvh;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      body {
+        padding: 0 10px 18px !important;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        min-height: 40px !important;
+        padding: 4px 12px !important;
+        margin: 0 -10px 8px -10px !important;
+      }
+
+      .page-header-left {
+        grid-column: 1 / -1;
+        justify-self: center;
+      }
+
+      .page-header-left h2 {
+        font-size: 13px !important;
+      }
+
+      .brand-instansi-utama {
+        font-size: 10.5px !important;
+        white-space: normal;
+        text-align: left;
+      }
+
+      .onitu-header-actions {
+        gap: 6px !important;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .onitu-header-date {
+        display: none;
+      }
+
+      .workspace-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+        padding: 0 !important;
+      }
+
+      .col-stack {
+        height: auto !important;
+        gap: 8px !important;
+      }
+
+      .glass-card,
+      .master-style-card {
+        padding: 9px 11px !important;
+        border-radius: 14px !important;
+      }
+
+      .card-dasar-locked,
+      .card-maksud-locked {
+        height: auto !important;
+        min-height: 115px !important;
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+      }
+
+      .card-bottom-sym {
+        min-height: 0 !important;
+      }
+
+      #dasarSuratContainer {
+        max-height: 92px;
+        overflow-y: auto !important;
+      }
+
+      .glass-textarea {
+        min-height: 68px !important;
+        height: 76px !important;
+        overflow-y: auto !important;
+      }
+
+      .emp-list {
+        max-height: 150px !important;
+        overflow-y: auto !important;
+      }
+
+      .glass-input,
+      .glass-select,
+      .pejabat-picker-btn {
+        padding: 6px 8px !important;
+        font-size: 11.5px !important;
+        border-radius: 9px !important;
+      }
+
+      .tgl-dmy-badge {
+        font-size: 11px !important;
+      }
+
+      .stat-box {
+        padding: 6px 8px !important;
+      }
+
+      .stat-num {
+        font-size: 16px !important;
+      }
+
+      .btn-download-big {
+        height: 36px !important;
+        font-size: 12.5px !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .brand-group {
+        justify-self: center;
+      }
+
+      .onitu-header-actions {
+        justify-self: center;
+        justify-content: center;
+      }
+
+      .emp-list {
+        max-height: 180px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN SUPER ADMIN -->
+  <div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 12px 30px rgba(15,23,42,0.1);text-align:center;">
+      <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:#0284c7;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🏛️</div>
+      <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU — BIO KONDI</h2>
+      <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">Bappeda Litbang Kab. Kolaka Timur<br><strong>Login Sistem SPT</strong></p>
+
+      <div style="text-align:left;margin-bottom:12px;">
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
+        <input type="text" id="loginSaUser" placeholder="Masukkan username..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
+      </div>
+
+      <div style="text-align:left;margin-bottom:16px;">
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Password</label>
+        <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
+      </div>
+
+      <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:700;font-size:0.95rem;cursor:pointer;">Masuk</button>
+      <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;">Popado Salah Hae Itu.</div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="os27-traffic-lights" aria-hidden="true" title="OS 27 Spatial Liquid Glass">
+        <span class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+      </div>
+      <div class="logo-badge">🏛️</div>
+      <div class="onitu-brand-stack">
+        <div class="brand-instansi-utama">BAPPEDA LITBANG KABUPATEN KOLAKA TIMUR</div>
+        <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
+      </div>
+    </div>
+
+    <div class="page-header-left">
+      <h2>Surat Perintah Tugas (SPT)</h2>
+      <span id="badgeKodeSpt" style="display:none;"></span>
+    </div>
+
+    <div class="onitu-header-actions">
+      <div class="os27-theme-switch" role="group" aria-label="Pilih Tema Tampilan">
+        <button type="button" class="os27-theme-btn active" id="btnThemeLight" onclick="setOnituTheme('light')" title="Mode Terang (Spatial Bright)">☀️ Terang</button>
+        <button type="button" class="os27-theme-btn" id="btnThemeDark" onclick="setOnituTheme('dark')" title="Mode Gelap (Obsidian Glass)">🌙 Gelap</button>
+      </div>
+      <div class="onitu-header-date" id="pageDate"></div>
+      <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN WORKSPACE -->
+  <main class="workspace-grid">
+
+    <!-- KOLOM KIRI -->
+    <div class="col-stack">
+      <!-- 1. DASAR SURAT -->
+      <div class="glass-card master-style-card card-dasar-locked">
+        <div class="card-header">
+          <div class="card-title">📋 Dasar Surat</div>
+          <button type="button" class="btn-primary" id="btnTambahDasar" onclick="tambahDasarSurat()">Tambah Dasar Surat</button>
+        </div>
+        <div id="dasarSuratContainer"></div>
+      </div>
+
+      <!-- 2. MAKSUD & TUJUAN PERJALANAN -->
+      <div class="glass-card master-style-card card-maksud-locked">
+        <div class="card-header">
+          <div class="card-title">📍 Maksud Perjalanan</div>
+        </div>
+        <textarea id="maksudPerjalanan" class="glass-textarea" placeholder="Tuliskan maksud dan tujuan perjalanan dinas secara rinci..."></textarea>
+      </div>
+
+      <!-- 3. DETAIL PERJALANAN -->
+      <div class="glass-card master-style-card card-bottom-sym card-grow" id="detailPerjalanan">
+        <div>
+          <div class="card-header">
+            <div class="card-title">🗓️ Detail Perjalanan</div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label">Tempat Tujuan</label>
+              <select id="tempatTujuan" class="glass-select" onchange="updateKodePerjadin()">
+                <optgroup label="Dalam Daerah Kab. Kolaka Timur (ST.DD)">
+                  <option value="Kec. Uluiwoi">Kec. Uluiwoi</option>
+                  <option value="Kec. Mowewe">Kec. Mowewe</option>
+                  <option value="Kec. Tinondo">Kec. Tinondo</option>
+                  <option value="Kec. Lalolae">Kec. Lalolae</option>
+                  <option value="Kec. Tirawuta">Kec. Tirawuta</option>
+                  <option value="Kec. Loea">Kec. Loea</option>
+                  <option value="Kec. Ladongi">Kec. Ladongi</option>
+                  <option value="Kec. Poli-Polia">Kec. Poli-Polia</option>
+                  <option value="Kec. Lambandia">Kec. Lambandia</option>
+                  <option value="Kec. Aere">Kec. Aere</option>
+                  <option value="Kec. Dangia">Kec. Dangia</option>
+                  <option value="Kec. Ueesi">Kec. Ueesi</option>
+                </optgroup>
+                <optgroup label="Luar Daerah Kab. Kolaka Timur (ST.DL)">
+                  <option value="Kota Kendari" selected>Kota Kendari</option>
+                  <option value="Prov. Sultra">Prov. Sultra</option>
+                  <option value="Kota Bau-Bau">Kota Bau-Bau</option>
+                  <option value="Raha">Raha</option>
+                  <option value="Konawe">Konawe</option>
+                  <option value="Bombana">Bombana</option>
+                  <option value="Wakatobi">Wakatobi</option>
+                  <option value="Buton">Buton</option>
+                  <option value="Buton Utara">Buton Utara</option>
+                  <option value="Konawe Selatan">Konawe Selatan</option>
+                  <option value="Konawe Utara">Konawe Utara</option>
+                  <option value="Kolaka">Kolaka</option>
+                  <option value="Kolaka Utara">Kolaka Utara</option>
+                  <option value="Muna Barat">Muna Barat</option>
+                  <option value="Buton Selatan">Buton Selatan</option>
+                  <option value="Buton Tengah">Buton Tengah</option>
+                  <option value="Konawe Kepulauan">Konawe Kepulauan</option>
+                </optgroup>
+                <optgroup label="Luar Provinsi Sulawesi Tenggara (ST.DL)">
+                  <option value="D.K.I Jakarta">D.K.I Jakarta</option>
+                  <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                  <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                  <option value="Sulawesi Utara">Sulawesi Utara</option>
+                  <option value="Sulawesi Barat">Sulawesi Barat</option>
+                  <option value="Gorontalo">Gorontalo</option>
+                  <option value="Jawa Barat">Jawa Barat</option>
+                  <option value="Jawa Tengah">Jawa Tengah</option>
+                  <option value="D.I Yogyakarta">D.I Yogyakarta</option>
+                  <option value="Jawa Timur">Jawa Timur</option>
+                  <option value="Banten">Banten</option>
+                  <option value="Bali">Bali</option>
+                  <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                  <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                  <option value="Kalimantan Barat">Kalimantan Barat</option>
+                  <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                  <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                  <option value="Kalimantan Timur">Kalimantan Timur</option>
+                  <option value="Kalimantan Utara">Kalimantan Utara</option>
+                  <option value="Aceh">Aceh</option>
+                  <option value="Sumatera Utara">Sumatera Utara</option>
+                  <option value="Sumatera Barat">Sumatera Barat</option>
+                  <option value="Riau">Riau</option>
+                  <option value="Kepulauan Riau">Kepulauan Riau</option>
+                  <option value="Jambi">Jambi</option>
+                  <option value="Sumatera Selatan">Sumatera Selatan</option>
+                  <option value="Bangka Belitung">Bangka Belitung</option>
+                  <option value="Bengkulu">Bengkulu</option>
+                  <option value="Lampung">Lampung</option>
+                  <option value="Maluku">Maluku</option>
+                  <option value="Maluku Utara">Maluku Utara</option>
+                  <option value="Papua">Papua</option>
+                  <option value="Papua Barat">Papua Barat</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Tanggal Berangkat</label>
+              <input type="date" id="tglBerangkat" class="glass-input" onchange="hitungLamaHari()" />
+            </div>
+            <div>
+              <label class="field-label">Tanggal Kembali</label>
+              <input type="date" id="tglKembali" class="glass-input" onchange="hitungLamaHari()" />
+            </div>
+            <div>
+              <label class="field-label">Lama Perjalanan</label>
+              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+            </div>
+            <div>
+              <label class="field-label">Nomor Surat Tugas</label>
+              <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
+            </div>
+            <div>
+              <label class="field-label">Tanggal SPT</label>
+              <input type="date" id="tglDitetapkan" class="glass-input" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM TENGAH -->
+    <div class="col-stack">
+      <!-- PEGAWAI YANG DITUGASKAN -->
+      <div class="glass-card master-style-card card-grow">
+        <div class="card-header">
+          <div class="card-title">👥 Pegawai yang Ditugaskan</div>
+          <button type="button" class="btn-primary" onclick="bukaModalPilih()">Pilih Pegawai</button>
+        </div>
+
+        <div class="emp-list" id="assignedEmployeesList"></div>
+
+        <div class="selected-counter-bar">
+          <span id="selectedCountText">0 Pegawai Dipilih</span>
+          <button type="button" style="background:transparent; border:none; color:#dc2626; font-weight:700; font-size:12px; cursor:pointer;" onclick="kosongkanPilihan()">Reset</button>
+        </div>
+      </div>
+
+      <!-- PENANDATANGANAN SPT -->
+      <div class="glass-card master-style-card card-bottom-sym">
+        <div>
+          <div class="card-header">
+            <div class="card-title">✒️ Penandatanganan SPT</div>
+          </div>
+
+          <div class="signer-tabs">
+            <button type="button" class="signer-tab" onclick="setJenisSpt('BAPPEDA', this)">
+              <strong>BAPPEDA</strong>
+              <span>Kepala Badan</span>
+            </button>
+            <button type="button" class="signer-tab" onclick="setJenisSpt('SEKDA', this)">
+              <strong>SEKDA</strong>
+              <span>Sekretaris Daerah</span>
+            </button>
+            <button type="button" class="signer-tab" onclick="setJenisSpt('BUPATI', this)">
+              <strong>BUPATI</strong>
+              <span>Kepala Daerah</span>
+            </button>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="field-label">Pejabat Penandatangan</label>
+              <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
+                <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-- Pilih Penandatangan SPT --</span>
+                <span class="picker-chevron">▾</span>
+              </button>
+              <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
+            </div>
+            <div>
+              <label class="field-label">NIP</label>
+              <input type="text" id="nipPejabat" class="glass-input" readonly />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Jenis Tanda Tangan</label>
+          <div class="tte-grid">
+            <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
+              ⊞ Tanda Tangan Elektronik (TTE)
+            </div>
+            <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
+              ✒️ Tanda Tangan Basah
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM KANAN -->
+    <div class="col-stack">
+      <!-- MASTER PEGAWAI -->
+      <div class="glass-card master-style-card">
+        <div class="card-header">
+          <div class="card-title">👤 Master Pegawai</div>
+          <button type="button" class="btn-primary" id="btnKelolaPegawai" onclick="bukaMasterPegawaiV53()">Pegawai</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Pegawai</div>
+            <div class="stat-value-row">
+              <span class="stat-num" id="statTotal">38</span>
+              <span class="stat-badge-asn">ASN</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PNS</div>
+            <div class="stat-value-row">
+              <span class="stat-num" id="statPns">16</span>
+              <span class="stat-badge-aktif">Aktif</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PPPK Penuh Waktu</div>
+            <div class="stat-value-row">
+              <span class="stat-num" id="statPppkPenuh">13</span>
+              <span class="stat-badge-aktif">Aktif</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PPPK Paruh Waktu</div>
+            <div class="stat-value-row">
+              <span class="stat-num" id="statPppkParuh">9</span>
+              <span class="stat-badge-warn">Aktif</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAMBAH USER (KHUSUS SUPER ADMIN) -->
+      <div id="modalTambahUser" style="display:none;">
+        <div class="glass-card master-style-card">
+          <div class="card-header">
+            <div class="card-title">👤 Tambah User</div>
+          </div>
+          <div class="form-grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field-label">Username</label>
+              <input type="text" id="usrUsername" class="glass-input" autocomplete="off" placeholder="Masukkan username..." />
+            </div>
+            <div>
+              <label class="field-label">Nama Lengkap</label>
+              <input type="text" id="usrFullname" class="glass-input" autocomplete="off" placeholder="Masukkan nama..." />
+            </div>
+            <div>
+              <label class="field-label">Password</label>
+              <div style="position:relative;">
+                <input type="password" id="usrPass" class="glass-input" autocomplete="new-password" placeholder="Password..." style="padding-right:36px;" />
+                <button type="button" onclick="togglePasswordVisibility('usrPass', this)" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:16px; cursor:pointer;">👁</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Konfirmasi Password</label>
+              <div style="position:relative;">
+                <input type="password" id="usrConfirm" class="glass-input" autocomplete="new-password" placeholder="Ulangi password..." style="padding-right:36px;" />
+                <button type="button" onclick="togglePasswordVisibility('usrConfirm', this)" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:16px; cursor:pointer;">👁</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:flex-end; gap:14px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="usrAktif" checked style="accent-color:#0284c7; width:16px; height:16px;" />
+              <span>Aktif</span>
+            </label>
+            <button type="button" class="btn-primary" onclick="simpanUserBaru()">Simpan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNDUH & SIMPAN SPT (DI BAWAH TAMBAH USER) -->
+      <div class="glass-card master-style-card">
+        <div class="card-header">
+          <div class="card-title">📥 Unduh SPT</div>
+        </div>
+        <label class="field-label">Jenis Kertas</label>
+        <div class="paper-options">
+          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">A4</div>
+          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">F4</div>
+        </div>
+        <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7()">
+          Unduh SPT
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL PILIH PEGAWAI -->
+  <div class="modal-backdrop" id="modalPilihPegawai">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan</div>
+        <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
+      </div>
+      <div class="modal-list" id="modalPegawaiList"></div>
+      <div style="display:flex; justify-content:flex-end; padding-top:10px; border-top:1px solid rgba(80,110,140,0.18);">
+        <button type="button" class="btn-primary" onclick="tutupModal('modalPilihPegawai')">Pilih</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PILIH PEJABAT PENANDATANGAN -->
+  <div class="modal-backdrop" id="modalPilihPejabat">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title">✒️ Pilih Pejabat Penandatangan</div>
+        <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
+      </div>
+      <div class="modal-list" id="modalPejabatList"></div>
+      <div style="display:flex; justify-content:flex-end; padding-top:10px; border-top:1px solid rgba(80,110,140,0.18);">
+        <button type="button" class="btn-primary" onclick="tutupModal('modalPilihPejabat')">Pilih</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTER PEGAWAI V53 -->
+  <div class="v53-master-overlay" id="v53MasterModal" aria-hidden="true">
+    <section class="v53-master-dialog" role="dialog" aria-modal="true">
+      <header class="v53-master-head">
+        <h2>Data Pegawai</h2>
+        <button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button>
+      </header>
+      <div class="v53-master-list" id="v53MasterList"></div>
+      <footer class="v53-master-footer">
+        <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">Tutup</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
+    <form class="v53-form-card" id="v53EmployeeForm">
+      <header>
+        <div class="card-title">👤 <span id="v53FormTitle">Tambah Pegawai</span></div>
+        <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Tutup</button>
+      </header>
+      <input type="hidden" id="v53EditIndex" value="-1">
+      <div class="v53-form-grid">
+        <label>Nama Lengkap &amp; Gelar<input id="v53Nama" type="text" required></label>
+        <label>NIP (Kosongkan jika Non-ASN)<input id="v53Nip" type="text"></label>
+        <label>Kelompok Jabatan
+          <select id="v53Group">
+            <option>Kepala Badan</option>
+            <option>Sekretaris</option>
+            <option>Kepala Bidang</option>
+            <option>Kepala Sub Bagian</option>
+            <option>Fungsional Perencana</option>
+            <option>Pelaksana/Staf PNS</option>
+            <option>PPPK Penuh Waktu</option>
+            <option>PPPK Paruh Waktu</option>
+          </select>
+        </label>
+        <label>Pangkat/Golongan<input id="v53Pangkat" type="text" placeholder="Contoh: Penata Tk. I, Gol. III/d"></label>
+        <label class="v53-wide">Jabatan<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
+      </div>
+      <footer>
+        <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Batal</button>
+        <button type="submit" class="btn-primary" id="v53SaveBtn">Simpan</button>
+      </footer>
+    </form>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. AUTENTIKASI & HAK AKSES
+    // =========================================================================
+    const SUPER_ADMIN_USER = "uwato";
+    const SUPER_ADMIN_PASS = "simbune";
+
+    function getDaftarUser() {
+      try { return JSON.parse(localStorage.getItem("onitu_users") || "[]"); }
+      catch { return []; }
+    }
+
+    function terapkanSesiLogin(role, nama) {
+      const gate = document.getElementById("loginSuperAdmin");
+      if (gate) gate.style.display = "none";
+
+      const isSuperAdmin = (role === "superadmin");
+      const formTambahUser = document.getElementById("modalTambahUser");
+      if (formTambahUser) formTambahUser.style.display = isSuperAdmin ? "block" : "none";
+
+      const btnTambahDasar = document.getElementById("btnTambahDasar");
+      if (btnTambahDasar) btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
+
+      const btnKelolaPegawai = document.getElementById("btnKelolaPegawai");
+      if (btnKelolaPegawai) btnKelolaPegawai.style.display = isSuperAdmin ? "" : "none";
+    }
+
+    function prosesLoginSuperAdmin() {
+      const u = document.getElementById("loginSaUser").value.trim();
+      const p = document.getElementById("loginSaPass").value;
+      const err = document.getElementById("loginSaError");
+      if (err) err.style.display = "none";
+
+      if (u.toLowerCase() === SUPER_ADMIN_USER && p.trim() === SUPER_ADMIN_PASS) {
+        const sesi = { role: "superadmin", nama: "uwato" };
+        sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
+        terapkanSesiLogin(sesi.role, sesi.nama);
+        return;
+      }
+
+      const userCocok = getDaftarUser().find(x => x.username === u && x.password === p && x.aktif);
+      if (userCocok) {
+        const sesi = { role: "user", nama: userCocok.nama || userCocok.username };
+        sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
+        terapkanSesiLogin(sesi.role, sesi.nama);
+      } else if (err) {
+        err.textContent = "Username/password salah atau akun tidak aktif.";
+        err.style.display = "block";
+      }
+    }
+
+    function prosesLogoutOnitu() {
+      sessionStorage.removeItem("onitu_sesi");
+      document.getElementById("loginSaUser").value = "";
+      document.getElementById("loginSaPass").value = "";
+      document.getElementById("loginSaError").style.display = "none";
+      document.getElementById("loginSuperAdmin").style.display = "flex";
+    }
+
+    function togglePasswordVisibility(inputId, tombol) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const tampil = input.type === "password";
+      input.type = tampil ? "text" : "password";
+      tombol.textContent = tampil ? "◉" : "👁";
+    }
+
+    function simpanUserBaru() {
+      const username = document.getElementById("usrUsername").value.trim();
+      const nama = document.getElementById("usrFullname").value.trim();
+      const pass = document.getElementById("usrPass").value;
+      const konfirm = document.getElementById("usrConfirm").value;
+      const aktif = document.getElementById("usrAktif").checked;
+
+      if (!username || !pass) return alert("Username dan Password wajib diisi.");
+      if (pass !== konfirm) return alert("Konfirmasi Password tidak cocok.");
+      if (username.toLowerCase() === SUPER_ADMIN_USER) return alert("Username sudah dipakai Super Admin.");
+
+      const daftar = getDaftarUser().filter(x => x.username !== username);
+      daftar.push({ username, nama: nama || username, password: pass, aktif });
+      localStorage.setItem("onitu_users", JSON.stringify(daftar));
+
+      document.getElementById("usrUsername").value = "";
+      document.getElementById("usrFullname").value = "";
+      document.getElementById("usrPass").value = "";
+      document.getElementById("usrConfirm").value = "";
+      alert(`User '${username}' berhasil disimpan.`);
+    }
+
+    // =========================================================================
+    // 2. DATA MASTER PEGAWAI & KONFIGURASI SPT
+    // =========================================================================
+    let masterPegawai = [
+      { id: 1, nama: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Bappeda Litbang Kab. Kolaka Timur" },
+      { id: 2, nama: "Made Sudiarta, S.P., M.P.", nip: "19770818 200212 1 007", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Bappeda Litbang Kab. Kolaka Timur" },
+      { id: 3, nama: "Dasri, S.T., M.Kes.", nip: "19790808 200701 1 013", status: "PNS", pangkatGol: "Pembina, Gol. IV/a", jabatan: "Plt. Kepala Bidang Pengembangan Wilayah, Sarana dan Prasarana Bappeda Litbang Kab. Kolaka Timur" },
+      { id: 4, nama: "Bustomi Laniaka, S.P., M.P.", nip: "19720807 199803 1 007", status: "PNS", pangkatGol: "Pembina, Gol. IV/a", jabatan: "Kepala Bidang Ekonomi Bappeda Litbang" },
+      { id: 5, nama: "Herawan, S.Kom.", nip: "19820328 201101 1 009", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Bidang Penelitian dan Pengembangan Bappeda Litbang Kab. Kolaka Timur" },
+      { id: 6, nama: "I Made Ariawan, S.Si.", nip: "19811208 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Sub Bagian Program Bappeda Litbang" },
+      { id: 7, nama: "Yusuf Himawan Saputra, S.E.", nip: "19890502 202012 1 006", status: "PNS", pangkatGol: "Penata Muda Tk. I Gol. III/b", jabatan: "Plt. Kepala Sub Bagian Keuangan dan Perlengkapan" },
+      { id: 8, nama: "Adrianty Latif, S.T., M.P.W.K.", nip: "19851022 201504 2 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
+      { id: 9, nama: "Eva Epryanti Pasaeno, S.E.", nip: "19851111 201504 2 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
+      { id: 10, nama: "Syukur, S.T., M.P.W.K.", nip: "19881117 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
+      { id: 11, nama: "Mohamad Sholeh, S.E.", nip: "19910613 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda" },
+      { id: 12, nama: "Mukmin, S.E.", nip: "19850513 201903 1 007", status: "PNS", pangkatGol: "Penata Muda Tk. I, Gol. III/b", jabatan: "Analis Rencana Program dan Kegiatan Bappeda Litbang" },
+      { id: 13, nama: "Harisman, S.T.", nip: "19791019 201504 1 001", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Analis Tata Ruang Bappeda Litbang" },
+      { id: 14, nama: "Sukma, S.A.B.", nip: "19990320 202506 2 004", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Penyusun Rencana Pengembangan Produk Skala Mikro, Kecil dan Menengah Bappeda Litbang" },
+      { id: 15, nama: "Yudha Balani, S.M.", nip: "19920615 202012 1 014", status: "PNS", pangkatGol: "Penata Muda Tk. I, Gol. III/b", jabatan: "Analis Perekonomian Bappeda Litbang" },
+      { id: 16, nama: "Ratri Puspitasari, S.T.", nip: "19941120 202012 1 018", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Analis Pengembangan Sarana dan Prasarana Bappeda Litbang" },
+      { id: 17, nama: "Minarlin Panggili, S.E.", nip: "19880403 202521 2 036", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 18, nama: "Suriatno, S.T.", nip: "19890331 202521 1 020", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 19, nama: "Elvika Litard, S.Pd.", nip: "19900826 202521 1 024", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 20, nama: "Eka Maya Sari, S.KM.", nip: "19901010 202521 2 076", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 21, nama: "Melty Raula Halik, S.Kom.", nip: "19910412 202521 2 034", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 22, nama: "Nurdianti, S.Ak.", nip: "19950105 202521 2 045", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 23, nama: "Herdayanti Saputri, S.Pd.", nip: "19960829 202521 2 023", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 24, nama: "Suswina, S.M.", nip: "19971210 202521 2 036", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang" },
+      { id: 25, nama: "Bruri Marantika", nip: "19770215 202521 1 018", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang" },
+      { id: 26, nama: "Sri Hartati Rere", nip: "19840130 202521 2 016", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang" },
+      { id: 27, nama: "Raplin Pratama", nip: "19890503 202521 1 046", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang" },
+      { id: 28, nama: "Dita Irianti Yamin", nip: "19950302 202521 2 023", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang" },
+      { id: 29, nama: "Hartati", nip: "19711110 202521 2 010", status: "PPPK Penuh Waktu", pangkatGol: "Gol. III", jabatan: "Staf Bappeda Litbang" },
+      { id: 30, nama: "Selviana, S.KM.", nip: "19910604 202521 2 143", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 31, nama: "Elvina, S.IP.", nip: "20001011 202521 2 046", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 32, nama: "Hedrianto, S.Pi.", nip: "19930512 202521 1 141", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 33, nama: "Yunita, S.T.", nip: "19940419 202521 2 132", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 34, nama: "Kiki Herdianti, S.Kom.", nip: "19951110 202521 2 202", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 35, nama: "Yulia Harnita, S.Pd.", nip: "19960324 202521 2 123", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 36, nama: "Yuliana Linda, S.Si.", nip: "19970908 202521 2 124", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 37, nama: "Resni", nip: "19980508 202521 2 083", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" },
+      { id: 38, nama: "Ida Auliana", nip: "20020930 202521 2 124", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang" }
+    ];
+
+    const masterPegawaiSeed = masterPegawai.map(p => ({ ...p }));
+    const kecamatanDalamDaerah = [
+      "Kec. Uluiwoi", "Kec. Mowewe", "Kec. Tinondo", "Kec. Lalolae",
+      "Kec. Tirawuta", "Kec. Loea", "Kec. Ladongi", "Kec. Poli-Polia",
+      "Kec. Lambandia", "Kec. Aere", "Kec. Dangia", "Kec. Ueesi"
+    ];
+
+    let selectedIds = [];
+    let dasarSuratList = [
+      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
+      ""
+    ];
+    let jenisSpt = "";
+    let jenisTtd = "TTE";
+    let jenisKertas = "A4";
+    let kodePerjadin = "ST.DL";
+
+    const daftarPejabat = {
+      BAPPEDA: [
+        { label: "Kepala Badan", namaTte: "FERRY ARMEINUS", namaBasah: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Badan" }
+      ],
+      SEKDA: [
+        { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "Rismanto Runda, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
+      ],
+      BUPATI: [
+        { label: "Bupati Kolaka Timur", namaTte: "", namaBasah: "", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
+        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
+        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
+      ]
+    };
+
+    const LOGO_KOLTIM = "https://uwato.github.io/onitu/Lambang_Kabupaten_Kolaka_Timur.png";
+    const LOGO_GARUDA = "https://uwato.github.io/onitu/INDONESIA.png";
+
+    // =========================================================================
+    // 3. RENDER UI & INTERAKSI FORMULIR
+    // =========================================================================
+    function updateStatistik() {
+      const isPppkPenuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Penuh Waktu";
+      const isPppkParuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Paruh Waktu";
+      document.getElementById("statTotal").textContent = masterPegawai.length;
+      document.getElementById("statPns").textContent = masterPegawai.filter(p => !isPppkPenuh(p) && !isPppkParuh(p)).length;
+      document.getElementById("statPppkPenuh").textContent = masterPegawai.filter(isPppkPenuh).length;
+      document.getElementById("statPppkParuh").textContent = masterPegawai.filter(isPppkParuh).length;
+    }
+
+    function renderDasarSurat() {
+      const container = document.getElementById("dasarSuratContainer");
+      container.innerHTML = dasarSuratList.map((item, idx) => `
+        <div class="dasar-item">
+          <strong style="color:#64748b;">${idx + 1}.</strong>
+          <input type="text" class="dasar-input-inline" value="${item.replace(/"/g, '&quot;')}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value" />
+          ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🚮</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function tambahDasarSurat() {
+      dasarSuratList.push("");
+      renderDasarSurat();
+      const container = document.getElementById("dasarSuratContainer");
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function hapusDasarSurat(idx) {
+      if (dasarSuratList.length <= 1) {
+        dasarSuratList[0] = "";
+      } else {
+        dasarSuratList.splice(idx, 1);
+      }
+      renderDasarSurat();
+    }
+
+    function renderAssignedEmployees() {
+      const container = document.getElementById("assignedEmployeesList");
+      const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
+
+      if (terpilih.length === 0) {
+        container.innerHTML = `<div class="assigned-empty-state">                               Klik "Pilih Pegawai".</div>`;
+      } else {
+        container.innerHTML = terpilih.map(p => `
+          <div class="emp-row">
+            <div class="emp-name" title="${p.nama}">${p.nama}</div>
+            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai(${p.id})">🚮</button>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
+    }
+
+    function togglePilihPegawai(id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter(item => item !== id);
+      } else {
+        selectedIds.push(id);
+      }
+      renderAssignedEmployees();
+      renderModalPegawai();
+    }
+
+    function kosongkanPilihan() {
+      selectedIds = [];
+      renderAssignedEmployees();
+    }
+
+    function posisikanPopupKeAnchor(popupEl, anchorEl, placement = "below") {
+      if (!popupEl) return;
+      const popW = popupEl.offsetWidth || 468;
+      const popH = popupEl.offsetHeight || 360;
+      const margin = 10;
+
+      if (!anchorEl) {
+        popupEl.style.left = `${Math.max(margin, Math.round((window.innerWidth - popW) / 2))}px`;
+        popupEl.style.top = `${Math.max(margin, Math.round((window.innerHeight - popH) / 2))}px`;
+        return;
+      }
+
+      const rect = anchorEl.getBoundingClientRect();
+      let left = rect.left + (rect.width - popW) / 2;
+      if (left + popW > window.innerWidth - margin) left = window.innerWidth - popW - margin;
+      if (left < margin) left = margin;
+
+      let top;
+      if (placement === "above") {
+        top = rect.top - popH - 8;
+        if (top < margin) top = rect.bottom + 8;
+      } else {
+        top = rect.bottom + 8;
+        if (top + popH > window.innerHeight - margin) {
+          top = Math.max(margin, window.innerHeight - popH - margin);
+        }
+      }
+
+      popupEl.style.left = `${Math.round(left)}px`;
+      popupEl.style.top = `${Math.round(top)}px`;
+    }
+
+    function getAnchorPegawaiDitugaskan() {
+      return document.getElementById("assignedEmployeesList")?.closest(".glass-card") || null;
+    }
+
+    function bukaModalPilih() {
+      const modal = document.getElementById("modalPilihPegawai");
+      modal.classList.add("calendar-popover", "open");
+      renderModalPegawai();
+      const box = modal.querySelector(".modal-box");
+      requestAnimationFrame(() => posisikanPopupKeAnchor(box, getAnchorPegawaiDitugaskan(), "below"));
+    }
+
+    function renderModalPegawai() {
+      const list = document.getElementById("modalPegawaiList");
+      list.innerHTML = masterPegawai.map(p => {
+        const isChecked = selectedIds.includes(p.id);
+        return `
+          <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai(${p.id})">
+            <div style="flex:1; min-width:0;">
+              <div class="modal-emp-name">${p.nama}</div>
+              <div class="modal-emp-meta">NIP. ${p.nip}<span class="emp-separator">•</span>${p.pangkatGol}<span class="emp-separator">•</span>${p.jabatan}</div>
+            </div>
+            <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai(${p.id})">
+              <span></span>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function updateKodePerjadin() {
+      const tujuan = document.getElementById("tempatTujuan").value;
+      kodePerjadin = kecamatanDalamDaerah.includes(tujuan) ? "ST.DD" : "ST.DL";
+      document.getElementById("badgeKodeSpt").textContent = `Draft • ${kodePerjadin}`;
+    }
+
+    function setJenisSpt(jenis, btn) {
+      jenisSpt = jenis;
+      document.querySelectorAll(".signer-tab").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+
+      const inputIdx = document.getElementById("selectPejabat");
+      const btnPicker = document.getElementById("btnPilihPejabat");
+      const isBupati = (jenis === "BUPATI");
+
+      if (btnPicker) {
+        btnPicker.disabled = !isBupati;
+        btnPicker.classList.toggle("pejabat-terkunci", !isBupati);
+        btnPicker.setAttribute("aria-disabled", String(!isBupati));
+        btnPicker.tabIndex = isBupati ? 0 : -1;
+      }
+
+      inputIdx.value = "0";
+      syncNipPejabat();
+    }
+
+    function samakanUkuranDanPosisiPejabatPopup(box) {
+      const anchor = document.getElementById("btnPilihPejabat") || document.getElementById("pejabatTerpilihLabel");
+      if (!box || !anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const margin = 8;
+      const baseW = Math.max(150, Math.round(rect.width));
+      const baseH = Math.max(28, Math.round(rect.height));
+
+      box.style.width = `${baseW}px`;
+      box.style.maxWidth = `${baseW}px`;
+      box.style.height = "auto";
+      box.style.minHeight = `${baseH}px`;
+      box.style.maxHeight = `${Math.max(baseH, rect.top - margin - 6)}px`;
+
+      let left = rect.left;
+      if (left + baseW > window.innerWidth - margin) left = window.innerWidth - baseW - margin;
+      if (left < margin) left = margin;
+
+      const actualH = Math.max(baseH, Math.round(box.getBoundingClientRect().height));
+      const top = Math.max(margin, rect.top - actualH - 6);
+
+      box.style.left = `${Math.round(left)}px`;
+      box.style.top = `${Math.round(top)}px`;
+    }
+
+    function bukaModalPilihPejabat() {
+      if (jenisSpt !== "BUPATI") return;
+      const modal = document.getElementById("modalPilihPejabat");
+      if (!modal) return;
+      modal.classList.add("calendar-popover", "open");
+      renderModalPejabat();
+      const box = modal.querySelector(".modal-box");
+      requestAnimationFrame(() => samakanUkuranDanPosisiPejabatPopup(box));
+    }
+
+    function pilihPejabatDariPopup(idx) {
+      const inputIdx = document.getElementById("selectPejabat");
+      if (inputIdx) {
+        inputIdx.value = String(idx);
+      }
+      syncNipPejabat();
+      renderModalPejabat();
+      tutupModal("modalPilihPejabat");
+    }
+
+    function renderModalPejabat() {
+      const list = document.getElementById("modalPejabatList");
+      if (!list) return;
+      const listPejabat = daftarPejabat[jenisSpt] || daftarPejabat.BUPATI || [];
+      const currentIdx = Number(document.getElementById("selectPejabat")?.value || 0);
+
+      list.innerHTML = listPejabat.map((p, idx) => {
+        const isSelected = idx === currentIdx;
+        const namaTampil = p.namaBasah || p.namaTte || "Menyesuaikan penetapan pejabat";
+        const metaParts = [];
+        if (p.namaBasah || p.namaTte) metaParts.push(namaTampil);
+        if (p.nip) metaParts.push(`NIP. ${p.nip}`);
+        const metaText = metaParts.length ? metaParts.join(' • ') : "Pejabat penandatangan SPT";
+
+        return `
+          <div class="modal-emp-item ${isSelected ? 'checked' : ''}" onclick="pilihPejabatDariPopup(${idx})">
+            <div style="flex:1; min-width:0;">
+              <div class="modal-emp-name">${p.label}</div>
+              <div class="modal-emp-meta">${metaText}</div>
+            </div>
+            <button type="button" class="employee-switch ${isSelected ? 'active' : ''}" role="switch" aria-checked="${isSelected}" onclick="event.stopPropagation(); pilihPejabatDariPopup(${idx})">
+              <span></span>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncNipPejabat() {
+      if (!jenisSpt || !daftarPejabat[jenisSpt]) return;
+      const idx = Number(document.getElementById("selectPejabat").value || 0);
+      const pejabat = daftarPejabat[jenisSpt][idx] || daftarPejabat[jenisSpt][0];
+      const labelEl = document.getElementById("pejabatTerpilihLabel");
+      if (labelEl) {
+        labelEl.textContent = pejabat ? pejabat.label : "-- Pilih Penandatangan SPT --";
+      }
+      document.getElementById("nipPejabat").value = pejabat ? pejabat.nip : "";
+    }
+
+    function setJenisTtd(mode) {
+      jenisTtd = mode;
+      document.getElementById("optTte").classList.toggle("active", mode === "TTE");
+      document.getElementById("optBasah").classList.toggle("active", mode === "BASAH");
+    }
+
+    function setPaper(paper) {
+      jenisKertas = paper;
+      document.getElementById("paperA4").classList.toggle("active", paper === "A4");
+      document.getElementById("paperF4").classList.toggle("active", paper === "F4");
+      document.getElementById("paperA4").textContent = (paper === "A4" ? "🔘 " : "⚪ ") + "A4";
+      document.getElementById("paperF4").textContent = (paper === "F4" ? "🔘 " : "⚪ ") + "F4";
+    }
+
+    // =========================================================================
+    // 4. TANGGAL & PERHITUNGAN LAMA PERJALANAN
+    // =========================================================================
+    function terbilang(n) {
+      const angka = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
+      if (n < 12) return angka[n];
+      if (n < 20) return terbilang(n - 10) + " Belas";
+      if (n < 100) return terbilang(Math.floor(n / 10)) + " Puluh " + terbilang(n % 10);
+      return n.toString();
+    }
+
+    function hitungLamaHari() {
+      const elBerangkat = document.getElementById("tglBerangkat");
+      const elKembali = document.getElementById("tglKembali");
+      const elLama = document.getElementById("lamaPerjalanan");
+      if (!elBerangkat || !elKembali || !elLama) return;
+
+      const parseTanggalLokal = nilai => {
+        if (!nilai) return null;
+        const [tahun, bulan, hari] = nilai.split("-").map(Number);
+        if (!tahun || !bulan || !hari) return null;
+        return new Date(tahun, bulan - 1, hari);
+      };
+
+      const t1 = parseTanggalLokal(elBerangkat.value);
+      const t2 = parseTanggalLokal(elKembali.value);
+      if (!t1 || !t2) {
+        elLama.value = "";
+        return;
+      }
+      if (t2 < t1) {
+        elLama.value = "Tanggal kembali tidak valid";
+        return;
+      }
+      const diff = Math.round((t2 - t1) / 86400000) + 1;
+      elLama.value = `Selama ${diff} (${terbilang(diff).trim()}) Hari`;
+    }
+
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return "Juni 2026";
+      const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const d = new Date(dateStr + "T00:00:00");
+      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    const BULAN_INDO = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    let activeCalInput = null;
+    let calViewYear = new Date().getFullYear();
+    let calViewMonth = new Date().getMonth();
+
+    function formatIsoLocal(dateObj) {
+      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
+    }
+
+    function updateBadgeUntukInput(inp) {
+      if (!inp) return;
+      const badge = inp.parentElement?.querySelector(".tgl-dmy-badge");
+      if (!badge) return;
+      if (!inp.value) {
+        badge.textContent = "";
+        return;
+      }
+      const [y, m, d] = inp.value.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      badge.textContent = new Intl.DateTimeFormat("id-ID", {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(dt);
+    }
+
+    function terapkanNilaiTanggal(inp, isoVal) {
+      if (!inp || !isoVal) return;
+      inp.value = isoVal;
+      if (inp.id === "tglBerangkat") {
+        const elKembali = document.getElementById("tglKembali");
+        if (elKembali && (!elKembali.value || elKembali.value < isoVal)) {
+          elKembali.value = isoVal;
+          updateBadgeUntukInput(elKembali);
+        }
+      }
+      updateBadgeUntukInput(inp);
+      if (inp.id === "tglBerangkat" || inp.id === "tglKembali") {
+        hitungLamaHari();
+      }
+    }
+
+    function ensureCustomCalendarDom() {
+      let backdrop = document.getElementById("onituCalBackdrop");
+      if (backdrop) return backdrop;
+
+      backdrop = document.createElement("div");
+      backdrop.id = "onituCalBackdrop";
+      backdrop.className = "onitu-cal-backdrop";
+      backdrop.innerHTML = `
+        <div class="onitu-cal-popover" id="onituCalPopover" role="dialog" aria-label="Pilih Tanggal">
+          <div class="onitu-cal-head">
+            <div class="onitu-cal-title" id="onituCalTitle">Desember 2026</div>
+            <div class="onitu-cal-nav-group">
+              <button type="button" class="onitu-cal-nav-btn" id="onituCalPrev" title="Bulan Sebelumnya">‹</button>
+              <button type="button" class="onitu-cal-nav-btn" id="onituCalNext" title="Bulan Berikutnya">›</button>
+            </div>
+          </div>
+          <div class="onitu-cal-weekdays">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+          <div class="onitu-cal-days" id="onituCalDays"></div>
+          <div class="onitu-cal-foot">
+            <button type="button" class="onitu-cal-foot-btn" id="onituCalClose">Tutup</button>
+            <button type="button" class="onitu-cal-foot-btn" id="onituCalToday">Hari Ini</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) tutupKalenderPopup();
+      });
+      document.getElementById("onituCalClose").addEventListener("click", tutupKalenderPopup);
+      document.getElementById("onituCalPrev").addEventListener("click", () => {
+        calViewMonth -= 1;
+        if (calViewMonth < 0) {
+          calViewMonth = 11;
+          calViewYear -= 1;
+        }
+        renderCustomCalendarGrid();
+        posisikanKalenderDiAtasInput();
+      });
+      document.getElementById("onituCalNext").addEventListener("click", () => {
+        calViewMonth += 1;
+        if (calViewMonth > 11) {
+          calViewMonth = 0;
+          calViewYear += 1;
+        }
+        renderCustomCalendarGrid();
+        posisikanKalenderDiAtasInput();
+      });
+      document.getElementById("onituCalToday").addEventListener("click", () => {
+        if (!activeCalInput) return;
+        const todayIso = formatIsoLocal(new Date());
+        terapkanNilaiTanggal(activeCalInput, todayIso);
+        tutupKalenderPopup();
+      });
+
+      window.addEventListener("resize", () => {
+        if (backdrop.classList.contains("open")) posisikanKalenderDiAtasInput();
+        const pegMod = document.getElementById("modalPilihPegawai");
+        if (pegMod?.classList.contains("open")) {
+          posisikanPopupKeAnchor(pegMod.querySelector(".modal-box"), getAnchorPegawaiDitugaskan(), "below");
+        }
+        const pejMod = document.getElementById("modalPilihPejabat");
+        if (pejMod?.classList.contains("open")) {
+          samakanUkuranDanPosisiPejabatPopup(pejMod.querySelector(".modal-box"));
+        }
+        const v53Mod = document.getElementById("v53MasterModal");
+        if (v53Mod?.classList.contains("open")) {
+          posisikanPopupKeAnchor(v53Mod.querySelector(".v53-master-dialog"), getAnchorPegawaiDitugaskan(), "below");
+        }
+        const v53Frm = document.getElementById("v53FormOverlay");
+        if (v53Frm?.classList.contains("open")) {
+          posisikanPopupKeAnchor(v53Frm.querySelector(".v53-form-card"), getAnchorPegawaiDitugaskan(), "below");
+        }
+      });
+
+      return backdrop;
+    }
+
+    function renderCustomCalendarGrid() {
+      const titleEl = document.getElementById("onituCalTitle");
+      const daysEl = document.getElementById("onituCalDays");
+      if (!titleEl || !daysEl) return;
+
+      titleEl.textContent = `${BULAN_INDO[calViewMonth]} ${calViewYear}`;
+
+      const selectedVal = activeCalInput?.value || "";
+      const todayIso = formatIsoLocal(new Date());
+      const firstDayIndex = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const daysInPrevMonth = new Date(calViewYear, calViewMonth, 0).getDate();
+
+      const cells = [];
+      for (let i = firstDayIndex - 1; i >= 0; i--) {
+        const dNum = daysInPrevMonth - i;
+        const prevMonthDate = new Date(calViewYear, calViewMonth - 1, dNum);
+        cells.push({ label: dNum, iso: formatIsoLocal(prevMonthDate), muted: true });
+      }
+      for (let dNum = 1; dNum <= daysInMonth; dNum++) {
+        const curDate = new Date(calViewYear, calViewMonth, dNum);
+        cells.push({ label: dNum, iso: formatIsoLocal(curDate), muted: false });
+      }
+      const trailingCount = (7 - (cells.length % 7)) % 7;
+      for (let dNum = 1; dNum <= trailingCount; dNum++) {
+        const nextMonthDate = new Date(calViewYear, calViewMonth + 1, dNum);
+        cells.push({ label: dNum, iso: formatIsoLocal(nextMonthDate), muted: true });
+      }
+
+      daysEl.innerHTML = cells.map(c => {
+        const cls = ["onitu-cal-day"];
+        if (c.muted) cls.push("is-muted");
+        if (c.iso === todayIso) cls.push("is-today");
+        if (c.iso === selectedVal) cls.push("is-selected");
+        return `<button type="button" class="${cls.join(" ")}" data-iso="${c.iso}">${c.label}</button>`;
+      }).join("");
+
+      daysEl.querySelectorAll(".onitu-cal-day").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pickedIso = btn.getAttribute("data-iso");
+          if (activeCalInput && pickedIso) {
+            terapkanNilaiTanggal(activeCalInput, pickedIso);
+          }
+          tutupKalenderPopup();
+        });
+      });
+    }
+
+    function posisikanKalenderDiAtasInput() {
+      const popover = document.getElementById("onituCalPopover");
+      if (!popover || !activeCalInput) return;
+
+      const wrap = activeCalInput.parentElement?.classList.contains("tgl-dmy-wrap")
+        ? activeCalInput.parentElement
+        : activeCalInput;
+      const rect = wrap.getBoundingClientRect();
+      const popW = popover.offsetWidth || 268;
+      const popH = popover.offsetHeight || 276;
+      const margin = 8;
+
+      let left = rect.left;
+      if (left + popW > window.innerWidth - margin) {
+        left = window.innerWidth - popW - margin;
+      }
+      if (left < margin) left = margin;
+
+      let top = rect.top - popH - 6;
+      if (top < margin) {
+        top = rect.bottom + 6;
+      }
+      if (top + popH > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - popH - margin);
+      }
+
+      popover.style.left = `${Math.round(left)}px`;
+      popover.style.top = `${Math.round(top)}px`;
+    }
+
+    function bukaKalenderDiAtasInput(inp) {
+      const backdrop = ensureCustomCalendarDom();
+      activeCalInput = inp;
+
+      const baseDate = inp.value
+        ? new Date(inp.value + "T00:00:00")
+        : new Date();
+      calViewYear = isNaN(baseDate.getTime()) ? new Date().getFullYear() : baseDate.getFullYear();
+      calViewMonth = isNaN(baseDate.getTime()) ? new Date().getMonth() : baseDate.getMonth();
+
+      backdrop.classList.add("open");
+      renderCustomCalendarGrid();
+      posisikanKalenderDiAtasInput();
+    }
+
+    function tutupKalenderPopup() {
+      const backdrop = document.getElementById("onituCalBackdrop");
+      if (backdrop) backdrop.classList.remove("open");
+      activeCalInput = null;
+    }
+
+    function sinkronkanTampilanTanggalDmy() {
+      const hariIni = formatIsoLocal(new Date());
+      ensureCustomCalendarDom();
+
+      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        if (!inp.value) inp.value = hariIni;
+
+        let wrap = inp.parentElement;
+        if (!wrap.classList.contains("tgl-dmy-wrap")) {
+          wrap = document.createElement("div");
+          wrap.className = "tgl-dmy-wrap";
+          inp.parentNode.insertBefore(wrap, inp);
+          wrap.appendChild(inp);
+        }
+
+        let label = wrap.querySelector(".tgl-dmy-badge");
+        if (!label) {
+          label = document.createElement("span");
+          label.className = "tgl-dmy-badge";
+          wrap.appendChild(label);
+        }
+
+        const handleTanggalBerubah = () => {
+          if (id === "tglBerangkat" && inp.value) {
+            const elKembali = document.getElementById("tglKembali");
+            if (elKembali && (!elKembali.value || elKembali.value < inp.value)) {
+              elKembali.value = inp.value;
+              updateBadgeUntukInput(elKembali);
+            }
+          }
+          updateBadgeUntukInput(inp);
+          if (id === "tglBerangkat" || id === "tglKembali") hitungLamaHari();
+        };
+
+        updateBadgeUntukInput(inp);
+        inp.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          bukaKalenderDiAtasInput(inp);
+        });
+        inp.addEventListener("click", (e) => {
+          e.preventDefault();
+          bukaKalenderDiAtasInput(inp);
+        });
+        inp.addEventListener("input", handleTanggalBerubah);
+        inp.addEventListener("change", handleTanggalBerubah);
+      });
+      hitungLamaHari();
+    }
+
+    // =========================================================================
+    // 5. GENERATOR PDF (jsPDF)
+    // =========================================================================
+    function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
+      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return y + lineH;
+      const lines = [];
+      let currentLine = [];
+
+      words.forEach(word => {
+        const testLine = [...currentLine, word].join(" ");
+        if (doc.getTextWidth(testLine) <= maxW || currentLine.length === 0) {
+          currentLine.push(word);
+        } else {
+          lines.push(currentLine);
+          currentLine = [word];
+        }
+      });
+      if (currentLine.length > 0) lines.push(currentLine);
+
+      lines.forEach((lineWords, idx) => {
+        if (y > pageBottom) {
+          doc.addPage();
+          y = 20;
+        }
+        const isLastLine = idx === lines.length - 1;
+        if (isLastLine || lineWords.length <= 1) {
+          doc.text(lineWords.join(" "), x, y);
+        } else {
+          const totalWordsW = lineWords.reduce((sum, w) => sum + doc.getTextWidth(w), 0);
+          const spaceW = (maxW - totalWordsW) / (lineWords.length - 1);
+          let curX = x;
+          lineWords.forEach((w, wIdx) => {
+            doc.text(w, curX, y);
+            curX += doc.getTextWidth(w) + (wIdx < lineWords.length - 1 ? spaceW : 0);
+          });
+        }
+        y += lineH;
+      });
+      return y;
+    }
+
+    function loadImgAsDataUrl(url, maxDim = 320) {
+      return new Promise((resolve) => {
+        if (!url) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "Anonymous";
+        img.onload = () => {
+          try {
+            const origW = img.naturalWidth || img.width;
+            const origH = img.naturalHeight || img.height;
+            const ratio = Math.min(1, maxDim / Math.max(origW, origH));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(origW * ratio));
+            canvas.height = Math.max(1, Math.round(origH * ratio));
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/png"));
+          } catch (_) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function buatDokumenPdfSpt() {
+      updateKodePerjadin();
+      const { jsPDF } = window.jspdf;
+      const isF4 = jenisKertas.toUpperCase() === "F4";
+      const doc = isF4
+        ? new jsPDF({ orientation: "portrait", unit: "mm", format: [210, 330], compress: true })
+        : new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+      const pageBottom = isF4 ? 305 : 272;
+
+      const isBasah = jenisTtd === "BASAH";
+      const noTengah = document.getElementById("nomorUrutSpt").value.trim();
+      const tahunBerjalan = new Date().getFullYear();
+      const nomorLengkap = noTengah
+        ? `800.1.11.1/${noTengah}/${kodePerjadin}/BAPPEDA/${tahunBerjalan}`
+        : `800.1.11.1/        /${kodePerjadin}/BAPPEDA/${tahunBerjalan}`;
+
+      const leftM = 18;
+      const rightM = 192;
+      let y = 14;
+
+      if (jenisSpt === "BUPATI") {
+        const garudaData = await loadImgAsDataUrl(LOGO_GARUDA);
+        const logoW = 24.5, logoH = 26.2;
+        if (garudaData) doc.addImage(garudaData, "PNG", 105 - logoW / 2, y, logoW, logoH, undefined, "FAST");
+        y += logoH + 6;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(14);
+        doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
+        y += 9;
+      } else if (jenisSpt === "SEKDA") {
+        const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
+        if (koltimData) doc.addImage(koltimData, "PNG", 25.15, 20.32, 27.07, 29.40, undefined, "FAST");
+
+        const textCenterX = 120.44;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(16);
+        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, 24.90, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(27);
+        doc.text("SEKRETARIAT DAERAH", textCenterX, 36.70, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, 44.55, { align: "center" });
+        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 48.00, { align: "center" });
+
+        doc.setLineWidth(0.30);
+        doc.line(25.28, 49.60, 187.50, 49.60);
+        doc.setLineWidth(0.90);
+        doc.line(25.28, 50.80, 187.50, 50.80);
+        y = 57.50;
+      } else {
+        const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
+        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y, 25.0, 29.1, undefined, "FAST");
+        const textCenterX = 117;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(14);
+        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, y + 5, { align: "center" });
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14.5);
+        doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", textCenterX, y + 11.5, { align: "center" });
+        doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, y + 17.5, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, y + 23.2, { align: "center" });
+        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, y + 27.5, { align: "center" });
+
+        y += 29.2;
+        doc.setLineWidth(0.35);
+        doc.line(leftM, y, rightM, y);
+        doc.setLineWidth(1.0);
+        doc.line(leftM, y + 1.2, rightM, y + 1.2);
+        y += 8.5;
+      }
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(12);
+      doc.text("SURAT TUGAS", 105, y, { align: "center" });
+      y += 5.5;
+      doc.text(`Nomor: ${nomorLengkap}`, 105, y, { align: "center" });
+      y += jenisSpt === "SEKDA" ? 10.1 : 9;
+
+      const colLabelX = leftM + 3;
+      const colColonX = leftM + 26;
+      const colNumX = leftM + 30;
+      const colBodyX = leftM + 36;
+      const bodyMaxW = rightM - colBodyX;
+      const lineH = 5.3;
+
+      const dasarValid = dasarSuratList.map(d => d.trim()).filter(Boolean);
+      doc.text("Dasar", colLabelX, y);
+      doc.text(":", colColonX, y);
+
+      if (dasarValid.length === 0) {
+        doc.text("1.", colNumX, y);
+        y += lineH + 2.5;
+      } else {
+        dasarValid.forEach((teksDasar, idx) => {
+          if (y > (isF4 ? 293 : 260)) { doc.addPage(); y = 20; }
+          doc.text(`${idx + 1}.`, colNumX, y);
+          const gapAfter = idx === dasarValid.length - 1 ? 4 : 1.5;
+          y = renderJustifiedTextJsPdf(doc, teksDasar, colBodyX, y, bodyMaxW, lineH, pageBottom) + gapAfter;
+        });
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.text("MEMERINTAHKAN:", 105, y, { align: "center" });
+      y += 8;
+
+      doc.setFont("helvetica", "normal");
+      doc.text("Kepada", colLabelX, y);
+      doc.text(":", colColonX, y);
+
+      const fieldColonX = colBodyX + 41;
+      const fieldValX = colBodyX + 44;
+      const fieldValMaxW = rightM - fieldValX;
+
+      const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
+      if (terpilih.length === 0) {
+        doc.text("1.", colNumX, y);
+        doc.text("(Belum ada pegawai dipilih)", colBodyX, y);
+        y += 8;
+      } else {
+        terpilih.forEach((emp, idx) => {
+          if (y > (isF4 ? 279 : 246)) { doc.addPage(); y = 20; }
+          doc.text(`${idx + 1}.`, colNumX, y);
+          doc.text("Nama", colBodyX, y);
+          doc.text(":", fieldColonX, y);
+          doc.text(emp.nama || "-", fieldValX, y);
+          y += lineH;
+
+          doc.text("Pangkat/ Golongan", colBodyX, y);
+          doc.text(":", fieldColonX, y);
+          doc.text(emp.pangkatGol || "-", fieldValX, y);
+          y += lineH;
+
+          doc.text("NIP", colBodyX, y);
+          doc.text(":", fieldColonX, y);
+          doc.text(emp.nip || "-", fieldValX, y);
+          y += lineH;
+
+          doc.text("Jabatan", colBodyX, y);
+          doc.text(":", fieldColonX, y);
+          const jabLines = doc.splitTextToSize(emp.jabatan || "-", fieldValMaxW);
+          doc.text(jabLines, fieldValX, y);
+          y += jabLines.length * lineH + 2.8;
+        });
+      }
+
+      y += 1.5;
+      if (y > (isF4 ? 268 : 235)) { doc.addPage(); y = 20; }
+      const tujuan = document.getElementById("tempatTujuan").value;
+      const maksud = document.getElementById("maksudPerjalanan").value.trim();
+      const valTgl1 = document.getElementById("tglBerangkat").value;
+      const valTgl2 = document.getElementById("tglKembali").value;
+      const tgl1 = formatTanggalIndo(valTgl1);
+      const tgl2 = formatTanggalIndo(valTgl2);
+      const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
+
+      const rentangTanggalText = (valTgl1 === valTgl2)
+        ? `pada tanggal ${tgl1}`
+        : `pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+      const kalimatUntuk = maksud
+        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan tersebut dilaksanakan di ${tujuan} ${rentangTanggalText}, ${lama}.`
+        : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText}, ${lama}.`;
+
+      doc.text("Untuk", colLabelX, y);
+      doc.text(":", colColonX, y);
+      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
+
+      if (y > (isF4 ? 261 : 228)) { doc.addPage(); y = 20; }
+      const signX = 114;
+      const signColonX = 145;
+      const valTetap = document.getElementById("tglDitetapkan").value;
+      const namaBulanSpt = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const dTetap = valTetap ? new Date(valTetap + "T00:00:00") : new Date();
+      const dTetapValid = isNaN(dTetap.getTime()) ? new Date() : dTetap;
+      const tglTetap = `    ${namaBulanSpt[dTetapValid.getMonth()]} ${dTetapValid.getFullYear()}`;
+
+      const idxPejabat = document.getElementById("selectPejabat").value || 0;
+      const pejabat = (daftarPejabat[jenisSpt] || daftarPejabat.BAPPEDA)[idxPejabat];
+      const namaPenandatangan = jenisTtd === "TTE" ? pejabat.namaTte : pejabat.namaBasah;
+
+      doc.text("Dikeluarkan di", signX, y);
+      doc.text(": Tirawuta", signColonX, y);
+      y += 5.5;
+      doc.text("Pada tanggal", signX, y);
+      doc.text(`: ${tglTetap}`, signColonX, y);
+      y += 7;
+
+      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
+      doc.text(jabSignLines, signX, y);
+      y += jabSignLines.length * lineH + (isBasah ? 20 : 10);
+
+      doc.text(namaPenandatangan || "", signX, y);
+      y += lineH;
+
+      if (isBasah && jenisSpt !== "BUPATI") {
+        if (pejabat.pangkat) { doc.text(pejabat.pangkat, signX, y); y += lineH; }
+        if (pejabat.nip) { doc.text(`NIP. ${pejabat.nip}`, signX, y); }
+      }
+
+      const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
+      const namaFilePdf = `SPT_${jenisSpt || "BAPPEDA"}_${tujuanNamaFile}.pdf`;
+      const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
+
+      const btnUnduh = document.getElementById("btnDownloadSpt");
+      if (btnUnduh) {
+        btnUnduh.textContent = "Unduh SPT";
+      }
+
+      return { doc, namaFilePdf, ukuranKb };
+    }
+
+    async function unduhPdfSptPersisIndex7() {
+      if (!jenisSpt || !daftarPejabat[jenisSpt]) {
+        alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
+        return;
+      }
+
+      const { doc, namaFilePdf } = await buatDokumenPdfSpt();
+      doc.save(namaFilePdf);
+    }
+
+    // =========================================================================
+    // 6. SUPABASE & MASTER PEGAWAI V53
+    // =========================================================================
+    const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
+    if (window.supabase && !window.onituSupabase) {
+      window.onituSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    async function loadMasterPegawaiFromSupabase() {
+      const client = window.onituSupabase;
+      if (!client) return;
+      const seedByNip = new Map(masterPegawaiSeed.map(p => [String(p.nip || "").replace(/\s+/g, ""), p]));
+
+      try {
+        const { data, error } = await client
+          .from("employees")
+          .select("id,nama,nip,pangkat_golongan,jabatan,unit_kerja,is_active,urutan,extra_data")
+          .eq("is_active", true)
+          .order("urutan", { ascending: true })
+          .order("nama", { ascending: true });
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+          masterPegawai = data.map((row, index) => {
+            const nip = row.nip == null ? "-" : String(row.nip).trim() || "-";
+            const extra = row.extra_data || {};
+            const seeded = seedByNip.get(nip.replace(/\s+/g, ""));
+            return {
+              id: index + 1,
+              supabaseId: row.id,
+              nama: String(row.nama || "").trim(),
+              nip,
+              status: extra.employee_group || extra.status_kepegawaian || seeded?.status || "PNS",
+              pangkatGol: row.pangkat_golongan || "-",
+              jabatan: row.jabatan || "Staf Bappeda Litbang",
+              extra_data: extra
+            };
+          });
+          updateStatistik();
+          renderAssignedEmployees();
+          renderModalPegawai();
+        }
+      } catch (err) {
+        console.warn("Menggunakan data lokal pegawai:", err.message);
+      }
+    }
+
+    (() => {
+      const groups = ["Kepala Badan", "Sekretaris", "Kepala Bidang", "Kepala Sub Bagian", "Fungsional Perencana", "Pelaksana/Staf PNS", "PPPK Penuh Waktu", "PPPK Paruh Waktu"];
+      const $ = id => document.getElementById(id);
+
+      const getGroup = emp => {
+        const saved = String(emp?.extra_data?.employee_group || "").trim();
+        if (groups.includes(saved)) return saved;
+        const status = String(emp?.status || "");
+        if (groups.includes(status)) return status;
+        const j = String(emp?.jabatan || "").toLowerCase();
+        if (j.includes("kepala bappeda") || j.includes("kepala badan")) return groups[0];
+        if (j.includes("sekretaris")) return groups[1];
+        if (j.includes("kepala bidang")) return groups[2];
+        if (j.includes("kepala sub")) return groups[3];
+        if (j.includes("perencana")) return groups[4];
+        return groups[5];
+      };
+
+      window.bukaMasterPegawaiV53 = () => {
+        const overlay = $('v53MasterModal');
+        overlay.classList.add('open');
+        renderV53();
+        const dialog = overlay.querySelector('.v53-master-dialog');
+        requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, getAnchorPegawaiDitugaskan(), 'below'));
+      };
+      window.tutupMasterPegawaiV53 = () => $('v53MasterModal').classList.remove('open');
+      window.tutupFormMasterV53 = () => $('v53FormOverlay').classList.remove('open');
+
+      function renderV53() {
+        const list = $('v53MasterList');
+        list.innerHTML = '';
+        groups.forEach(group => {
+          const rows = masterPegawai.map((emp, index) => ({ emp, index })).filter(x => getGroup(x.emp) === group);
+          if (!rows.length) return;
+          const section = document.createElement('section');
+          section.className = 'v53-group';
+          section.innerHTML = `<h3>${group}</h3>`;
+          rows.forEach(({ emp, index }) => {
+            const row = document.createElement('div');
+            row.className = 'v53-emp-row';
+            row.innerHTML = `
+              <div>
+                <div class="v53-emp-name">${emp.nama}</div>
+                <div class="v53-emp-meta">NIP: ${emp.nip || '-'} • ${emp.pangkatGol || '-'} • ${emp.jabatan || '-'}</div>
+              </div>
+              <div class="v53-actions">
+                <button type="button" onclick="bukaFormMasterV53(${index})">Edit</button>
+                <button type="button" class="danger" onclick="hapusMasterV53(${index})">Hapus</button>
+              </div>
+            `;
+            section.appendChild(row);
+          });
+          list.appendChild(section);
+        });
+      }
+
+      window.bukaFormMasterV53 = index => {
+        const emp = index >= 0 ? masterPegawai[index] : null;
+        $('v53EditIndex').value = String(index);
+        $('v53FormTitle').textContent = emp ? 'Edit Data Pegawai' : 'Tambah Pegawai';
+        $('v53Nama').value = emp?.nama || '';
+        $('v53Nip').value = emp && emp.nip !== '-' ? emp.nip : '';
+        $('v53Group').value = emp ? getGroup(emp) : groups[5];
+        $('v53Pangkat').value = emp && emp.pangkatGol !== '-' ? emp.pangkatGol : '';
+        $('v53Jabatan').value = emp?.jabatan || '';
+        const overlay = $('v53FormOverlay');
+        overlay.classList.add('open');
+        const card = overlay.querySelector('.v53-form-card');
+        requestAnimationFrame(() => posisikanPopupKeAnchor(card, getAnchorPegawaiDitugaskan(), 'below'));
+      };
+
+      window.hapusMasterV53 = async index => {
+        const emp = masterPegawai[index];
+        if (!emp || !confirm(`Nonaktifkan pegawai "${emp.nama}"?`)) return;
+        if (window.onituSupabase && emp.supabaseId) {
+          await window.onituSupabase.from('employees').update({ is_active: false }).eq('id', emp.supabaseId);
+          await loadMasterPegawaiFromSupabase();
+        } else {
+          masterPegawai.splice(index, 1);
+          selectedIds = selectedIds.filter(id => id !== emp.id);
+          updateStatistik();
+          renderAssignedEmployees();
+        }
+        renderV53();
+      };
+
+      $('v53EmployeeForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const index = Number($('v53EditIndex').value);
+        const old = index >= 0 ? masterPegawai[index] : null;
+        const nama = $('v53Nama').value.trim();
+        const nip = $('v53Nip').value.trim() || '-';
+        const group = $('v53Group').value;
+        const pangkat = $('v53Pangkat').value.trim() || '-';
+        const jabatan = $('v53Jabatan').value.trim() || 'Staf Bappeda Litbang';
+        if (!nama) return;
+
+        if (window.onituSupabase) {
+          const payload = {
+            nama,
+            nip: nip === '-' ? null : nip,
+            pangkat_golongan: pangkat === '-' ? null : pangkat,
+            jabatan,
+            is_active: true,
+            extra_data: { ...(old?.extra_data || {}), employee_group: group, status_kepegawaian: group.includes('PPPK') ? group : 'PNS' }
+          };
+          if (old?.supabaseId) {
+            await window.onituSupabase.from('employees').update(payload).eq('id', old.supabaseId);
+          } else {
+            await window.onituSupabase.from('employees').insert({ ...payload, urutan: masterPegawai.length + 1 });
+          }
+          await loadMasterPegawaiFromSupabase();
+        } else {
+          if (old) Object.assign(old, { nama, nip, pangkatGol: pangkat, jabatan, status: group });
+          else masterPegawai.push({ id: Date.now(), nama, nip, pangkatGol: pangkat, jabatan, status: group });
+          updateStatistik();
+          renderAssignedEmployees();
+        }
+        tutupFormMasterV53();
+        renderV53();
+      });
+    })();
+
+    // =========================================================================
+    // 7. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    function perbaruiTanggalSistemOtomatis(forceResetInput = false) {
+      const now = new Date();
+      const hariIniIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      const elPageDate = document.getElementById("pageDate");
+      if (elPageDate) {
+        elPageDate.textContent = new Intl.DateTimeFormat("id-ID", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+      }
+
+      const elPageYear = document.getElementById("pageYear");
+      if (elPageYear) {
+        elPageYear.textContent = `Tahun Anggaran ${now.getFullYear()}`;
+      }
+
+      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        if (forceResetInput || !inp.value) {
+          inp.value = hariIniIso;
+        }
+        const badge = inp.parentElement?.querySelector(".tgl-dmy-badge");
+        if (badge && inp.value) {
+          const [y, m, d] = inp.value.split("-").map(Number);
+          const dt = new Date(y, m - 1, d);
+          badge.textContent = new Intl.DateTimeFormat("id-ID", {
+            day: "numeric", month: "long", year: "numeric"
+          }).format(dt);
+        }
+      });
+
+      hitungLamaHari();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      perbaruiTanggalSistemOtomatis(true);
+
+      const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+      if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
+
+      document.getElementById("selectPejabat").value = "";
+      const labelPejabatInit = document.getElementById("pejabatTerpilihLabel");
+      if (labelPejabatInit) labelPejabatInit.textContent = "-- Pilih Penandatangan SPT --";
+      const btnPejabatInit = document.getElementById("btnPilihPejabat");
+      if (btnPejabatInit) btnPejabatInit.disabled = true;
+      updateStatistik();
+      renderDasarSurat();
+      renderAssignedEmployees();
+      updateKodePerjadin();
+      sinkronkanTampilanTanggalDmy();
+      loadMasterPegawaiFromSupabase();
+      buatDokumenPdfSpt();
+
+      let tanggalTerakhir = new Date().toDateString();
+      setInterval(() => {
+        const sekarangStr = new Date().toDateString();
+        if (sekarangStr !== tanggalTerakhir) {
+          tanggalTerakhir = sekarangStr;
+          perbaruiTanggalSistemOtomatis(true);
+        }
+      }, 30000);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      ["modalPilihPegawai", "modalPilihPejabat"].forEach(modalId => {
+        const modalEl = document.getElementById(modalId);
+        if (modalEl) {
+          modalEl.addEventListener("click", (e) => {
+            if (e.target === modalEl) {
+              tutupModal(modalId);
+            }
+          });
+        }
+      });
+      const v53MasterEl = document.getElementById("v53MasterModal");
+      if (v53MasterEl) {
+        v53MasterEl.addEventListener("click", (e) => {
+          if (e.target === v53MasterEl) {
+            tutupMasterPegawaiV53();
+          }
+        });
+      }
+      const v53FormEl = document.getElementById("v53FormOverlay");
+      if (v53FormEl) {
+        v53FormEl.addEventListener("click", (e) => {
+          if (e.target === v53FormEl) {
+            tutupFormMasterV53();
+          }
+        });
+      }
+    });
+
+    /* PENGATUR POSISI & PERILAKU POPOVER TERPADU */
+    (() => {
+      const MARGIN = 10;
+
+      function placePopover(boxEl, anchorEl, preferredSide = "below", matchAnchorWidth = false) {
+        if (!boxEl) return;
+
+        if (matchAnchorWidth && anchorEl) {
+          const aRect = anchorEl.getBoundingClientRect();
+          const targetW = Math.max(160, Math.round(aRect.width));
+          boxEl.style.width = `${targetW}px`;
+          boxEl.style.maxWidth = `${targetW}px`;
+        }
+
+        const boxRect = boxEl.getBoundingClientRect();
+        const popW = boxRect.width || 320;
+        const popH = boxRect.height || 260;
+
+        if (!anchorEl) {
+          boxEl.style.left = `${Math.max(MARGIN, Math.round((window.innerWidth - popW) / 2))}px`;
+          boxEl.style.top = `${Math.max(MARGIN, Math.round((window.innerHeight - popH) / 2))}px`;
+          return;
+        }
+
+        const rect = anchorEl.getBoundingClientRect();
+        let left = matchAnchorWidth ? rect.left : rect.left + (rect.width - popW) / 2;
+        if (left + popW > window.innerWidth - MARGIN) left = window.innerWidth - popW - MARGIN;
+        if (left < MARGIN) left = MARGIN;
+
+        let top;
+        if (preferredSide === "above") {
+          top = rect.top - popH - 6;
+          if (top < MARGIN) top = rect.bottom + 6;
+        } else {
+          top = rect.bottom + 6;
+          if (top + popH > window.innerHeight - MARGIN) {
+            top = Math.max(MARGIN, rect.top - popH - 6);
+          }
+        }
+
+        if (top + popH > window.innerHeight - MARGIN) {
+          top = Math.max(MARGIN, window.innerHeight - popH - MARGIN);
+        }
+
+        boxEl.style.left = `${Math.round(left)}px`;
+        boxEl.style.top = `${Math.round(top)}px`;
+      }
+
+      function syncAllOpenPopovers() {
+        const pegawaiAnchor = document.getElementById("assignedEmployeesList")?.closest(".glass-card");
+
+        const pegModal = document.getElementById("modalPilihPegawai");
+        if (pegModal?.classList.contains("open")) {
+          placePopover(pegModal.querySelector(".modal-box"), pegawaiAnchor, "below", false);
+        }
+
+        const pejModal = document.getElementById("modalPilihPejabat");
+        if (pejModal?.classList.contains("open")) {
+          const btnPejabat = document.getElementById("btnPilihPejabat");
+          placePopover(pejModal.querySelector(".modal-box"), btnPejabat, "above", true);
+        }
+
+        const v53Master = document.getElementById("v53MasterModal");
+        if (v53Master?.classList.contains("open")) {
+          placePopover(v53Master.querySelector(".v53-master-dialog"), pegawaiAnchor, "below", false);
+        }
+
+        const v53Form = document.getElementById("v53FormOverlay");
+        if (v53Form?.classList.contains("open")) {
+          placePopover(v53Form.querySelector(".v53-form-card"), pegawaiAnchor, "below", false);
+        }
+      }
+
+      function closeAllPopovers() {
+        if (typeof tutupKalenderPopup === "function") tutupKalenderPopup();
+        if (typeof tutupFormMasterV53 === "function") tutupFormMasterV53();
+        if (typeof tutupMasterPegawaiV53 === "function") tutupMasterPegawaiV53();
+        if (typeof tutupModal === "function") {
+          tutupModal("modalPilihPegawai");
+          tutupModal("modalPilihPejabat");
+        }
+      }
+
+      const popoverContainers = [
+        "modalPilihPegawai",
+        "modalPilihPejabat",
+        "v53MasterModal",
+        "v53FormOverlay"
+      ];
+
+      popoverContainers.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        el.addEventListener("click", (e) => {
+          if (e.target === el) closeAllPopovers();
+        });
+
+        const observer = new MutationObserver(() => {
+          if (el.classList.contains("open")) {
+            requestAnimationFrame(syncAllOpenPopovers);
+          }
+        });
+        observer.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAllPopovers();
+      });
+
+      window.addEventListener("resize", () => {
+        requestAnimationFrame(syncAllOpenPopovers);
+      });
+    })();
+
+    /* PENGATUR LOGO HEADER TRANSPARAN */
+    function setOnituHeaderLogo(src, options = {}) {
+      const badge = document.querySelector(".logo-badge");
+      if (!badge || !src) return;
+
+      const widthPx = options.width || options.size || null;
+      const heightPx = options.height || options.size || null;
+
+      if (widthPx) {
+        badge.style.width = typeof widthPx === "number" ? `${widthPx}px` : String(widthPx);
+      }
+      if (heightPx) {
+        badge.style.height = typeof heightPx === "number" ? `${heightPx}px` : String(heightPx);
+      }
+
+      const altText = options.alt || "Logo Instansi";
+      badge.innerHTML = `<img src="${String(src).replace(/"/g, "&quot;")}" alt="${String(altText).replace(/"/g, "&quot;")}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
+    }
+
+    window.setOnituHeaderLogo = setOnituHeaderLogo;
+
+    /* PENGATUR TEMA APPLE OS 27 (MODE TERANG / MODE GELAP) */
+    function setOnituTheme(mode) {
+      const theme = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem("onitu_os27_theme", theme); } catch (_) {}
+
+      const btnLight = document.getElementById("btnThemeLight");
+      const btnDark = document.getElementById("btnThemeDark");
+      if (btnLight) btnLight.classList.toggle("active", theme === "light");
+      if (btnDark) btnDark.classList.toggle("active", theme === "dark");
+    }
+
+    (() => {
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem("onitu_os27_theme") || "light";
+      } catch (_) {}
+      setOnituTheme(savedTheme);
+    })();
+  </script>
+</body>
+</html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONITU MU</title>
