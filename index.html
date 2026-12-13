@@ -54,6 +54,7 @@
       flex-direction: column;
       overflow-x: hidden;
     }
+
     /* SCROLLBAR */
     * {
       scrollbar-width: thin;
@@ -196,16 +197,6 @@
       margin: 0 auto;
     }
 
-    @media (max-width: 1150px) {
-      .topbar {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-      }
-      .brand-group, .onitu-header-actions { justify-self: center; align-items: center; flex-direction: column; gap: 4px; }
-      .workspace-grid { grid-template-columns: 1fr; }
-    }
-
     .col-stack {
       display: flex;
       flex-direction: column;
@@ -342,7 +333,7 @@
       gap: 10px 12px;
     }
 
-    /* CUSTOM CALENDAR POPOVER (DI ATAS INPUT TANGGAL) */
+    /* CUSTOM CALENDAR POPOVER */
     .onitu-cal-backdrop {
       position: fixed;
       inset: 0;
@@ -551,20 +542,6 @@
       background-color: transparent !important;
       color: transparent !important;
       -webkit-text-fill-color: transparent !important;
-    }
-    .tgl-dmy-badge {
-      position: absolute;
-      left: 11px;
-      right: 34px;
-      pointer-events: none;
-      z-index: 3;
-      font-size: 12px;
-      font-weight: 600;
-      color: #0f172a;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: -0.01em;
     }
     .tgl-dmy-badge {
       position: absolute;
@@ -829,7 +806,7 @@
     }
     .btn-download-big:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    /* MODALS (TEMA TERANG KONSISTEN) */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1080,8 +1057,8 @@
     }
     .v53-wide { grid-column: 1 / -1; }
 
-    /* OVERRIDE SINGLE-SCREEN FIT TANPA SCROLL (DIPASANG DI AKHIR AGAR TIDAK TERTIMPA) */
-    @media (min-width: 1024px) {
+    /* DESKTOP SINGLE-SCREEN FIT (>= 1200px) */
+    @media (min-width: 1200px) {
       html, body {
         height: 100vh;
         max-height: 100vh;
@@ -1139,7 +1116,6 @@
         padding: 4px 11px;
         font-size: 11px;
       }
-      /* Kolom Kiri: Dasar Surat & Maksud Perjalanan proporsional, Detail Perjalanan muat 3 baris penuh */
       .card-dasar-locked,
       .card-maksud-locked {
         height: auto;
@@ -1152,7 +1128,6 @@
         min-height: 0;
         justify-content: flex-start;
       }
-      /* Kolom Tengah: Pegawai yang Ditugaskan tumbuh mengisi sisa atas, Penandatanganan SPT utuh di bawah */
       .col-stack:nth-child(2) > .glass-card.card-grow {
         flex: 1 1 0;
         min-height: 0;
@@ -1162,7 +1137,6 @@
         min-height: 0;
         justify-content: space-between;
       }
-      /* Kolom Kanan: Master Pegawai & Tambah User compact, Unduh SPT rata bawah */
       .col-stack:nth-child(3) > .glass-card:last-child {
         margin-top: auto;
       }
@@ -1272,7 +1246,7 @@
       }
     }
 
-    /* POPUP GAYA KALENDER / FLOATING POPOVER UNTUK PILIH PEGAWAI (SESUAI GAMBAR) */
+    /* POPUP GAYA KALENDER / FLOATING POPOVER UNTUK PILIH PEGAWAI */
     #modalPilihPegawai.calendar-popover {
       background: rgba(15, 23, 42, 0.28);
       backdrop-filter: blur(5px);
@@ -1333,9 +1307,7 @@
       margin-top: 2px;
     }
 
-
-
-    /* FIELD TRIGGER & FLOATING POPOVER PEJABAT PENANDATANGAN (GAYA PILIH PEGAWAI) */
+    /* FIELD TRIGGER & FLOATING POPOVER PEJABAT PENANDATANGAN */
     .pejabat-picker-btn {
       width: 100%;
       background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
@@ -1458,7 +1430,7 @@
       transform: translateX(14px);
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1200px) {
       .pejabat-picker-btn {
         padding: 5px 9px;
         font-size: 11.5px;
@@ -1481,10 +1453,7 @@
       box-shadow: 0 2px 6px rgba(24, 66, 98, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
 
-  
-    /* =========================================================================
-       GAYA POPOVER TERPADU UNTUK SEMUA POPUP ONITU
-       ========================================================================= */
+    /* GAYA POPOVER TERPADU UNTUK SEMUA POPUP ONITU */
     :root {
       --onitu-popover-radius: 16px;
       --onitu-popover-padding: 12px 14px;
@@ -1575,10 +1544,7 @@
       }
     }
 
-  
-    /* =========================================================================
-       APPLE OS 27 SPATIAL LIQUID GLASS THEME (LIGHT & DARK MODE)
-       ========================================================================= */
+    /* APPLE OS 27 SPATIAL LIQUID GLASS THEME (LIGHT & DARK MODE) */
     :root {
       --os27-font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", sans-serif;
       --os27-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 251, 255, 0.84) 55%, rgba(232, 245, 254, 0.78) 100%);
@@ -1595,7 +1561,6 @@
       letter-spacing: -0.011em;
     }
 
-    /* macOS / OS 27 Window Traffic Lights */
     .os27-traffic-lights {
       display: inline-flex;
       align-items: center;
@@ -1619,7 +1584,6 @@
     .os27-traffic-lights .tl-yellow { background: #febc2e; border: 0.5px solid #d89e24; }
     .os27-traffic-lights .tl-green { background: #28c840; border: 0.5px solid #1aab29; }
 
-    /* OS 27 Segmented Light/Dark Switch */
     .os27-theme-switch {
       display: inline-flex;
       align-items: center;
@@ -1652,7 +1616,6 @@
       box-shadow: 0 2px 6px rgba(15, 42, 68, 0.14), inset 0 1px 0 #ffffff;
     }
 
-    /* Spatial Liquid Glass Surfaces (Light Mode Enhancement) */
     .topbar {
       background: linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgba(240, 248, 255, 0.76), rgba(255, 255, 255, 0.84)) !important;
       backdrop-filter: blur(28px) saturate(1.75) !important;
@@ -1686,9 +1649,7 @@
       box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
     }
 
-    /* =========================================================================
-       MODE GELAP — APPLE OS 27 OBSIDIAN SPATIAL LIQUID GLASS
-       ========================================================================= */
+    /* MODE GELAP — APPLE OS 27 OBSIDIAN SPATIAL LIQUID GLASS */
     html[data-theme="dark"] {
       background: #060b14 !important;
       color-scheme: dark;
@@ -1871,11 +1832,6 @@
       border-color: rgba(250, 204, 21, 0.32);
     }
 
-    html[data-theme="dark"] #statusSyncInfo {
-      color: #94a3b8 !important;
-    }
-
-    /* Dark Mode untuk Semua Popover */
     html[data-theme="dark"] .onitu-cal-popover,
     html[data-theme="dark"] #modalPilihPegawai.calendar-popover .modal-box,
     html[data-theme="dark"] #modalPilihPejabat.calendar-popover .modal-box,
@@ -1927,6 +1883,155 @@
       color: #38bdf8 !important;
     }
 
+    /* PERBAIKAN TAMPILAN IPAD (POTRET & LANSKAP) — TANPA TERPOTONG */
+    @media (max-width: 1199px) {
+      html,
+      body {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100dvh;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      body {
+        padding: 0 10px 18px !important;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        min-height: 40px !important;
+        padding: 4px 12px !important;
+        margin: 0 -10px 8px -10px !important;
+      }
+
+      .page-header-left {
+        grid-column: 1 / -1;
+        justify-self: center;
+      }
+
+      .page-header-left h2 {
+        font-size: 13px !important;
+      }
+
+      .brand-instansi-utama {
+        font-size: 10.5px !important;
+        white-space: normal;
+        text-align: left;
+      }
+
+      .onitu-header-actions {
+        gap: 6px !important;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .onitu-header-date {
+        display: none;
+      }
+
+      .workspace-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+        padding: 0 !important;
+      }
+
+      .col-stack {
+        height: auto !important;
+        gap: 8px !important;
+      }
+
+      .glass-card,
+      .master-style-card {
+        padding: 9px 11px !important;
+        border-radius: 14px !important;
+      }
+
+      .card-dasar-locked,
+      .card-maksud-locked {
+        height: auto !important;
+        min-height: 115px !important;
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+      }
+
+      .card-bottom-sym {
+        min-height: 0 !important;
+      }
+
+      #dasarSuratContainer {
+        max-height: 92px;
+        overflow-y: auto !important;
+      }
+
+      .glass-textarea {
+        min-height: 68px !important;
+        height: 76px !important;
+        overflow-y: auto !important;
+      }
+
+      .emp-list {
+        max-height: 150px !important;
+        overflow-y: auto !important;
+      }
+
+      .glass-input,
+      .glass-select,
+      .pejabat-picker-btn {
+        padding: 6px 8px !important;
+        font-size: 11.5px !important;
+        border-radius: 9px !important;
+      }
+
+      .tgl-dmy-badge {
+        font-size: 11px !important;
+      }
+
+      .stat-box {
+        padding: 6px 8px !important;
+      }
+
+      .stat-num {
+        font-size: 16px !important;
+      }
+
+      .btn-download-big {
+        height: 36px !important;
+        font-size: 12.5px !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .brand-group {
+        justify-self: center;
+      }
+
+      .onitu-header-actions {
+        justify-self: center;
+        justify-content: center;
+      }
+
+      .emp-list {
+        max-height: 180px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2222,7 +2327,7 @@
 
       <!-- TAMBAH USER (KHUSUS SUPER ADMIN) -->
       <div id="modalTambahUser" style="display:none;">
-        <div class="glass-card">
+        <div class="glass-card master-style-card">
           <div class="card-header">
             <div class="card-title">👤 Tambah User</div>
           </div>
@@ -2260,19 +2365,7 @@
         </div>
       </div>
 
-      <!-- STATUS KONEKSI & SINKRONISASI DATA -->
-      <div class="glass-card master-style-card" id="cardStatusSinkron">
-        <div class="card-header">
-          <div class="card-title">🔄 Status &amp; Sinkronisasi</div>
-          <button type="button" class="btn-primary" id="btnSyncPegawai" onclick="sinkronkanMasterPegawaiManual()">Sync</button>
-        </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <span id="statusKoneksiBadge" style="font-size:11px; font-weight:700; color:#0369a1; background:#e0f2fe; border:1px solid #7dd3fc; padding:2px 8px; border-radius:999px;">Memeriksa...</span>
-          <span id="statusSyncInfo" style="font-size:11px; font-weight:600; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Pegawai aktif: -</span>
-        </div>
-      </div>
-
-      <!-- UNDUH & SIMPAN SPT -->
+      <!-- UNDUH & SIMPAN SPT (DI BAWAH TAMBAH USER) -->
       <div class="glass-card master-style-card">
         <div class="card-header">
           <div class="card-title">📥 Unduh SPT</div>
@@ -3202,7 +3295,6 @@
       const rightM = 192;
       let y = 14;
 
-      // KOP SURAT
       if (jenisSpt === "BUPATI") {
         const garudaData = await loadImgAsDataUrl(LOGO_GARUDA);
         const logoW = 24.5, logoH = 26.2;
@@ -3223,672 +3315,4 @@
 
         doc.setFont("helvetica", "bold");
         doc.setFontSize(27);
-        doc.text("SEKRETARIAT DAERAH", textCenterX, 36.70, { align: "center" });
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, 44.55, { align: "center" });
-        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 48.00, { align: "center" });
-
-        doc.setLineWidth(0.30);
-        doc.line(25.28, 49.60, 187.50, 49.60);
-        doc.setLineWidth(0.90);
-        doc.line(25.28, 50.80, 187.50, 50.80);
-        y = 57.50;
-      } else {
-        const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
-        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y, 25.0, 29.1, undefined, "FAST");
-        const textCenterX = 117;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(14);
-        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, y + 5, { align: "center" });
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(14.5);
-        doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", textCenterX, y + 11.5, { align: "center" });
-        doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, y + 17.5, { align: "center" });
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, y + 23.2, { align: "center" });
-        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, y + 27.5, { align: "center" });
-
-        y += 29.2;
-        doc.setLineWidth(0.35);
-        doc.line(leftM, y, rightM, y);
-        doc.setLineWidth(1.0);
-        doc.line(leftM, y + 1.2, rightM, y + 1.2);
-        y += 8.5;
-      }
-
-      // JUDUL SURAT
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(12);
-      doc.text("SURAT TUGAS", 105, y, { align: "center" });
-      y += 5.5;
-      doc.text(`Nomor: ${nomorLengkap}`, 105, y, { align: "center" });
-      y += jenisSpt === "SEKDA" ? 10.1 : 9;
-
-      // DASAR
-      const colLabelX = leftM + 3;
-      const colColonX = leftM + 26;
-      const colNumX = leftM + 30;
-      const colBodyX = leftM + 36;
-      const bodyMaxW = rightM - colBodyX;
-      const lineH = 5.3;
-
-      const dasarValid = dasarSuratList.map(d => d.trim()).filter(Boolean);
-      doc.text("Dasar", colLabelX, y);
-      doc.text(":", colColonX, y);
-
-      if (dasarValid.length === 0) {
-        doc.text("1.", colNumX, y);
-        y += lineH + 2.5;
-      } else {
-        dasarValid.forEach((teksDasar, idx) => {
-          if (y > (isF4 ? 293 : 260)) { doc.addPage(); y = 20; }
-          doc.text(`${idx + 1}.`, colNumX, y);
-          const gapAfter = idx === dasarValid.length - 1 ? 4 : 1.5;
-          y = renderJustifiedTextJsPdf(doc, teksDasar, colBodyX, y, bodyMaxW, lineH, pageBottom) + gapAfter;
-        });
-      }
-
-      // MEMERINTAHKAN
-      doc.setFont("helvetica", "bold");
-      doc.text("MEMERINTAHKAN:", 105, y, { align: "center" });
-      y += 8;
-
-      // KEPADA
-      doc.setFont("helvetica", "normal");
-      doc.text("Kepada", colLabelX, y);
-      doc.text(":", colColonX, y);
-
-      const fieldColonX = colBodyX + 41;
-      const fieldValX = colBodyX + 44;
-      const fieldValMaxW = rightM - fieldValX;
-
-      const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
-      if (terpilih.length === 0) {
-        doc.text("1.", colNumX, y);
-        doc.text("(Belum ada pegawai dipilih)", colBodyX, y);
-        y += 8;
-      } else {
-        terpilih.forEach((emp, idx) => {
-          if (y > (isF4 ? 279 : 246)) { doc.addPage(); y = 20; }
-          doc.text(`${idx + 1}.`, colNumX, y);
-          doc.text("Nama", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.nama || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("Pangkat/ Golongan", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.pangkatGol || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("NIP", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.nip || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("Jabatan", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          const jabLines = doc.splitTextToSize(emp.jabatan || "-", fieldValMaxW);
-          doc.text(jabLines, fieldValX, y);
-          y += jabLines.length * lineH + 2.8;
-        });
-      }
-
-      // UNTUK
-      y += 1.5;
-      if (y > (isF4 ? 268 : 235)) { doc.addPage(); y = 20; }
-      const tujuan = document.getElementById("tempatTujuan").value;
-      const maksud = document.getElementById("maksudPerjalanan").value.trim();
-      const valTgl1 = document.getElementById("tglBerangkat").value;
-      const valTgl2 = document.getElementById("tglKembali").value;
-      const tgl1 = formatTanggalIndo(valTgl1);
-      const tgl2 = formatTanggalIndo(valTgl2);
-      const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
-
-      const rentangTanggalText = (valTgl1 === valTgl2)
-        ? `pada tanggal ${tgl1}`
-        : `pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
-      const kalimatUntuk = maksud
-        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan tersebut dilaksanakan di ${tujuan} ${rentangTanggalText}, ${lama}.`
-        : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText}, ${lama}.`;
-
-      doc.text("Untuk", colLabelX, y);
-      doc.text(":", colColonX, y);
-      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
-
-      // PENANDATANGAN
-      if (y > (isF4 ? 261 : 228)) { doc.addPage(); y = 20; }
-      const signX = 114;
-      const signColonX = 145;
-      const valTetap = document.getElementById("tglDitetapkan").value;
-      const namaBulanSpt = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-      const dTetap = valTetap ? new Date(valTetap + "T00:00:00") : new Date();
-      const dTetapValid = isNaN(dTetap.getTime()) ? new Date() : dTetap;
-      const tglTetap = `    ${namaBulanSpt[dTetapValid.getMonth()]} ${dTetapValid.getFullYear()}`;
-
-      const idxPejabat = document.getElementById("selectPejabat").value || 0;
-      const pejabat = (daftarPejabat[jenisSpt] || daftarPejabat.BAPPEDA)[idxPejabat];
-      const namaPenandatangan = jenisTtd === "TTE" ? pejabat.namaTte : pejabat.namaBasah;
-
-      doc.text("Dikeluarkan di", signX, y);
-      doc.text(": Tirawuta", signColonX, y);
-      y += 5.5;
-      doc.text("Pada tanggal", signX, y);
-      doc.text(`: ${tglTetap}`, signColonX, y);
-      y += 7;
-
-      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
-      doc.text(jabSignLines, signX, y);
-      y += jabSignLines.length * lineH + (isBasah ? 20 : 10);
-
-      doc.text(namaPenandatangan || "", signX, y);
-      y += lineH;
-
-      if (isBasah && jenisSpt !== "BUPATI") {
-        if (pejabat.pangkat) { doc.text(pejabat.pangkat, signX, y); y += lineH; }
-        if (pejabat.nip) { doc.text(`NIP. ${pejabat.nip}`, signX, y); }
-      }
-
-      const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
-      const namaFilePdf = `SPT_${jenisSpt || "BAPPEDA"}_${tujuanNamaFile}.pdf`;
-      const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
-
-      const btnUnduh = document.getElementById("btnDownloadSpt");
-      if (btnUnduh) {
-        btnUnduh.textContent = "Unduh SPT";
-      }
-
-      return { doc, namaFilePdf, ukuranKb };
-    }
-
-    async function unduhPdfSptPersisIndex7() {
-      if (!jenisSpt || !daftarPejabat[jenisSpt]) {
-        alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
-        return;
-      }
-
-      const { doc, namaFilePdf } = await buatDokumenPdfSpt();
-      doc.save(namaFilePdf);
-    }
-
-    // =========================================================================
-    // 6. SUPABASE & MASTER PEGAWAI V53
-    // =========================================================================
-    const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
-    if (window.supabase && !window.onituSupabase) {
-      window.onituSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
-
-    function setStatusSinkronUI(mode, detailText) {
-      const badge = document.getElementById("statusKoneksiBadge");
-      const info = document.getElementById("statusSyncInfo");
-      if (badge) {
-        if (mode === "online") {
-          badge.textContent = "Supabase Terhubung";
-          badge.style.color = "#15803d";
-          badge.style.background = "#dcfce7";
-          badge.style.borderColor = "#86efac";
-        } else if (mode === "local") {
-          badge.textContent = "Mode Lokal";
-          badge.style.color = "#a16207";
-          badge.style.background = "#fef9c3";
-          badge.style.borderColor = "#fde047";
-        } else {
-          badge.textContent = "Menyinkronkan...";
-          badge.style.color = "#0369a1";
-          badge.style.background = "#e0f2fe";
-          badge.style.borderColor = "#7dd3fc";
-        }
-      }
-      if (info) {
-        info.textContent = detailText || `Pegawai aktif: ${masterPegawai.length}`;
-      }
-    }
-
-    async function sinkronkanMasterPegawaiManual() {
-      const btn = document.getElementById("btnSyncPegawai");
-      if (btn) btn.disabled = true;
-      setStatusSinkronUI("sync", `Sync • ${masterPegawai.length} pegawai`);
-      await loadMasterPegawaiFromSupabase();
-      if (btn) btn.disabled = false;
-    }
-
-    async function loadMasterPegawaiFromSupabase() {
-      const client = window.onituSupabase;
-      const jamStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      if (!client) {
-        setStatusSinkronUI("local", `Lokal (${masterPegawai.length}) • ${jamStr}`);
-        return;
-      }
-      const seedByNip = new Map(masterPegawaiSeed.map(p => [String(p.nip || "").replace(/\s+/g, ""), p]));
-
-      try {
-        const { data, error } = await client
-          .from("employees")
-          .select("id,nama,nip,pangkat_golongan,jabatan,unit_kerja,is_active,urutan,extra_data")
-          .eq("is_active", true)
-          .order("urutan", { ascending: true })
-          .order("nama", { ascending: true });
-        if (error) throw error;
-
-        if (data && data.length > 0) {
-          masterPegawai = data.map((row, index) => {
-            const nip = row.nip == null ? "-" : String(row.nip).trim() || "-";
-            const extra = row.extra_data || {};
-            const seeded = seedByNip.get(nip.replace(/\s+/g, ""));
-            return {
-              id: index + 1,
-              supabaseId: row.id,
-              nama: String(row.nama || "").trim(),
-              nip,
-              status: extra.employee_group || extra.status_kepegawaian || seeded?.status || "PNS",
-              pangkatGol: row.pangkat_golongan || "-",
-              jabatan: row.jabatan || "Staf Bappeda Litbang",
-              extra_data: extra
-            };
-          });
-          updateStatistik();
-          renderAssignedEmployees();
-          renderModalPegawai();
-          setStatusSinkronUI("online", `Aktif: ${masterPegawai.length} • ${jamStr}`);
-        } else {
-          setStatusSinkronUI("local", `Lokal (${masterPegawai.length}) • ${jamStr}`);
-        }
-      } catch (err) {
-        console.warn("Menggunakan data lokal pegawai:", err.message);
-        setStatusSinkronUI("local", `Lokal (${masterPegawai.length}) • ${jamStr}`);
-      }
-    }
-
-    (() => {
-      const groups = ["Kepala Badan", "Sekretaris", "Kepala Bidang", "Kepala Sub Bagian", "Fungsional Perencana", "Pelaksana/Staf PNS", "PPPK Penuh Waktu", "PPPK Paruh Waktu"];
-      const $ = id => document.getElementById(id);
-
-      const getGroup = emp => {
-        const saved = String(emp?.extra_data?.employee_group || "").trim();
-        if (groups.includes(saved)) return saved;
-        const status = String(emp?.status || "");
-        if (groups.includes(status)) return status;
-        const j = String(emp?.jabatan || "").toLowerCase();
-        if (j.includes("kepala bappeda") || j.includes("kepala badan")) return groups[0];
-        if (j.includes("sekretaris")) return groups[1];
-        if (j.includes("kepala bidang")) return groups[2];
-        if (j.includes("kepala sub")) return groups[3];
-        if (j.includes("perencana")) return groups[4];
-        return groups[5];
-      };
-
-      window.bukaMasterPegawaiV53 = () => {
-        const overlay = $('v53MasterModal');
-        overlay.classList.add('open');
-        renderV53();
-        const dialog = overlay.querySelector('.v53-master-dialog');
-        requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, getAnchorPegawaiDitugaskan(), 'below'));
-      };
-      window.tutupMasterPegawaiV53 = () => $('v53MasterModal').classList.remove('open');
-      window.tutupFormMasterV53 = () => $('v53FormOverlay').classList.remove('open');
-
-      function renderV53() {
-        const list = $('v53MasterList');
-        list.innerHTML = '';
-        groups.forEach(group => {
-          const rows = masterPegawai.map((emp, index) => ({ emp, index })).filter(x => getGroup(x.emp) === group);
-          if (!rows.length) return;
-          const section = document.createElement('section');
-          section.className = 'v53-group';
-          section.innerHTML = `<h3>${group}</h3>`;
-          rows.forEach(({ emp, index }) => {
-            const row = document.createElement('div');
-            row.className = 'v53-emp-row';
-            row.innerHTML = `
-              <div>
-                <div class="v53-emp-name">${emp.nama}</div>
-                <div class="v53-emp-meta">NIP: ${emp.nip || '-'} • ${emp.pangkatGol || '-'} • ${emp.jabatan || '-'}</div>
-              </div>
-              <div class="v53-actions">
-                <button type="button" onclick="bukaFormMasterV53(${index})">Edit</button>
-                <button type="button" class="danger" onclick="hapusMasterV53(${index})">Hapus</button>
-              </div>
-            `;
-            section.appendChild(row);
-          });
-          list.appendChild(section);
-        });
-      }
-
-      window.bukaFormMasterV53 = index => {
-        const emp = index >= 0 ? masterPegawai[index] : null;
-        $('v53EditIndex').value = String(index);
-        $('v53FormTitle').textContent = emp ? 'Edit Data Pegawai' : 'Tambah Pegawai';
-        $('v53Nama').value = emp?.nama || '';
-        $('v53Nip').value = emp && emp.nip !== '-' ? emp.nip : '';
-        $('v53Group').value = emp ? getGroup(emp) : groups[5];
-        $('v53Pangkat').value = emp && emp.pangkatGol !== '-' ? emp.pangkatGol : '';
-        $('v53Jabatan').value = emp?.jabatan || '';
-        const overlay = $('v53FormOverlay');
-        overlay.classList.add('open');
-        const card = overlay.querySelector('.v53-form-card');
-        requestAnimationFrame(() => posisikanPopupKeAnchor(card, getAnchorPegawaiDitugaskan(), 'below'));
-      };
-
-      window.hapusMasterV53 = async index => {
-        const emp = masterPegawai[index];
-        if (!emp || !confirm(`Nonaktifkan pegawai "${emp.nama}"?`)) return;
-        if (window.onituSupabase && emp.supabaseId) {
-          await window.onituSupabase.from('employees').update({ is_active: false }).eq('id', emp.supabaseId);
-          await loadMasterPegawaiFromSupabase();
-        } else {
-          masterPegawai.splice(index, 1);
-          selectedIds = selectedIds.filter(id => id !== emp.id);
-          updateStatistik();
-          renderAssignedEmployees();
-        }
-        renderV53();
-      };
-
-      $('v53EmployeeForm').addEventListener('submit', async e => {
-        e.preventDefault();
-        const index = Number($('v53EditIndex').value);
-        const old = index >= 0 ? masterPegawai[index] : null;
-        const nama = $('v53Nama').value.trim();
-        const nip = $('v53Nip').value.trim() || '-';
-        const group = $('v53Group').value;
-        const pangkat = $('v53Pangkat').value.trim() || '-';
-        const jabatan = $('v53Jabatan').value.trim() || 'Staf Bappeda Litbang';
-        if (!nama) return;
-
-        if (window.onituSupabase) {
-          const payload = {
-            nama,
-            nip: nip === '-' ? null : nip,
-            pangkat_golongan: pangkat === '-' ? null : pangkat,
-            jabatan,
-            is_active: true,
-            extra_data: { ...(old?.extra_data || {}), employee_group: group, status_kepegawaian: group.includes('PPPK') ? group : 'PNS' }
-          };
-          if (old?.supabaseId) {
-            await window.onituSupabase.from('employees').update(payload).eq('id', old.supabaseId);
-          } else {
-            await window.onituSupabase.from('employees').insert({ ...payload, urutan: masterPegawai.length + 1 });
-          }
-          await loadMasterPegawaiFromSupabase();
-        } else {
-          if (old) Object.assign(old, { nama, nip, pangkatGol: pangkat, jabatan, status: group });
-          else masterPegawai.push({ id: Date.now(), nama, nip, pangkatGol: pangkat, jabatan, status: group });
-          updateStatistik();
-          renderAssignedEmployees();
-        }
-        tutupFormMasterV53();
-        renderV53();
-      });
-    })();
-
-    // =========================================================================
-    // 7. INISIALISASI SAAT HALAMAN DIMUAT
-    // =========================================================================
-    function perbaruiTanggalSistemOtomatis(forceResetInput = false) {
-      const now = new Date();
-      const hariIniIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
-      const elPageDate = document.getElementById("pageDate");
-      if (elPageDate) {
-        elPageDate.textContent = new Intl.DateTimeFormat("id-ID", {
-          weekday: "long", day: "numeric", month: "long", year: "numeric"
-        }).format(now);
-      }
-
-      const elPageYear = document.getElementById("pageYear");
-      if (elPageYear) {
-        elPageYear.textContent = `Tahun Anggaran ${now.getFullYear()}`;
-      }
-
-      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
-        const inp = document.getElementById(id);
-        if (!inp) return;
-        if (forceResetInput || !inp.value) {
-          inp.value = hariIniIso;
-        }
-        const badge = inp.parentElement?.querySelector(".tgl-dmy-badge");
-        if (badge && inp.value) {
-          const [y, m, d] = inp.value.split("-").map(Number);
-          const dt = new Date(y, m - 1, d);
-          badge.textContent = new Intl.DateTimeFormat("id-ID", {
-            day: "numeric", month: "long", year: "numeric"
-          }).format(dt);
-        }
-      });
-
-      hitungLamaHari();
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      perbaruiTanggalSistemOtomatis(true);
-
-      const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
-      if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
-
-      document.getElementById("selectPejabat").value = "";
-      const labelPejabatInit = document.getElementById("pejabatTerpilihLabel");
-      if (labelPejabatInit) labelPejabatInit.textContent = "-- Pilih Penandatangan SPT --";
-      const btnPejabatInit = document.getElementById("btnPilihPejabat");
-      if (btnPejabatInit) btnPejabatInit.disabled = true;
-      updateStatistik();
-      renderDasarSurat();
-      renderAssignedEmployees();
-      updateKodePerjadin();
-      sinkronkanTampilanTanggalDmy();
-      loadMasterPegawaiFromSupabase();
-      buatDokumenPdfSpt();
-
-      // Sinkronkan otomatis jika berganti hari saat halaman tetap terbuka
-      let tanggalTerakhir = new Date().toDateString();
-      setInterval(() => {
-        const sekarangStr = new Date().toDateString();
-        if (sekarangStr !== tanggalTerakhir) {
-          tanggalTerakhir = sekarangStr;
-          perbaruiTanggalSistemOtomatis(true);
-        }
-      }, 30000);
-    });
-  
-    document.addEventListener("DOMContentLoaded", () => {
-      ["modalPilihPegawai", "modalPilihPejabat"].forEach(modalId => {
-        const modalEl = document.getElementById(modalId);
-        if (modalEl) {
-          modalEl.addEventListener("click", (e) => {
-            if (e.target === modalEl) {
-              tutupModal(modalId);
-            }
-          });
-        }
-      });
-      const v53MasterEl = document.getElementById("v53MasterModal");
-      if (v53MasterEl) {
-        v53MasterEl.addEventListener("click", (e) => {
-          if (e.target === v53MasterEl) {
-            tutupMasterPegawaiV53();
-          }
-        });
-      }
-      const v53FormEl = document.getElementById("v53FormOverlay");
-      if (v53FormEl) {
-        v53FormEl.addEventListener("click", (e) => {
-          if (e.target === v53FormEl) {
-            tutupFormMasterV53();
-          }
-        });
-      }
-    });
-
-    /* =========================================================================
-       PENGATUR POSISI & PERILAKU POPOVER TERPADU
-       ========================================================================= */
-    (() => {
-      const MARGIN = 10;
-
-      function placePopover(boxEl, anchorEl, preferredSide = "below", matchAnchorWidth = false) {
-        if (!boxEl) return;
-
-        if (matchAnchorWidth && anchorEl) {
-          const aRect = anchorEl.getBoundingClientRect();
-          const targetW = Math.max(160, Math.round(aRect.width));
-          boxEl.style.width = `${targetW}px`;
-          boxEl.style.maxWidth = `${targetW}px`;
-        }
-
-        const boxRect = boxEl.getBoundingClientRect();
-        const popW = boxRect.width || 320;
-        const popH = boxRect.height || 260;
-
-        if (!anchorEl) {
-          boxEl.style.left = `${Math.max(MARGIN, Math.round((window.innerWidth - popW) / 2))}px`;
-          boxEl.style.top = `${Math.max(MARGIN, Math.round((window.innerHeight - popH) / 2))}px`;
-          return;
-        }
-
-        const rect = anchorEl.getBoundingClientRect();
-        let left = matchAnchorWidth ? rect.left : rect.left + (rect.width - popW) / 2;
-        if (left + popW > window.innerWidth - MARGIN) left = window.innerWidth - popW - MARGIN;
-        if (left < MARGIN) left = MARGIN;
-
-        let top;
-        if (preferredSide === "above") {
-          top = rect.top - popH - 6;
-          if (top < MARGIN) top = rect.bottom + 6;
-        } else {
-          top = rect.bottom + 6;
-          if (top + popH > window.innerHeight - MARGIN) {
-            top = Math.max(MARGIN, rect.top - popH - 6);
-          }
-        }
-
-        if (top + popH > window.innerHeight - MARGIN) {
-          top = Math.max(MARGIN, window.innerHeight - popH - MARGIN);
-        }
-
-        boxEl.style.left = `${Math.round(left)}px`;
-        boxEl.style.top = `${Math.round(top)}px`;
-      }
-
-      function syncAllOpenPopovers() {
-        const pegawaiAnchor = document.getElementById("assignedEmployeesList")?.closest(".glass-card");
-
-        const pegModal = document.getElementById("modalPilihPegawai");
-        if (pegModal?.classList.contains("open")) {
-          placePopover(pegModal.querySelector(".modal-box"), pegawaiAnchor, "below", false);
-        }
-
-        const pejModal = document.getElementById("modalPilihPejabat");
-        if (pejModal?.classList.contains("open")) {
-          const btnPejabat = document.getElementById("btnPilihPejabat");
-          placePopover(pejModal.querySelector(".modal-box"), btnPejabat, "above", true);
-        }
-
-        const v53Master = document.getElementById("v53MasterModal");
-        if (v53Master?.classList.contains("open")) {
-          placePopover(v53Master.querySelector(".v53-master-dialog"), pegawaiAnchor, "below", false);
-        }
-
-        const v53Form = document.getElementById("v53FormOverlay");
-        if (v53Form?.classList.contains("open")) {
-          placePopover(v53Form.querySelector(".v53-form-card"), pegawaiAnchor, "below", false);
-        }
-      }
-
-      function closeAllPopovers() {
-        if (typeof tutupKalenderPopup === "function") tutupKalenderPopup();
-        if (typeof tutupFormMasterV53 === "function") tutupFormMasterV53();
-        if (typeof tutupMasterPegawaiV53 === "function") tutupMasterPegawaiV53();
-        if (typeof tutupModal === "function") {
-          tutupModal("modalPilihPegawai");
-          tutupModal("modalPilihPejabat");
-        }
-      }
-
-      const popoverContainers = [
-        "modalPilihPegawai",
-        "modalPilihPejabat",
-        "v53MasterModal",
-        "v53FormOverlay"
-      ];
-
-      popoverContainers.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        el.addEventListener("click", (e) => {
-          if (e.target === el) closeAllPopovers();
-        });
-
-        const observer = new MutationObserver(() => {
-          if (el.classList.contains("open")) {
-            requestAnimationFrame(syncAllOpenPopovers);
-          }
-        });
-        observer.observe(el, { attributes: true, attributeFilter: ["class"] });
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAllPopovers();
-      });
-
-      window.addEventListener("resize", () => {
-        requestAnimationFrame(syncAllOpenPopovers);
-      });
-    })();
-
-
-    /* =========================================================================
-       PENGATUR LOGO HEADER TRANSPARAN (PNG / SVG / DATA URL + UKURAN)
-       ========================================================================= */
-    function setOnituHeaderLogo(src, options = {}) {
-      const badge = document.querySelector(".logo-badge");
-      if (!badge || !src) return;
-
-      const widthPx = options.width || options.size || null;
-      const heightPx = options.height || options.size || null;
-
-      if (widthPx) {
-        badge.style.width = typeof widthPx === "number" ? `${widthPx}px` : String(widthPx);
-      }
-      if (heightPx) {
-        badge.style.height = typeof heightPx === "number" ? `${heightPx}px` : String(heightPx);
-      }
-
-      const altText = options.alt || "Logo Instansi";
-      badge.innerHTML = `<img src="${String(src).replace(/"/g, "&quot;")}" alt="${String(altText).replace(/"/g, "&quot;")}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
-    }
-
-    window.setOnituHeaderLogo = setOnituHeaderLogo;
-
-    /* =========================================================================
-       PENGATUR TEMA APPLE OS 27 (MODE TERANG / MODE GELAP)
-       ========================================================================= */
-    function setOnituTheme(mode) {
-      const theme = mode === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      try { localStorage.setItem("onitu_os27_theme", theme); } catch (_) {}
-
-      const btnLight = document.getElementById("btnThemeLight");
-      const btnDark = document.getElementById("btnThemeDark");
-      if (btnLight) btnLight.classList.toggle("active", theme === "light");
-      if (btnDark) btnDark.classList.toggle("active", theme === "dark");
-    }
-
-    (() => {
-      let savedTheme = "light";
-      try {
-        savedTheme = localStorage.getItem("onitu_os27_theme") || "light";
-      } catch (_) {}
-      setOnituTheme(savedTheme);
-    })();
-
-</script>
-</body>
-</html>
+        doc.text("SEKRETARIAT DAER
