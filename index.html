@@ -589,6 +589,7 @@
     .assigned-empty-state {
       display: flex;
       align-items: center;
+      justify-content: center;
       min-height: 64px;
       padding: 14px;
       border: 1px dashed rgba(113, 145, 173, 0.45);
@@ -1208,7 +1209,7 @@
         flex: 1 1 auto;
         min-height: 0;
         gap: 4px;
-        overflow: hidden;
+        overflow-y: auto;
       }
     }
 
@@ -2299,8 +2300,8 @@
         </div>
         <label class="field-label">Jenis Kertas</label>
         <div class="paper-options">
-          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">A4</div>
-          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">F4</div>
+          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
+          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
         </div>
         <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7()">
           Unduh SPT
@@ -2390,6 +2391,14 @@
     // =========================================================================
     const SUPER_ADMIN_USER = "uwato";
     const SUPER_ADMIN_PASS = "simbune";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function getDaftarUser() {
       try { return JSON.parse(localStorage.getItem("onitu_users") || "[]"); }
@@ -2568,7 +2577,7 @@
       container.innerHTML = dasarSuratList.map((item, idx) => `
         <div class="dasar-item">
           <strong style="color:#64748b;">${idx + 1}.</strong>
-          <input type="text" class="dasar-input-inline" value="${item.replace(/"/g, '&quot;')}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value" />
+          <input type="text" class="dasar-input-inline" value="${escapeHtml(item)}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value" />
           ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🚮</button>` : ""}
         </div>
       `).join("");
@@ -2597,11 +2606,11 @@
       const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
 
       if (terpilih.length === 0) {
-        container.innerHTML = `<div class="assigned-empty-state">                               Klik "Pilih Pegawai".</div>`;
+        container.innerHTML = `<div class="assigned-empty-state">Klik "Pilih Pegawai".</div>`;
       } else {
         container.innerHTML = terpilih.map(p => `
           <div class="emp-row">
-            <div class="emp-name" title="${p.nama}">${p.nama}</div>
+            <div class="emp-name" title="${escapeHtml(p.nama)}">${escapeHtml(p.nama)}</div>
             <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai(${p.id})">🚮</button>
           </div>
         `).join("");
@@ -2676,8 +2685,8 @@
         return `
           <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai(${p.id})">
             <div style="flex:1; min-width:0;">
-              <div class="modal-emp-name">${p.nama}</div>
-              <div class="modal-emp-meta">NIP. ${p.nip}<span class="emp-separator">•</span>${p.pangkatGol}<span class="emp-separator">•</span>${p.jabatan}</div>
+              <div class="modal-emp-name">${escapeHtml(p.nama)}</div>
+              <div class="modal-emp-meta">NIP. ${escapeHtml(p.nip)}<span class="emp-separator">•</span>${escapeHtml(p.pangkatGol)}<span class="emp-separator">•</span>${escapeHtml(p.jabatan)}</div>
             </div>
             <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai(${p.id})">
               <span></span>
@@ -2779,8 +2788,8 @@
         return `
           <div class="modal-emp-item ${isSelected ? 'checked' : ''}" onclick="pilihPejabatDariPopup(${idx})">
             <div style="flex:1; min-width:0;">
-              <div class="modal-emp-name">${p.label}</div>
-              <div class="modal-emp-meta">${metaText}</div>
+              <div class="modal-emp-name">${escapeHtml(p.label)}</div>
+              <div class="modal-emp-meta">${escapeHtml(metaText)}</div>
             </div>
             <button type="button" class="employee-switch ${isSelected ? 'active' : ''}" role="switch" aria-checked="${isSelected}" onclick="event.stopPropagation(); pilihPejabatDariPopup(${idx})">
               <span></span>
@@ -3107,6 +3116,10 @@
           wrap.appendChild(label);
         }
 
+        updateBadgeUntukInput(inp);
+        if (inp.dataset.dmyBound === "1") return;
+        inp.dataset.dmyBound = "1";
+
         const handleTanggalBerubah = () => {
           if (id === "tglBerangkat" && inp.value) {
             const elKembali = document.getElementById("tglKembali");
@@ -3119,7 +3132,6 @@
           if (id === "tglBerangkat" || id === "tglKembali") hitungLamaHari();
         };
 
-        updateBadgeUntukInput(inp);
         inp.addEventListener("mousedown", (e) => {
           e.preventDefault();
           bukaKalenderDiAtasInput(inp);
@@ -3135,7 +3147,7 @@
     }
 
     // =========================================================================
-    // 5. GENERATOR PDF (jsPDF)
+    // 5. GENERATOR PDF (jsPDF) — PRESISI BARIS 15,75 PT & 6 PT + RUANG TTE 63 PT
     // =========================================================================
     function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
       const words = String(text || "").trim().split(/\s+/).filter(Boolean);
@@ -3211,6 +3223,13 @@
         : new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
       const pageBottom = isF4 ? 305 : 272;
 
+      // Konstanta konversi tinggi baris Excel (1 pt = 25.4 / 72 mm = 0.352778 mm)
+      const PT_TO_MM = 25.4 / 72;
+      const ROW_STD = 15.75 * PT_TO_MM;       // 5.556 mm (baris 1 & 2 = 15,75 pt)
+      const ROW_SPASI = 6 * PT_TO_MM;         // 2.117 mm (baris 3 spasi = 6 pt)
+      const ROW_TTE_QR = (4 * 15.75) * PT_TO_MM; // 22.225 mm (63 pt = 4 baris kosong QR TTE)
+      const ROW_BASAH = (4 * 15.75) * PT_TO_MM;  // 22.225 mm (ruang tanda tangan basah)
+
       const isBasah = jenisTtd === "BASAH";
       const noTengah = document.getElementById("nomorUrutSpt").value.trim();
       const tahunBerjalan = new Date().getFullYear();
@@ -3226,11 +3245,11 @@
         const garudaData = await loadImgAsDataUrl(LOGO_GARUDA);
         const logoW = 24.5, logoH = 26.2;
         if (garudaData) doc.addImage(garudaData, "PNG", 105 - logoW / 2, y, logoW, logoH, undefined, "FAST");
-        y += logoH + 6;
+        y += logoH + ROW_STD;
         doc.setFont("helvetica", "normal");
         doc.setFontSize(14);
         doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
-        y += 9;
+        y += ROW_STD + ROW_SPASI;
       } else if (jenisSpt === "SEKDA") {
         const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
         if (koltimData) doc.addImage(koltimData, "PNG", 25.15, 20.32, 27.07, 29.40, undefined, "FAST");
@@ -3247,32 +3266,45 @@
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8);
         doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, 44.55, { align: "center" });
-        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 48.00, { align: "center" });
+        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 44.55 + (9.78 * PT_TO_MM), { align: "center" });
 
+        const yGarisSekda = 44.55 + (9.78 * PT_TO_MM) + ROW_SPASI;
         doc.setLineWidth(0.30);
-        doc.line(25.28, 49.60, 187.50, 49.60);
+        doc.line(25.28, yGarisSekda, 187.50, yGarisSekda);
         doc.setLineWidth(0.90);
-        doc.line(25.28, 50.80, 187.50, 50.80);
-        y = 57.50;
+        doc.line(25.28, yGarisSekda + 1.20, 187.50, yGarisSekda + 1.20);
+        y = yGarisSekda + 1.20 + ROW_STD + 1.2;
       } else {
         const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
         if (koltimData) doc.addImage(koltimData, "PNG", leftM, y, 25.0, 29.1, undefined, "FAST");
         const textCenterX = 117;
+
+        // Baris 1 kop (15,75 pt)
+        let kopY = y + ROW_STD;
         doc.setFont("helvetica", "normal");
         doc.setFontSize(14);
-        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, y + 5, { align: "center" });
+        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, kopY, { align: "center" });
 
+        // Baris 2 kop (15,75 pt)
+        kopY += ROW_STD;
         doc.setFont("helvetica", "bold");
         doc.setFontSize(14.5);
-        doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", textCenterX, y + 11.5, { align: "center" });
-        doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, y + 17.5, { align: "center" });
+        doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", textCenterX, kopY, { align: "center" });
 
+        kopY += ROW_STD;
+        doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, kopY, { align: "center" });
+
+        // Alamat kop
+        kopY += ROW_STD;
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, y + 23.2, { align: "center" });
-        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, y + 27.5, { align: "center" });
+        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, kopY, { align: "center" });
 
-        y += 29.2;
+        kopY += 4.2;
+        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, kopY, { align: "center" });
+
+        // Baris spasi sebelum garis kop (6 pt = 2,12 mm)
+        y = kopY + ROW_SPASI;
         doc.setLineWidth(0.35);
         doc.line(leftM, y, rightM, y);
         doc.setLineWidth(1.0);
@@ -3283,7 +3315,7 @@
       doc.setFont("helvetica", "normal");
       doc.setFontSize(12);
       doc.text("SURAT TUGAS", 105, y, { align: "center" });
-      y += 5.5;
+      y += ROW_STD;
       doc.text(`Nomor: ${nomorLengkap}`, 105, y, { align: "center" });
       y += jenisSpt === "SEKDA" ? 10.1 : 9;
 
@@ -3375,7 +3407,13 @@
       doc.text(":", colColonX, y);
       y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
 
-      if (y > (isF4 ? 261 : 228)) { doc.addPage(); y = 20; }
+      // Pastikan blok tanda tangan utuh di satu halaman (tidak terpotong)
+      const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
+      if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
+        doc.addPage();
+        y = 22;
+      }
+
       const signX = 114;
       const signColonX = 145;
       const valTetap = document.getElementById("tglDitetapkan").value;
@@ -3388,23 +3426,38 @@
       const pejabat = (daftarPejabat[jenisSpt] || daftarPejabat.BAPPEDA)[idxPejabat];
       const namaPenandatangan = jenisTtd === "TTE" ? pejabat.namaTte : pejabat.namaBasah;
 
+      // Baris 1 blok TTD: 15,75 pt (5.56 mm)
       doc.text("Dikeluarkan di", signX, y);
       doc.text(": Tirawuta", signColonX, y);
-      y += 5.5;
+      y += ROW_STD;
+
+      // Baris 2 blok TTD: 15,75 pt (5.56 mm)
       doc.text("Pada tanggal", signX, y);
       doc.text(`: ${tglTetap}`, signColonX, y);
-      y += 7;
 
+      // Baris 3 (spasi pemisah ke jabatan): 6 pt (2.12 mm)
+      y += ROW_STD + ROW_SPASI;
+
+      // Baris Jabatan Penandatangan
       const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
       doc.text(jabSignLines, signX, y);
-      y += jabSignLines.length * lineH + (isBasah ? 20 : 10);
 
+      // Ruang Tanda Tangan: 63 pt (4 baris x 15,75 pt = 22.23 mm) untuk QR TTE atau tanda tangan basah
+      y += (jabSignLines.length * ROW_STD) + (isBasah ? ROW_BASAH : ROW_TTE_QR);
+
+      // Nama Pejabat Penandatangan
       doc.text(namaPenandatangan || "", signX, y);
-      y += lineH;
+      y += ROW_STD;
 
+      // Pangkat & NIP (hanya untuk tanda tangan basah & non-Kepala Daerah sesuai Permendagri 1/2023)
       if (isBasah && jenisSpt !== "BUPATI") {
-        if (pejabat.pangkat) { doc.text(pejabat.pangkat, signX, y); y += lineH; }
-        if (pejabat.nip) { doc.text(`NIP. ${pejabat.nip}`, signX, y); }
+        if (pejabat.pangkat) {
+          doc.text(pejabat.pangkat, signX, y);
+          y += ROW_STD;
+        }
+        if (pejabat.nip) {
+          doc.text(`NIP. ${pejabat.nip}`, signX, y);
+        }
       }
 
       const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
@@ -3513,14 +3566,14 @@
           if (!rows.length) return;
           const section = document.createElement('section');
           section.className = 'v53-group';
-          section.innerHTML = `<h3>${group}</h3>`;
+          section.innerHTML = `<h3>${escapeHtml(group)}</h3>`;
           rows.forEach(({ emp, index }) => {
             const row = document.createElement('div');
             row.className = 'v53-emp-row';
             row.innerHTML = `
               <div>
-                <div class="v53-emp-name">${emp.nama}</div>
-                <div class="v53-emp-meta">NIP: ${emp.nip || '-'} • ${emp.pangkatGol || '-'} • ${emp.jabatan || '-'}</div>
+                <div class="v53-emp-name">${escapeHtml(emp.nama)}</div>
+                <div class="v53-emp-meta">NIP: ${escapeHtml(emp.nip || '-')} • ${escapeHtml(emp.pangkatGol || '-')} • ${escapeHtml(emp.jabatan || '-')}</div>
               </div>
               <div class="v53-actions">
                 <button type="button" onclick="bukaFormMasterV53(${index})">Edit</button>
@@ -3649,13 +3702,13 @@
       if (labelPejabatInit) labelPejabatInit.textContent = "-- Pilih Penandatangan SPT --";
       const btnPejabatInit = document.getElementById("btnPilihPejabat");
       if (btnPejabatInit) btnPejabatInit.disabled = true;
+
       updateStatistik();
       renderDasarSurat();
       renderAssignedEmployees();
       updateKodePerjadin();
       sinkronkanTampilanTanggalDmy();
       loadMasterPegawaiFromSupabase();
-      buatDokumenPdfSpt();
 
       let tanggalTerakhir = new Date().toDateString();
       setInterval(() => {
@@ -3665,35 +3718,6 @@
           perbaruiTanggalSistemOtomatis(true);
         }
       }, 30000);
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-      ["modalPilihPegawai", "modalPilihPejabat"].forEach(modalId => {
-        const modalEl = document.getElementById(modalId);
-        if (modalEl) {
-          modalEl.addEventListener("click", (e) => {
-            if (e.target === modalEl) {
-              tutupModal(modalId);
-            }
-          });
-        }
-      });
-      const v53MasterEl = document.getElementById("v53MasterModal");
-      if (v53MasterEl) {
-        v53MasterEl.addEventListener("click", (e) => {
-          if (e.target === v53MasterEl) {
-            tutupMasterPegawaiV53();
-          }
-        });
-      }
-      const v53FormEl = document.getElementById("v53FormOverlay");
-      if (v53FormEl) {
-        v53FormEl.addEventListener("click", (e) => {
-          if (e.target === v53FormEl) {
-            tutupFormMasterV53();
-          }
-        });
-      }
     });
 
     /* PENGATUR POSISI & PERILAKU POPOVER TERPADU */
@@ -3827,7 +3851,7 @@
       }
 
       const altText = options.alt || "Logo Instansi";
-      badge.innerHTML = `<img src="${String(src).replace(/"/g, "&quot;")}" alt="${String(altText).replace(/"/g, "&quot;")}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
+      badge.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
     }
 
     window.setOnituHeaderLogo = setOnituHeaderLogo;
