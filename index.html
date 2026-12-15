@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -204,7 +205,7 @@
     }
     .btn-logout:hover { filter: brightness(0.96); }
 
-    /* WORKSPACE 3-COLUMN GRID */
+    /* WORKSPACE 3-COLUMN GRID & KONTROL TAB TERSEMBUNYI */
     .workspace-grid {
       display: grid;
       grid-template-columns: 1fr 1.08fr 0.94fr;
@@ -214,6 +215,10 @@
       max-width: 1440px;
       width: 100%;
       margin: 0 auto;
+    }
+
+    .workspace-hidden {
+      display: none !important;
     }
 
     .col-stack {
@@ -352,6 +357,19 @@
       gap: 10px 12px;
     }
 
+    /* KOTAK 7 RILL: BATASI TINGGI AREA TUJUAN PERJALANAN */
+    .rill-maksud-wrap {
+      flex: 0 0 auto !important;
+      min-height: 0 !important;
+    }
+
+    #rillMaksud {
+      flex: 0 0 88px !important;
+      height: 88px !important;
+      min-height: 88px !important;
+      max-height: 88px !important;
+    }
+
     /* RILL WORKSPACE STYLES */
     .rill-cost-list {
       flex: 1 1 auto;
@@ -398,6 +416,10 @@
       grid-template-columns: 1.35fr 0.75fr 1.15fr;
       gap: 6px;
       align-items: center;
+    }
+
+    .rill-cost-inputs.no-qty {
+      grid-template-columns: 2.1fr 1.15fr;
     }
 
     .rill-cost-inputs input {
@@ -1384,9 +1406,6 @@
         margin-bottom: 6px;
         gap: 7px;
       }
-      #modalTambahUser .form-grid-2 {
-        margin-bottom: 6px !important;
-      }
       .emp-list,
       #dasarSuratContainer,
       .glass-textarea {
@@ -2053,8 +2072,8 @@
         display: none;
       }
 
+      /* HAPUS !important pada display agar JS switchOnituModule dapat menyembunyikan tab non-aktif */
       .workspace-grid {
-        display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
         height: auto !important;
         min-height: 0 !important;
@@ -2151,6 +2170,529 @@
         max-height: 180px !important;
       }
     }
+
+
+    /* OPTIMASI SMARTPHONE: penyesuaian tata letak khusus layar HP tanpa mengubah tata letak desktop */
+    @media (max-width: 600px) {
+      html, body {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden !important;
+      }
+
+      body {
+        padding: 0 8px calc(22px + env(safe-area-inset-bottom)) !important;
+        background-attachment: scroll;
+      }
+
+      /* TOPBAR RAPI & PROPORSIONAL DI LAYAR HP */
+      .topbar {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: 7px 6px !important;
+        padding: calc(8px + env(safe-area-inset-top)) 10px 8px !important;
+        margin: 0 -8px 10px -8px !important;
+        min-height: 0 !important;
+      }
+
+      .brand-group {
+        justify-self: start !important;
+        min-width: 0;
+        gap: 5px;
+      }
+
+      .brand-instansi-utama {
+        font-size: 9.5px !important;
+        line-height: 1.2;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+      }
+
+      .onitu-header-year {
+        font-size: 8.5px !important;
+      }
+
+      .onitu-header-actions {
+        justify-self: end !important;
+        gap: 5px !important;
+        flex-wrap: nowrap;
+      }
+
+      .os27-theme-btn {
+        padding: 4px 7px !important;
+        font-size: 10px !important;
+      }
+
+      .btn-logout {
+        padding: 5px 9px !important;
+        font-size: 10px !important;
+        min-height: 28px;
+      }
+
+      .page-header-left {
+        grid-column: 1 / -1 !important;
+        grid-row: 2;
+        justify-self: stretch !important;
+        width: 100%;
+      }
+
+      .onitu-nav-switch {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: 100%;
+        padding: 3px;
+        gap: 3px;
+      }
+
+      .onitu-nav-btn {
+        padding: 7px 6px !important;
+        font-size: 10.5px !important;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      /* WORKSPACE 1 KOLOM RAPI (Tanpa !important pada display) */
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
+
+      .col-stack {
+        width: 100%;
+        min-width: 0;
+        height: auto !important;
+        gap: 10px !important;
+      }
+
+      .glass-card,
+      .master-style-card {
+        width: 100%;
+        min-width: 0;
+        padding: 12px !important;
+        border-radius: 16px !important;
+      }
+
+      .card-header {
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin-bottom: 10px !important;
+      }
+
+      .card-title {
+        font-size: 13px !important;
+        line-height: 1.3;
+        min-width: 0;
+      }
+
+      /* FORM INPUT (16px mencegah auto-zoom iOS Safari saat tap input) */
+      .form-grid-2 {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 9px !important;
+      }
+
+      .glass-input,
+      .glass-select,
+      .glass-textarea,
+      .pejabat-picker-btn,
+      .v53-form-grid input,
+      .v53-form-grid select {
+        max-width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        font-size: 16px !important;
+        padding: 9px 11px !important;
+        border-radius: 10px !important;
+      }
+
+      .tgl-dmy-badge {
+        font-size: 14px !important;
+      }
+
+      .glass-textarea {
+        height: 92px !important;
+        min-height: 92px !important;
+      }
+
+      #rillMaksud {
+        flex: 0 0 92px !important;
+        height: 92px !important;
+        min-height: 92px !important;
+        max-height: 92px !important;
+      }
+
+      label.field-label {
+        font-size: 11.5px !important;
+        line-height: 1.35;
+        margin-bottom: 4px !important;
+      }
+
+      /* DASAR SURAT & DAFTAR PEGAWAI */
+      #dasarSuratContainer {
+        max-height: 160px !important;
+      }
+
+      .dasar-item {
+        padding: 7px 9px !important;
+      }
+
+      .dasar-input-inline {
+        font-size: 15px !important;
+        min-height: 28px;
+      }
+
+      .emp-list {
+        max-height: 220px !important;
+        overflow-y: auto !important;
+      }
+
+      .emp-row {
+        padding: 9px 10px !important;
+      }
+
+      .emp-name {
+        font-size: 13px !important;
+      }
+
+      /* TOMBOL & TAB PENANDATANGANAN */
+      .btn-primary,
+      .btn-ghost,
+      .btn-download-big,
+      .btn-logout,
+      button {
+        touch-action: manipulation;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        min-height: 36px;
+        padding: 7px 12px !important;
+        font-size: 11.5px !important;
+        flex-shrink: 0;
+      }
+
+      .signer-tabs {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        padding: 3px !important;
+      }
+
+      .signer-tab {
+        padding: 7px 3px !important;
+        min-width: 0;
+      }
+
+      .signer-tab strong {
+        font-size: 11px !important;
+      }
+
+      .signer-tab span {
+        font-size: 9px !important;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* JENIS TANDA TANGAN & JENIS KERTAS */
+      .tte-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 7px !important;
+      }
+
+      .tte-option {
+        height: 40px !important;
+        font-size: 12px !important;
+        padding: 0 10px !important;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .paper-options {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+
+      .paper-pill {
+        height: 40px !important;
+        font-size: 13px !important;
+      }
+
+      .btn-download-big {
+        width: 100%;
+        min-height: 46px !important;
+        height: auto !important;
+        font-size: 13.5px !important;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      /* STATISTIK DATA PEGAWAI */
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      .stat-box {
+        min-width: 0;
+        padding: 9px 10px !important;
+      }
+
+      .stat-label {
+        font-size: 10.5px !important;
+      }
+
+      .stat-num {
+        font-size: 18px !important;
+      }
+
+      /* MODUL RILL: RINCIAN 7 POIN BIAYA DI HP */
+      .rill-cost-list {
+        max-height: none !important;
+        overflow-y: visible !important;
+        gap: 9px !important;
+      }
+
+      .rill-cost-row {
+        padding: 10px !important;
+        gap: 8px !important;
+      }
+
+      .rill-cost-head {
+        font-size: 12px !important;
+      }
+
+      .rill-cost-inputs {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) !important;
+        gap: 7px !important;
+      }
+
+      .rill-cost-inputs.no-qty {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      .rill-cost-inputs input {
+        min-height: 40px !important;
+        font-size: 15px !important;
+        padding: 7px 9px !important;
+      }
+
+      .rill-subtotal-pill {
+        grid-column: 1 / -1;
+        text-align: right;
+        font-size: 12.5px !important;
+        padding: 7px 10px !important;
+      }
+
+      .rill-hotel-toggle {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        font-size: 11.5px !important;
+      }
+
+      /* POPUP / MODAL / KALENDER RESPONSIF DI LAYAR HP */
+      #modalPilihPegawai.calendar-popover,
+      #modalPilihPejabat.calendar-popover,
+      #v53MasterModal.v53-master-overlay,
+      #v53FormOverlay.v53-form-overlay {
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 10px !important;
+      }
+
+      #modalPilihPegawai.calendar-popover .modal-box,
+      #modalPilihPejabat.calendar-popover .modal-box,
+      #v53MasterModal .v53-master-dialog,
+      #v53FormOverlay .v53-form-card {
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: calc(100vw - 20px) !important;
+        max-height: 84dvh !important;
+      }
+
+      .v53-form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      .v53-emp-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+      }
+
+      .v53-actions {
+        justify-content: flex-end;
+      }
+
+      .onitu-cal-popover {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: min(310px, calc(100vw - 20px)) !important;
+        max-width: calc(100vw - 20px) !important;
+      }
+
+      /* HALAMAN LOGIN DI HP */
+      #loginSuperAdmin {
+        padding: 14px !important;
+      }
+
+      #loginSuperAdmin > div {
+        padding: 24px 18px !important;
+      }
+
+      #loginSuperAdmin input {
+        font-size: 16px !important;
+      }
+
+      table,
+      input,
+      select,
+      textarea,
+      button {
+        max-width: 100%;
+      }
+    }
+
+    /* Ponsel sangat kecil (<= 360px) */
+    @media (max-width: 360px) {
+      body {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+      }
+
+      .topbar {
+        margin-left: -5px !important;
+        margin-right: -5px !important;
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+      }
+
+      .brand-instansi-utama {
+        font-size: 8.5px !important;
+      }
+
+      .onitu-nav-btn {
+        padding: 6px 4px !important;
+        font-size: 10px !important;
+      }
+
+      .glass-card,
+      .master-style-card {
+        padding: 10px 9px !important;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+
+    /* TOMBOL MENU DATA PEGAWAI DI TOPBAR (JARANG DIBUKA) */
+    .btn-nav-pegawai {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(133, 177, 207, 0.62);
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 42, 68, 0.06);
+    }
+    .btn-nav-pegawai:hover {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .nav-pegawai-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    html[data-theme="dark"] .btn-nav-pegawai {
+      background: rgba(24, 37, 58, 0.85);
+      border-color: rgba(148, 197, 233, 0.25);
+      color: #e2e8f0;
+    }
+    html[data-theme="dark"] .btn-nav-pegawai:hover {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.22);
+      color: #7dd3fc;
+    }
+
+    /* POPUP PICKER DATA PEGAWAI */
+    #v53MasterModal .v53-master-dialog {
+      width: min(560px, calc(100vw - 24px)) !important;
+      max-width: min(560px, calc(100vw - 24px)) !important;
+      max-height: min(84vh, 680px) !important;
+    }
+    .popup-pegawai-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .popup-stat-filter {
+      text-align: left;
+      cursor: pointer;
+      padding: 7px 9px !important;
+      transition: all 0.16s ease;
+    }
+    .popup-stat-filter:hover {
+      border-color: #38bdf8 !important;
+      transform: translateY(-1px);
+    }
+    .popup-stat-filter.active {
+      border-color: #0284c7 !important;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%) !important;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2) !important;
+    }
+    html[data-theme="dark"] .popup-stat-filter.active {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.28) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+      border-color: #38bdf8 !important;
+    }
+    .popup-stat-filter .stat-label {
+      font-size: 9.5px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .popup-stat-filter .stat-num {
+      font-size: 16px !important;
+    }
+    .popup-pegawai-search {
+      margin-bottom: 8px;
+    }
+    .popup-pegawai-search input {
+      height: 34px;
+      font-size: 12px;
+      padding: 0 11px;
+    }
+
+    @media (max-width: 600px) {
+      .btn-nav-pegawai {
+        padding: 4px 8px !important;
+        font-size: 10px !important;
+      }
+      .popup-pegawai-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2181,7 +2723,7 @@
   <header class="topbar">
     <div class="brand-group">
       <div class="onitu-brand-stack">
-        <div class="brand-instansi-utama">BAPPEDA LITBANG KABUPATEN KOLAKA TIMUR</div>
+        <div class="brand-instansi-utama">BAPPEDA LITBANG KAB. KOLAKA TIMUR</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
       </div>
     </div>
@@ -2195,6 +2737,9 @@
     </div>
 
     <div class="onitu-header-actions">
+      <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiV53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
+        👤 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
+      </button>
       <div class="os27-theme-switch" role="group" aria-label="Pilih Tema Tampilan">
         <button type="button" class="os27-theme-btn active" id="btnThemeLight" onclick="setOnituTheme('light')" title="Mode Terang (Spatial Bright)">☀️ Terang</button>
         <button type="button" class="os27-theme-btn" id="btnThemeDark" onclick="setOnituTheme('dark')" title="Mode Gelap (Obsidian Glass)">🌙 Gelap</button>
@@ -2204,7 +2749,7 @@
     </div>
   </header>
 
-  <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT) -->
+  <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT - TAMPIL AWAL) -->
   <main class="workspace-grid" id="workspaceSpt">
 
     <!-- KOLOM KIRI -->
@@ -2402,87 +2947,8 @@
 
     <!-- KOLOM KANAN -->
     <div class="col-stack">
-      <!-- MASTER PEGAWAI -->
+      <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
-        <div class="card-header">
-          <div class="card-title">👤 Data Pegawai</div>
-          <button type="button" class="btn-primary" id="btnKelolaPegawai" onclick="bukaMasterPegawaiV53()">Pegawai</button>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-label">Total Pegawai</div>
-            <div class="stat-value-row">
-              <span class="stat-num" id="statTotal">38</span>
-              <span class="stat-badge-asn">ASN</span>
-            </div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">PNS</div>
-            <div class="stat-value-row">
-              <span class="stat-num" id="statPns">16</span>
-              <span class="stat-badge-aktif">Aktif</span>
-            </div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">PPPK Penuh Waktu</div>
-            <div class="stat-value-row">
-              <span class="stat-num" id="statPppkPenuh">13</span>
-              <span class="stat-badge-aktif">Aktif</span>
-            </div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">PPPK Paruh Waktu</div>
-            <div class="stat-value-row">
-              <span class="stat-num" id="statPppkParuh">9</span>
-              <span class="stat-badge-warn">Aktif</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAMBAH USER (KHUSUS SUPER ADMIN) -->
-      <div id="modalTambahUser" style="display:none;">
-        <div class="glass-card master-style-card">
-          <div class="card-header">
-            <div class="card-title">👤 Tambah User</div>
-          </div>
-          <div class="form-grid-2" style="margin-bottom:12px;">
-            <div>
-              <label class="field-label">Username</label>
-              <input type="text" id="usrUsername" class="glass-input" autocomplete="off" placeholder="Masukkan username..." />
-            </div>
-            <div>
-              <label class="field-label">Nama Lengkap</label>
-              <input type="text" id="usrFullname" class="glass-input" autocomplete="off" placeholder="Masukkan nama..." />
-            </div>
-            <div>
-              <label class="field-label">Password</label>
-              <div style="position:relative;">
-                <input type="password" id="usrPass" class="glass-input" autocomplete="new-password" placeholder="Password..." style="padding-right:36px;" />
-                <button type="button" onclick="togglePasswordVisibility('usrPass', this)" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:16px; cursor:pointer;">👁</button>
-              </div>
-            </div>
-            <div>
-              <label class="field-label">Konfirmasi Password</label>
-              <div style="position:relative;">
-                <input type="password" id="usrConfirm" class="glass-input" autocomplete="new-password" placeholder="Ulangi password..." style="padding-right:36px;" />
-                <button type="button" onclick="togglePasswordVisibility('usrConfirm', this)" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); border:0; background:transparent; color:#0284c7; font-size:16px; cursor:pointer;">👁</button>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:flex-end; gap:14px;">
-            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
-              <input type="checkbox" id="usrAktif" checked style="accent-color:#0284c7; width:16px; height:16px;" />
-              <span>Aktif</span>
-            </label>
-            <button type="button" class="btn-primary" onclick="simpanUserBaru()">Simpan</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- UNDUH & SIMPAN SPT (TEPAT DI BAWAH TAMBAH USER) -->
-      <div class="glass-card master-style-card">
         <div class="card-header">
           <div class="card-title">📥 Unduh SPT</div>
         </div>
@@ -2491,26 +2957,34 @@
           <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
           <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
         </div>
+        <div style="margin:10px 0 12px; padding:10px; border:1px solid rgba(120,165,190,.42); border-radius:12px; background:rgba(255,255,255,.42);">
+          <label class="field-label" for="sptLampiranInput">Lampiran Surat (Opsional)</label>
+          <input type="file" id="sptLampiranInput" accept="application/pdf,.pdf" multiple
+            style="display:block; width:100%; max-width:100%; margin-top:6px; font-size:12px;"
+            onchange="tampilkanDaftarLampiranSpt()" />
+          <div id="sptLampiranInfo" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+            Opsional: unggah file surat berformat PDF. Jika tidak diunggah, hanya SPT PDF yang diunduh.
+          </div>
+        </div>
         <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7()">
-          Unduh SPT
+          Unduh
         </button>
       </div>
     </div>
 
   </main>
 
-  <!-- MAIN 3-COLUMN WORKSPACE (MODUL RILL - RINCIAN BIAYA RIIL) -->
-  <main class="workspace-grid" id="workspaceRill" style="display:none;">
+  <!-- MAIN 3-COLUMN WORKSPACE (MODUL RILL - TERSEMBUNYI AWAL) -->
+  <main class="workspace-grid workspace-hidden" id="workspaceRill">
 
     <!-- KOLOM KIRI RILL: PELAKSANA & DATA PERJALANAN (TANPA ESELON) -->
     <div class="col-stack">
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
           <div class="card-title">🧾 A. Pelaksanaan Perjalanan Dinas</div>
-          <button type="button" class="btn-ghost" onclick="sinkronkanDataSptKeRill(true)" title="Tarik ulang dari form SPT">Tarik SPT</button>
         </div>
 
-        <div style="margin-bottom:8px;">
+        <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
           <label class="field-label">Pilih Pelaksana SPD (Dari Pegawai Ditugaskan / Master)</label>
           <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
         </div>
@@ -2542,7 +3016,7 @@
           </div>
         </div>
 
-        <div style="flex:1 1 auto; display:flex; flex-direction:column; min-height:72px;">
+        <div class="rill-maksud-wrap" style="display:flex; flex-direction:column;">
           <label class="field-label">7. Dalam Rangka / Tujuan Perjalanan Dinas</label>
           <textarea id="rillMaksud" class="glass-textarea" placeholder="Otomatis dari Maksud Perjalanan SPT..." oninput="simpanDraftRillAktif()"></textarea>
         </div>
@@ -2570,7 +3044,11 @@
         </div>
         <div style="margin-bottom:8px;">
           <label class="field-label">Bendahara Pengeluaran</label>
-          <select id="rillSelectBendahara" class="glass-select" onchange="simpanDraftRillAktif()"></select>
+          <input type="text" id="rillBendaharaNama" class="glass-input" readonly
+            value="Otomatis dari Master Pegawai" />
+          <div style="font-size:10.5px; opacity:.72; margin-top:4px;">
+            Diambil otomatis dari pegawai dengan jabatan tambahan Bendahara Pengeluaran.
+          </div>
         </div>
         <div>
           <label class="field-label">Mengetahui (Kepala Bappeda Litbang)</label>
@@ -2593,6 +3071,9 @@
           </button>
           <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="unduhPdfTandaBuktiKas()">
             🧾 Unduh Tanda Bukti Kas (½ F4)
+          </button>
+          <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="unduhPdfSpdF4()">
+            📄 Unduh SPD (PDF F4)
           </button>
         </div>
       </div>
@@ -2628,15 +3109,61 @@
     </div>
   </div>
 
-  <!-- MASTER PEGAWAI V53 -->
+  <!-- POPUP PICKER DATA PEGAWAI -->
   <div class="v53-master-overlay" id="v53MasterModal" aria-hidden="true">
-    <section class="v53-master-dialog" role="dialog" aria-modal="true">
+    <section class="v53-master-dialog" role="dialog" aria-modal="true" aria-label="Popup Picker Data Pegawai">
       <header class="v53-master-head">
-        <h2>Data Pegawai</h2>
-        <button type="button" class="btn-primary" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <h2>👤 Data Pegawai</h2>
+          <span class="stat-badge-asn" id="popupTotalBadge">38 ASN</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)">+ Tambah Pegawai</button>
+          <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">✕</button>
+        </div>
       </header>
+
+      <!-- RINGKASAN 4 KATEGORI (KLIK UNTUK FILTER CEPAT) -->
+      <div class="popup-pegawai-stats">
+        <button type="button" class="stat-box popup-stat-filter active" data-filter="ALL" onclick="setFilterPegawaiPopup('ALL', this)">
+          <div class="stat-label">Total Pegawai</div>
+          <div class="stat-value-row">
+            <span class="stat-num" id="statTotal">38</span>
+            <span class="stat-badge-asn">ASN</span>
+          </div>
+        </button>
+        <button type="button" class="stat-box popup-stat-filter" data-filter="PNS" onclick="setFilterPegawaiPopup('PNS', this)">
+          <div class="stat-label">PNS</div>
+          <div class="stat-value-row">
+            <span class="stat-num" id="statPns">16</span>
+            <span class="stat-badge-aktif">Aktif</span>
+          </div>
+        </button>
+        <button type="button" class="stat-box popup-stat-filter" data-filter="PPPK Penuh Waktu" onclick="setFilterPegawaiPopup('PPPK Penuh Waktu', this)">
+          <div class="stat-label">PPPK Penuh Waktu</div>
+          <div class="stat-value-row">
+            <span class="stat-num" id="statPppkPenuh">13</span>
+            <span class="stat-badge-aktif">Aktif</span>
+          </div>
+        </button>
+        <button type="button" class="stat-box popup-stat-filter" data-filter="PPPK Paruh Waktu" onclick="setFilterPegawaiPopup('PPPK Paruh Waktu', this)">
+          <div class="stat-label">PPPK Paruh Waktu</div>
+          <div class="stat-value-row">
+            <span class="stat-num" id="statPppkParuh">9</span>
+            <span class="stat-badge-warn">Aktif</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- PENCARIAN PEGAWAI DI POPUP PICKER -->
+      <div class="popup-pegawai-search">
+        <input type="search" id="v53SearchInput" class="glass-input" placeholder="🔍 Cari nama, NIP, atau jabatan pegawai..." oninput="renderV53()" />
+      </div>
+
       <div class="v53-master-list" id="v53MasterList"></div>
+
       <footer class="v53-master-footer">
+        <span style="font-size:11px; color:var(--text-muted); margin-right:auto;">Klik kartu status di atas untuk menyaring daftar</span>
         <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">Tutup</button>
       </footer>
     </section>
@@ -2705,14 +3232,12 @@
       if (gate) gate.style.display = "none";
 
       const isSuperAdmin = (role === "superadmin");
-      const formTambahUser = document.getElementById("modalTambahUser");
-      if (formTambahUser) formTambahUser.style.display = isSuperAdmin ? "block" : "none";
 
       const btnTambahDasar = document.getElementById("btnTambahDasar");
       if (btnTambahDasar) btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
 
-      const btnKelolaPegawai = document.getElementById("btnKelolaPegawai");
-      if (btnKelolaPegawai) btnKelolaPegawai.style.display = isSuperAdmin ? "" : "none";
+      const btnNavPegawai = document.getElementById("btnNavDataPegawai");
+      if (btnNavPegawai) btnNavPegawai.style.display = isSuperAdmin ? "inline-flex" : "none";
     }
 
     function prosesLoginSuperAdmin() {
@@ -2898,10 +3423,17 @@
     function updateStatistik() {
       const isPppkPenuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Penuh Waktu";
       const isPppkParuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Paruh Waktu";
-      document.getElementById("statTotal").textContent = masterPegawai.length;
-      document.getElementById("statPns").textContent = masterPegawai.filter(p => !isPppkPenuh(p) && !isPppkParuh(p)).length;
-      document.getElementById("statPppkPenuh").textContent = masterPegawai.filter(isPppkPenuh).length;
-      document.getElementById("statPppkParuh").textContent = masterPegawai.filter(isPppkParuh).length;
+      const total = masterPegawai.length;
+      const pns = masterPegawai.filter(p => !isPppkPenuh(p) && !isPppkParuh(p)).length;
+      const pppkPenuh = masterPegawai.filter(isPppkPenuh).length;
+      const pppkParuh = masterPegawai.filter(isPppkParuh).length;
+
+      if (document.getElementById("statTotal")) document.getElementById("statTotal").textContent = total;
+      if (document.getElementById("statPns")) document.getElementById("statPns").textContent = pns;
+      if (document.getElementById("statPppkPenuh")) document.getElementById("statPppkPenuh").textContent = pppkPenuh;
+      if (document.getElementById("statPppkParuh")) document.getElementById("statPppkParuh").textContent = pppkParuh;
+      if (document.getElementById("navTotalPegawaiBadge")) document.getElementById("navTotalPegawaiBadge").textContent = total;
+      if (document.getElementById("popupTotalBadge")) document.getElementById("popupTotalBadge").textContent = `${total} ASN`;
     }
 
     function renderDasarSurat() {
@@ -3322,13 +3854,14 @@
         if (pejMod?.classList.contains("open")) {
           samakanUkuranDanPosisiPejabatPopup(pejMod.querySelector(".modal-box"));
         }
+        const navPegBtn = document.getElementById("btnNavDataPegawai") || getAnchorPegawaiDitugaskan();
         const v53Mod = document.getElementById("v53MasterModal");
         if (v53Mod?.classList.contains("open")) {
-          posisikanPopupKeAnchor(v53Mod.querySelector(".v53-master-dialog"), getAnchorPegawaiDitugaskan(), "below");
+          posisikanPopupKeAnchor(v53Mod.querySelector(".v53-master-dialog"), navPegBtn, "below");
         }
         const v53Frm = document.getElementById("v53FormOverlay");
         if (v53Frm?.classList.contains("open")) {
-          posisikanPopupKeAnchor(v53Frm.querySelector(".v53-form-card"), getAnchorPegawaiDitugaskan(), "below");
+          posisikanPopupKeAnchor(v53Frm.querySelector(".v53-form-card"), navPegBtn, "below");
         }
       });
 
@@ -3792,7 +4325,7 @@
       }
 
       const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
-      const namaFilePdf = `SPT_${jenisSpt || "BAPPEDA"}_${tujuanNamaFile}.pdf`;
+      const namaFilePdf = `SPT_${tujuanNamaFile}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
@@ -3803,27 +4336,151 @@
       return { doc, namaFilePdf, ukuranKb };
     }
 
+    function tampilkanDaftarLampiranSpt() {
+      const input = document.getElementById("sptLampiranInput");
+      const info = document.getElementById("sptLampiranInfo");
+      if (!input || !info) return;
+      const files = Array.from(input.files || []);
+      if (!files.length) {
+        info.textContent = "Tidak ada lampiran dipilih. SPT akan diunduh tanpa lampiran.";
+        return;
+      }
+      const totalMB = files.reduce((sum, file) => sum + file.size, 0) / (1024 * 1024);
+      info.textContent = `${files.length} lampiran dipilih (${totalMB.toFixed(2)} MB). Lampiran PDF akan diletakkan setelah seluruh halaman SPT.`;
+    }
+
+    function bacaFileSebagaiDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error(`Gagal membaca file ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function muatGambarDariDataUrl(dataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Gambar lampiran tidak dapat dibuka."));
+        img.src = dataUrl;
+      });
+    }
+
+    async function ubahGambarLampiranKePdf(file, formatKertas) {
+      const { jsPDF } = window.jspdf;
+      const dataUrl = await bacaFileSebagaiDataUrl(file);
+      const img = await muatGambarDariDataUrl(dataUrl);
+      const maxSide = 1800;
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const jpegData = canvas.toDataURL("image/jpeg", 0.68);
+
+      const isF4 = String(formatKertas).toUpperCase() === "F4";
+      const page = isF4 ? [210, 330] : "a4";
+      const docLampiran = new jsPDF({ orientation: "portrait", unit: "mm", format: page, compress: true });
+      const pageW = isF4 ? 210 : 210;
+      const pageH = isF4 ? 330 : 297;
+      const margin = 10;
+      const ratio = Math.min((pageW - margin * 2) / canvas.width, (pageH - margin * 2) / canvas.height);
+      const drawW = canvas.width * ratio;
+      const drawH = canvas.height * ratio;
+      docLampiran.addImage(jpegData, "JPEG", (pageW - drawW) / 2, (pageH - drawH) / 2, drawW, drawH, undefined, "MEDIUM");
+      return docLampiran.output("arraybuffer");
+    }
+
+    async function gabungkanSptDenganLampiran(docSpt, files) {
+      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
+        throw new Error("Pustaka penggabung PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
+      }
+      const { PDFDocument } = window.PDFLib;
+      const hasil = await PDFDocument.create();
+
+      // Halaman SPT selalu menjadi bagian pertama.
+      const pdfUtama = await PDFDocument.load(docSpt.output("arraybuffer"));
+      const halamanUtama = await hasil.copyPages(pdfUtama, pdfUtama.getPageIndices());
+      halamanUtama.forEach(page => hasil.addPage(page));
+
+      // Setiap surat PDF ditambahkan setelah seluruh halaman SPT.
+      for (const file of files) {
+        const isPdf = (file.type || "").toLowerCase() === "application/pdf" ||
+          file.name.toLowerCase().endsWith(".pdf");
+        if (!isPdf) {
+          throw new Error(`Lampiran "${file.name}" bukan file PDF. Hanya file PDF yang diperbolehkan.`);
+        }
+        const bytes = await file.arrayBuffer();
+        const pdfLampiran = await PDFDocument.load(bytes);
+        const pages = await hasil.copyPages(pdfLampiran, pdfLampiran.getPageIndices());
+        pages.forEach(page => hasil.addPage(page));
+      }
+
+      return await hasil.save({ useObjectStreams: true, addDefaultPage: false });
+    }
+
     async function unduhPdfSptPersisIndex7() {
       if (!jenisSpt || !daftarPejabat[jenisSpt]) {
         alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
         return;
       }
 
-      const { doc, namaFilePdf } = await buatDokumenPdfSpt();
-      doc.save(namaFilePdf);
+      const tombol = document.getElementById("btnDownloadSpt");
+      const inputLampiran = document.getElementById("sptLampiranInput");
+      const files = Array.from(inputLampiran?.files || []);
+      const teksAwal = tombol?.textContent || "Unduh SPT";
+      try {
+        if (tombol) {
+          tombol.disabled = true;
+          tombol.textContent = files.length ? "Menggabungkan PDF..." : "Membuat PDF...";
+        }
+        const { doc, namaFilePdf } = await buatDokumenPdfSpt();
+
+        if (!files.length) {
+          doc.save(namaFilePdf);
+          return;
+        }
+
+        const gabunganBytes = await gabungkanSptDenganLampiran(doc, files);
+        const blob = new Blob([gabunganBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = namaFilePdf.replace(/\.pdf$/i, "_DENGAN_LAMPIRAN.pdf");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+        const ukuranKB = (blob.size / 1024).toFixed(1);
+        const info = document.getElementById("sptLampiranInfo");
+        if (info) info.textContent = `PDF gabungan berhasil dibuat (${ukuranKB} KB).`;
+      } catch (error) {
+        console.error("Gagal membuat PDF SPT + lampiran:", error);
+        alert(`Gagal membuat PDF SPT + lampiran. ${error.message || "Periksa file lampiran dan coba lagi."}`);
+      } finally {
+        if (tombol) {
+          tombol.disabled = false;
+          tombol.textContent = teksAwal;
+        }
+      }
     }
 
     // =========================================================================
     // 6. MODUL BARU RILL (RINCIAN BIAYA RIIL — PDF F4, TANPA ESELON, 7 ITEM)
     // =========================================================================
     const RILL_ITEMS_CONFIG = [
-      { no: 1, label: "Uang Harian", unitLabel: "hari" },
-      { no: 2, label: "Representase", unitLabel: "hari" },
-      { no: 3, label: "Transport dari Tempat Kedudukan Ke Bandara dan dari Bandara ke Tempat Tujuan (PP)", unitLabel: "PP" },
-      { no: 4, label: "Transport", unitLabel: "kali" },
-      { no: 5, label: "Tiket (PP)", unitLabel: "PP" },
-      { no: 6, label: "Penginapan", unitLabel: "hari", isHotel: true },
-      { no: 7, label: "Kontribusi", unitLabel: "kali" }
+      { no: 1, label: "Uang Harian", unitLabel: "hari", hasQty: true },
+      { no: 2, label: "Representase", unitLabel: "hari", hasQty: false },
+      { no: 3, label: "Transport dari Tempat Kedudukan Ke Bandara dan dari Bandara ke Tempat Tujuan (PP)", unitLabel: "PP", hasQty: false },
+      { no: 4, label: "Transport", unitLabel: "kali", hasQty: false },
+      { no: 5, label: "Tiket (PP)", unitLabel: "PP", hasQty: false },
+      { no: 6, label: "Penginapan", unitLabel: "hari", isHotel: true, hasQty: true },
+      { no: 7, label: "Kontribusi", unitLabel: "kali", hasQty: false }
     ];
 
     let rillState = {
@@ -3831,7 +4488,7 @@
       items: RILL_ITEMS_CONFIG.map(cfg => ({
         no: cfg.no,
         satuan: 0,
-        qty: cfg.no === 1 ? 1 : 0,
+        qty: cfg.hasQty ? (cfg.no === 1 ? 1 : 0) : 1,
         tanpaBuktiHotel: cfg.no === 6 ? true : false
       }))
     };
@@ -3847,15 +4504,22 @@
 
     function switchOnituModule(mod) {
       const isRill = mod === "RILL";
-      document.getElementById("workspaceSpt").style.display = isRill ? "none" : "grid";
-      document.getElementById("workspaceRill").style.display = isRill ? "grid" : "none";
-      document.getElementById("navBtnSpt").classList.toggle("active", !isRill);
-      document.getElementById("navBtnRill").classList.toggle("active", isRill);
+      const wsSpt = document.getElementById("workspaceSpt");
+      const wsRill = document.getElementById("workspaceRill");
+
+      if (wsSpt) wsSpt.classList.toggle("workspace-hidden", isRill);
+      if (wsRill) wsRill.classList.toggle("workspace-hidden", !isRill);
+
+      document.getElementById("navBtnSpt")?.classList.toggle("active", !isRill);
+      document.getElementById("navBtnRill")?.classList.toggle("active", isRill);
 
       if (isRill) {
         sinkronkanDataSptKeRill();
         renderRillDropdowns();
         renderRillCostForm();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
@@ -3906,37 +4570,44 @@
     }
 
     function renderRillDropdowns() {
+      const wrapPegawai = document.getElementById("rillPilihPelaksanaWrap");
       const selPegawai = document.getElementById("rillSelectPegawai");
-      const selBendahara = document.getElementById("rillSelectBendahara");
+      const elBendahara = document.getElementById("rillBendaharaNama");
       const elKepala = document.getElementById("rillMengetahuiNama");
-      if (!selPegawai || !selBendahara) return;
+      if (!selPegawai) return;
 
       const terpilihSpt = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
-      const daftarPilihan = terpilihSpt.length > 0 ? terpilihSpt : masterPegawai;
 
-      const prevEmpId = Number(selPegawai.value || rillState.selectedEmpId || daftarPilihan[0]?.id || 0);
-      selPegawai.innerHTML = daftarPilihan.map(p => {
-        const prefix = terpilihSpt.length > 0 ? "[SPT] " : "";
-        return `<option value="${p.id}">${escapeHtml(prefix + p.nama)}</option>`;
-      }).join("");
+      if (terpilihSpt.length === 0) {
+        if (wrapPegawai) wrapPegawai.style.display = "none";
+        selPegawai.innerHTML = "";
+        selPegawai.value = "";
+        rillState.selectedEmpId = null;
+      } else {
+        if (wrapPegawai) wrapPegawai.style.display = "";
+        const prevEmpId = Number(selPegawai.value || rillState.selectedEmpId || terpilihSpt[0]?.id || 0);
+        selPegawai.innerHTML = terpilihSpt.map(p =>
+          `<option value="${p.id}">[SPT] ${escapeHtml(p.nama)}</option>`
+        ).join("");
 
-      const validEmp = daftarPilihan.find(p => p.id === prevEmpId) || daftarPilihan[0];
-      if (validEmp) {
-        selPegawai.value = String(validEmp.id);
-        rillState.selectedEmpId = validEmp.id;
+        const validEmp = terpilihSpt.find(p => p.id === prevEmpId) || terpilihSpt[0];
+        if (validEmp) {
+          selPegawai.value = String(validEmp.id);
+          rillState.selectedEmpId = validEmp.id;
+        }
       }
 
+      // Bendahara diambil otomatis dari Master Pegawai; tidak ada pilihan manual.
       const bendaharaDefault = getBendaharaAktif();
-      const prevBendId = Number(selBendahara.value || bendaharaDefault?.id || 0);
-      selBendahara.innerHTML = masterPegawai.map(p => {
-        const isBend = getJabatanTambahanPegawai(p) === "Bendahara Pengeluaran";
-        return `<option value="${p.id}">${escapeHtml(p.nama)}${isBend ? " (Bendahara Pengeluaran)" : ""}</option>`;
-      }).join("");
-      if (prevBendId) selBendahara.value = String(prevBendId);
+      if (elBendahara) {
+        elBendahara.value = bendaharaDefault
+          ? `${bendaharaDefault.nama} (Bendahara Pengeluaran)`
+          : "Bendahara Pengeluaran belum ditetapkan di Master Pegawai";
+      }
 
       const kepala = getKepalaBadanAktif();
       if (elKepala && kepala) {
-        elKepala.value = `${kepala.nama} (NIP. ${kepala.nip})`;
+        elKepala.value = kepala.nama || "";
       }
 
       pilihPegawaiRill(false);
@@ -3945,7 +4616,18 @@
     function pilihPegawaiRill(loadSavedDraft = true) {
       const selPegawai = document.getElementById("rillSelectPegawai");
       if (!selPegawai) return;
-      const empId = Number(selPegawai.value);
+      const empId = Number(selPegawai.value || 0);
+
+      // Kosongkan field pelaksana jika belum ada pegawai dipilih di SPT
+      if (!empId) {
+        rillState.selectedEmpId = null;
+        document.getElementById("rillNama").value = "";
+        document.getElementById("rillJabatan").value = "";
+        document.getElementById("rillPangkat").value = "";
+        hitungTotalRill();
+        return;
+      }
+
       rillState.selectedEmpId = empId;
       const emp = masterPegawai.find(p => p.id === empId);
       if (!emp) return;
@@ -3961,9 +4643,10 @@
           if (saved && Array.isArray(saved.items) && saved.items.length === 7) {
             const jmlHari = getJumlahHariSptAngka();
             rillState.items = saved.items.map(it => {
+              const cfg = RILL_ITEMS_CONFIG.find(c => c.no === it.no);
               if (it.no === 1) return { ...it, qty: jmlHari };
               if (it.no === 6) return { ...it, qty: Math.max(0, jmlHari - 1), tanpaBuktiHotel: true };
-              return it;
+              return { ...it, qty: cfg && !cfg.hasQty ? 1 : (Number(it.qty) || 0) };
             });
             renderRillCostForm();
             return;
@@ -3974,8 +4657,9 @@
     }
 
     function hitungNominalBarisRill(item) {
+      const cfg = RILL_ITEMS_CONFIG.find(c => c.no === item.no);
       const satuanRaw = Number(item.satuan) || 0;
-      const qty = Number(item.qty) || 0;
+      const qty = (cfg && !cfg.hasQty) ? 1 : (Number(item.qty) || 0);
       const tarifEfektif = (item.no === 6 && item.tanpaBuktiHotel)
         ? Math.round(satuanRaw * 0.3)
         : satuanRaw;
@@ -3988,7 +4672,8 @@
       if (!container) return;
 
       container.innerHTML = RILL_ITEMS_CONFIG.map((cfg, idx) => {
-        const st = rillState.items[idx] || { no: cfg.no, satuan: 0, qty: 0, tanpaBuktiHotel: cfg.no === 6 };
+        const st = rillState.items[idx] || { no: cfg.no, satuan: 0, qty: cfg.hasQty ? 0 : 1, tanpaBuktiHotel: cfg.no === 6 };
+        if (!cfg.hasQty) st.qty = 1;
         const { tarifEfektif, jumlah } = hitungNominalBarisRill(st);
 
         return `
@@ -3996,13 +4681,15 @@
             <div class="rill-cost-head">
               <span>${cfg.no}. ${escapeHtml(cfg.label)}</span>
             </div>
-            <div class="rill-cost-inputs">
+            <div class="rill-cost-inputs ${cfg.hasQty ? '' : 'no-qty'}">
               <input type="text" class="glass-input" inputmode="numeric" placeholder="${cfg.isHotel && st.tanpaBuktiHotel ? 'Pagu Hotel (Rp)' : 'Satuan Biaya (Rp)'}"
                 value="${st.satuan ? formatRupiah(st.satuan) : ''}"
                 oninput="updateItemRill(${idx}, 'satuan', this)" />
-              <input type="number" class="glass-input" min="0" step="1" placeholder="Jml (${cfg.unitLabel})"
-                value="${st.qty || ''}"
-                oninput="updateItemRill(${idx}, 'qty', this)" />
+              ${cfg.hasQty ? `
+                <input type="number" class="glass-input" min="0" step="1" placeholder="Jml (${cfg.unitLabel})"
+                  value="${st.qty || ''}"
+                  oninput="updateItemRill(${idx}, 'qty', this)" />
+              ` : ''}
               <div class="rill-subtotal-pill" id="rillSubtotal_${idx}">Rp ${formatRupiah(jumlah)}</div>
             </div>
             ${cfg.isHotel ? `
@@ -4023,13 +4710,15 @@
 
     function updateItemRill(idx, field, inputEl) {
       const item = rillState.items[idx];
+      const cfg = RILL_ITEMS_CONFIG[idx];
       if (!item) return;
 
       if (field === "satuan") {
         const num = parseAngkaInput(inputEl.value);
         item.satuan = num;
         inputEl.value = num ? formatRupiah(num) : "";
-      } else if (field === "qty") {
+        if (cfg && !cfg.hasQty) item.qty = 1;
+      } else if (field === "qty" && cfg?.hasQty) {
         item.qty = Math.max(0, Number(inputEl.value) || 0);
       }
 
@@ -4073,7 +4762,7 @@
       rillState.items = RILL_ITEMS_CONFIG.map(cfg => ({
         no: cfg.no,
         satuan: 0,
-        qty: cfg.no === 1 ? jmlHari : (cfg.no === 6 ? Math.max(0, jmlHari - 1) : 0),
+        qty: cfg.hasQty ? (cfg.no === 1 ? jmlHari : (cfg.no === 6 ? Math.max(0, jmlHari - 1) : 0)) : 1,
         tanpaBuktiHotel: cfg.no === 6 ? true : false
       }));
       renderRillCostForm();
@@ -4122,7 +4811,6 @@
     }
 
     // GENERATOR PDF RILL — KHUSUS UKURAN F4 (210 mm x 330 mm) PERSIS FORMAT RILL.pdf
-    // Pemuat Font Cambria (menggunakan Caladea metric-compatible Cambria TTF dari Google Fonts CDN, fallback ke Times)
     const CAMBRIA_TTF_URLS = {
       normal: "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/Caladea-Regular.ttf",
       bold: "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/Caladea-Bold.ttf",
@@ -4165,7 +4853,22 @@
       }
     }
 
+    function validasiPelaksanaRill() {
+      const namaPelaksana = (document.getElementById("rillNama")?.value || "").trim();
+      const adaPegawaiSpt = Array.isArray(selectedIds) && selectedIds.length > 0;
+
+      if (!adaPegawaiSpt || !namaPelaksana || namaPelaksana === "-") {
+        alert("Pelaksana SPD masih kosong.\n\nSilakan pilih minimal 1 pegawai pada tab Surat Perintah Tugas (SPT) terlebih dahulu sebelum mengunduh dokumen RILL atau Tanda Bukti Kas.");
+        if (typeof switchOnituModule === "function") {
+          switchOnituModule("SPT");
+        }
+        return false;
+      }
+      return true;
+    }
+
     async function unduhPdfRillF4() {
+      if (!validasiPelaksanaRill()) return;
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [210, 330], compress: true });
       const RILL_FONT = await loadCambriaFontsToJsPdf(doc);
@@ -4182,8 +4885,7 @@
       const lama = document.getElementById("rillLama")?.value.trim() || "-";
       const maksud = document.getElementById("rillMaksud")?.value.trim() || "-";
 
-      const bendId = Number(document.getElementById("rillSelectBendahara")?.value || 0);
-      const bendahara = masterPegawai.find(p => p.id === bendId) || getBendaharaAktif();
+      const bendahara = getBendaharaAktif();
       const kepala = getKepalaBadanAktif();
       const tahunAktif = new Date().getFullYear();
 
@@ -4192,7 +4894,6 @@
       const boxW = rightM - leftM; // 170 mm
       let y = 18;
 
-      // JUDUL DOKUMEN (TIMES NEW ROMAN BOLD)
       doc.setFont(RILL_FONT, "bold");
       doc.setFontSize(11.5);
       doc.text("RINCIAN BIAYA/DAFTAR BIAYA RIIL", 107, y, { align: "center" });
@@ -4200,7 +4901,6 @@
       doc.text("PERJALANAN DINAS LUAR DAERAH", 107, y, { align: "center" });
       y += 10;
 
-      // BAGIAN A: PELAKSANAAN PERJALANAN DINAS (BINGKAI KOTAK + 8 POIN OTOMATIS ESELON)
       doc.setFont(RILL_FONT, "normal");
       doc.setFontSize(10);
       doc.text("A.  PELAKSANAAN PERJALANAN DINAS :", leftM - 4, y);
@@ -4220,8 +4920,8 @@
       const colNoX = leftM + 2;
       const colDotX = leftM + 6.5;
       const colLblX = leftM + 9;
-      const xSplit1 = leftM + 52; // Garis vertikal kiri titik dua
-      const xSplit2 = leftM + 56; // Garis vertikal kanan titik dua
+      const xSplit1 = leftM + 52;
+      const xSplit2 = leftM + 56;
       const colColonX = (xSplit1 + xSplit2) / 2;
       const colValX = xSplit2 + 2;
       const lblMaxW = xSplit1 - colLblX - 2;
@@ -4258,7 +4958,6 @@
 
       y = boxAStartY + boxAHeight + 7;
 
-      // BAGIAN B: RINCIAN BIAYA PERJALANAN DINAS (TABEL 4 KOLOM PERSIS RILL.pdf)
       doc.setFont(RILL_FONT, "normal");
       doc.setFontSize(10);
       doc.text("B.  RINCIAN BIAYA PERJALANAN DINAS :", leftM - 4, y);
@@ -4268,7 +4967,7 @@
       const wUraian = 56;
       const wSatuan = 45;
       const wHari = 24;
-      const wJumlah = boxW - (wUraian + wSatuan + wHari); // 45 mm
+      const wJumlah = boxW - (wUraian + wSatuan + wHari);
       const tW = boxW;
 
       const xUraian = tX;
@@ -4299,7 +4998,7 @@
       let grandTotal = 0;
 
       RILL_ITEMS_CONFIG.forEach((cfg, idx) => {
-        const st = rillState.items[idx] || { no: cfg.no, satuan: 0, qty: 0, tanpaBuktiHotel: false };
+        const st = rillState.items[idx] || { no: cfg.no, satuan: 0, qty: cfg.hasQty ? 0 : 1, tanpaBuktiHotel: false };
         const { satuanRaw, qty, jumlah } = hitungNominalBarisRill(st);
         grandTotal += jumlah;
 
@@ -4314,918 +5013,994 @@
         doc.line(xHari, y, xHari, y + rowH);
         doc.line(xJumlah, y, xJumlah, y + rowH);
 
-        const textY = y + 4.4;
-        doc.text(String(cfg.no), uNoX, textY);
+        const textY = y + 4.3;
+        doc.setFont(RILL_FONT, "normal");
+        doc.text(`${cfg.no}`, uNoX, textY);
         doc.text(".", uDotX, textY);
         doc.text(uraianLines, uTextX, textY);
 
-        if (cfg.isHotel && st.tanpaBuktiHotel && satuanRaw > 0) {
-          // Format khusus Penginapan 30%: "Rp. 786.000 x 30%   x" | "0   hari   =" | "Rp   -" (atau nominal)
-          doc.text(`Rp. ${formatRupiah(satuanRaw)} x 30%`, xSatuan + 2, textY);
-          doc.text("x", xSatuan + wSatuan - 2, textY, { align: "right" });
-
-          doc.text(String(qty), xHari + 2, textY);
-          doc.text(cfg.unitLabel, xHari + wHari / 2, textY, { align: "center" });
-          doc.text("=", xHari + wHari - 2, textY, { align: "right" });
-
-          doc.text("Rp", xJumlah + 2, textY);
-          doc.text(jumlah > 0 ? formatRupiah(jumlah) : "-", xJumlah + wJumlah - 2, textY, { align: "right" });
-        } else if (jumlah > 0) {
+        if (satuanRaw > 0) {
           doc.text("Rp", xSatuan + 2, textY);
-          doc.text(formatRupiah(satuanRaw), xSatuan + wSatuan - 6.5, textY, { align: "right" });
-          doc.text("x", xSatuan + wSatuan - 2, textY, { align: "right" });
+          const satuanStr = (cfg.no === 6 && st.tanpaBuktiHotel)
+            ? `${formatRupiah(satuanRaw)} x 30%`
+            : `${formatRupiah(satuanRaw)}`;
+          doc.text(satuanStr, xHari - 2, textY, { align: "right" });
+        }
 
-          doc.text(String(qty), xHari + 2, textY);
-          doc.text(cfg.unitLabel, xHari + wHari / 2, textY, { align: "center" });
-          doc.text("=", xHari + wHari - 2, textY, { align: "right" });
+        if (cfg.hasQty) {
+          doc.text(qty > 0 ? `${qty} ${cfg.unitLabel}` : "", xHari + wHari / 2, textY, { align: "center" });
+        } else if (satuanRaw > 0) {
+          doc.text(`1 ${cfg.unitLabel}`, xHari + wHari / 2, textY, { align: "center" });
+        }
 
+        if (jumlah > 0) {
           doc.text("Rp", xJumlah + 2, textY);
-          doc.text(formatRupiah(jumlah), xJumlah + wJumlah - 2, textY, { align: "right" });
-        } else if (cfg.no === 4 || cfg.no === 5 || cfg.no === 6) {
-          // Baris Transport, Tiket (PP), Penginapan kosong tetap tampil "Rp   -" sesuai acuan
-          doc.text("Rp", xJumlah + 2, textY);
-          doc.text("-", xJumlah + wJumlah - 2, textY, { align: "right" });
+          doc.text(`${formatRupiah(jumlah)}`, rightM - 2, textY, { align: "right" });
         }
 
         y += rowH;
       });
 
-      // BARIS JUMLAH TOTAL
-      const totalRowH = 6.5;
+      const totalRowH = 6.8;
       doc.rect(tX, y, tW, totalRowH);
       doc.line(xJumlah, y, xJumlah, y + totalRowH);
-
-      doc.setFont(RILL_FONT, "normal");
-      doc.text("JUMLAH", xHari + wHari - 2, y + 4.6, { align: "right" });
+      doc.setFont(RILL_FONT, "bold");
+      doc.text("JUMLAH DITERIMA", xUraian + (wUraian + wSatuan + wHari) / 2, y + 4.6, { align: "center" });
       doc.text("Rp", xJumlah + 2, y + 4.6);
-      doc.text(grandTotal > 0 ? formatRupiah(grandTotal) : "-", xJumlah + wJumlah - 2, y + 4.6, { align: "right" });
+      doc.text(`${formatRupiah(grandTotal)}`, rightM - 2, y + 4.6, { align: "right" });
       y += totalRowH;
 
-      // BARIS TERBILANG MENYATU DI DALAM KOTAK TABEL
       const teksTerbilang = grandTotal > 0 ? `${terbilang(grandTotal)} Rupiah` : "Nol Rupiah";
-      doc.setFont(RILL_FONT, "italic");
+      const terbLines = doc.splitTextToSize(`Terbilang :  ${teksTerbilang}`, tW - 4);
+      const terbH = Math.max(7.2, terbLines.length * 4.6 + 2.4);
+      doc.rect(tX, y, tW, terbH);
+      doc.setFont(RILL_FONT, "bolditalic");
       doc.setFontSize(9.8);
-      const terbLines = doc.splitTextToSize(`Terbilang: ${teksTerbilang}`, tW - 4);
-      const terbRowH = Math.max(6.5, terbLines.length * 4.5 + 2);
-      doc.rect(tX, y, tW, terbRowH);
-      doc.text(terbLines, tX + 1.8, y + 4.6);
-      y += terbRowH + 16;
+      doc.text(terbLines, tX + 2, y + 4.8);
+      y += terbH + 5;
 
-      // BLOK TANDA TANGAN: KIRI = PELAKSANA SPD, KANAN = TIRAWUTA & BENDAHARA PENGELUARAN
+      const pernyataan = "        Bahwa berdasarkan Rincian Biaya/Daftar Riil Perjalanan Dinas ini telah kami terima dari Bendahara Pengeluaran Badan Perencanaan Pembangunan Daerah, Penelitian dan Pengembangan Kabupaten Kolaka Timur dalam bentuk tunai.";
       doc.setFont(RILL_FONT, "normal");
       doc.setFontSize(10);
+      y = renderJustifiedTextJsPdf(doc, pernyataan, leftM, y, boxW, 4.8, 315) + 4;
 
-      const leftSignCenterX = leftM + 26;
-      const rightSignCenterX = rightM - 36;
-
-      doc.text(`Tirawuta, ………………… ${tahunAktif}`, rightSignCenterX, y, { align: "center" });
-      y += 4.8;
-
-      doc.text("Yang Menerima,", leftSignCenterX, y, { align: "center" });
-      doc.text("Bendahara Pengeluaran", rightSignCenterX, y, { align: "center" });
-      y += 4.8;
-      doc.text("Pelaksana SPD", leftSignCenterX, y, { align: "center" });
-
-      y += 22; // Ruang tanda tangan basah
-
-      doc.setFont(RILL_FONT, "bold");
-      drawUnderlinedText(doc, nama, leftSignCenterX, y, { align: "center" });
-      drawUnderlinedText(doc, bendahara?.nama || "Sukma, S.A.B.", rightSignCenterX, y, { align: "center" });
-      y += 4.8;
+      const tglRillStr = `Tirawuta,            ${tahunAktif}`;
+      const colLeftCenter = leftM + 35;
+      const colRightCenter = leftM + 130;
 
       doc.setFont(RILL_FONT, "normal");
-      doc.text(`NIP. ${nipPelaksana}`, leftSignCenterX, y, { align: "center" });
-      doc.text(`NIP. : ${bendahara?.nip || "19990320 202506 2 004"}`, rightSignCenterX, y, { align: "center" });
-      y += 12;
-
-      // MENGETAHUI KEPALA BAPPEDA LITBANG (TENGAH BAWAH)
-      const centerPageX = (leftM + rightM) / 2;
-      doc.setFont(RILL_FONT, "bold");
-      doc.text("MENGETAHUI", centerPageX, y, { align: "center" });
-      y += 4.8;
-      doc.setFont(RILL_FONT, "normal");
-      doc.text("KEPALA BAPPEDA LITBANG KAB. KOLAKA TIMUR", centerPageX, y, { align: "center" });
-      y += 21;
+      doc.text("Mengetahui / Menyetujui :", colLeftCenter, y, { align: "center" });
+      doc.text(tglRillStr, colRightCenter, y, { align: "center" });
+      y += 4.6;
+      doc.text("Bendahara Pengeluaran,", colLeftCenter, y, { align: "center" });
+      doc.text("Yang menerima,", colRightCenter, y, { align: "center" });
+      y += 22;
 
       doc.setFont(RILL_FONT, "bold");
-      drawUnderlinedText(doc, kepala?.nama || "Ferry Armeinus, S.T., M.Eng.Sc.", centerPageX, y, { align: "center" });
-      y += 4.8;
+      drawUnderlinedText(doc, bendahara?.nama || "-", colLeftCenter, y, { align: "center" });
+      drawUnderlinedText(doc, nama, colRightCenter, y, { align: "center" });
+      y += 4.6;
       doc.setFont(RILL_FONT, "normal");
-      if (kepala?.pangkatGol && kepala.pangkatGol !== "-") {
-        doc.text(kepala.pangkatGol, centerPageX, y, { align: "center" });
-        y += 4.8;
-      }
-      doc.text(`NIP. ${kepala?.nip || "19770515 200112 1 006"}`, centerPageX, y, { align: "center" });
+      doc.text(bendahara?.nip ? `NIP. ${bendahara.nip}` : "", colLeftCenter, y, { align: "center" });
+      doc.text(nipPelaksana !== "-" ? `NIP. ${nipPelaksana}` : "", colRightCenter, y, { align: "center" });
+      y += 10;
 
-      const namaFileClean = nama.replace(/[\/:*?"<>|]/g, "").replace(/\s+/g, "_");
-      doc.save(`RILL_F4_${namaFileClean}.pdf`);
+      const centerPage = 107;
+      doc.setFont(RILL_FONT, "normal");
+      doc.text("Mengetahui :", centerPage, y, { align: "center" });
+      y += 4.6;
+      doc.text("Kepala Bappeda Litbang", centerPage, y, { align: "center" });
+      y += 4.6;
+      doc.text("Kabupaten Kolaka Timur,", centerPage, y, { align: "center" });
+      y += 22;
+      doc.setFont(RILL_FONT, "bold");
+      drawUnderlinedText(doc, kepala?.nama || "-", centerPage, y, { align: "center" });
+      y += 4.6;
+      doc.setFont(RILL_FONT, "normal");
+      doc.text(kepala?.nip ? `NIP. ${kepala.nip}` : "", centerPage, y, { align: "center" });
+
+      const cleanNama = nama.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      const cleanTujuan = tujuan.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      const fileName = `RILL_${cleanNama}_${cleanTujuan}.pdf`;
+
+      doc.save(fileName);
     }
 
-    // GENERATOR PDF TANDA BUKTI KAS — UKURAN F4 DIBAGI DUA (210 mm x 165 mm, LANSKAP)
-    function drawParallelogramJsPdf(doc, x, y, w, h, skew = 4.2) {
-      // Jajaran genjang condong kanan (/ ... /) persis seperti gambar contoh
-      doc.lines(
-        [
-          [w, 0],
-          [-skew, h],
-          [-w, 0],
-          [skew, -h]
-        ],
-        x + skew,
-        y,
-        [1, 1],
-        "S",
-        true
-      );
-    }
-
+    // GENERATOR PDF TANDA BUKTI KAS — UKURAN 1/2 F4 LANDSCAPE (215 mm x 165 mm) PERSIS CONTOH LAMPIRAN
     async function unduhPdfTandaBuktiKas() {
+      if (!validasiPelaksanaRill()) return;
       const { jsPDF } = window.jspdf;
-      // F4 dibagi dua: 210 mm x 165 mm (Lanskap)
-      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [210, 165], compress: true });
-      const TBK_FONT = await loadCambriaFontsToJsPdf(doc);
+      // 1/2 F4 Landscape (Lebar 215 mm x Tinggi 165 mm)
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [215, 165], compress: true });
+      const FONT_KAS = await loadCambriaFontsToJsPdf(doc);
 
       const nama = document.getElementById("rillNama")?.value.trim() || "-";
       const empId = Number(document.getElementById("rillSelectPegawai")?.value || 0);
       const emp = masterPegawai.find(p => p.id === empId);
       const nipPelaksana = emp?.nip && emp.nip !== "-" ? emp.nip : "-";
+      const tujuan = document.getElementById("rillTujuan")?.value.trim() || "-";
+      const lama = document.getElementById("rillLama")?.value.trim() || "-";
+      const maksud = document.getElementById("rillMaksud")?.value.trim() || "-";
 
-      const bendId = Number(document.getElementById("rillSelectBendahara")?.value || 0);
-      const bendahara = masterPegawai.find(p => p.id === bendId) || getBendaharaAktif();
-      const kepala = getKepalaBadanAktif();
+      const noTengah = document.getElementById("nomorUrutSpt")?.value.trim() || "        ";
       const tahunAktif = new Date().getFullYear();
+      const nomorSptLengkap = `800.1.11.1/${noTengah}/${kodePerjadin}/BAPPEDA/${tahunAktif}`;
 
+      const valTetap = document.getElementById("tglDitetapkan")?.value;
+      const dTetap = valTetap ? new Date(valTetap + "T00:00:00") : new Date();
+      const dTetapValid = isNaN(dTetap.getTime()) ? new Date() : dTetap;
+      const bulanSptStr = BULAN_INDO[dTetapValid.getMonth()];
+      const tglSptStr = `${bulanSptStr} ${dTetapValid.getFullYear()}`;
+
+      const bendahara = getBendaharaAktif();
+      const kepala = getKepalaBadanAktif();
       const grandTotal = hitungTotalRill();
-      const nominalFormatted = grandTotal > 0 ? formatRupiah(grandTotal) : "-";
-      const terbilangFull = grandTotal > 0 ? `${terbilang(grandTotal)} Rupiah` : "Nol Rupiah";
+      const teksTerbilang = grandTotal > 0 ? `${terbilang(grandTotal)} Rupiah` : "Nol Rupiah";
 
-      // Susun kalimat "Yaitu untuk pembayaran :" mengikuti SPT dengan awalan & akhiran sesuai format
-      const tujuan = document.getElementById("rillTujuan")?.value.trim() || document.getElementById("tempatTujuan")?.value || "Kota Kendari";
-      const jenisPerjadinLabel = kecamatanDalamDaerah.includes(tujuan) ? "Dalam Daerah" : "Luar Daerah";
-      const maksud = (document.getElementById("rillMaksud")?.value.trim() || document.getElementById("maksudPerjalanan")?.value.trim() || "Melaksanakan perjalanan dinas").replace(/\.+$/, "");
+      const mL = 13;
+      const mR = 202;
+      const boxW = mR - mL; // 189 mm
+      let y = 13;
+
+      // JUDUL DOKUMEN
+      doc.setFont(FONT_KAS, "bold");
+      doc.setFontSize(11);
+      doc.text("TANDA BUKTI KAS", 107.5, y, { align: "center" });
+      y += 4.6;
+      doc.text("NOMOR :                       /2026", 107.5, y, { align: "center" });
+      y += 5;
+
+      // KOTAK HEADER INFORMASI ANGGARAN
+      const hdrTopY = y;
+      let curY = hdrTopY + 4.3;
+      const colLblX = mL + 3;
+      const colSepX = mL + 47;
+      const colValX = mL + 50;
+      const valMaxW = mR - colValX - 3;
+
+      const drawHdrLine = (lbl, val, boldVal = false) => {
+        doc.setFont(FONT_KAS, "normal");
+        doc.setFontSize(8.8);
+        doc.text(lbl, colLblX, curY);
+        doc.text(":", colSepX, curY);
+        doc.setFont(FONT_KAS, boldVal ? "bold" : "normal");
+        const lines = doc.splitTextToSize(val || "-", valMaxW);
+        doc.text(lines, colValX, curY);
+        curY += Math.max(1, lines.length) * 3.8;
+      };
+
+      drawHdrLine("Tahun Anggaran", "2026");
+      drawHdrLine("Nomor Bukti / Kuitansi", "           / 2026");
+      drawHdrLine("Program", "Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota");
+      drawHdrLine("Kegiatan", "Administrasi Umum Perangkat Daerah");
+      drawHdrLine("Sub Kegiatan", "Penyelenggaraan Rapat Koordinasi dan Konsultasi SKPD");
+      drawHdrLine("Kode Rekening", "5.1.02.04.01.0001 / Belanja Perjalanan Dinas Biasa", true);
+
+      const hdrBottomY = curY + 0.6;
+      doc.setLineWidth(0.32);
+      doc.rect(mL, hdrTopY, boxW, hdrBottomY - hdrTopY);
+      y = hdrBottomY;
+
+      // KOTAK ISI PENERIMAAN & TERBILANG
+      const bodyTopY = y;
+      curY = bodyTopY + 4.5;
+
+      doc.setFont(FONT_KAS, "normal");
+      doc.setFontSize(8.8);
+      doc.text("Sudah Terima dari", colLblX, curY);
+      doc.text(":", colSepX, curY);
+      const terimaDariLines = doc.splitTextToSize("Bendahara Pengeluaran Badan Perencanaan Pembangunan Daerah Penelitian dan Pengembangan Kabupaten Kolaka Timur", valMaxW);
+      doc.text(terimaDariLines, colValX, curY);
+      curY += terimaDariLines.length * 3.8 + 0.6;
+
+      doc.text("Jumlah Uang", colLblX, curY);
+      doc.text(":", colSepX, curY);
+      doc.setFont(FONT_KAS, "bold");
+      doc.text(`Rp. ${formatRupiah(grandTotal)},-`, colValX, curY);
+      curY += 4.4;
+
+      doc.setFont(FONT_KAS, "normal");
+      doc.text("Terbilang", colLblX, curY);
+      doc.text(":", colSepX, curY);
+      doc.setFont(FONT_KAS, "bolditalic");
+      const terbLines = doc.splitTextToSize(teksTerbilang, valMaxW);
+      doc.text(terbLines, colValX, curY);
+      curY += terbLines.length * 3.8 + 0.8;
+
+      doc.setFont(FONT_KAS, "normal");
+      doc.text("Untuk Pembayaran", colLblX, curY);
+      doc.text(":", colSepX, curY);
+      const cleanMaksud = maksud.endsWith(".") ? maksud.slice(0, -1) : maksud;
+      const uraianPembayaran = `Belanja Perjalanan Dinas Biasa dalam rangka ${cleanMaksud} di ${tujuan}, selama ${lama} sesuai SPT No. ${nomorSptLengkap}, Tanggal ${tglSptStr}.`;
+      const uraianLines = doc.splitTextToSize(uraianPembayaran, valMaxW);
+      doc.text(uraianLines, colValX, curY);
+      curY += uraianLines.length * 3.8 + 1.5;
+
+      const bodyBottomY = curY;
+      doc.rect(mL, bodyTopY, boxW, bodyBottomY - bodyTopY);
+      y = bodyBottomY;
+
+      // KOTAK TANDA TANGAN 3 KOLOM
+      const sigTopY = y;
+      const col1W = 63;
+      const col2W = 63;
+      const col3W = boxW - col1W - col2W; // 63 mm
+      const xCol1 = mL;
+      const xCol2 = mL + col1W;
+      const xCol3 = xCol2 + col2W;
+
+      const c1Center = xCol1 + col1W / 2;
+      const c2Center = xCol2 + col2W / 2;
+      const c3Center = xCol3 + col3W / 2;
+
+      const sigH = 44;
+      doc.rect(mL, sigTopY, boxW, sigH);
+      doc.line(xCol2, sigTopY, xCol2, sigTopY + sigH);
+      doc.line(xCol3, sigTopY, xCol3, sigTopY + sigH);
+
+      let sY = sigTopY + 4.5;
+      doc.setFont(FONT_KAS, "normal");
+      doc.setFontSize(8.5);
+
+      // Kolom 1: Kepala Badan
+      doc.text("Mengetahui / Menyetujui :", c1Center, sY, { align: "center" });
+      doc.text("Kepala Bappeda Litbang", c1Center, sY + 3.6, { align: "center" });
+      doc.text("Kabupaten Kolaka Timur,", c1Center, sY + 7.2, { align: "center" });
+
+      // Kolom 2: Bendahara Pengeluaran
+      doc.text("Lunas Dibayar Tanggal :", c2Center, sY, { align: "center" });
+      doc.text("Bendahara Pengeluaran,", c2Center, sY + 3.6, { align: "center" });
+
+      // Kolom 3: Yang Menerima
+      doc.text(`Tirawuta,            ${tahunAktif}`, c3Center, sY, { align: "center" });
+      doc.text("Yang Menerima,", c3Center, sY + 3.6, { align: "center" });
+
+      // Nama & NIP di bagian bawah kotak tanda tangan
+      const nameY = sigTopY + sigH - 7.5;
+      doc.setFont(FONT_KAS, "bold");
+      doc.setFontSize(8.5);
+      drawUnderlinedText(doc, kepala?.nama || "-", c1Center, nameY, { align: "center" });
+      drawUnderlinedText(doc, bendahara?.nama || "-", c2Center, nameY, { align: "center" });
+      drawUnderlinedText(doc, nama, c3Center, nameY, { align: "center" });
+
+      doc.setFont(FONT_KAS, "normal");
+      doc.setFontSize(8.2);
+      doc.text(kepala?.nip ? `NIP. ${kepala.nip}` : "", c1Center, nameY + 3.8, { align: "center" });
+      doc.text(bendahara?.nip ? `NIP. ${bendahara.nip}` : "", c2Center, nameY + 3.8, { align: "center" });
+      doc.text(nipPelaksana !== "-" ? `NIP. ${nipPelaksana}` : "", c3Center, nameY + 3.8, { align: "center" });
+
+      const cleanNama = nama.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      const cleanTujuan = tujuan.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      doc.save(`TANDA_BUKTI_KAS_${cleanNama}_${cleanTujuan}.pdf`);
+    }
+
+    // GENERATOR PDF SPD — UKURAN F4 PORTRAIT (210 mm x 330 mm) PERSIS CONTOH SURAT PERJALANAN DINAS (SPD).pdf
+    async function unduhPdfSpdF4() {
+      if (!validasiPelaksanaRill()) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: [210, 330], compress: true });
+      const FONT_SPD = await loadCambriaFontsToJsPdf(doc);
+
+      const nama = document.getElementById("rillNama")?.value.trim() || "-";
+      const empId = Number(document.getElementById("rillSelectPegawai")?.value || 0);
+      const emp = masterPegawai.find(p => p.id === empId);
+      const nipPelaksana = emp?.nip && emp.nip !== "-" ? emp.nip : "-";
+      const pangkat = document.getElementById("rillPangkat")?.value.trim() || "-";
+      const jabatan = document.getElementById("rillJabatan")?.value.trim() || "-";
+      const berangkat = document.getElementById("rillBerangkat")?.value.trim() || "Tirawuta";
+      const tujuan = document.getElementById("rillTujuan")?.value.trim() || "-";
+      const lama = document.getElementById("rillLama")?.value.trim() || "-";
+      const maksud = document.getElementById("rillMaksud")?.value.trim() || "-";
+
       const valTgl1 = document.getElementById("tglBerangkat")?.value;
       const valTgl2 = document.getElementById("tglKembali")?.value;
-      const tgl1 = formatTanggalIndo(valTgl1);
-      const tgl2 = formatTanggalIndo(valTgl2);
-      const bulanTahunTtd = (() => {
-        const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-        const dSrc = valTgl2 ? new Date(valTgl2 + "T00:00:00") : new Date();
-        const dValid = isNaN(dSrc.getTime()) ? new Date() : dSrc;
-        return `${namaBulan[dValid.getMonth()]} ${dValid.getFullYear()}`;
-      })();
+      const valTetap = document.getElementById("tglDitetapkan")?.value;
+      const tglBerangkatStr = formatTanggalIndo(valTgl1);
+      const tglKembaliStr = formatTanggalIndo(valTgl2);
 
-      const rentangTanggalText = (valTgl1 && valTgl2 && valTgl1 === valTgl2)
-        ? `Pada tanggal ${tgl1}`
-        : `Pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+      const dTetap = valTetap ? new Date(valTetap + "T00:00:00") : new Date();
+      const dTetapValid = isNaN(dTetap.getTime()) ? new Date() : dTetap;
+      const tahunAktif = dTetapValid.getFullYear();
+      const bulanTahunSpt = `${BULAN_INDO[dTetapValid.getMonth()]} ${tahunAktif}`;
 
-      // Split nama untuk menebalkan nama penerima di tengah kalimat ("an. NAMA PENERIMA. sesuai SPT...")
-      const teksSebelumNama = `Bayar Perjalanan Dinas ${jenisPerjadinLabel} (${tujuan}) ${maksud}. ${rentangTanggalText}, an. `;
-      const teksSetelahNama = `. sesuai SPT dan SPPD terlampir.`;
-
-      const leftM = 11;
-      const rightM = 199;
-      const fullW = rightM - leftM; // 188 mm
-      let y = 12;
-
-      // =====================================================================
-      // 1. HEADER 3 KOLOM (TAHUN ANGGARAN | TANDA BUKTI KAS | KODE REKENING)
-      // =====================================================================
-      const col1End = leftM + 48;
-      const col2End = rightM - 56;
-      const headerTop = y - 4;
-      const headerBottom = y + 18.5;
-
-      doc.setLineWidth(0.45);
-      doc.line(col1End, headerTop, col1End, headerBottom);
-      doc.line(col2End, headerTop, col2End, headerBottom);
-      doc.line(leftM, headerBottom, rightM, headerBottom);
-
-      // Kolom Kiri: TAHUN ANGGARAN
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(9.5);
-      doc.text("TAHUN ANGGARAN", (leftM + col1End) / 2, y + 1.5, { align: "center" });
-      doc.setFontSize(10);
-      doc.text(String(tahunAktif), (leftM + col1End) / 2, y + 9, { align: "center" });
-
-      // Kolom Tengah: Tanda Bukti Kas (Bold + Underline) + No. + Beban
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(14);
-      drawUnderlinedText(doc, "Tanda Bukti Kas", (col1End + col2End) / 2, y + 2.5, { align: "center" });
-
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(9.5);
-      doc.text("No.", col1End + 2.5, y + 9);
-
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(10);
-      doc.text("Beban  :  UP / GU / TU / LS", (col1End + col2End) / 2, y + 15.5, { align: "center" });
-
-      // Kolom Kanan: KODE REKENING + Kotak Kosong
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(9.5);
-      doc.text("KODE REKENING", (col2End + rightM) / 2, y + 1.5, { align: "center" });
-      doc.setLineWidth(0.55);
-      doc.rect(col2End + 4, y + 4.5, (rightM - col2End) - 8, 6.8);
-
-      y = headerBottom + 6.5;
-
-      // =====================================================================
-      // 2. TERIMA DARI
-      // =====================================================================
-      const labelX = leftM + 1;
-      const colonX = leftM + 35;
-      const valX = leftM + 38.5;
-
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10);
-      doc.text("Terima dari", labelX, y);
-      doc.text(":", colonX, y);
-
-      const terimaDariLines = doc.splitTextToSize(
-        "Bendahara Pengeluaran Badan Perencanaan Pembangunan Daerah, Penelitian dan Pengembangan Kabupaten Kolaka Timur di Tirawuta.",
-        rightM - valX
-      );
-      doc.text(terimaDariLines, valX, y);
-      y += terimaDariLines.length * 4.7 + 3;
-
-      // =====================================================================
-      // 3. UANG SEBESAR + KOTAK JAJARAN GENJANG & GARIS === DINAMIS
-      // =====================================================================
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10);
-      doc.text("Uang Sebesar", labelX, y + 1);
-      doc.text(":", colonX, y + 1);
-      doc.text("Rp.", valX, y + 1);
-
-      const skewW = 3.8;
-      const boxNomX = valX + 8.5;
-      const boxNomW = 42;
-      const boxH = 7.2;
-      const boxTopY = y - 4.2;
-
-      doc.setLineWidth(0.35);
-      drawParallelogramJsPdf(doc, boxNomX, boxTopY, boxNomW, boxH, skewW);
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10.5);
-      doc.text(nominalFormatted, boxNomX + skewW + (boxNomW - skewW) / 2, y + 1, { align: "center" });
-
-      const denganHurufX = boxNomX + boxNomW + 3.5;
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10);
-      doc.text("dengan huruf", denganHurufX, y + 1);
-
-      const boxTerb1X = denganHurufX + 23.5;
-      const boxTerb1W = rightM - boxTerb1X;
-      drawParallelogramJsPdf(doc, boxTerb1X, boxTopY, boxTerb1W, boxH, skewW);
-
-      const boxTerb2X = valX + 5;
-      const boxTerb2W = rightM - boxTerb2X;
-      const boxTop2Y = boxTopY + boxH + 2.6;
-      drawParallelogramJsPdf(doc, boxTerb2X, boxTop2Y, boxTerb2W, boxH, skewW);
-
-      // Bagi teks terbilang ke kotak 1 (atas) dan kotak 2 (bawah) + tutup dengan tanda "=" sampai ujung kotak
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10);
-      const maxTextW1 = boxTerb1W - skewW - 6;
-      const maxTextW2 = boxTerb2W - skewW - 8;
-
-      const wordsTerb = terbilangFull.split(/\s+/).filter(Boolean);
-      let line1Words = [];
-      let line2Words = [];
-      for (const w of wordsTerb) {
-        const candidate = [...line1Words, w].join(" ");
-        if (line2Words.length === 0 && doc.getTextWidth(candidate + " -") <= maxTextW1) {
-          line1Words.push(w);
-        } else {
-          line2Words.push(w);
-        }
-      }
-
-      if (line2Words.length > 0) {
-        // Baris 1 di kotak kanan atas diakhiri " -"
-        const textBox1 = line1Words.join(" ") + " -";
-        doc.text(textBox1, boxTerb1X + skewW + 3, y + 1);
-
-        // Baris 2 di kotak panjang bawah + tanda "=" menutup sisa kotak sampai batas kanan
-        const baseText2 = line2Words.join(" ");
-        const startText2X = boxTerb2X + skewW + 5;
-        const limitRight2X = boxTerb2X + boxTerb2W - 3.5;
-        let fillEq = "";
-        while (doc.getTextWidth(baseText2 + " " + fillEq + "=") <= (limitRight2X - startText2X)) {
-          fillEq += "=";
-        }
-        doc.text(fillEq ? `${baseText2} ${fillEq}` : baseText2, startText2X, boxTop2Y + 5.1);
-      } else {
-        // Jika muat 1 baris di kotak kanan atas, tutup dengan "=" di kotak atas dan penuh "=" di kotak bawah
-        const baseText1 = line1Words.join(" ");
-        const startText1X = boxTerb1X + skewW + 3;
-        const limitRight1X = boxTerb1X + boxTerb1W - 3.5;
-        let fillEq1 = "";
-        while (doc.getTextWidth(baseText1 + " " + fillEq1 + "=") <= (limitRight1X - startText1X)) {
-          fillEq1 += "=";
-        }
-        doc.text(fillEq1 ? `${baseText1} ${fillEq1}` : baseText1, startText1X, y + 1);
-
-        const startText2X = boxTerb2X + skewW + 5;
-        const limitRight2X = boxTerb2X + boxTerb2W - 3.5;
-        let fillEq2 = "";
-        while (doc.getTextWidth(fillEq2 + "=") <= (limitRight2X - startText2X)) {
-          fillEq2 += "=";
-        }
-        if (fillEq2) doc.text(fillEq2, startText2X, boxTop2Y + 5.1);
-      }
-
-      y = boxTop2Y + boxH + 6.8;
-
-      // =====================================================================
-      // 4. YAITU UNTUK PEMBAYARAN + KOTAK KETERANGAN SURAT BUKTI SAH
-      // =====================================================================
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(10);
-      doc.text("Yaitu untuk pembayaran :", labelX, y);
-
-      // Kotak keterangan di bawah label "Yaitu untuk pembayaran :"
-      const noteBoxX = labelX + 1;
-      const noteBoxY = y + 2.2;
-      const noteBoxW = 43.5;
-      const noteBoxH = 18.5;
-      doc.setLineWidth(0.3);
-      doc.rect(noteBoxX, noteBoxY, noteBoxW, noteBoxH);
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(7.6);
-      const noteLines = [
-        "Surat-surat bukti yang sah",
-        "berupa surat pesanan/Surat",
-        "Perintah Kerja/Berita Acara,",
-        "dan lain-lain dilampirkan."
+      const tujuanDalamSultra = [
+        ...kecamatanDalamDaerah,
+        "Kota Kendari", "Prov. Sultra", "Kota Bau-Bau", "Raha", "Konawe",
+        "Bombana", "Wakatobi", "Buton", "Buton Utara", "Konawe Selatan",
+        "Konawe Utara", "Kolaka", "Kolaka Utara", "Muna Barat",
+        "Buton Selatan", "Buton Tengah", "Konawe Kepulauan"
       ];
-      noteLines.forEach((nl, i) => {
-        doc.text(nl, noteBoxX + 1.8, noteBoxY + 4 + i * 3.8);
-      });
+      const alatAngkut = tujuanDalamSultra.includes(tujuan) ? "Mobil, dll" : "Pesawat dan Mobil";
+      const kepala = getKepalaBadanAktif();
 
-      // Uraian pembayaran rata kanan-kiri (justified) dengan nama penerima BOLD
-      const payX = noteBoxX + noteBoxW + 3.5;
-      const payMaxW = rightM - payX;
-      const payLineH = 4.6;
+      const mL = 20;
+      const mR = 193;
+      const boxW = mR - mL; // 173 mm
+      let y = 14;
 
-      // Tokenisasi kata sambil menandai kata milik nama penerima agar dicetak bold
-      const tokens = [];
-      teksSebelumNama.trim().split(/\s+/).filter(Boolean).forEach(w => tokens.push({ text: w, bold: false }));
-      nama.trim().split(/\s+/).filter(Boolean).forEach(w => tokens.push({ text: w, bold: true }));
-      teksSetelahNama.trim().split(/\s+/).filter(Boolean).forEach(w => tokens.push({ text: w, bold: false }));
+      // KOP SURAT PEMKAB KOLAKA TIMUR - BAPPEDA LITBANG
+      const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
+      if (koltimData) {
+        doc.addImage(koltimData, "PNG", mL + 1, y - 1, 23.5, 25.5, undefined, "FAST");
+      }
 
-      const payLines = [];
-      let curTokens = [];
-      tokens.forEach(tok => {
-        const testStr = [...curTokens.map(t => t.text), tok.text].join(" ");
-        doc.setFont(TBK_FONT, tok.bold ? "bold" : "normal");
-        doc.setFontSize(9.8);
-        if (doc.getTextWidth(testStr) <= payMaxW || curTokens.length === 0) {
-          curTokens.push(tok);
-        } else {
-          payLines.push(curTokens);
-          curTokens = [tok];
-        }
-      });
-      if (curTokens.length > 0) payLines.push(curTokens);
+      const kopCenterX = 116;
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(12);
+      doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", kopCenterX, y + 4, { align: "center" });
 
-      let payY = y;
-      payLines.forEach((lineToks, lIdx) => {
-        const isLast = lIdx === payLines.length - 1;
-        doc.setFontSize(9.8);
-        const wordsW = lineToks.reduce((sum, t) => {
-          doc.setFont(TBK_FONT, t.bold ? "bold" : "normal");
-          return sum + doc.getTextWidth(t.text);
-        }, 0);
-        const standardSpace = doc.getTextWidth(" ");
-        const spaceW = (!isLast && lineToks.length > 1)
-          ? (payMaxW - wordsW) / (lineToks.length - 1)
-          : standardSpace;
+      doc.setFont(FONT_SPD, "bold");
+      doc.setFontSize(13.5);
+      doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", kopCenterX, y + 9.5, { align: "center" });
+      doc.text("PENELITIAN DAN PENGEMBANGAN", kopCenterX, y + 15, { align: "center" });
 
-        let cx = payX;
-        lineToks.forEach((t, tIdx) => {
-          doc.setFont(TBK_FONT, t.bold ? "bold" : "normal");
-          doc.text(t.text, cx, payY);
-          cx += doc.getTextWidth(t.text) + (tIdx < lineToks.length - 1 ? spaceW : 0);
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(8.5);
+      doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", kopCenterX, y + 19.8, { align: "center" });
+      doc.text("Sulawesi Tenggara, Pos-el: bappeda@kolakatimurkab.go.id", kopCenterX, y + 23.6, { align: "center" });
+
+      y += 26.5;
+      doc.setLineWidth(0.35);
+      doc.line(mL, y, mR, y);
+      doc.setLineWidth(1.0);
+      doc.line(mL, y + 1.1, mR, y + 1.1);
+      y += 6.5;
+
+      // BLOK KANAN ATAS: LAMPIRAN KE, KODE NO, NOMOR SPD
+      const metaX = 112;
+      const metaColonX = 138;
+      const metaValX = 141;
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(9.5);
+
+      doc.text("Lampiran Ke", metaX, y);
+      doc.text(":", metaColonX, y);
+      y += 4.5;
+
+      doc.text("Kode No.", metaX, y);
+      doc.text(":", metaColonX, y);
+      y += 4.5;
+
+      doc.text("Nomor", metaX, y);
+      doc.text(":", metaColonX, y);
+      doc.text(`000.1.2.3/          /BAPPEDA/${tahunAktif}`, metaValX, y);
+      y += 8.5;
+
+      // JUDUL DOKUMEN
+      doc.setFont(FONT_SPD, "bold");
+      doc.setFontSize(11.5);
+      drawUnderlinedText(doc, "SURAT PERJALANAN DINAS (SPD)", 106.5, y, { align: "center" });
+      y += 5.5;
+
+      // TABEL UTAMA 10 POIN SPD
+      const xNo = mL;
+      const xLbl = mL + 8;
+      const xVal = mL + 83;
+      const wNo = 8;
+      const wLbl = xVal - xLbl; // 75 mm
+      const wVal = mR - xVal;   // 90 mm
+      const padX = 2.2;
+      const lineH = 4.3;
+
+      doc.setLineWidth(0.32);
+
+      const drawSpdRow = (noStr, lblLines, valEntries, minH = 7.5) => {
+        doc.setFont(FONT_SPD, "normal");
+        doc.setFontSize(9.5);
+        const lblArr = Array.isArray(lblLines) ? lblLines : doc.splitTextToSize(lblLines, wLbl - padX * 2);
+        let totalValLines = 0;
+        const preparedVals = valEntries.map(entry => {
+          const text = typeof entry === "string" ? entry : entry.text;
+          const bold = typeof entry === "object" && entry.bold;
+          const prefix = typeof entry === "object" && entry.prefix ? entry.prefix : "";
+          doc.setFont(FONT_SPD, bold ? "bold" : "normal");
+          doc.setFontSize(9.5);
+          const availW = wVal - padX * 2 - (prefix ? 5.5 : 0);
+          const lines = doc.splitTextToSize(text || "", Math.max(20, availW));
+          totalValLines += Math.max(1, lines.length);
+          return { prefix, lines, bold };
         });
-        payY += payLineH;
+
+        const contentLines = Math.max(lblArr.length, totalValLines);
+        const rowH = Math.max(minH, contentLines * lineH + 3.8);
+
+        doc.rect(xNo, y, boxW, rowH);
+        doc.line(xLbl, y, xLbl, y + rowH);
+        doc.line(xVal, y, xVal, y + rowH);
+
+        doc.setFont(FONT_SPD, "normal");
+        doc.setFontSize(9.5);
+        if (noStr) doc.text(noStr, xNo + wNo / 2, y + 4.6, { align: "center" });
+        doc.text(lblArr, xLbl + padX, y + 4.6);
+
+        let curVY = y + 4.6;
+        preparedVals.forEach(item => {
+          doc.setFont(FONT_SPD, item.bold ? "bold" : "normal");
+          if (item.prefix) {
+            doc.text(item.prefix, xVal + padX, curVY);
+            doc.text(item.lines, xVal + padX + 5.5, curVY);
+          } else {
+            doc.text(item.lines, xVal + padX, curVY);
+          }
+          curVY += Math.max(1, item.lines.length) * lineH;
+        });
+
+        y += rowH;
+      };
+
+      // 1. PA / KPA / PPK
+      drawSpdRow(
+        "1.",
+        "Pengguna Anggaran / Kuasa Pengguna Anggaran / Pejabat Pembuat Komitmen",
+        [{ text: kepala?.nama || "-", bold: true }],
+        12
+      );
+
+      // 2. Nama / NIP Pelaksana
+      drawSpdRow(
+        "2.",
+        "Nama/NIP Pegawai yang Melaksanakan Perjalanan Dinas",
+        [
+          { text: nama, bold: true },
+          { text: nipPelaksana !== "-" ? nipPelaksana : "" }
+        ],
+        12.5
+      );
+
+      // 3. Pangkat, Jabatan, Tingkat Biaya (baris label 'c.' mengikuti tinggi jabLines jika jabatan > 1 baris)
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(9.5);
+      const jabWrappedLines = doc.splitTextToSize(jabatan || "", Math.max(20, wVal - padX * 2 - 5.5));
+      const extraJabLines = Math.max(0, jabWrappedLines.length - 1);
+      const lblRow3 = ["a. Pangkat dan Golongan", "b. Jabatan", ...Array(extraJabLines).fill(""), "c. Tingkat Biaya Perjalanan Dinas"];
+      drawSpdRow(
+        "3.",
+        lblRow3,
+        [
+          { prefix: "a.", text: pangkat },
+          { prefix: "b.", text: jabatan },
+          { prefix: "c.", text: "" }
+        ],
+        15
+      );
+
+      // 4. Maksud Perjalanan Dinas
+      drawSpdRow("4.", "Maksud Perjalanan Dinas", [maksud], 14);
+
+      // 5. Alat Angkut
+      drawSpdRow("5.", "Alat Angkut yang digunakan", [alatAngkut], 8);
+
+      // 6. Tempat Berangkat & Tempat Tujuan
+      drawSpdRow(
+        "6.",
+        ["a. Tempat berangkat", "b. Tempat tujuan"],
+        [
+          { prefix: "a.", text: berangkat },
+          { prefix: "b.", text: tujuan }
+        ],
+        11
+      );
+
+      // 7. Lamanya, Tanggal Berangkat, Tanggal Kembali
+      drawSpdRow(
+        "7.",
+        ["a. Lamanya perjalanan Dinas", "b. Tanggal berangkat", "c. Tanggal harus kembali"],
+        [
+          { prefix: "a.", text: lama },
+          { prefix: "b.", text: tglBerangkatStr },
+          { prefix: "c.", text: tglKembaliStr }
+        ],
+        15
+      );
+
+      // 8. Pengikut (Tabel 3 baris)
+      const pengikutHeadH = 7;
+      const pengikutSubH = 5.5;
+      const wSubTgl = 34;
+      const xSubKet = xVal + wSubTgl;
+
+      doc.rect(xNo, y, boxW, pengikutHeadH);
+      doc.line(xLbl, y, xLbl, y + pengikutHeadH);
+      doc.line(xVal, y, xVal, y + pengikutHeadH);
+      doc.line(xSubKet, y, xSubKet, y + pengikutHeadH);
+
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(9.5);
+      doc.text("8.", xNo + wNo / 2, y + 4.6, { align: "center" });
+      doc.text("Pengikut:", xLbl + padX, y + 4.6);
+      doc.text("Tanggal Lahir", xVal + wSubTgl / 2, y + 4.6, { align: "center" });
+      doc.text("Keterangan", xSubKet + (mR - xSubKet) / 2, y + 4.6, { align: "center" });
+      y += pengikutHeadH;
+
+      for (let i = 1; i <= 3; i++) {
+        doc.rect(xNo, y, boxW, pengikutSubH);
+        doc.line(xLbl, y, xLbl, y + pengikutSubH);
+        doc.line(xVal, y, xVal, y + pengikutSubH);
+        doc.line(xSubKet, y, xSubKet, y + pengikutSubH);
+        doc.text(`${i}.`, xLbl + padX, y + 3.9);
+        y += pengikutSubH;
+      }
+
+      // 9. Pembebanan Anggaran
+      drawSpdRow(
+        "9.",
+        ["Pembebanan Anggaran", "a. Instansi", "b. Mata Anggaran"],
+        [
+          { text: "" },
+          { prefix: "a.", text: "Bappeda Litbang Kab. Kolaka Timur" },
+          { prefix: "b.", text: "" }
+        ],
+        15
+      );
+
+      // 10. Keterangan lain-lain
+      drawSpdRow("10.", "Keterangan lain-lain", [""], 8.5);
+
+      y += 6;
+
+      // BLOK BAWAH: TEMBUSAN & TANDA TANGAN PA/KPA/PPK
+      doc.setFont(FONT_SPD, "normal");
+      doc.setFontSize(9.5);
+      doc.text("Tembusan disampaikan kepada :", mL, y);
+
+      const signX = 114;
+      const signColonX = 143;
+      const signValX = 146;
+
+      doc.text("Dikeluarkan di", signX, y);
+      doc.text(": Tirawuta", signColonX, y);
+      y += 4.6;
+
+      doc.text("Pada Tanggal", signX, y);
+      doc.text(":", signColonX, y);
+      doc.text(`       ${bulanTahunSpt}`, signValX, y);
+      y += 6.5;
+
+      const signCenterX = 152;
+      doc.setFont(FONT_SPD, "bold");
+      doc.text("PA/KPA/PPK", signCenterX, y, { align: "center" });
+      y += 20;
+
+      drawUnderlinedText(doc, kepala?.nama || "-", signCenterX, y, { align: "center" });
+      y += 4.5;
+      doc.setFont(FONT_SPD, "normal");
+      doc.text(kepala?.nip ? `NIP. ${kepala.nip}` : "", signCenterX, y, { align: "center" });
+
+      const cleanNama = nama.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      const cleanTujuan = tujuan.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
+      doc.save(`SPD_${cleanNama}_${cleanTujuan}.pdf`);
+    }
+
+    // =========================================================================
+    // 7. INTEGRASI SUPABASE & MASTER PEGAWAI V53
+    // =========================================================================
+    const SUPABASE_URL = "https://lplblcazvbbnduxwsmun.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxwbGJsY2F6dmJibmR1eHdzbXVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTE0ODQsImV4cCI6MjA5MTI4NzQ4NH0.h8t1_7nX71oX_t8F4h_e0-dZ7K-kQ9f5hS7p7W2iE-g";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const V53_GROUPS = [
+      "Kepala Badan",
+      "Sekretaris",
+      "Kepala Bidang",
+      "Kepala Sub Bagian",
+      "Fungsional Perencana",
+      "Pelaksana/Staf PNS",
+      "PPPK Penuh Waktu",
+      "PPPK Paruh Waktu"
+    ];
+
+    function detectV53Group(emp) {
+      if (emp?.extra_data?.employee_group) return emp.extra_data.employee_group;
+      const jabatan = String(emp?.jabatan || "").toLowerCase();
+      const status = String(emp?.status || "");
+      if (status === "PPPK Penuh Waktu") return "PPPK Penuh Waktu";
+      if (status === "PPPK Paruh Waktu") return "PPPK Paruh Waktu";
+      if (jabatan.includes("kepala bappeda") || jabatan.includes("kepala badan")) return "Kepala Badan";
+      if (jabatan.includes("sekretaris")) return "Sekretaris";
+      if (jabatan.includes("kepala bidang")) return "Kepala Bidang";
+      if (jabatan.includes("kepala sub bagian")) return "Kepala Sub Bagian";
+      if (jabatan.includes("perencana")) return "Fungsional Perencana";
+      return "Pelaksana/Staf PNS";
+    }
+
+    function detectV53Status(group) {
+      if (group === "PPPK Penuh Waktu") return "PPPK Penuh Waktu";
+      if (group === "PPPK Paruh Waktu") return "PPPK Paruh Waktu";
+      return "PNS";
+    }
+
+    let popupPegawaiFilter = "ALL";
+
+    function setFilterPegawaiPopup(filterKey, btnEl) {
+      popupPegawaiFilter = filterKey || "ALL";
+      document.querySelectorAll(".popup-stat-filter").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-filter") === popupPegawaiFilter);
       });
-
-      y = Math.max(noteBoxY + noteBoxH, payY) + 7.5;
-
-      // =====================================================================
-      // 5. TABEL PENANDATANGAN BAWAH (PENGGUNA ANGGARAN | BENDAHARA | PENERIMA)
-      // =====================================================================
-      const tblTopY = y;
-      const tblCol1W = 55;
-      const tblCol2W = 57;
-      const tblW = tblCol1W + tblCol2W; // 112 mm
-      const tblCol1X = leftM;
-      const tblCol2X = leftM + tblCol1W;
-      const recvCenterX = tblCol2X + tblCol2W + (rightM - (tblCol2X + tblCol2W)) / 2;
-
-      const row1H = 10.5;
-      const row2H = 5.6;
-      const row3H = 26.5;
-      const tblTotalH = row1H + row2H + row3H;
-
-      doc.setLineWidth(0.45);
-      // Garis kotak tabel 2 kolom (kiri & tengah)
-      doc.line(tblCol1X, tblTopY, tblCol1X + tblW, tblTopY);
-      doc.line(tblCol1X, tblTopY + row1H, tblCol1X + tblW, tblTopY + row1H);
-      doc.line(tblCol1X, tblTopY + row1H + row2H, tblCol1X + tblW, tblTopY + row1H + row2H);
-      doc.line(tblCol1X, tblTopY, tblCol1X, tblTopY + tblTotalH);
-      doc.line(tblCol2X, tblTopY, tblCol2X, tblTopY + tblTotalH);
-      doc.line(tblCol1X + tblW, tblTopY, tblCol1X + tblW, tblTopY + tblTotalH);
-
-      // Baris 1 Header Tabel + Tirawuta di kanan
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(9.8);
-      doc.text("Setuju dibayar", tblCol1X + tblCol1W / 2, tblTopY + 4.3, { align: "center" });
-      doc.text("Atasan Langsung", tblCol1X + tblCol1W / 2, tblTopY + 9.0, { align: "center" });
-
-      doc.text("Telah dibayar lunas", tblCol2X + tblCol2W / 2, tblTopY + 4.3, { align: "center" });
-      doc.text(`Tgl.      ${bulanTahunTtd}`, tblCol2X + tblCol2W / 2, tblTopY + 9.0, { align: "center" });
-
-      doc.text(`Tirawuta.      ${bulanTahunTtd}`, recvCenterX, tblTopY + 4.3, { align: "center" });
-      doc.text("Yang Menerima,", recvCenterX, tblTopY + 9.0, { align: "center" });
-
-      // Baris 2 Jabatan Pengelola Keuangan
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(9.8);
-      doc.text("Pengguna Anggaran", tblCol1X + tblCol1W / 2, tblTopY + row1H + 4.1, { align: "center" });
-      doc.text("Bendahara Pengeluaran", tblCol2X + tblCol2W / 2, tblTopY + row1H + 4.1, { align: "center" });
-
-      // Baris 3 Nama, Pangkat, NIP & Alamat Tirawuta
-      const signNameY = tblTopY + row1H + row2H + 17.5;
-      doc.setFont(TBK_FONT, "bold");
-      doc.setFontSize(9.6);
-      drawUnderlinedText(doc, kepala?.nama || "Ferry Armeinus, S.T., M.Eng.Sc.", tblCol1X + tblCol1W / 2, signNameY, { align: "center" });
-      drawUnderlinedText(doc, bendahara?.nama || "Sukma, S.A.B.", tblCol2X + tblCol2W / 2, signNameY, { align: "center" });
-      drawUnderlinedText(doc, nama, recvCenterX, signNameY, { align: "center" });
-
-      doc.setFont(TBK_FONT, "normal");
-      doc.setFontSize(9.3);
-      if (kepala?.pangkatGol && kepala.pangkatGol !== "-") {
-        doc.text(kepala.pangkatGol, tblCol1X + tblCol1W / 2, signNameY + 4.3, { align: "center" });
-        doc.text(`NIP. ${kepala?.nip || "19770515 200112 1 006"}`, tblCol1X + tblCol1W / 2, signNameY + 8.5, { align: "center" });
-      } else {
-        doc.text(`NIP. ${kepala?.nip || "19770515 200112 1 006"}`, tblCol1X + tblCol1W / 2, signNameY + 4.3, { align: "center" });
-      }
-
-      doc.text(`NIP. ${bendahara?.nip || "19990320 202506 2 004"}`, tblCol2X + tblCol2W / 2, signNameY + 4.3, { align: "center" });
-      doc.text("Alamat : Tirawuta", recvCenterX, signNameY + 4.3, { align: "center" });
-
-      const namaFileClean = nama.replace(/[\/:*?"<>|]/g, "").replace(/\s+/g, "_");
-      doc.save(`Tanda_Bukti_Kas_${namaFileClean}.pdf`);
+      renderV53();
     }
 
-    // =========================================================================
-    // 7. SUPABASE & MASTER PEGAWAI V53 (DENGAN JABATAN TAMBAHAN BENDAHARA)
-    // =========================================================================
-    const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
-    if (window.supabase && !window.onituSupabase) {
-      window.onituSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
+    function renderV53() {
+      const list = document.getElementById("v53MasterList");
+      if (!list) return;
+      const keyword = String(document.getElementById("v53SearchInput")?.value || "").trim().toLowerCase();
+      let totalTampil = 0;
 
-    async function loadMasterPegawaiFromSupabase() {
-      const client = window.onituSupabase;
-      if (!client) return;
-      const seedByNip = new Map(masterPegawaiSeed.map(p => [String(p.nip || "").replace(/\s+/g, ""), p]));
-
-      try {
-        const { data, error } = await client
-          .from("employees")
-          .select("id,nama,nip,pangkat_golongan,jabatan,unit_kerja,is_active,urutan,extra_data")
-          .eq("is_active", true)
-          .order("urutan", { ascending: true })
-          .order("nama", { ascending: true });
-        if (error) throw error;
-
-        if (data && data.length > 0) {
-          masterPegawai = data.map((row, index) => {
-            const nip = row.nip == null ? "-" : String(row.nip).trim() || "-";
-            const nipClean = nip.replace(/\s+/g, "");
-            const extra = row.extra_data || {};
-            const seeded = seedByNip.get(nipClean);
-            const jabTambahan = extra.jabatan_tambahan
-              || (getLocalBendaharaOverride() ? (getLocalBendaharaOverride() === nipClean ? "Bendahara Pengeluaran" : "") : (seeded?.jabatanTambahan || ""));
-
-            return {
-              id: index + 1,
-              supabaseId: row.id,
-              nama: String(row.nama || "").trim(),
-              nip,
-              status: extra.employee_group || extra.status_kepegawaian || seeded?.status || "PNS",
-              pangkatGol: row.pangkat_golongan || "-",
-              jabatan: row.jabatan || "Staf Bappeda Litbang",
-              jabatanTambahan: jabTambahan,
-              extra_data: { ...extra, jabatan_tambahan: jabTambahan }
-            };
+      const htmlGroups = V53_GROUPS.map(group => {
+        const rows = masterPegawai
+          .map((emp, idx) => ({ emp, idx }))
+          .filter(({ emp }) => {
+            if (detectV53Group(emp) !== group) return false;
+            const grp = detectV53Group(emp);
+            if (popupPegawaiFilter === "PNS" && (grp === "PPPK Penuh Waktu" || grp === "PPPK Paruh Waktu")) return false;
+            if (popupPegawaiFilter === "PPPK Penuh Waktu" && grp !== "PPPK Penuh Waktu") return false;
+            if (popupPegawaiFilter === "PPPK Paruh Waktu" && grp !== "PPPK Paruh Waktu") return false;
+            if (keyword) {
+              const hay = `${emp.nama} ${emp.nip} ${emp.jabatan} ${emp.pangkatGol} ${getJabatanTambahanPegawai(emp)}`.toLowerCase();
+              if (!hay.includes(keyword)) return false;
+            }
+            return true;
           });
-          updateStatistik();
-          renderAssignedEmployees();
-          renderModalPegawai();
-          renderRillDropdowns();
-        }
-      } catch (err) {
-        console.warn("Menggunakan data lokal pegawai:", err.message);
-      }
-    }
 
-    (() => {
-      const groups = ["Kepala Badan", "Sekretaris", "Kepala Bidang", "Kepala Sub Bagian", "Fungsional Perencana", "Pelaksana/Staf PNS", "PPPK Penuh Waktu", "PPPK Paruh Waktu"];
-      const $ = id => document.getElementById(id);
+        if (!rows.length) return "";
+        totalTampil += rows.length;
 
-      const getGroup = emp => {
-        const saved = String(emp?.extra_data?.employee_group || "").trim();
-        if (groups.includes(saved)) return saved;
-        const status = String(emp?.status || "");
-        if (groups.includes(status)) return status;
-        const j = String(emp?.jabatan || "").toLowerCase();
-        if (j.includes("kepala bappeda") || j.includes("kepala badan")) return groups[0];
-        if (j.includes("sekretaris")) return groups[1];
-        if (j.includes("kepala bidang")) return groups[2];
-        if (j.includes("kepala sub")) return groups[3];
-        if (j.includes("perencana")) return groups[4];
-        return groups[5];
-      };
+        const items = rows.map(({ emp, idx }) => {
+          const jabTambahan = getJabatanTambahanPegawai(emp);
+          const badgeTambahan = jabTambahan
+            ? `<span class="badge-bendahara">${escapeHtml(jabTambahan)}</span>`
+            : "";
 
-      window.bukaMasterPegawaiV53 = () => {
-        const overlay = $('v53MasterModal');
-        overlay.classList.add('open');
-        renderV53();
-        const dialog = overlay.querySelector('.v53-master-dialog');
-        requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, getAnchorPegawaiDitugaskan(), 'below'));
-      };
-      window.tutupMasterPegawaiV53 = () => $('v53MasterModal').classList.remove('open');
-      window.tutupFormMasterV53 = () => $('v53FormOverlay').classList.remove('open');
-
-      function renderV53() {
-        const list = $('v53MasterList');
-        list.innerHTML = '';
-        groups.forEach(group => {
-          const rows = masterPegawai.map((emp, index) => ({ emp, index })).filter(x => getGroup(x.emp) === group);
-          if (!rows.length) return;
-          const section = document.createElement('section');
-          section.className = 'v53-group';
-          section.innerHTML = `<h3>${escapeHtml(group)}</h3>`;
-          rows.forEach(({ emp, index }) => {
-            const jabTamb = getJabatanTambahanPegawai(emp);
-            const badgeHtml = jabTamb ? `<span class="badge-bendahara">${escapeHtml(jabTamb)}</span>` : "";
-            const row = document.createElement('div');
-            row.className = 'v53-emp-row';
-            row.innerHTML = `
+          return `
+            <div class="v53-emp-row">
               <div>
-                <div class="v53-emp-name">${escapeHtml(emp.nama)}${badgeHtml}</div>
-                <div class="v53-emp-meta">NIP: ${escapeHtml(emp.nip || '-')} • ${escapeHtml(emp.pangkatGol || '-')} • ${escapeHtml(emp.jabatan || '-')}</div>
+                <div class="v53-emp-name">${escapeHtml(emp.nama || "-")}${badgeTambahan}</div>
+                <div class="v53-emp-meta">NIP. ${escapeHtml(emp.nip || "-")} • ${escapeHtml(emp.pangkatGol || "-")} • ${escapeHtml(emp.jabatan || "-")}</div>
               </div>
               <div class="v53-actions">
-                <button type="button" onclick="bukaFormMasterV53(${index})">Edit</button>
-                <button type="button" class="danger" onclick="hapusMasterV53(${index})">Hapus</button>
+                <button type="button" onclick="bukaFormMasterV53(${idx})">Edit</button>
+                <button type="button" class="danger" onclick="hapusPegawaiV53(${idx})">Hapus</button>
               </div>
-            `;
-            section.appendChild(row);
-          });
-          list.appendChild(section);
-        });
-      }
+            </div>
+          `;
+        }).join("");
 
-      window.bukaFormMasterV53 = index => {
-        const emp = index >= 0 ? masterPegawai[index] : null;
-        $('v53EditIndex').value = String(index);
-        $('v53FormTitle').textContent = emp ? 'Edit Data Pegawai' : 'Tambah Pegawai';
-        $('v53Nama').value = emp?.nama || '';
-        $('v53Nip').value = emp && emp.nip !== '-' ? emp.nip : '';
-        $('v53Group').value = emp ? getGroup(emp) : groups[5];
-        $('v53Pangkat').value = emp && emp.pangkatGol !== '-' ? emp.pangkatGol : '';
-        $('v53Jabatan').value = emp?.jabatan || '';
-        $('v53JabatanTambahan').value = emp ? getJabatanTambahanPegawai(emp) : '';
-        const overlay = $('v53FormOverlay');
-        overlay.classList.add('open');
-        const card = overlay.querySelector('.v53-form-card');
-        requestAnimationFrame(() => posisikanPopupKeAnchor(card, getAnchorPegawaiDitugaskan(), 'below'));
-      };
+        return `<section class="v53-group"><h3>${escapeHtml(group)} (${rows.length})</h3>${items}</section>`;
+      }).join("");
 
-      window.hapusMasterV53 = async index => {
-        const emp = masterPegawai[index];
-        if (!emp || !confirm(`Nonaktifkan pegawai "${emp.nama}"?`)) return;
-        if (window.onituSupabase && emp.supabaseId) {
-          await window.onituSupabase.from('employees').update({ is_active: false }).eq('id', emp.supabaseId);
-          await loadMasterPegawaiFromSupabase();
-        } else {
-          masterPegawai.splice(index, 1);
-          selectedIds = selectedIds.filter(id => id !== emp.id);
-          updateStatistik();
-          renderAssignedEmployees();
-        }
-        renderV53();
-      };
-
-      $('v53EmployeeForm').addEventListener('submit', async e => {
-        e.preventDefault();
-        const index = Number($('v53EditIndex').value);
-        const old = index >= 0 ? masterPegawai[index] : null;
-        const nama = $('v53Nama').value.trim();
-        const nip = $('v53Nip').value.trim() || '-';
-        const group = $('v53Group').value;
-        const pangkat = $('v53Pangkat').value.trim() || '-';
-        const jabatan = $('v53Jabatan').value.trim() || 'Staf Bappeda Litbang';
-        const jabTambahan = $('v53JabatanTambahan').value;
-        if (!nama) return;
-
-        // Validasi tunggal: hanya boleh ada 1 Bendahara Pengeluaran aktif
-        if (jabTambahan === "Bendahara Pengeluaran") {
-          setLocalBendaharaOverride(nip === '-' ? nama : nip.replace(/\s+/g, ""));
-          masterPegawai.forEach((p, idx) => {
-            if (idx !== index) {
-              p.jabatanTambahan = "";
-              if (p.extra_data) p.extra_data.jabatan_tambahan = "";
-            }
-          });
-        } else if (old && getJabatanTambahanPegawai(old) === "Bendahara Pengeluaran") {
-          setLocalBendaharaOverride("");
-        }
-
-        if (window.onituSupabase) {
-          if (jabTambahan === "Bendahara Pengeluaran") {
-            for (const p of masterPegawai) {
-              if (p.supabaseId && p.supabaseId !== old?.supabaseId && p.extra_data?.jabatan_tambahan === "Bendahara Pengeluaran") {
-                await window.onituSupabase.from('employees').update({
-                  extra_data: { ...(p.extra_data || {}), jabatan_tambahan: "" }
-                }).eq('id', p.supabaseId);
-              }
-            }
-          }
-
-          const payload = {
-            nama,
-            nip: nip === '-' ? null : nip,
-            pangkat_golongan: pangkat === '-' ? null : pangkat,
-            jabatan,
-            is_active: true,
-            extra_data: {
-              ...(old?.extra_data || {}),
-              employee_group: group,
-              status_kepegawaian: group.includes('PPPK') ? group : 'PNS',
-              jabatan_tambahan: jabTambahan
-            }
-          };
-          if (old?.supabaseId) {
-            await window.onituSupabase.from('employees').update(payload).eq('id', old.supabaseId);
-          } else {
-            await window.onituSupabase.from('employees').insert({ ...payload, urutan: masterPegawai.length + 1 });
-          }
-          await loadMasterPegawaiFromSupabase();
-        } else {
-          if (old) {
-            Object.assign(old, {
-              nama, nip, pangkatGol: pangkat, jabatan, status: group,
-              jabatanTambahan: jabTambahan,
-              extra_data: { ...(old.extra_data || {}), jabatan_tambahan: jabTambahan }
-            });
-          } else {
-            masterPegawai.push({
-              id: Date.now(), nama, nip, pangkatGol: pangkat, jabatan, status: group,
-              jabatanTambahan: jabTambahan,
-              extra_data: { jabatan_tambahan: jabTambahan }
-            });
-          }
-          updateStatistik();
-          renderAssignedEmployees();
-          renderRillDropdowns();
-        }
-        tutupFormMasterV53();
-        renderV53();
-      });
-    })();
-
-    // =========================================================================
-    // 8. INISIALISASI SAAT HALAMAN DIMUAT
-    // =========================================================================
-    function perbaruiTanggalSistemOtomatis(forceResetInput = false) {
-      const now = new Date();
-      const hariIniIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
-      const elPageDate = document.getElementById("pageDate");
-      if (elPageDate) {
-        elPageDate.textContent = new Intl.DateTimeFormat("id-ID", {
-          weekday: "long", day: "numeric", month: "long", year: "numeric"
-        }).format(now);
-      }
-
-      const elPageYear = document.getElementById("pageYear");
-      if (elPageYear) {
-        elPageYear.textContent = `Tahun Anggaran ${now.getFullYear()}`;
-      }
-
-      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
-        const inp = document.getElementById(id);
-        if (!inp) return;
-        if (forceResetInput || !inp.value) {
-          inp.value = hariIniIso;
-        }
-        const badge = inp.parentElement?.querySelector(".tgl-dmy-badge");
-        if (badge && inp.value) {
-          const [y, m, d] = inp.value.split("-").map(Number);
-          const dt = new Date(y, m - 1, d);
-          badge.textContent = new Intl.DateTimeFormat("id-ID", {
-            day: "numeric", month: "long", year: "numeric"
-          }).format(dt);
-        }
-      });
-
-      hitungLamaHari();
+      list.innerHTML = totalTampil > 0
+        ? htmlGroups
+        : `<div class="assigned-empty-state" style="margin:12px 0;">Tidak ada data pegawai yang cocok dengan filter / pencarian.</div>`;
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      perbaruiTanggalSistemOtomatis(true);
+    function bukaMasterPegawaiV53() {
+      const modal = document.getElementById("v53MasterModal");
+      if (!modal) return;
+      popupPegawaiFilter = "ALL";
+      document.querySelectorAll(".popup-stat-filter").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-filter") === "ALL");
+      });
+      const searchInp = document.getElementById("v53SearchInput");
+      if (searchInp) searchInp.value = "";
+      updateStatistik();
+      renderV53();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      const dialog = modal.querySelector(".v53-master-dialog");
+      const navBtn = document.getElementById("btnNavDataPegawai") || getAnchorPegawaiDitugaskan();
+      requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, navBtn, "below"));
+    }
 
-      const sesiAktif = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
-      if (sesiAktif) terapkanSesiLogin(sesiAktif.role, sesiAktif.nama);
+    function tutupMasterPegawaiV53() {
+      const modal = document.getElementById("v53MasterModal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
 
-      document.getElementById("selectPejabat").value = "";
-      const labelPejabatInit = document.getElementById("pejabatTerpilihLabel");
-      if (labelPejabatInit) labelPejabatInit.textContent = "-- Pilih Penandatangan SPT --";
-      const btnPejabatInit = document.getElementById("btnPilihPejabat");
-      if (btnPejabatInit) btnPejabatInit.disabled = true;
+    function bukaFormMasterV53(idx) {
+      const overlay = document.getElementById("v53FormOverlay");
+      if (!overlay) return;
+      document.getElementById("v53EditIndex").value = idx;
+      if (idx >= 0 && masterPegawai[idx]) {
+        const emp = masterPegawai[idx];
+        document.getElementById("v53FormTitle").textContent = "Edit Pegawai";
+        document.getElementById("v53Nama").value = emp.nama || "";
+        document.getElementById("v53Nip").value = emp.nip || "";
+        document.getElementById("v53Group").value = detectV53Group(emp);
+        document.getElementById("v53Pangkat").value = emp.pangkatGol || "-";
+        document.getElementById("v53Jabatan").value = emp.jabatan || "";
+        document.getElementById("v53JabatanTambahan").value = getJabatanTambahanPegawai(emp);
+      } else {
+        document.getElementById("v53FormTitle").textContent = "Tambah Pegawai";
+        document.getElementById("v53EmployeeForm").reset();
+        document.getElementById("v53EditIndex").value = -1;
+        document.getElementById("v53JabatanTambahan").value = "";
+      }
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      const card = overlay.querySelector(".v53-form-card");
+      const navBtn = document.getElementById("btnNavDataPegawai") || getAnchorPegawaiDitugaskan();
+      requestAnimationFrame(() => posisikanPopupKeAnchor(card, navBtn, "below"));
+    }
+
+    function tutupFormMasterV53() {
+      const overlay = document.getElementById("v53FormOverlay");
+      if (!overlay) return;
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    function bersihkanNamaGelarsV53(nama) {
+      return String(nama || "")
+        .toLowerCase()
+        .replace(/,\s*(s\.t|s\.p|s\.kom|s\.si|s\.e|s\.a\.b|s\.m|s\.pd|s\.km|s\.ak|s\.ip|s\.pi|m\.eng\.sc|m\.p|m\.kes|m\.p\.w\.k|m\.m)\.?.*/g, "")
+        .replace(/[^a-z\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function urutkanPegawaiV53(data) {
+      const urutanIndex = new Map(
+        masterPegawaiSeed.map((item, idx) => [
+          item.nip && item.nip !== "-" ? item.nip.replace(/\s+/g, "") : bersihkanNamaGelarsV53(item.nama),
+          idx
+        ])
+      );
+      return [...data].sort((a, b) => {
+        const keyA = a.nip && a.nip !== "-" ? a.nip.replace(/\s+/g, "") : bersihkanNamaGelarsV53(a.nama);
+        const keyB = b.nip && b.nip !== "-" ? b.nip.replace(/\s+/g, "") : bersihkanNamaGelarsV53(b.nama);
+        const idxA = urutanIndex.has(keyA) ? urutanIndex.get(keyA) : Number.MAX_SAFE_INTEGER;
+        const idxB = urutanIndex.has(keyB) ? urutanIndex.get(keyB) : Number.MAX_SAFE_INTEGER;
+        if (idxA !== idxB) return idxA - idxB;
+        return (a.id || 0) - (b.id || 0);
+      });
+    }
+
+    async function muatPegawaiDariSupabase() {
+      try {
+        const { data, error } = await supabaseClient
+          .from("master_pegawai")
+          .select("*")
+          .order("id", { ascending: true });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          const seedPayload = masterPegawaiSeed.map(p => ({
+            nama: p.nama,
+            nip: p.nip,
+            status: p.status,
+            pangkat_gol: p.pangkatGol,
+            jabatan: p.jabatan,
+            extra_data: {
+              employee_group: detectV53Group(p),
+              jabatan_tambahan: p.jabatanTambahan || ""
+            }
+          }));
+          const { data: inserted, error: insertError } = await supabaseClient
+            .from("master_pegawai")
+            .insert(seedPayload)
+            .select("*");
+          if (!insertError && inserted) {
+            masterPegawai = inserted.map(row => ({
+              id: row.id,
+              nama: row.nama,
+              nip: row.nip || "-",
+              status: row.status || "PNS",
+              pangkatGol: row.pangkat_gol || "-",
+              jabatan: row.jabatan || "-",
+              jabatanTambahan: row.extra_data?.jabatan_tambahan || "",
+              extra_data: row.extra_data || {}
+            }));
+          }
+        } else {
+          masterPegawai = urutkanPegawaiV53(data.map(row => ({
+            id: row.id,
+            nama: row.nama,
+            nip: row.nip || "-",
+            status: row.status || "PNS",
+            pangkatGol: row.pangkat_gol || "-",
+            jabatan: row.jabatan || "-",
+            jabatanTambahan: row.extra_data?.jabatan_tambahan || "",
+            extra_data: row.extra_data || {}
+          })));
+        }
+      } catch (err) {
+        console.warn(" Menggunakan data pegawai lokal:", err);
+      }
 
       updateStatistik();
-      renderDasarSurat();
       renderAssignedEmployees();
-      updateKodePerjadin();
-      sinkronkanTampilanTanggalDmy();
-      sinkronkanDataSptKeRill(true);
-      renderRillDropdowns();
-      renderRillCostForm();
-      loadMasterPegawaiFromSupabase();
-
-      let tanggalTerakhir = new Date().toDateString();
-      setInterval(() => {
-        const sekarangStr = new Date().toDateString();
-        if (sekarangStr !== tanggalTerakhir) {
-          tanggalTerakhir = sekarangStr;
-          perbaruiTanggalSistemOtomatis(true);
-        }
-      }, 30000);
-    });
-
-    /* PENGATUR POSISI & PERILAKU POPOVER TERPADU */
-    (() => {
-      const MARGIN = 10;
-
-      function placePopover(boxEl, anchorEl, preferredSide = "below", matchAnchorWidth = false) {
-        if (!boxEl) return;
-
-        if (matchAnchorWidth && anchorEl) {
-          const aRect = anchorEl.getBoundingClientRect();
-          const targetW = Math.max(160, Math.round(aRect.width));
-          boxEl.style.width = `${targetW}px`;
-          boxEl.style.maxWidth = `${targetW}px`;
-        }
-
-        const boxRect = boxEl.getBoundingClientRect();
-        const popW = boxRect.width || 320;
-        const popH = boxRect.height || 260;
-
-        if (!anchorEl) {
-          boxEl.style.left = `${Math.max(MARGIN, Math.round((window.innerWidth - popW) / 2))}px`;
-          boxEl.style.top = `${Math.max(MARGIN, Math.round((window.innerHeight - popH) / 2))}px`;
-          return;
-        }
-
-        const rect = anchorEl.getBoundingClientRect();
-        let left = matchAnchorWidth ? rect.left : rect.left + (rect.width - popW) / 2;
-        if (left + popW > window.innerWidth - MARGIN) left = window.innerWidth - popW - MARGIN;
-        if (left < MARGIN) left = MARGIN;
-
-        let top;
-        if (preferredSide === "above") {
-          top = rect.top - popH - 6;
-          if (top < MARGIN) top = rect.bottom + 6;
-        } else {
-          top = rect.bottom + 6;
-          if (top + popH > window.innerHeight - MARGIN) {
-            top = Math.max(MARGIN, rect.top - popH - 6);
-          }
-        }
-
-        if (top + popH > window.innerHeight - MARGIN) {
-          top = Math.max(MARGIN, window.innerHeight - popH - MARGIN);
-        }
-
-        boxEl.style.left = `${Math.round(left)}px`;
-        boxEl.style.top = `${Math.round(top)}px`;
+      if (document.getElementById("modalPilihPegawai")?.classList.contains("open")) {
+        renderModalPegawai();
       }
-
-      function syncAllOpenPopovers() {
-        const pegawaiAnchor = document.getElementById("assignedEmployeesList")?.closest(".glass-card");
-
-        const pegModal = document.getElementById("modalPilihPegawai");
-        if (pegModal?.classList.contains("open")) {
-          placePopover(pegModal.querySelector(".modal-box"), pegawaiAnchor, "below", false);
-        }
-
-        const pejModal = document.getElementById("modalPilihPejabat");
-        if (pejModal?.classList.contains("open")) {
-          const btnPejabat = document.getElementById("btnPilihPejabat");
-          placePopover(pejModal.querySelector(".modal-box"), btnPejabat, "above", true);
-        }
-
-        const v53Master = document.getElementById("v53MasterModal");
-        if (v53Master?.classList.contains("open")) {
-          placePopover(v53Master.querySelector(".v53-master-dialog"), pegawaiAnchor, "below", false);
-        }
-
-        const v53Form = document.getElementById("v53FormOverlay");
-        if (v53Form?.classList.contains("open")) {
-          placePopover(v53Form.querySelector(".v53-form-card"), pegawaiAnchor, "below", false);
-        }
-      }
-
-      function closeAllPopovers() {
-        if (typeof tutupKalenderPopup === "function") tutupKalenderPopup();
-        if (typeof tutupFormMasterV53 === "function") tutupFormMasterV53();
-        if (typeof tutupMasterPegawaiV53 === "function") tutupMasterPegawaiV53();
-        if (typeof tutupModal === "function") {
-          tutupModal("modalPilihPegawai");
-          tutupModal("modalPilihPejabat");
-        }
-      }
-
-      const popoverContainers = [
-        "modalPilihPegawai",
-        "modalPilihPejabat",
-        "v53MasterModal",
-        "v53FormOverlay"
-      ];
-
-      popoverContainers.forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-
-        el.addEventListener("click", (e) => {
-          if (e.target === el) closeAllPopovers();
-        });
-
-        const observer = new MutationObserver(() => {
-          if (el.classList.contains("open")) {
-            requestAnimationFrame(syncAllOpenPopovers);
-          }
-        });
-        observer.observe(el, { attributes: true, attributeFilter: ["class"] });
-      });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAllPopovers();
-      });
-
-      window.addEventListener("resize", () => {
-        requestAnimationFrame(syncAllOpenPopovers);
-      });
-    })();
-
-    /* PENGATUR LOGO HEADER TRANSPARAN */
-    function setOnituHeaderLogo(src, options = {}) {
-      const badge = document.querySelector(".logo-badge");
-      if (!badge || !src) return;
-
-      const widthPx = options.width || options.size || null;
-      const heightPx = options.height || options.size || null;
-
-      if (widthPx) {
-        badge.style.width = typeof widthPx === "number" ? `${widthPx}px` : String(widthPx);
-      }
-      if (heightPx) {
-        badge.style.height = typeof heightPx === "number" ? `${heightPx}px` : String(heightPx);
-      }
-
-      const altText = options.alt || "Logo Instansi";
-      badge.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}" style="width:100%;height:100%;object-fit:contain;background:transparent;" />`;
+      renderV53();
+      if (typeof renderRillDropdowns === "function") renderRillDropdowns();
     }
 
-    window.setOnituHeaderLogo = setOnituHeaderLogo;
+    async function simpanPegawaiV53(event) {
+      event.preventDefault();
+      const idx = Number(document.getElementById("v53EditIndex").value);
+      const group = document.getElementById("v53Group").value;
+      const nip = document.getElementById("v53Nip").value.trim() || "-";
+      const jabTambahan = document.getElementById("v53JabatanTambahan").value.trim();
+      const payload = {
+        nama: document.getElementById("v53Nama").value.trim(),
+        nip,
+        status: detectV53Status(group),
+        pangkat_gol: document.getElementById("v53Pangkat").value.trim() || "-",
+        jabatan: document.getElementById("v53Jabatan").value.trim() || "-",
+        extra_data: {
+          ...(idx >= 0 && masterPegawai[idx]?.extra_data ? masterPegawai[idx].extra_data : {}),
+          employee_group: group,
+          jabatan_tambahan: jabTambahan
+        }
+      };
 
-    /* PENGATUR TEMA APPLE OS 27 (MODE TERANG / MODE GELAP) */
-    function setOnituTheme(mode) {
-      const theme = mode === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", theme);
-      try { localStorage.setItem("onitu_os27_theme", theme); } catch (_) {}
+      const btn = document.getElementById("v53SaveBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        // Jika dipilih sebagai Bendahara Pengeluaran, bersihkan status Bendahara dari pegawai lain
+        if (jabTambahan === "Bendahara Pengeluaran") {
+          setLocalBendaharaOverride(nip.replace(/\s+/g, ""));
+          masterPegawai.forEach(p => {
+            p.jabatanTambahan = "";
+            if (p.extra_data) p.extra_data.jabatan_tambahan = "";
+          });
+        }
+
+        if (idx >= 0 && masterPegawai[idx]) {
+          const targetId = masterPegawai[idx].id;
+          const { error } = await supabaseClient
+            .from("master_pegawai")
+            .update(payload)
+            .eq("id", targetId);
+          if (error) throw error;
+          masterPegawai[idx] = {
+            ...masterPegawai[idx],
+            nama: payload.nama,
+            nip: payload.nip,
+            status: payload.status,
+            pangkatGol: payload.pangkat_gol,
+            jabatan: payload.jabatan,
+            jabatanTambahan: jabTambahan,
+            extra_data: payload.extra_data
+          };
+        } else {
+          const { data, error } = await supabaseClient
+            .from("master_pegawai")
+            .insert([payload])
+            .select("*")
+            .single();
+          if (error) throw error;
+          masterPegawai.push({
+            id: data.id,
+            nama: data.nama,
+            nip: data.nip || "-",
+            status: data.status || "PNS",
+            pangkatGol: data.pangkat_gol || "-",
+            jabatan: data.jabatan || "-",
+            jabatanTambahan: jabTambahan,
+            extra_data: data.extra_data || {}
+          });
+        }
+
+        tutupFormMasterV53();
+        await muatPegawaiDariSupabase();
+      } catch (err) {
+        alert("Gagal menyimpan data pegawai ke database: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan";
+      }
+    }
+
+    async function hapusPegawaiV53(idx) {
+      const emp = masterPegawai[idx];
+      if (!emp) return;
+      if (!confirm(`Hapus pegawai "${emp.nama}" dari daftar?`)) return;
+
+      try {
+        const { error } = await supabaseClient
+          .from("master_pegawai")
+          .delete()
+          .eq("id", emp.id);
+        if (error) throw error;
+
+        selectedIds = selectedIds.filter(id => id !== emp.id);
+        masterPegawai.splice(idx, 1);
+        updateStatistik();
+        renderAssignedEmployees();
+        renderV53();
+        if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+      } catch (err) {
+        alert("Gagal menghapus pegawai dari database: " + (err.message || err));
+      }
+    }
+
+    // =========================================================================
+    // 8. TEMA TAMPILAN APPLE OS 27 (LIGHT & DARK MODE)
+    // =========================================================================
+    function setOnituTheme(theme) {
+      const mode = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", mode);
+      try {
+        localStorage.setItem("onitu_theme_mode", mode);
+      } catch (_) {}
 
       const btnLight = document.getElementById("btnThemeLight");
       const btnDark = document.getElementById("btnThemeDark");
-      if (btnLight) btnLight.classList.toggle("active", theme === "light");
-      if (btnDark) btnDark.classList.toggle("active", theme === "dark");
+      if (btnLight) btnLight.classList.toggle("active", mode === "light");
+      if (btnDark) btnDark.classList.toggle("active", mode === "dark");
     }
 
-    (() => {
-      let savedTheme = "light";
+    function initOnituTheme() {
+      let saved = "light";
       try {
-        savedTheme = localStorage.getItem("onitu_os27_theme") || "light";
+        saved = localStorage.getItem("onitu_theme_mode") || "light";
       } catch (_) {}
-      setOnituTheme(savedTheme);
-    })();
+      setOnituTheme(saved);
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI HALAMAN
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initOnituTheme();
+
+      const now = new Date();
+      document.getElementById("pageDate").textContent = now.toLocaleDateString("id-ID", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      document.getElementById("pageYear").textContent = `Tahun Anggaran ${now.getFullYear()}`;
+
+      document.getElementById("v53EmployeeForm")?.addEventListener("submit", simpanPegawaiV53);
+
+      document.getElementById("modalPilihPegawai")?.addEventListener("click", (e) => {
+        if (e.target.id === "modalPilihPegawai") tutupModal("modalPilihPegawai");
+      });
+
+      document.getElementById("modalPilihPejabat")?.addEventListener("click", (e) => {
+        if (e.target.id === "modalPilihPejabat") tutupModal("modalPilihPejabat");
+      });
+
+      document.getElementById("v53MasterModal")?.addEventListener("click", (e) => {
+        if (e.target.id === "v53MasterModal") tutupMasterPegawaiV53();
+      });
+
+      document.getElementById("v53FormOverlay")?.addEventListener("click", (e) => {
+        if (e.target.id === "v53FormOverlay") tutupFormMasterV53();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          tutupKalenderPopup();
+          tutupModal("modalPilihPegawai");
+          tutupModal("modalPilihPejabat");
+          tutupFormMasterV53();
+          tutupMasterPegawaiV53();
+        }
+      });
+
+      renderDasarSurat();
+      renderAssignedEmployees();
+      updateKodePerjadin();
+      updateStatistik();
+      sinkronkanTampilanTanggalDmy();
+      sinkronkanDataSptKeRill();
+      renderRillDropdowns();
+      renderRillCostForm();
+      muatPegawaiDariSupabase();
+
+      try {
+        const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+        if (sesi && sesi.role) {
+          terapkanSesiLogin(sesi.role, sesi.nama);
+        }
+      } catch (_) {}
+    });
   </script>
 </body>
 </html>
