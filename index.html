@@ -3276,7 +3276,7 @@
         y = yGarisSekda + 1.20 + ROW_STD + 1.2;
       } else {
         const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
-        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y, 25.0, 29.1, undefined, "FAST");
+        const logoBappedaW = 27.07, logoBappedaH = 29.40;
         const textCenterX = 117;
 
         // Baris 1 kop (15,75 pt)
@@ -3305,6 +3305,8 @@
 
         // Baris spasi sebelum garis kop (6 pt = 2,12 mm)
         y = kopY + ROW_SPASI;
+        // Bagian bawah logo tepat sejajar dengan garis pertama kop BAPPEDA.
+        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y - logoBappedaH, logoBappedaW, logoBappedaH, undefined, "FAST");
         doc.setLineWidth(0.35);
         doc.line(leftM, y, rightM, y);
         doc.setLineWidth(1.0);
