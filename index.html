@@ -3067,13 +3067,13 @@
         </div>
         <div style="display:flex; flex-direction:column; gap:7px;">
           <button type="button" class="btn-download-big" onclick="unduhPdfRillF4()">
-            📥 Unduh RILL (PDF F4)
+            📥 Unduh RILL
           </button>
           <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="unduhPdfTandaBuktiKas()">
-            🧾 Unduh Tanda Bukti Kas (½ F4)
+            🧾 Unduh TBK
           </button>
           <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="unduhPdfSpdF4()">
-            📄 Unduh SPD (PDF F4)
+            📄 Unduh SPD
           </button>
         </div>
       </div>
@@ -5050,59 +5050,57 @@
       const totalRowH = 6.8;
       doc.rect(tX, y, tW, totalRowH);
       doc.line(xJumlah, y, xJumlah, y + totalRowH);
-      doc.setFont(RILL_FONT, "bold");
-      doc.text("JUMLAH DITERIMA", xUraian + (wUraian + wSatuan + wHari) / 2, y + 4.6, { align: "center" });
+      doc.setFont(RILL_FONT, "normal");
+      doc.text("JUMLAH", xHari + wHari - 2, y + 4.6, { align: "right" });
       doc.text("Rp", xJumlah + 2, y + 4.6);
       doc.text(`${formatRupiah(grandTotal)}`, rightM - 2, y + 4.6, { align: "right" });
       y += totalRowH;
 
       const teksTerbilang = grandTotal > 0 ? `${terbilang(grandTotal)} Rupiah` : "Nol Rupiah";
-      const terbLines = doc.splitTextToSize(`Terbilang :  ${teksTerbilang}`, tW - 4);
+      const terbLines = doc.splitTextToSize(`Terbilang: ${teksTerbilang}`, tW - 4);
       const terbH = Math.max(7.2, terbLines.length * 4.6 + 2.4);
       doc.rect(tX, y, tW, terbH);
-      doc.setFont(RILL_FONT, "bolditalic");
+      doc.setFont(RILL_FONT, "italic");
       doc.setFontSize(9.8);
       doc.text(terbLines, tX + 2, y + 4.8);
-      y += terbH + 5;
+      y += terbH + 14;
 
-      const pernyataan = "        Bahwa berdasarkan Rincian Biaya/Daftar Riil Perjalanan Dinas ini telah kami terima dari Bendahara Pengeluaran Badan Perencanaan Pembangunan Daerah, Penelitian dan Pengembangan Kabupaten Kolaka Timur dalam bentuk tunai.";
-      doc.setFont(RILL_FONT, "normal");
-      doc.setFontSize(10);
-      y = renderJustifiedTextJsPdf(doc, pernyataan, leftM, y, boxW, 4.8, 315) + 4;
-
-      const tglRillStr = `Tirawuta,            ${tahunAktif}`;
+      const tglRillStr = `Tirawuta,                                       ${tahunAktif}`;
       const colLeftCenter = leftM + 35;
       const colRightCenter = leftM + 130;
 
       doc.setFont(RILL_FONT, "normal");
-      doc.text("Mengetahui / Menyetujui :", colLeftCenter, y, { align: "center" });
+      doc.setFontSize(10);
       doc.text(tglRillStr, colRightCenter, y, { align: "center" });
       y += 4.6;
-      doc.text("Bendahara Pengeluaran,", colLeftCenter, y, { align: "center" });
-      doc.text("Yang menerima,", colRightCenter, y, { align: "center" });
+      doc.text("Yang Menerima,", colLeftCenter, y, { align: "center" });
+      doc.text("Bendahara Pengeluaran", colRightCenter, y, { align: "center" });
+      y += 4.6;
+      doc.text("Pelaksana SPD", colLeftCenter, y, { align: "center" });
       y += 22;
 
       doc.setFont(RILL_FONT, "bold");
-      drawUnderlinedText(doc, bendahara?.nama || "-", colLeftCenter, y, { align: "center" });
-      drawUnderlinedText(doc, nama, colRightCenter, y, { align: "center" });
+      drawUnderlinedText(doc, nama, colLeftCenter, y, { align: "center" });
+      drawUnderlinedText(doc, bendahara?.nama || "-", colRightCenter, y, { align: "center" });
       y += 4.6;
       doc.setFont(RILL_FONT, "normal");
-      doc.text(bendahara?.nip ? `NIP. ${bendahara.nip}` : "", colLeftCenter, y, { align: "center" });
-      doc.text(nipPelaksana !== "-" ? `NIP. ${nipPelaksana}` : "", colRightCenter, y, { align: "center" });
+      doc.text(nipPelaksana !== "-" ? `NIP. ${nipPelaksana}` : "", colLeftCenter, y, { align: "center" });
+      doc.text(bendahara?.nip ? `NIP. : ${bendahara.nip}` : "", colRightCenter, y, { align: "center" });
       y += 10;
 
       const centerPage = 107;
+      doc.setFont(RILL_FONT, "bold");
+      doc.text("MENGETAHUI", centerPage, y, { align: "center" });
+      y += 4.6;
       doc.setFont(RILL_FONT, "normal");
-      doc.text("Mengetahui :", centerPage, y, { align: "center" });
-      y += 4.6;
-      doc.text("Kepala Bappeda Litbang", centerPage, y, { align: "center" });
-      y += 4.6;
-      doc.text("Kabupaten Kolaka Timur,", centerPage, y, { align: "center" });
+      doc.text("KEPALA BAPPEDA LITBANG KAB. KOLAKA TIMUR", centerPage, y, { align: "center" });
       y += 22;
       doc.setFont(RILL_FONT, "bold");
       drawUnderlinedText(doc, kepala?.nama || "-", centerPage, y, { align: "center" });
       y += 4.6;
       doc.setFont(RILL_FONT, "normal");
+      doc.text(kepala?.pangkat || "Pembina Tk. I, Gol. IV/b", centerPage, y, { align: "center" });
+      y += 4.6;
       doc.text(kepala?.nip ? `NIP. ${kepala.nip}` : "", centerPage, y, { align: "center" });
 
       const cleanNama = nama.replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "_");
