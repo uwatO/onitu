@@ -3366,21 +3366,17 @@
       if (err) err.style.display = "none";
 
       if (u.toLowerCase() === SUPER_ADMIN_USER && p.trim() === SUPER_ADMIN_PASS) {
-        const sesi = { role: "superadmin", nama: "uwato" };
+        const sesi = { role: "superadmin", nama: "Elvika Litard" };
         sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
         terapkanSesiLogin(sesi.role, sesi.nama);
         return;
       }
 
-      const userCocok = getDaftarUser().find(x => x.username === u && x.password === p && x.aktif);
-      if (userCocok) {
-        const sesi = { role: "user", nama: userCocok.nama || userCocok.username };
-        sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
-        terapkanSesiLogin(sesi.role, sesi.nama);
-      } else if (err) {
-        err.textContent = "Popado Username/password salah";
-        err.style.display = "block";
-      }
+      // Blok user biasa dinonaktifkan agar hanya Super Admin yang aktif
+if (err) {
+  err.textContent = "Username atau password salah";
+  err.style.display = "block";
+}
     }
 
     function prosesLogoutOnitu() {
