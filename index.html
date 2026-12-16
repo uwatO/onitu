@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONITU MU</title>
+  <meta name="theme-color" content="#078ecb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ONITU MU" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./onitu-kumbang.webp" />
+
   <link rel="icon" type="image/webp" href="https://uwato.github.io/onitu/onitu-kumbang.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2898,6 +2905,7 @@
         <div class="brand-instansi-utama">BIO KONDI</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
         <div class="onitu-header-date" id="pageDate" style="display:block; font-size:9.5px; color:#0284c7; font-weight:700; margin-top:1px;"></div>
+        <div id="onituNetStatus" style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:2px; padding:1px 6px; border-radius:99px; background:rgba(16,185,129,0.14); color:#047857; width:fit-content;">● Online</div>
       </div>
     </div>
 
@@ -5889,9 +5897,138 @@
       };
     }
 
-    async function muatPegawaiDariSupabase() {
-      if (!supabaseClient) return;
+    const ONITU_CACHE_PEGAWAI_KEY = "onitu_master_pegawai_cache_v1";
+    const ONITU_SYNC_QUEUE_KEY = "onitu_supabase_sync_queue_v1";
+
+    function simpanCachePegawaiLokal() {
       try {
+        localStorage.setItem(ONITU_CACHE_PEGAWAI_KEY, JSON.stringify(masterPegawai));
+      } catch (e) {
+        console.warn("Gagal menyimpan cache pegawai lokal:", e);
+      }
+    }
+
+    function muatCachePegawaiLokal() {
+      try {
+        const raw = localStorage.getItem(ONITU_CACHE_PEGAWAI_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          masterPegawai = parsed;
+          return true;
+        }
+      } catch (e) {
+        console.warn("Gagal membaca cache pegawai lokal:", e);
+      }
+      return false;
+    }
+
+    function tambahAntreanSyncOffline(aksi) {
+      try {
+        const queue = JSON.parse(localStorage.getItem(ONITU_SYNC_QUEUE_KEY) || "[]");
+        queue.push({ ...aksi, queuedAt: new Date().toISOString() });
+        localStorage.setItem(ONITU_SYNC_QUEUE_KEY, JSON.stringify(queue));
+      } catch (e) {
+        console.warn("Gagal menambah antrean sync offline:", e);
+      }
+    }
+
+    async function prosesAntreanSyncOffline() {
+      if (!navigator.onLine || !supabaseClient) return;
+      let queue = [];
+      try {
+        queue = JSON.parse(localStorage.getItem(ONITU_SYNC_QUEUE_KEY) || "[]");
+      } catch (_) {
+        queue = [];
+      }
+      if (!Array.isArray(queue) || queue.length === 0) return;
+
+      const sisaQueue = [];
+      for (const item of queue) {
+        try {
+          if (item.type === "upsert") {
+            if (item.jabatanTambahan === "Bendahara Pengeluaran") {
+              const { data: allRows } = await supabaseClient.from("employees").select("id, nip, extra_data");
+              if (Array.isArray(allRows)) {
+                for (const row of allRows) {
+                  if (row?.extra_data?.jabatan_tambahan === "Bendahara Pengeluaran" && String(row.id) !== String(item.id)) {
+                    await supabaseClient
+                      .from("employees")
+                      .update({ extra_data: { ...row.extra_data, jabatan_tambahan: "" } })
+                      .eq("id", row.id);
+                  }
+                }
+              }
+            }
+            if (item.id && typeof item.id === "string" && item.id.includes("-")) {
+              const { error } = await supabaseClient
+                .from("employees")
+                .update(item.payload)
+                .eq("id", item.id);
+              if (error) throw error;
+            } else {
+              const { data: inserted, error } = await supabaseClient
+                .from("employees")
+                .insert([item.payload])
+                .select();
+              if (error) throw error;
+              if (inserted && inserted[0]?.id) {
+                const target = masterPegawai.find(p => String(p.id) === String(item.localId));
+                if (target) target.id = inserted[0].id;
+              }
+            }
+          } else if (item.type === "delete") {
+            if (item.id && typeof item.id === "string" && item.id.includes("-")) {
+              const { error } = await supabaseClient.from("employees").delete().eq("id", item.id);
+              if (error) throw error;
+            }
+          }
+        } catch (err) {
+          console.warn("Sinkronisasi tertunda, akan dicoba lagi saat online:", err);
+          sisaQueue.push(item);
+        }
+      }
+
+      try {
+        localStorage.setItem(ONITU_SYNC_QUEUE_KEY, JSON.stringify(sisaQueue));
+      } catch (_) {}
+      simpanCachePegawaiLokal();
+      updateStatusKoneksiOnitu();
+    }
+
+    function updateStatusKoneksiOnitu() {
+      const badge = document.getElementById("onituNetStatus");
+      if (!badge) return;
+      let pendingCount = 0;
+      try {
+        const q = JSON.parse(localStorage.getItem(ONITU_SYNC_QUEUE_KEY) || "[]");
+        pendingCount = Array.isArray(q) ? q.length : 0;
+      } catch (_) {}
+
+      if (navigator.onLine) {
+        badge.style.background = "rgba(16, 185, 129, 0.14)";
+        badge.style.color = "#047857";
+        badge.textContent = pendingCount > 0 ? `● Online (Sync ${pendingCount} data...)` : "● Online";
+      } else {
+        badge.style.background = "rgba(245, 158, 11, 0.18)";
+        badge.style.color = "#b45309";
+        badge.textContent = pendingCount > 0 ? `● Mode Offline (${pendingCount} menunggu sync)` : "● Mode Offline";
+      }
+    }
+
+    async function muatPegawaiDariSupabase() {
+      // Muat dulu dari cache lokal agar langsung tersedia seketika walau offline
+      if (muatCachePegawaiLokal()) {
+        updateStatistik();
+        renderAssignedEmployees();
+        if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+      } else {
+        simpanCachePegawaiLokal();
+      }
+
+      if (!supabaseClient || !navigator.onLine) return;
+      try {
+        await prosesAntreanSyncOffline();
         const { data, error } = await supabaseClient
           .from("employees")
           .select("*")
@@ -5899,8 +6036,10 @@
           .order("created_at", { ascending: true });
         if (!error && Array.isArray(data) && data.length > 0) {
           masterPegawai = data.map(normalizeSupabaseEmployee);
+          simpanCachePegawaiLokal();
           updateStatistik();
           renderAssignedEmployees();
+          if (typeof renderRillDropdowns === "function") renderRillDropdowns();
         }
       } catch (err) {
         console.warn("Offline / memakai data lokal masterPegawai:", err);
@@ -6068,8 +6207,19 @@
       if (idx >= 0) masterPegawai[idx] = record;
       else masterPegawai.push(record);
 
-      // Sinkronkan ke Supabase agar tidak tertimpa saat refresh
-      if (supabaseClient) {
+      simpanCachePegawaiLokal();
+
+      const payloadSupabase = {
+        nama: namaVal,
+        nip: nipVal,
+        status,
+        pangkat_gol: pangkatVal,
+        jabatan: jabatanVal,
+        extra_data: record.extra_data
+      };
+
+      // Sinkronkan ke Supabase agar tidak tertimpa saat refresh (atau antrekan jika offline)
+      if (supabaseClient && navigator.onLine) {
         try {
           if (jabatanTambahanVal === "Bendahara Pengeluaran") {
             const { data: allRows } = await supabaseClient.from("employees").select("id, nip, extra_data");
@@ -6086,37 +6236,42 @@
           }
 
           if (existing && typeof existing.id === "string" && existing.id.includes("-")) {
-            await supabaseClient
+            const { error } = await supabaseClient
               .from("employees")
-              .update({
-                nama: namaVal,
-                nip: nipVal,
-                status,
-                pangkat_gol: pangkatVal,
-                jabatan: jabatanVal,
-                extra_data: record.extra_data
-              })
+              .update(payloadSupabase)
               .eq("id", existing.id);
+            if (error) throw error;
           } else if (!existing) {
-            const { data: inserted } = await supabaseClient
+            const { data: inserted, error } = await supabaseClient
               .from("employees")
-              .insert([{
-                nama: namaVal,
-                nip: nipVal,
-                status,
-                pangkat_gol: pangkatVal,
-                jabatan: jabatanVal,
-                sort_order: masterPegawai.length,
-                extra_data: record.extra_data
-              }])
+              .insert([{ ...payloadSupabase, sort_order: masterPegawai.length }])
               .select();
+            if (error) throw error;
             if (inserted && inserted[0]?.id) {
               record.id = inserted[0].id;
+              simpanCachePegawaiLokal();
             }
           }
         } catch (err) {
-          console.warn("Gagal sinkronisasi perubahan pegawai ke Supabase, tersimpan di sesi lokal:", err);
+          console.warn("Gagal sinkronisasi perubahan pegawai ke Supabase, masuk antrean offline:", err);
+          tambahAntreanSyncOffline({
+            type: "upsert",
+            id: existing?.id || null,
+            localId: record.id,
+            jabatanTambahan: jabatanTambahanVal,
+            payload: existing ? payloadSupabase : { ...payloadSupabase, sort_order: masterPegawai.length }
+          });
+          updateStatusKoneksiOnitu();
         }
+      } else {
+        tambahAntreanSyncOffline({
+          type: "upsert",
+          id: existing?.id || null,
+          localId: record.id,
+          jabatanTambahan: jabatanTambahanVal,
+          payload: existing ? payloadSupabase : { ...payloadSupabase, sort_order: masterPegawai.length }
+        });
+        updateStatusKoneksiOnitu();
       }
 
       updateStatistik();
@@ -6132,11 +6287,21 @@
       masterPegawai.splice(idx, 1);
       selectedIds = selectedIds.filter(id => String(id) !== String(emp.id));
 
-      if (supabaseClient && typeof emp.id === "string" && emp.id.includes("-")) {
-        try {
-          await supabaseClient.from("employees").delete().eq("id", emp.id);
-        } catch (err) {
-          console.warn("Gagal menghapus di Supabase:", err);
+      simpanCachePegawaiLokal();
+
+      if (typeof emp.id === "string" && emp.id.includes("-")) {
+        if (supabaseClient && navigator.onLine) {
+          try {
+            const { error } = await supabaseClient.from("employees").delete().eq("id", emp.id);
+            if (error) throw error;
+          } catch (err) {
+            console.warn("Gagal menghapus di Supabase, masuk antrean offline:", err);
+            tambahAntreanSyncOffline({ type: "delete", id: emp.id });
+            updateStatusKoneksiOnitu();
+          }
+        } else {
+          tambahAntreanSyncOffline({ type: "delete", id: emp.id });
+          updateStatusKoneksiOnitu();
         }
       }
 
@@ -6197,6 +6362,21 @@
       sinkronkanDataSptKeRill();
       renderRillDropdowns();
       renderRillCostForm();
+      updateStatusKoneksiOnitu();
+      window.addEventListener("online", () => {
+        updateStatusKoneksiOnitu();
+        prosesAntreanSyncOffline().then(() => muatPegawaiDariSupabase());
+      });
+      window.addEventListener("offline", () => {
+        updateStatusKoneksiOnitu();
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Service Worker gagal didaftarkan:", err);
+        });
+      }
+
       muatPegawaiDariSupabase();
 
       document.getElementById("modalTempatTujuan")?.addEventListener("click", (e) => {
