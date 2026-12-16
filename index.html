@@ -5812,6 +5812,10 @@
       if (typeof renderRillDropdowns === "function") renderRillDropdowns();
     }
 
+    function isUuidPegawaiV53(value) {
+      return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+    }
+
     async function simpanPegawaiV53(event) {
       event.preventDefault();
       const idx = Number(document.getElementById("v53EditIndex").value);
@@ -5819,8 +5823,9 @@
       const nipInput = document.getElementById("v53Nip").value.trim();
       const nip = nipInput && nipInput !== "-" ? nipInput : null;
       const jabTambahan = document.getElementById("v53JabatanTambahan").value.trim();
-      const oldExtra = idx >= 0 && masterPegawai[idx]?.extra_data
-        ? masterPegawai[idx].extra_data
+      const current = idx >= 0 ? masterPegawai[idx] : null;
+      const oldExtra = current?.extra_data && typeof current.extra_data === "object"
+        ? current.extra_data
         : {};
       const status = detectV53Status(group);
       const payload = {
@@ -5854,13 +5859,24 @@
           });
         }
 
-        if (idx >= 0 && masterPegawai[idx]) {
-          const targetId = masterPegawai[idx].id;
-          const { error } = await supabaseClient
-            .from("employees")
-            .update(payload)
-            .eq("id", targetId);
+        if (idx >= 0 && current) {
+          // ID dari database harus UUID. Data seed lokal lama memakai ID angka,
+          // sehingga untuk baris tersebut gunakan NIP unik sebagai kunci pencarian.
+          let updateQuery = supabaseClient.from("employees").update(payload);
+          if (isUuidPegawaiV53(current.id)) {
+            updateQuery = updateQuery.eq("id", current.id);
+          } else {
+            const existingNip = String(current.nip || "").trim();
+            if (!existingNip || existingNip === "-") {
+              throw new Error("Pegawai ini belum memiliki UUID database atau NIP untuk pencocokan. Muat ulang data pegawai dari database sebelum mengedit.");
+            }
+            updateQuery = updateQuery.eq("nip", existingNip);
+          }
+          const { data: updated, error } = await updateQuery.select("id");
           if (error) throw error;
+          if (!updated || updated.length === 0) {
+            throw new Error("Data pegawai tidak ditemukan atau izin UPDATE/SELECT RLS belum mengizinkan perubahan.");
+          }
         } else {
           const { error } = await supabaseClient
             .from("employees")
@@ -5884,11 +5900,21 @@
       if (!confirm(`Hapus pegawai "${emp.nama}" dari daftar?`)) return;
 
       try {
-        const { error } = await supabaseClient
-          .from("employees")
-          .delete()
-          .eq("id", emp.id);
+        let deleteQuery = supabaseClient.from("employees").delete();
+        if (isUuidPegawaiV53(emp.id)) {
+          deleteQuery = deleteQuery.eq("id", emp.id);
+        } else {
+          const existingNip = String(emp.nip || "").trim();
+          if (!existingNip || existingNip === "-") {
+            throw new Error("Pegawai ini belum memiliki UUID database atau NIP untuk pencocokan. Muat ulang data pegawai dari database sebelum menghapus.");
+          }
+          deleteQuery = deleteQuery.eq("nip", existingNip);
+        }
+        const { data: deleted, error } = await deleteQuery.select("id");
         if (error) throw error;
+        if (!deleted || deleted.length === 0) {
+          throw new Error("Data pegawai tidak ditemukan atau izin DELETE/SELECT RLS belum mengizinkan penghapusan.");
+        }
 
         selectedIds = selectedIds.filter(id => id !== emp.id);
         masterPegawai.splice(idx, 1);
