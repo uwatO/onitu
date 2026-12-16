@@ -3618,9 +3618,11 @@
 
     function renderAssignedEmployees() {
       const container = document.getElementById("assignedEmployeesList");
-      const terpilih = selectedIds
-        .map(id => masterPegawai.find(p => String(p.id) === String(id)))
-        .filter(Boolean);
+      const terpilih = urutkanPegawaiBerdasarkanKelompok(
+        selectedIds
+          .map(id => masterPegawai.find(p => String(p.id) === String(id)))
+          .filter(Boolean)
+      );
 
       if (terpilih.length === 0) {
         container.innerHTML = `<div class="assigned-empty-state">Klik "Pilih Pegawai".</div>`;
@@ -3699,21 +3701,38 @@
 
     function renderModalPegawai() {
       const list = document.getElementById("modalPegawaiList");
-      list.innerHTML = masterPegawai.map(p => {
-        const isChecked = selectedIds.some(id => String(id) === String(p.id));
-        const safeId = escapeHtml(String(p.id));
-        return `
-          <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai('${safeId}')">
-            <div style="flex:1; min-width:0;">
-              <div class="modal-emp-name">${escapeHtml(p.nama)}</div>
-              <div class="modal-emp-meta">NIP. ${escapeHtml(p.nip)}<span class="emp-separator">•</span>${escapeHtml(p.pangkatGol)}<span class="emp-separator">•</span>${escapeHtml(p.jabatan)}</div>
-            </div>
-            <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai('${safeId}')">
-              <span></span>
-            </button>
+      const sortedPegawai = urutkanPegawaiBerdasarkanKelompok(masterPegawai);
+      const grouped = Object.fromEntries(URUTAN_KELOMPOK_JABATAN.map(g => [g, []]));
+
+      sortedPegawai.forEach(p => {
+        const g = detectGroupV53(p);
+        if (!grouped[g]) grouped[g] = [];
+        grouped[g].push(p);
+      });
+
+      list.innerHTML = URUTAN_KELOMPOK_JABATAN.filter(g => grouped[g].length > 0).map(g => `
+        <div class="v53-group" style="margin-bottom:8px; padding:10px 12px 8px;">
+          <h3 style="margin:0 0 8px; font-size:12.5px; font-weight:800; color:#0369a1;">${escapeHtml(g)}</h3>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${grouped[g].map(p => {
+              const isChecked = selectedIds.some(id => String(id) === String(p.id));
+              const safeId = escapeHtml(String(p.id));
+              const pangkatTampil = (p.pangkatGol && p.pangkatGol !== "-") ? p.pangkatGol : "-";
+              return `
+                <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai('${safeId}')">
+                  <div style="flex:1; min-width:0;">
+                    <div class="modal-emp-name">${escapeHtml(p.nama)}</div>
+                    <div class="modal-emp-meta">NIP. ${escapeHtml(p.nip)}<span class="emp-separator">•</span>${escapeHtml(pangkatTampil)}<span class="emp-separator">•</span>${escapeHtml(p.jabatan)}</div>
+                  </div>
+                  <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai('${safeId}')">
+                    <span></span>
+                  </button>
+                </div>
+              `;
+            }).join("")}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
     }
 
     function tutupModal(id) {
@@ -4447,7 +4466,7 @@
       const fieldValX = colBodyX + 44;
       const fieldValMaxW = rightM - fieldValX;
 
-      const terpilih = selectedIds.map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean);
+      const terpilih = urutkanPegawaiBerdasarkanKelompok(selectedIds.map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean));
       if (terpilih.length === 0) {
         doc.text("1.", colNumX, y);
         doc.text("(Belum ada pegawai dipilih)", colBodyX, y);
@@ -5881,19 +5900,48 @@
       return "Pelaksana/Staf PNS";
     }
 
+    function ambilPangkatGolongan(row, seedMatch) {
+      const kandidat = [
+        row?.pangkat_gol,
+        row?.pangkatGol,
+        row?.pangkat_golongan,
+        row?.pangkat,
+        row?.golongan,
+        row?.extra_data?.pangkat_gol,
+        row?.extra_data?.pangkatGol,
+        row?.extra_data?.pangkat_golongan,
+        seedMatch?.pangkatGol
+      ];
+      for (const val of kandidat) {
+        const str = String(val || "").trim();
+        if (str && str !== "-" && str.toLowerCase() !== "null" && str.toLowerCase() !== "undefined") {
+          return str;
+        }
+      }
+      return "-";
+    }
+
     function normalizeSupabaseEmployee(row, idx) {
-      const group = row?.extra_data?.employee_group || row?.group || "";
-      let status = row?.status || "PNS";
+      const nipClean = String(row?.nip || "").replace(/\s+/g, "");
+      const namaClean = String(row?.nama || "").trim().toLowerCase();
+      const seedMatch = masterPegawaiSeed.find(s =>
+        (nipClean && nipClean !== "-" && String(s.nip || "").replace(/\s+/g, "") === nipClean) ||
+        (namaClean && String(s.nama || "").trim().toLowerCase() === namaClean)
+      );
+      const group = row?.extra_data?.employee_group || row?.group || seedMatch?.extra_data?.employee_group || "";
+      let status = row?.status || seedMatch?.status || "PNS";
       if (group === "PPPK Penuh Waktu" || group === "PPPK Paruh Waktu") status = group;
+      const pangkatGol = ambilPangkatGolongan(row, seedMatch);
+      const detectedGroup = group || detectGroupV53({ ...row, status, jabatan: row?.jabatan || seedMatch?.jabatan });
       return {
         id: row.id ?? (idx + 1),
-        nama: row.nama || "",
-        nip: row.nip || "-",
+        nama: row.nama || seedMatch?.nama || "",
+        nip: row.nip || seedMatch?.nip || "-",
         status,
-        pangkatGol: row.pangkat_gol || row.pangkatGol || "-",
-        jabatan: row.jabatan || "-",
-        jabatanTambahan: row?.extra_data?.jabatan_tambahan || row?.jabatanTambahan || "",
-        extra_data: { ...(row.extra_data || {}), employee_group: group || detectGroupV53(row) }
+        pangkatGol,
+        jabatan: row.jabatan || seedMatch?.jabatan || "-",
+        jabatanTambahan: row?.extra_data?.jabatan_tambahan || row?.jabatanTambahan || seedMatch?.jabatanTambahan || "",
+        extra_data: { ...(row.extra_data || {}), employee_group: detectedGroup, pangkat_gol: pangkatGol }
       };
     }
 
@@ -5908,13 +5956,39 @@
       }
     }
 
+    const URUTAN_KELOMPOK_JABATAN = [
+      "Kepala Badan",
+      "Sekretaris",
+      "Kepala Bidang",
+      "Kepala Sub Bagian",
+      "Fungsional Perencana",
+      "Pelaksana/Staf PNS",
+      "PPPK Penuh Waktu",
+      "PPPK Paruh Waktu"
+    ];
+
+    function urutkanPegawaiBerdasarkanKelompok(list) {
+      return [...list].sort((a, b) => {
+        const idxA = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(a));
+        const idxB = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(b));
+        const rankA = idxA === -1 ? 999 : idxA;
+        const rankB = idxB === -1 ? 999 : idxB;
+        if (rankA !== rankB) return rankA - rankB;
+        const seedIdxA = masterPegawaiSeed.findIndex(s => String(s.nama || "").trim().toLowerCase() === String(a.nama || "").trim().toLowerCase());
+        const seedIdxB = masterPegawaiSeed.findIndex(s => String(s.nama || "").trim().toLowerCase() === String(b.nama || "").trim().toLowerCase());
+        const sA = seedIdxA === -1 ? 999 : seedIdxA;
+        const sB = seedIdxB === -1 ? 999 : seedIdxB;
+        return sA - sB;
+      });
+    }
+
     function muatCachePegawaiLokal() {
       try {
         const raw = localStorage.getItem(ONITU_CACHE_PEGAWAI_KEY);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          masterPegawai = parsed;
+          masterPegawai = urutkanPegawaiBerdasarkanKelompok(parsed.map(normalizeSupabaseEmployee));
           return true;
         }
       } catch (e) {
@@ -6035,7 +6109,7 @@
           .order("sort_order", { ascending: true })
           .order("created_at", { ascending: true });
         if (!error && Array.isArray(data) && data.length > 0) {
-          masterPegawai = data.map(normalizeSupabaseEmployee);
+          masterPegawai = urutkanPegawaiBerdasarkanKelompok(data.map(normalizeSupabaseEmployee));
           simpanCachePegawaiLokal();
           updateStatistik();
           renderAssignedEmployees();
@@ -6112,7 +6186,7 @@
 
       const htmlGroups = groupsOrder.filter(g => grouped[g].length > 0).map(g => `
         <div class="v53-group">
-          <h3>${escapeHtml(g)} (${grouped[g].length})</h3>
+          <h3>${escapeHtml(g)}</h3>
           ${grouped[g].map(({ emp, idx }) => {
             const jabTambahan = getJabatanTambahanPegawai(emp);
             return `
@@ -6201,12 +6275,13 @@
         pangkatGol: pangkatVal,
         jabatan: jabatanVal,
         jabatanTambahan: jabatanTambahanVal,
-        extra_data: { ...(existing?.extra_data || {}), employee_group: group, jabatan_tambahan: jabatanTambahanVal }
+        extra_data: { ...(existing?.extra_data || {}), employee_group: group, jabatan_tambahan: jabatanTambahanVal, pangkat_gol: pangkatVal }
       };
 
       if (idx >= 0) masterPegawai[idx] = record;
       else masterPegawai.push(record);
 
+      masterPegawai = urutkanPegawaiBerdasarkanKelompok(masterPegawai);
       simpanCachePegawaiLokal();
 
       const payloadSupabase = {
