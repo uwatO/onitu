@@ -1,8 +1,9 @@
+
 {
   "id": "/onitu/",
   "name": "ONITU MU - Aplikasi Perjalanan Dinas Bappeda Litbang Kolaka Timur",
   "short_name": "ONITU MU",
-  "description": "Aplikasi Administrasi Surat Perintah Tugas (SPT), SPD, RILL, dan Tanda Bukti Kas Bappeda Litbang Kabupaten Kolaka Timur (Mode Online &amp; Offline)",
+  "description": "Aplikasi Administrasi Surat Perintah Tugas (SPT), SPD, RILL, dan Tanda Bukti Kas Bappeda Litbang Kabupaten Kolaka Timur (Mode Online & Offline)",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -11,6 +12,7 @@
   "theme_color": "#078ecb",
   "lang": "id-ID",
   "prefer_related_applications": false,
+
   "icons": [
     {
       "src": "./launchericon-192x192.png",
@@ -29,6 +31,37 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+
+  "screenshots": [
+    {
+      "src": "./screenshots/beranda.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Beranda ONITU MU"
+    },
+    {
+      "src": "./screenshots/generator-spt.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Generator SPT ONITU MU"
+    },
+    {
+      "src": "./screenshots/data-pegawai.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Data Pegawai ONITU MU"
+    },
+    {
+      "src": "./screenshots/arsip-spt.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Histori dan Arsip SPT ONITU MU"
     }
   ]
 }
