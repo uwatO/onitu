@@ -5739,6 +5739,37 @@
         .trim();
     }
 
+    function cariSeedPegawaiV53(row) {
+      const nipKey = String(row?.nip || "").replace(/\s+/g, "");
+      const namaKey = bersihkanNamaGelarsV53(row?.nama);
+      return masterPegawaiSeed.find(seed => {
+        const seedNip = String(seed.nip || "").replace(/\s+/g, "");
+        return (nipKey && nipKey !== "-" && seedNip === nipKey) ||
+          bersihkanNamaGelarsV53(seed.nama) === namaKey;
+      }) || null;
+    }
+
+    function mapPegawaiSupabaseV53(row) {
+      const extra = row.extra_data && typeof row.extra_data === "object" ? row.extra_data : {};
+      const seed = cariSeedPegawaiV53(row);
+      const group = extra.employee_group || (seed ? detectV53Group(seed) : "");
+      const status = extra.status || extra.employee_status || seed?.status || detectV53Status(group || detectV53Group({
+        jabatan: row.jabatan || "",
+        extra_data: extra
+      }));
+      return {
+        id: row.id,
+        nama: row.nama || "",
+        nip: row.nip || "-",
+        status,
+        pangkatGol: row.pangkat_golongan || "-",
+        jabatan: row.jabatan || "-",
+        jabatanTambahan: extra.jabatan_tambahan || "",
+        extra_data: extra,
+        urutan: Number.isFinite(Number(row.urutan)) ? Number(row.urutan) : 9999
+      };
+    }
+
     function urutkanPegawaiV53(data) {
       const urutanIndex = new Map(
         masterPegawaiSeed.map((item, idx) => [
@@ -5752,88 +5783,24 @@
         const idxA = urutanIndex.has(keyA) ? urutanIndex.get(keyA) : Number.MAX_SAFE_INTEGER;
         const idxB = urutanIndex.has(keyB) ? urutanIndex.get(keyB) : Number.MAX_SAFE_INTEGER;
         if (idxA !== idxB) return idxA - idxB;
-        return (a.id || 0) - (b.id || 0);
+        return (a.urutan ?? 9999) - (b.urutan ?? 9999);
       });
     }
 
-    const LOCAL_PEGAWAI_KEY = "onitu_master_pegawai_v1";
-
-    function simpanPegawaiKeLokal() {
-      try {
-        localStorage.setItem(LOCAL_PEGAWAI_KEY, JSON.stringify(masterPegawai));
-      } catch (_) {}
-    }
-
-    function muatPegawaiDariLokal() {
-      try {
-        const raw = localStorage.getItem(LOCAL_PEGAWAI_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
     async function muatPegawaiDariSupabase() {
-      const lokalAwal = muatPegawaiDariLokal();
-      if (lokalAwal) {
-        masterPegawai = urutkanPegawaiV53(lokalAwal);
-      }
-
       try {
         const { data, error } = await supabaseClient
-          .from("master_pegawai")
+          .from("employees")
           .select("*")
-          .order("id", { ascending: true });
+          .order("urutan", { ascending: true })
+          .order("created_at", { ascending: true });
 
         if (error) throw error;
 
-        if (!data || data.length === 0) {
-          const seedPayload = masterPegawaiSeed.map(p => ({
-            nama: p.nama,
-            nip: p.nip,
-            status: p.status,
-            pangkat_gol: p.pangkatGol,
-            jabatan: p.jabatan,
-            extra_data: {
-              employee_group: detectV53Group(p),
-              jabatan_tambahan: p.jabatanTambahan || ""
-            }
-          }));
-          const { data: inserted, error: insertError } = await supabaseClient
-            .from("master_pegawai")
-            .insert(seedPayload)
-            .select("*");
-          if (!insertError && inserted) {
-            masterPegawai = urutkanPegawaiV53(inserted.map(row => ({
-              id: row.id,
-              nama: row.nama,
-              nip: row.nip || "-",
-              status: row.status || "PNS",
-              pangkatGol: row.pangkat_gol || "-",
-              jabatan: row.jabatan || "-",
-              jabatanTambahan: row.extra_data?.jabatan_tambahan || "",
-              extra_data: row.extra_data || {}
-            })));
-            simpanPegawaiKeLokal();
-          }
-        } else {
-          masterPegawai = urutkanPegawaiV53(data.map(row => ({
-            id: row.id,
-            nama: row.nama,
-            nip: row.nip || "-",
-            status: row.status || "PNS",
-            pangkatGol: row.pangkat_gol || "-",
-            jabatan: row.jabatan || "-",
-            jabatanTambahan: row.extra_data?.jabatan_tambahan || "",
-            extra_data: row.extra_data || {}
-          })));
-          simpanPegawaiKeLokal();
-        }
+        // Gunakan data employees yang sudah ada. Jangan seed ulang atau membuat duplikasi.
+        masterPegawai = urutkanPegawaiV53((data || []).map(mapPegawaiSupabaseV53));
       } catch (err) {
-        console.warn("Koneksi Supabase tidak tersedia, memakai penyimpanan lokal:", err);
-        simpanPegawaiKeLokal();
+        console.warn("Gagal memuat pegawai dari Supabase; data lokal tetap digunakan:", err);
       }
 
       updateStatistik();
@@ -5849,89 +5816,62 @@
       event.preventDefault();
       const idx = Number(document.getElementById("v53EditIndex").value);
       const group = document.getElementById("v53Group").value;
-      const nip = document.getElementById("v53Nip").value.trim() || "-";
+      const nipInput = document.getElementById("v53Nip").value.trim();
+      const nip = nipInput && nipInput !== "-" ? nipInput : null;
       const jabTambahan = document.getElementById("v53JabatanTambahan").value.trim();
+      const oldExtra = idx >= 0 && masterPegawai[idx]?.extra_data
+        ? masterPegawai[idx].extra_data
+        : {};
+      const status = detectV53Status(group);
       const payload = {
         nama: document.getElementById("v53Nama").value.trim(),
         nip,
-        status: detectV53Status(group),
-        pangkat_gol: document.getElementById("v53Pangkat").value.trim() || "-",
+        pangkat_golongan: document.getElementById("v53Pangkat").value.trim() || "-",
         jabatan: document.getElementById("v53Jabatan").value.trim() || "-",
         extra_data: {
-          ...(idx >= 0 && masterPegawai[idx]?.extra_data ? masterPegawai[idx].extra_data : {}),
+          ...oldExtra,
           employee_group: group,
+          status,
           jabatan_tambahan: jabTambahan
         }
       };
+
+      if (!payload.nama) {
+        alert("Nama pegawai wajib diisi.");
+        return;
+      }
 
       const btn = document.getElementById("v53SaveBtn");
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
 
       try {
-        // Jika dipilih sebagai Bendahara Pengeluaran, bersihkan status Bendahara dari pegawai lain
         if (jabTambahan === "Bendahara Pengeluaran") {
-          setLocalBendaharaOverride(nip.replace(/\s+/g, ""));
+          setLocalBendaharaOverride(String(nip || "").replace(/\s+/g, ""));
           masterPegawai.forEach(p => {
             p.jabatanTambahan = "";
             if (p.extra_data) p.extra_data.jabatan_tambahan = "";
           });
         }
 
-        let targetId = idx >= 0 && masterPegawai[idx] ? masterPegawai[idx].id : Date.now();
-        let syncedSupabase = false;
-
-        try {
-          if (idx >= 0 && masterPegawai[idx]) {
-            const { error } = await supabaseClient
-              .from("master_pegawai")
-              .update(payload)
-              .eq("id", targetId);
-            if (error) throw error;
-            syncedSupabase = true;
-          } else {
-            const { data, error } = await supabaseClient
-              .from("master_pegawai")
-              .insert([payload])
-              .select("*")
-              .single();
-            if (error) throw error;
-            if (data?.id) targetId = data.id;
-            syncedSupabase = true;
-          }
-        } catch (dbErr) {
-          console.warn("Simpan ke Supabase gagal, menyimpan ke cache lokal browser:", dbErr);
-        }
-
-        const recordBaru = {
-          id: targetId,
-          nama: payload.nama,
-          nip: payload.nip,
-          status: payload.status,
-          pangkatGol: payload.pangkat_gol,
-          jabatan: payload.jabatan,
-          jabatanTambahan: jabTambahan,
-          extra_data: payload.extra_data
-        };
-
         if (idx >= 0 && masterPegawai[idx]) {
-          masterPegawai[idx] = { ...masterPegawai[idx], ...recordBaru };
+          const targetId = masterPegawai[idx].id;
+          const { error } = await supabaseClient
+            .from("employees")
+            .update(payload)
+            .eq("id", targetId);
+          if (error) throw error;
         } else {
-          masterPegawai.push(recordBaru);
+          const { error } = await supabaseClient
+            .from("employees")
+            .insert([payload]);
+          if (error) throw error;
         }
-
-        masterPegawai = urutkanPegawaiV53(masterPegawai);
-        simpanPegawaiKeLokal();
 
         tutupFormMasterV53();
-        updateStatistik();
-        renderAssignedEmployees();
-        renderV53();
-        if (typeof renderRillDropdowns === "function") renderRillDropdowns();
-
-        if (!syncedSupabase) {
-          alert("Data pegawai tersimpan di browser ini (sinkronisasi cloud Supabase sedang offline / tabel belum siap).");
-        }
+        await muatPegawaiDariSupabase();
+      } catch (err) {
+        alert("Gagal menyimpan data pegawai ke database: " + (err.message || err));
       } finally {
         btn.disabled = false;
         btn.textContent = "Simpan";
@@ -5944,18 +5884,21 @@
       if (!confirm(`Hapus pegawai "${emp.nama}" dari daftar?`)) return;
 
       try {
-        await supabaseClient.from("master_pegawai").delete().eq("id", emp.id);
-      } catch (dbErr) {
-        console.warn("Hapus dari Supabase dilewati:", dbErr);
-      }
+        const { error } = await supabaseClient
+          .from("employees")
+          .delete()
+          .eq("id", emp.id);
+        if (error) throw error;
 
-      selectedIds = selectedIds.filter(id => id !== emp.id);
-      masterPegawai.splice(idx, 1);
-      simpanPegawaiKeLokal();
-      updateStatistik();
-      renderAssignedEmployees();
-      renderV53();
-      if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+        selectedIds = selectedIds.filter(id => id !== emp.id);
+        masterPegawai.splice(idx, 1);
+        updateStatistik();
+        renderAssignedEmployees();
+        renderV53();
+        if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+      } catch (err) {
+        alert("Gagal menghapus pegawai dari database: " + (err.message || err));
+      }
     }
 
     // =========================================================================
