@@ -3467,7 +3467,9 @@
 
     function renderAssignedEmployees() {
       const container = document.getElementById("assignedEmployeesList");
-      const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
+      const terpilih = selectedIds
+        .map(id => masterPegawai.find(p => String(p.id) === String(id)))
+        .filter(Boolean);
 
       if (terpilih.length === 0) {
         container.innerHTML = `<div class="assigned-empty-state">Klik "Pilih Pegawai".</div>`;
@@ -3475,7 +3477,7 @@
         container.innerHTML = terpilih.map(p => `
           <div class="emp-row">
             <div class="emp-name" title="${escapeHtml(p.nama)}">${escapeHtml(p.nama)}</div>
-            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai(${p.id})">🚮</button>
+            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai('${escapeHtml(String(p.id))}')">🚮</button>
           </div>
         `).join("");
       }
@@ -3485,10 +3487,11 @@
     }
 
     function togglePilihPegawai(id) {
-      if (selectedIds.includes(id)) {
-        selectedIds = selectedIds.filter(item => item !== id);
+      const targetId = String(id);
+      if (selectedIds.some(item => String(item) === targetId)) {
+        selectedIds = selectedIds.filter(item => String(item) !== targetId);
       } else {
-        selectedIds.push(id);
+        selectedIds.push(targetId);
       }
       renderAssignedEmployees();
       renderModalPegawai();
@@ -3546,14 +3549,15 @@
     function renderModalPegawai() {
       const list = document.getElementById("modalPegawaiList");
       list.innerHTML = masterPegawai.map(p => {
-        const isChecked = selectedIds.includes(p.id);
+        const isChecked = selectedIds.some(id => String(id) === String(p.id));
+        const safeId = escapeHtml(String(p.id));
         return `
-          <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai(${p.id})">
+          <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai('${safeId}')">
             <div style="flex:1; min-width:0;">
               <div class="modal-emp-name">${escapeHtml(p.nama)}</div>
               <div class="modal-emp-meta">NIP. ${escapeHtml(p.nip)}<span class="emp-separator">•</span>${escapeHtml(p.pangkatGol)}<span class="emp-separator">•</span>${escapeHtml(p.jabatan)}</div>
             </div>
-            <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai(${p.id})">
+            <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai('${safeId}')">
               <span></span>
             </button>
           </div>
@@ -4225,7 +4229,7 @@
       const fieldValX = colBodyX + 44;
       const fieldValMaxW = rightM - fieldValX;
 
-      const terpilih = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
+      const terpilih = selectedIds.map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean);
       if (terpilih.length === 0) {
         doc.text("1.", colNumX, y);
         doc.text("(Belum ada pegawai dipilih)", colBodyX, y);
@@ -4576,7 +4580,9 @@
       const elKepala = document.getElementById("rillMengetahuiNama");
       if (!selPegawai) return;
 
-      const terpilihSpt = selectedIds.map(id => masterPegawai.find(p => p.id === id)).filter(Boolean);
+      const terpilihSpt = selectedIds
+        .map(id => masterPegawai.find(p => String(p.id) === String(id)))
+        .filter(Boolean);
 
       if (terpilihSpt.length === 0) {
         if (wrapPegawai) wrapPegawai.style.display = "none";
@@ -4585,15 +4591,15 @@
         rillState.selectedEmpId = null;
       } else {
         if (wrapPegawai) wrapPegawai.style.display = "";
-        const prevEmpId = Number(selPegawai.value || rillState.selectedEmpId || terpilihSpt[0]?.id || 0);
+        const prevEmpId = String(selPegawai.value || rillState.selectedEmpId || terpilihSpt[0]?.id || "");
         selPegawai.innerHTML = terpilihSpt.map(p =>
-          `<option value="${p.id}">[SPT] ${escapeHtml(p.nama)}</option>`
+          `<option value="${escapeHtml(String(p.id))}">[SPT] ${escapeHtml(p.nama)}</option>`
         ).join("");
 
-        const validEmp = terpilihSpt.find(p => p.id === prevEmpId) || terpilihSpt[0];
+        const validEmp = terpilihSpt.find(p => String(p.id) === prevEmpId) || terpilihSpt[0];
         if (validEmp) {
           selPegawai.value = String(validEmp.id);
-          rillState.selectedEmpId = validEmp.id;
+          rillState.selectedEmpId = String(validEmp.id);
         }
       }
 
@@ -4616,7 +4622,7 @@
     function pilihPegawaiRill(loadSavedDraft = true) {
       const selPegawai = document.getElementById("rillSelectPegawai");
       if (!selPegawai) return;
-      const empId = Number(selPegawai.value || 0);
+      const empId = String(selPegawai.value || "");
 
       // Kosongkan field pelaksana jika belum ada pegawai dipilih di SPT
       if (!empId) {
@@ -4629,7 +4635,7 @@
       }
 
       rillState.selectedEmpId = empId;
-      const emp = masterPegawai.find(p => p.id === empId);
+      const emp = masterPegawai.find(p => String(p.id) === empId);
       if (!emp) return;
 
       document.getElementById("rillNama").value = emp.nama || "-";
@@ -4770,8 +4776,8 @@
     }
 
     function simpanDraftRillAktif() {
-      const empId = Number(document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || 0);
-      const emp = masterPegawai.find(p => p.id === empId);
+      const empId = String(document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || "");
+      const emp = masterPegawai.find(p => String(p.id) === empId);
       if (!emp) return;
       const draftKey = `onitu_rill_draft_${emp.nip || emp.id}`;
       try {
@@ -4874,8 +4880,8 @@
       const RILL_FONT = await loadCambriaFontsToJsPdf(doc);
 
       const nama = document.getElementById("rillNama")?.value.trim() || "-";
-      const empId = Number(document.getElementById("rillSelectPegawai")?.value || 0);
-      const emp = masterPegawai.find(p => p.id === empId);
+      const empId = String(document.getElementById("rillSelectPegawai")?.value || "");
+      const emp = masterPegawai.find(p => String(p.id) === empId);
       const nipPelaksana = emp?.nip && emp.nip !== "-" ? emp.nip : "-";
       const jabatan = document.getElementById("rillJabatan")?.value.trim() || "-";
       const eselon = deteksiEselonOtomatisRill(emp, jabatan);
@@ -5115,8 +5121,8 @@
       const FONT_KAS = await loadCambriaFontsToJsPdf(doc);
 
       const nama = document.getElementById("rillNama")?.value.trim() || "-";
-      const empId = Number(document.getElementById("rillSelectPegawai")?.value || 0);
-      const emp = masterPegawai.find(p => p.id === empId);
+      const empId = String(document.getElementById("rillSelectPegawai")?.value || "");
+      const emp = masterPegawai.find(p => String(p.id) === empId);
       const nipPelaksana = emp?.nip && emp.nip !== "-" ? emp.nip : "-";
       const tujuan = document.getElementById("rillTujuan")?.value.trim() || "-";
       const lama = document.getElementById("rillLama")?.value.trim() || "-";
@@ -5282,8 +5288,8 @@
       const FONT_SPD = await loadCambriaFontsToJsPdf(doc);
 
       const nama = document.getElementById("rillNama")?.value.trim() || "-";
-      const empId = Number(document.getElementById("rillSelectPegawai")?.value || 0);
-      const emp = masterPegawai.find(p => p.id === empId);
+      const empId = String(document.getElementById("rillSelectPegawai")?.value || "");
+      const emp = masterPegawai.find(p => String(p.id) === empId);
       const nipPelaksana = emp?.nip && emp.nip !== "-" ? emp.nip : "-";
       const pangkat = document.getElementById("rillPangkat")?.value.trim() || "-";
       const jabatan = document.getElementById("rillJabatan")?.value.trim() || "-";
@@ -5916,7 +5922,7 @@
           throw new Error("Data pegawai tidak ditemukan atau izin DELETE/SELECT RLS belum mengizinkan penghapusan.");
         }
 
-        selectedIds = selectedIds.filter(id => id !== emp.id);
+        selectedIds = selectedIds.filter(id => String(id) !== String(emp.id));
         masterPegawai.splice(idx, 1);
         updateStatistik();
         renderAssignedEmployees();
