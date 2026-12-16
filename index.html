@@ -2700,9 +2700,11 @@
   <!-- HALAMAN LOGIN SUPER ADMIN -->
   <div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
     <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 12px 30px rgba(15,23,42,0.1);text-align:center;">
-      <div style="width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:#0284c7;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🏛️</div>
-      <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU — BIO KONDI</h2>
-      <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">SUMAKU MANDIRI SUMANDU<br><strong>Login Sistem Sumaku</strong></p>
+      <div style="width:84px;height:84px;margin:0 auto 12px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
+        <img src="./onitu-kumbang.webp" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/uwato/onitu/main/onitu-kumbang.webp';" alt="Logo ONITU" style="width:72px;height:72px;object-fit:contain;" />
+      </div>
+      <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU MU</h2>
+      <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">PT. SAKUA MANDIRI LUMANDA<br><strong>Login Sistem Pasaku</strong></p>
 
       <div style="text-align:left;margin-bottom:12px;">
         <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
@@ -2714,7 +2716,7 @@
         <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
       </div>
 
-      <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:700;font-size:0.95rem;cursor:pointer;">Masuk</button>
+      <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:700;font-size:0.95rem;cursor:pointer;">Login</button>
       <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;">Popado Salah Hae Itu.</div>
     </div>
   </div>
@@ -2723,22 +2725,22 @@
   <header class="topbar">
     <div class="brand-group">
       <div class="onitu-brand-stack">
-        <div class="brand-instansi-utama">BAPPEDA LITBANG KAB. KOLAKA TIMUR</div>
+        <div class="brand-instansi-utama">BIO KONDI</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
       </div>
     </div>
 
     <div class="page-header-left">
       <div class="onitu-nav-switch" role="tablist" aria-label="Pilih Modul Dokumen">
-        <button type="button" class="onitu-nav-btn active" id="navBtnSpt" onclick="switchOnituModule('SPT')">SURAT PERINTAH TUGAS</button>
-        <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">RINCIAN BIAYA PERJALANAN</button>
+        <button type="button" class="onitu-nav-btn active" id="navBtnSpt" onclick="switchOnituModule('SPT')">📋 SURAT PERINTAH TUGAS</button>
+        <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">💳 RINCIAN BIAYA PERJALANAN</button>
       </div>
       <span id="badgeKodeSpt" style="display:none;"></span>
     </div>
 
     <div class="onitu-header-actions">
       <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiV53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
-        👤 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
+        💼 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
       </button>
       <div class="onitu-header-date" id="pageDate"></div>
       <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
@@ -2915,7 +2917,7 @@
             <div>
               <label class="field-label">Pejabat Penandatangan</label>
               <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
-                <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">-- Pilih Penandatangan SPT --</span>
+                <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Penandatangan</span>
                 <span class="picker-chevron">▾</span>
               </button>
               <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
@@ -2954,12 +2956,12 @@
           <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
         </div>
         <div style="margin:10px 0 12px; padding:10px; border:1px solid rgba(120,165,190,.42); border-radius:12px; background:rgba(255,255,255,.42);">
-          <label class="field-label" for="sptLampiranInput">Lampiran Surat</label>
+          <label class="field-label" for="sptLampiranInput">Lampiran Surat (Opsional)</label>
           <input type="file" id="sptLampiranInput" accept="application/pdf,.pdf" multiple
             style="display:block; width:100%; max-width:100%; margin-top:6px; font-size:12px;"
             onchange="tampilkanDaftarLampiranSpt()" />
           <div id="sptLampiranInfo" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
-            Opsional untuk mengunggah file surat PDF
+            Opsional: unggah file surat.
           </div>
         </div>
         <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7()">
@@ -2977,7 +2979,7 @@
     <div class="col-stack">
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
-          <div class="card-title">🧾 Pelaksanaan Perjalanan Dinas</div>
+          <div class="card-title">🧾 Pelaksanaan Perjalanan</div>
         </div>
 
         <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
@@ -3000,15 +3002,15 @@
           </div>
           <div>
             <label class="field-label">Tempat Berangkat</label>
-            <input type="text" id="rillBerangkat" class="glass-input" value="Tirawuta" oninput="simpanDraftRillAktif()" />
+            <input type="text" id="rillBerangkat" class="glass-input" value="Tirawuta" readonly />
           </div>
           <div>
             <label class="field-label">Tempat Tujuan</label>
-            <input type="text" id="rillTujuan" class="glass-input" oninput="simpanDraftRillAktif()" />
+            <input type="text" id="rillTujuan" class="glass-input" readonly />
           </div>
           <div class="v53-wide">
-            <label class="field-label">Lama Perjalanan Dinas</label>
-            <input type="text" id="rillLama" class="glass-input" oninput="simpanDraftRillAktif()" />
+            <label class="field-label">Lama Perjalanan</label>
+            <input type="text" id="rillLama" class="glass-input" readonly />
           </div>
         </div>
 
@@ -3023,7 +3025,7 @@
     <div class="col-stack">
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
-          <div class="card-title">💸 Rincian Biaya Perjalanan</div>
+          <div class="card-title">💸 Biaya</div>
           <button type="button" class="btn-ghost" style="color:#dc2626;" onclick="resetInputBiayaRill()">Kosongkan</button>
         </div>
 
@@ -3039,15 +3041,14 @@
           <div class="card-title">✒️ Penandatangan</div>
         </div>
         <div style="margin-bottom:8px;">
-          <label class="field-label">Bendahara Pengeluaran</label>
+          <label class="field-label">Bendahara</label>
           <input type="text" id="rillBendaharaNama" class="glass-input" readonly
             value="Otomatis dari Master Pegawai" />
           <div style="font-size:10.5px; opacity:.72; margin-top:4px;">
-            
           </div>
         </div>
         <div>
-          <label class="field-label">Mengetahui (Kepala Bappeda Litbang)</label>
+          <label class="field-label">Mengetahui</label>
           <input type="text" id="rillMengetahuiNama" class="glass-input" readonly />
         </div>
       </div>
@@ -3056,20 +3057,20 @@
       <div class="glass-card master-style-card card-grow" style="justify-content:space-between;">
         <div class="rill-total-box">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
-            <span style="font-size:11.5px; font-weight:700;">TOTAL RINCIAN</span>
+            <span style="font-size:11.5px; font-weight:700;">JUMLAH DITERIMA</span>
             <strong id="rillGrandTotalText" style="font-size:16px; color:#0284c7;">Rp 0</strong>
           </div>
           <div id="rillTerbilangText" style="font-size:11px; font-style:italic; opacity:0.9;">Terbilang: Nol Rupiah</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:7px;">
           <button type="button" class="btn-download-big" onclick="unduhPdfRillF4()">
-            Unduh RILL
+            📥 Unduh RILL
           </button>
           <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="unduhPdfTandaBuktiKas()">
-            Unduh TBK
+            🧾 Unduh TBK
           </button>
           <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="unduhPdfSpdF4()">
-            Unduh SPD
+            📄 Unduh SPD
           </button>
         </div>
       </div>
@@ -3095,7 +3096,7 @@
   <div class="modal-backdrop" id="modalPilihPejabat">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">✒️ Pilih Pejabat Penandatangan</div>
+        <div class="card-title">Pejabat</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPejabatList"></div>
@@ -3111,10 +3112,9 @@
       <header class="v53-master-head">
         <div style="display:flex; align-items:center; gap:8px;">
           <h2>👤 Data Pegawai</h2>
-          <span class="stat-badge-asn" id="popupTotalBadge">38 ASN</span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)">+ Tambah Pegawai</button>
+          <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button>
           <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">✕</button>
         </div>
       </header>
@@ -3151,15 +3151,10 @@
         </button>
       </div>
 
-      <!-- PENCARIAN PEGAWAI DI POPUP PICKER -->
-      <div class="popup-pegawai-search">
-        <input type="search" id="v53SearchInput" class="glass-input" placeholder="🔍 Cari nama, NIP, atau jabatan pegawai..." oninput="renderV53()" />
-      </div>
-
       <div class="v53-master-list" id="v53MasterList"></div>
 
       <footer class="v53-master-footer">
-        <span style="font-size:11px; color:var(--text-muted); margin-right:auto;">Klik kartu status di atas untuk menyaring daftar</span>
+        <span style="font-size:11px; color:var(--text-muted); margin-right:auto;"></span>
         <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">Tutup</button>
       </footer>
     </section>
@@ -3255,7 +3250,7 @@
         sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
         terapkanSesiLogin(sesi.role, sesi.nama);
       } else if (err) {
-        err.textContent = "Username/password salah atau akun tidak aktif.";
+        err.textContent = "Popado Username/password salah";
         err.style.display = "block";
       }
     }
@@ -4546,10 +4541,10 @@
       const elLama = document.getElementById("rillLama");
       const elMaksud = document.getElementById("rillMaksud");
 
-      if (elBerangkat && (forceOverwrite || !elBerangkat.value)) elBerangkat.value = "Tirawuta";
+      if (elBerangkat) elBerangkat.value = "Tirawuta";
       if (elTujuan) elTujuan.value = tujuan;
       if (elLama) elLama.value = lamaFormatRill;
-      if (elMaksud && (forceOverwrite || maksud)) elMaksud.value = maksud;
+      if (elMaksud && (forceOverwrite || maksud || !elMaksud.value)) elMaksud.value = maksud;
 
       // Item 1 (Uang Harian) otomatis mengikuti jumlah hari perjalanan dinas
       const itemUangHarian = rillState.items.find(it => it.no === 1);
@@ -4603,7 +4598,7 @@
       const bendaharaDefault = getBendaharaAktif();
       if (elBendahara) {
         elBendahara.value = bendaharaDefault
-          ? `${bendaharaDefault.nama} (Bendahara Pengeluaran)`
+          ? `${bendaharaDefault.nama} `
           : "Bendahara Pengeluaran belum ditetapkan di Master Pegawai";
       }
 
@@ -4619,6 +4614,8 @@
       const selPegawai = document.getElementById("rillSelectPegawai");
       if (!selPegawai) return;
       const empId = String(selPegawai.value || "");
+
+      sinkronkanDataSptKeRill();
 
       // Kosongkan field pelaksana jika belum ada pegawai dipilih di SPT
       if (!empId) {
@@ -4681,7 +4678,7 @@
         return `
           <div class="rill-cost-row">
             <div class="rill-cost-head">
-              <span>${escapeHtml(cfg.label)}</span>
+              <s<span>${escapeHtml(cfg.label)}</span>
             </div>
             <div class="rill-cost-inputs ${cfg.hasQty ? '' : 'no-qty'}">
               <input type="text" class="glass-input" inputmode="numeric" placeholder="${cfg.isHotel && st.tanpaBuktiHotel ? 'Pagu Hotel (Rp)' : 'Satuan Biaya (Rp)'}"
@@ -4698,7 +4695,7 @@
               <div class="rill-hotel-toggle">
                 <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
                   <input type="checkbox" ${st.tanpaBuktiHotel ? 'checked' : ''} onchange="toggleAturanHotelRill(${idx}, this.checked)" style="accent-color:#0284c7; width:14px; height:14px;" />
-                  <span>Tanpa Bukti Hotel (Berlaku Aturan 30%)</span>
+                  <span>Tanpa Bill Hotel (Aturan 30%)</span>
                 </label>
                 <span id="rillHotelEfektif_${idx}" style="font-weight:700;">${st.tanpaBuktiHotel && st.satuan ? 'Tarif 30%: Rp ' + formatRupiah(tarifEfektif) : ''}</span>
               </div>
