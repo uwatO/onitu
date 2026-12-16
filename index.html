@@ -329,9 +329,11 @@
       pointer-events: none;
     }
 
-    .glass-input[readonly] {
+    .glass-input[readonly],
+    .glass-textarea[readonly] {
       background: #f1f5f9;
       color: #334155;
+      cursor: default;
     }
 
     /* KUNCI TINGGI KARTU DASAR SURAT & SAMAKAN DENGAN MAKSUD PERJALANAN */
@@ -1911,6 +1913,7 @@
     }
 
     html[data-theme="dark"] .glass-input[readonly],
+    html[data-theme="dark"] .glass-textarea[readonly],
     html[data-theme="dark"] .pejabat-picker-btn:disabled,
     html[data-theme="dark"] .pejabat-picker-btn.pejabat-terkunci {
       background: rgba(15, 23, 42, 0.55) !important;
@@ -2727,6 +2730,7 @@
       <div class="onitu-brand-stack">
         <div class="brand-instansi-utama">BIO KONDI</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
+        <div class="onitu-header-date" id="pageDate" style="display:block; font-size:9.5px; color:#0284c7; font-weight:700; margin-top:1px;"></div>
       </div>
     </div>
 
@@ -2742,7 +2746,6 @@
       <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiV53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
         💼 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
       </button>
-      <div class="onitu-header-date" id="pageDate"></div>
       <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
     </div>
   </header>
@@ -3016,7 +3019,7 @@
 
         <div class="rill-maksud-wrap" style="display:flex; flex-direction:column;">
           <label class="field-label">Maksud Perjalanan</label>
-          <textarea id="rillMaksud" class="glass-textarea" placeholder="Otomatis dari Maksud Perjalanan SPT..." oninput="simpanDraftRillAktif()"></textarea>
+          <textarea id="rillMaksud" class="glass-textarea" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly></textarea>
         </div>
       </div>
     </div>
@@ -4544,7 +4547,7 @@
       if (elBerangkat) elBerangkat.value = "Tirawuta";
       if (elTujuan) elTujuan.value = tujuan;
       if (elLama) elLama.value = lamaFormatRill;
-      if (elMaksud && (forceOverwrite || maksud || !elMaksud.value)) elMaksud.value = maksud;
+      if (elMaksud) elMaksud.value = maksud;
 
       // Item 1 (Uang Harian) otomatis mengikuti jumlah hari perjalanan dinas
       const itemUangHarian = rillState.items.find(it => it.no === 1);
@@ -4686,8 +4689,8 @@
                 oninput="updateItemRill(${idx}, 'satuan', this)" />
               ${cfg.hasQty ? `
                 <input type="number" class="glass-input" min="0" step="1" placeholder="Jml (${cfg.unitLabel})"
-                  value="${st.qty || ''}"
-                  oninput="updateItemRill(${idx}, 'qty', this)" />
+                  value="${st.qty ?? 0}"
+                  readonly />
               ` : ''}
               <div class="rill-subtotal-pill" id="rillSubtotal_${idx}">Rp ${formatRupiah(jumlah)}</div>
             </div>
@@ -5953,11 +5956,30 @@
     document.addEventListener("DOMContentLoaded", () => {
       initOnituTheme();
 
-      const now = new Date();
-      document.getElementById("pageDate").textContent = now.toLocaleDateString("id-ID", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-      });
-      document.getElementById("pageYear").textContent = `Tahun Anggaran ${now.getFullYear()}`;
+      function updateDanSimpanTanggalHeader() {
+        const now = new Date();
+        const teksTanggal = now.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        const tahunAktif = now.getFullYear();
+
+        const elDate = document.getElementById("pageDate");
+        const elYear = document.getElementById("pageYear");
+        if (elDate) elDate.textContent = teksTanggal;
+        if (elYear) elYear.textContent = `Tahun Anggaran ${tahunAktif}`;
+
+        try {
+          localStorage.setItem("onitu_last_date", teksTanggal);
+          localStorage.setItem("onitu_last_date_iso", formatIsoLocal(now));
+          localStorage.setItem("onitu_tahun_anggaran", String(tahunAktif));
+        } catch (_) {}
+      }
+
+      updateDanSimpanTanggalHeader();
+      setInterval(updateDanSimpanTanggalHeader, 60000);
 
       document.getElementById("v53EmployeeForm")?.addEventListener("submit", simpanPegawaiV53);
 
