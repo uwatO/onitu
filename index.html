@@ -2906,7 +2906,9 @@
         <div class="brand-instansi-utama">BIO KONDI</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
         <div class="onitu-header-date" id="pageDate" style="display:block; font-size:9.5px; color:#0284c7; font-weight:700; margin-top:1px;"></div>
-        <div id="onituNetStatus" style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:2px; padding:1px 6px; border-radius:99px; background:rgba(16,185,129,0.14); color:#047857; width:fit-content;">● Online</div>
+        <button type="button" id="onituNetStatus" onclick="cekKoneksiSupabase()"
+          title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
+          style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:2px; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
       </div>
     </div>
 
@@ -6127,17 +6129,37 @@
       }
     }
 
-    function updateNetworkBadge() {
+        async function cekKoneksiSupabase() {
       const badge = document.getElementById("onituNetStatus");
       if (!badge) return;
-      if (navigator.onLine) {
-        badge.textContent = "● Online";
-        badge.style.background = "rgba(16,185,129,0.14)";
+
+      badge.textContent = "🟡 Mengecek DB...";
+      badge.style.background = "rgba(245,158,11,0.18)";
+      badge.style.color = "#b45309";
+
+      if (!navigator.onLine || !supabaseClient) {
+        badge.textContent = "🔴 DB Terputus";
+        badge.style.background = "rgba(239,68,68,0.15)";
+        badge.style.color = "#b91c1c";
+        return;
+      }
+
+      try {
+        const { error } = await supabaseClient
+          .from("employees")
+          .select("id", { head: true, count: "exact" })
+          .limit(1);
+
+        if (error) throw error;
+
+        badge.textContent = "🟢 DB Terhubung";
+        badge.style.background = "rgba(16,185,129,0.16)";
         badge.style.color = "#047857";
-      } else {
-        badge.textContent = "● Offline";
-        badge.style.background = "rgba(245,158,11,0.18)";
-        badge.style.color = "#b45309";
+      } catch (err) {
+        console.warn("Koneksi Supabase gagal:", err);
+        badge.textContent = "🔴 DB Terputus";
+        badge.style.background = "rgba(239,68,68,0.15)";
+        badge.style.color = "#b91c1c";
       }
     }
 
@@ -6156,14 +6178,15 @@
       });
     }
 
-    window.addEventListener("online", updateNetworkBadge);
-    window.addEventListener("offline", updateNetworkBadge);
+        window.addEventListener("online", cekKoneksiSupabase);
+    window.addEventListener("offline", cekKoneksiSupabase);
+    setInterval(cekKoneksiSupabase, 30000);
 
     window.addEventListener("DOMContentLoaded", () => {
       muatLocalMasterPegawai();
       muatPegawaiDariSupabase();
       updateHeaderTanggal();
-      updateNetworkBadge();
+      cekKoneksiSupabase();
       updateStatistik();
       renderDasarSurat();
       renderAssignedEmployees();
