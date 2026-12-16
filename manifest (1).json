@@ -1,0 +1,27 @@
+{
+  "id": "/onitu/",
+  "name": "ONITU MU - Aplikasi Perjalanan Dinas Bappeda Litbang Kolaka Timur",
+  "short_name": "ONITU MU",
+  "description": "Aplikasi Administrasi Surat Perintah Tugas (SPT), SPD, RILL, dan Tanda Bukti Kas Bappeda Litbang Kabupaten Kolaka Timur (Mode Online &amp; Offline)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eaf4fb",
+  "theme_color": "#078ecb",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "./launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
