@@ -1,3 +1,4 @@
+
 {
   "id": "/onitu/",
   "name": "ONITU MU - Aplikasi Perjalanan Dinas Bappeda Litbang Kolaka Timur",
@@ -10,6 +11,7 @@
   "background_color": "#eaf4fb",
   "theme_color": "#078ecb",
   "lang": "id-ID",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./launchericon-192x192.png",
@@ -22,6 +24,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
