@@ -6073,9 +6073,9 @@
     // =========================================================================
     // 8. SUPABASE CLOUD & INISIALISASI HALAMAN
     // =========================================================================
-    NEXT_PUBLIC_SUPABASE_URL=https://tamsqfagwgvfvsowqzco.supabase.co
-    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5
-    
+    const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
+
     let supabaseClient = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
