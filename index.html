@@ -4564,7 +4564,7 @@
       }
 
       const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
-      const namaFilePdf = `SPT_${tujuanNamaFile}.pdf`;
+      const namaFilePdf = `SPT_${tujuanNamaFile.replace(/(?:\.pdf)+$/i, "")}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
@@ -4689,7 +4689,8 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = namaFilePdf.replace(/\.pdf$/i, "_DENGAN_LAMPIRAN.pdf");
+        link.download = namaFilePdf;
+        link.style.display = "none";
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -6199,6 +6200,12 @@
       try {
         const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
         if (sesi && sesi.role) terapkanSesiLogin(sesi.role, sesi.nama);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
+sesi.role) terapkanSesiLogin(sesi.role, sesi.nama);
       } catch (_) {}
     });
   </script>
