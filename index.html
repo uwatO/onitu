@@ -3080,11 +3080,14 @@
             Opsional: unggah file surat.
           </div>
         </div>
-        <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7()">
-          Unduh
-        </button>
-      </div>
-    </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7('download')">
+            📥 Unduh
+          </button>
+          <button type="button" id="btnShareWaSpt" class="btn-download-big" style="background:linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;" onclick="unduhPdfSptPersisIndex7('wa')">
+            💬 Kirim WA
+          </button>
+        </div>
 
   </main>
 
@@ -4662,43 +4665,79 @@
       return await hasil.save({ useObjectStreams: true, addDefaultPage: false });
     }
 
-    async function unduhPdfSptPersisIndex7() {
+    async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
+      const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+      const file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
+
+      // Untuk HP (Android/iOS Chrome) - langsung buka menu Bagikan ke WhatsApp
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: namaFileBersih,
+            text: "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, ""),
+            files: [file]
+          });
+          return true;
+        } catch (err) {
+          if (err.name === "AbortError") return false; // pengguna membatalkan
+        }
+      }
+
+      // Untuk PC/Laptop - otomatis unduh PDF biasa
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = namaFileBersih;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      return true;
+    }
+
+    async function unduhPdfSptPersisIndex7(mode = "download") {
       if (!jenisSpt || !daftarPejabat[jenisSpt]) {
         alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
         return;
       }
 
-      const tombol = document.getElementById("btnDownloadSpt");
+      const tombol = document.getElementById(mode === "wa" ? "btnShareWaSpt" : "btnDownloadSpt");
       const inputLampiran = document.getElementById("sptLampiranInput");
       const files = Array.from(inputLampiran?.files || []);
-      const teksAwal = tombol?.textContent || "Unduh SPT";
+      const teksAwal = tombol?.textContent || (mode === "wa" ? "💬 Kirim WA" : "📥 Unduh");
       try {
         if (tombol) {
           tombol.disabled = true;
           tombol.textContent = files.length ? "Menggabungkan PDF..." : "Membuat PDF...";
         }
         const { doc, namaFilePdf } = await buatDokumenPdfSpt();
+        const namaFileBersih = namaFilePdf.replace(/(\.pdf)+$/i, "") + ".pdf";
 
+        let pdfBlob;
         if (!files.length) {
-          doc.save(namaFilePdf);
-          return;
+          pdfBlob = doc.output("blob");
+        } else {
+          const gabunganBytes = await gabungkanSptDenganLampiran(doc, files);
+          pdfBlob = new Blob([gabunganBytes], { type: "application/pdf" });
+          const ukuranKB = (pdfBlob.size / 1024).toFixed(1);
+          const info = document.getElementById("sptLampiranInfo");
+          if (info) info.textContent = `PDF gabungan berhasil dibuat (${ukuranKB} KB).`;
         }
 
-        const gabunganBytes = await gabungkanSptDenganLampiran(doc, files);
-        const blob = new Blob([gabunganBytes], { type: "application/pdf" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = namaFilePdf;
-        link.style.display = "none";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 30000);
-
-        const ukuranKB = (blob.size / 1024).toFixed(1);
-        const info = document.getElementById("sptLampiranInfo");
-        if (info) info.textContent = `PDF gabungan berhasil dibuat (${ukuranKB} KB).`;
+        if (mode === "wa") {
+          await kirimSptKeWhatsApp(pdfBlob, namaFileBersih);
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = namaFileBersih;
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        }
       } catch (error) {
         console.error("Gagal membuat PDF SPT + lampiran:", error);
         alert(`Gagal membuat PDF SPT + lampiran. ${error.message || "Periksa file lampiran dan coba lagi."}`);
