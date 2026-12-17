@@ -2871,6 +2871,26 @@
       }
     }
 
+
+    /* MODUL LHP */
+    .lhp-textarea {
+      width:100%;
+      min-height:58px;
+      height:58px;
+      resize:vertical;
+      box-sizing:border-box;
+      padding:8px 11px;
+      line-height:1.35;
+    }
+    #rillLhpCard > div:not(.card-header) { gap:6px !important; }
+    #rillLhpCard .field-label { margin-bottom:3px; }
+    #rillLhpCard .field-label { display:block; margin-bottom:5px; }
+    @media (max-width: 700px) {
+      .onitu-nav-switch { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 20px); }
+      .onitu-nav-btn { font-size: 9.5px !important; padding: 5px 8px !important; }
+    }
+    html[data-theme="dark"] #workspaceRill .lhp-textarea { background: rgba(11,19,33,.85); color:#f1f5f9; border-color:rgba(148,197,233,.24); }
+
   </style>
 </head>
 <body>
@@ -2939,7 +2959,7 @@
       <!-- 1. DASAR SURAT -->
       <div class="glass-card master-style-card card-dasar-locked">
         <div class="card-header">
-          <div class="card-title">📋 Dasar Surat</div>
+          <div class="card-title">📝 Dasar Surat</div>
           <button type="button" class="btn-primary" id="btnTambahDasar" onclick="tambahDasarSurat()">Tambah Dasar Surat</button>
         </div>
         <div id="dasarSuratContainer"></div>
@@ -2948,7 +2968,7 @@
       <!-- 2. MAKSUD & TUJUAN PERJALANAN -->
       <div class="glass-card master-style-card card-maksud-locked">
         <div class="card-header">
-          <div class="card-title">📍 Maksud Perjalanan</div>
+          <div class="card-title">🗺️ Maksud Perjalanan</div>
         </div>
         <textarea id="maksudPerjalanan" class="glass-textarea" placeholder="Tuliskan maksud dan tujuan perjalanan dinas secara rinci..." oninput="sinkronkanDataSptKeRill()"></textarea>
       </div>
@@ -2998,7 +3018,7 @@
       <!-- PEGAWAI YANG DITUGASKAN -->
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
-          <div class="card-title">👥 Pegawai yang Ditugaskan</div>
+          <div class="card-title">👨‍💼 Pegawai yang Ditugaskan</div>
           <button type="button" class="btn-primary" onclick="bukaModalPilih()">Pilih Pegawai</button>
         </div>
 
@@ -3067,7 +3087,7 @@
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
-          <div class="card-title">📥 Unduh SPT</div>
+          <div class="card-title">💾 Unduh SPT</div>
         </div>
         <label class="field-label">Margins</label>
         <div class="paper-options">
@@ -3075,12 +3095,12 @@
           <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
         </div>
         <div style="margin:10px 0 12px; padding:10px; border:1px solid rgba(120,165,190,.42); border-radius:12px; background:rgba(255,255,255,.42);">
-          <label class="field-label" for="sptLampiranInput">Lampiran Surat (Opsional)</label>
+          <label class="field-label" for="sptLampiranInput">Lampiran Surat</label>
           <input type="file" id="sptLampiranInput" accept="application/pdf,.pdf" multiple
             style="display:block; width:100%; max-width:100%; margin-top:6px; font-size:12px;"
             onchange="tampilkanDaftarLampiranSpt()" />
           <div id="sptLampiranInfo" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
-            Opsional: unggah file surat.
+            Unggah Surat
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
@@ -3148,7 +3168,7 @@
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
           <div class="card-title">💸 Biaya</div>
-          <button type="button" class="btn-ghost" style="color:#dc2626;" onclick="resetInputBiayaRill()">Kosongkan</button>
+          
         </div>
 
         <div class="rill-cost-list" id="rillCostContainer"></div>
@@ -3157,6 +3177,27 @@
 
     <!-- KOLOM KANAN RILL: PENANDATANGAN, ARSIP & UNDUH PDF F4 -->
     <div class="col-stack">
+      <!-- ISIAN LHP: hanya tiga bagian yang diisi manual -->
+      <div class="glass-card master-style-card" id="rillLhpCard">
+        <div class="card-header">
+          <div class="card-title">📑 Laporan Hasil Perjalanan</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <label class="field-label">Hasil</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Manfaat yang diperoleh</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpCapaian" placeholder="Tuliskan manfaat yang diperoleh dari perjalanan dinas..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Kesimpulan dan Saran</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpSaran" placeholder="Tuliskan kesimpulan dan saran..."></textarea>
+          </div>
+        </div>
+      </div>
+
       <!-- PENANDATANGAN RILL -->
       <div class="glass-card master-style-card">
         <div class="card-header">
@@ -3184,7 +3225,7 @@
           </div>
           <div id="rillTerbilangText" style="font-size:11px; font-style:italic; opacity:0.9;">Terbilang: Nol Rupiah</div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+        <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;">
           <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="unduhPdfRillF4()">
             RILL
           </button>
@@ -3194,11 +3235,26 @@
           <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="unduhPdfSpdF4()">
             SPD
           </button>
+          <button type="button" class="btn-download-big" style="font-size:11px; padding:0 4px; background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="unduhPdfLhp()">
+            📄 LHP
+          </button>
         </div>
       </div>
     </div>
 
   </main>
+
+  <!-- DATA OTOMATIS LHP: disimpan tersembunyi karena sumbernya berasal dari SPT -->
+  <div id="lhpAutoData" hidden>
+    <input id="lhpNama" />
+    <input id="lhpJabatan" />
+    <input id="lhpTujuan" />
+    <input id="lhpBerangkat" />
+    <input id="lhpKembali" />
+    <input id="lhpTanggal" />
+    <textarea id="lhpDasar"></textarea>
+    <textarea id="lhpMaksud"></textarea>
+  </div>
 
   <!-- MODAL PILIH TEMPAT TUJUAN (RINGKAS GAYA KALENDER) -->
   <div class="tujuan-popover-backdrop" id="modalTempatTujuan">
@@ -3219,7 +3275,7 @@
   <div class="modal-backdrop" id="modalPilihPegawai">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">👥 Pilih Pegawai yang Ditugaskan</div>
+        <div class="card-title">🧑‍💼    Pilih Pegawai yang Ditugaskan</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPegawaiList"></div>
@@ -3248,7 +3304,7 @@
     <section class="v53-master-dialog" role="dialog" aria-modal="true" aria-label="Popup Picker Data Pegawai">
       <header class="v53-master-head">
         <div style="display:flex; align-items:center; gap:8px;">
-          <h2>👤 Data Pegawai</h2>
+          <h2>👩‍💼 Data Pegawai</h2>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
           <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)">Tambah Pegawai</button>
@@ -3300,7 +3356,7 @@
   <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
     <form class="v53-form-card" id="v53EmployeeForm">
       <header>
-        <div class="card-title">👤 <span id="v53FormTitle">Tambah Pegawai</span></div>
+        <div class="card-title">👔 <span id="v53FormTitle">Tambah Pegawai</span></div>
         <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Tutup</button>
       </header>
       <input type="hidden" id="v53EditIndex" value="-1">
@@ -4805,10 +4861,77 @@ function prosesLogoutOnitu() {
         sinkronkanDataSptKeRill();
         renderRillDropdowns();
         renderRillCostForm();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        isiUlangDataLhp();
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function isiUlangDataLhp() {
+      const val = id => document.getElementById(id)?.value || "";
+      const set = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ""; };
+      set("lhpTujuan", val("tempatTujuan") || "Kota Kendari");
+      set("lhpBerangkat", val("tglBerangkat"));
+      set("lhpKembali", val("tglKembali"));
+      set("lhpMaksud", val("maksudPerjalanan"));
+      set("lhpTanggal", new Date().toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }));
+      const dasar = Array.from(document.querySelectorAll("#dasarSuratContainer .dasar-input-inline"))
+        .map(el => el.value.trim()).filter(Boolean).map((v,i) => `${i+1}. ${v}`).join("\n");
+      set("lhpDasar", dasar);
+      const pegawaiTerpilih = (typeof selectedIds !== "undefined" ? selectedIds : [])
+        .map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean);
+      set("lhpNama", pegawaiTerpilih.map(p => p.nama).join(", "));
+      const jabatan = [...new Set(pegawaiTerpilih.map(p => p.jabatan).filter(Boolean))];
+      set("lhpJabatan", jabatan.join(", "));
+    }
+
+    function unduhPdfLhp() {
+      if (!window.jspdf?.jsPDF) { alert("Pustaka PDF belum tersedia. Periksa koneksi internet lalu coba lagi."); return; }
+      const get = id => (document.getElementById(id)?.value || "").trim();
+      const required = ["lhpHasil", "lhpCapaian", "lhpSaran"];
+      const missing = required.filter(id => !get(id));
+      if (missing.length) { alert("Lengkapi bagian III. Hasil, IV. Manfaat yang diperoleh, dan V. Kesimpulan dan Saran sebelum mencetak LHP."); return; }
+      if (!get("lhpNama")) { alert("Pilih pegawai yang ditugaskan pada modul SPT terlebih dahulu."); return; }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const pageW = 210, left = 20, right = 190;
+      let y = 18;
+      const line = (label, value) => {
+        doc.setFont("helvetica", "bold"); doc.text(label, left, y);
+        doc.setFont("helvetica", "normal");
+        const lines = doc.splitTextToSize(value || "-", 115);
+        doc.text(lines, 72, y); y += Math.max(7, lines.length * 5.5);
+      };
+      const section = (title, value) => {
+        y += 2; doc.setFont("helvetica", "bold"); doc.text(title, left, y); y += 6;
+        doc.setFont("helvetica", "normal");
+        const lines = doc.splitTextToSize(value || "-", 170);
+        lines.forEach(txt => { if (y > 275) { doc.addPage(); y = 20; } doc.text(txt, left, y); y += 5.2; });
+        y += 4;
+      };
+      doc.setFont("helvetica", "bold"); doc.setFontSize(14);
+      doc.text("LAPORAN HASIL PERJALANAN DINAS", pageW/2, y, { align:"center" }); y += 7;
+      doc.setFontSize(10); doc.setFont("helvetica", "normal");
+      doc.text("BAPPEDA LITBANG KAB. KOLAKA TIMUR", pageW/2, y, { align:"center" }); y += 5;
+      doc.setDrawColor(40); doc.line(left, y, right, y); y += 9;
+      doc.setFontSize(10);
+      line("Nama Pelaksana", get("lhpNama"));
+      line("Jabatan", get("lhpJabatan"));
+      line("Tempat Tujuan", get("lhpTujuan"));
+      line("Tanggal Berangkat", get("lhpBerangkat"));
+      line("Tanggal Kembali", get("lhpKembali"));
+      line("Tanggal Laporan", get("lhpTanggal"));
+      section("I. DASAR", get("lhpDasar"));
+      section("II. MAKSUD DAN TUJUAN", get("lhpMaksud"));
+      section("III. HASIL", get("lhpHasil"));
+      section("IV. MANFAAT YANG DIPEROLEH", get("lhpCapaian"));
+      section("V. KESIMPULAN DAN SARAN", get("lhpSaran"));
+      if (y > 245) { doc.addPage(); y = 20; }
+      y += 8; doc.text("Tirawuta, " + (get("lhpTanggal") || "........................"), right, y, { align:"right" });
+      y += 8; doc.text("Pelaksana Perjalanan Dinas,", right, y, { align:"right" });
+      y += 24; doc.setFont("helvetica", "bold"); doc.text(get("lhpNama"), right, y, { align:"right" });
+      doc.setFont("helvetica", "normal");
+      const safe = (get("lhpNama") || "Pelaksana").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"");
+      doc.save(`LHP_${safe || "Perjalanan_Dinas"}.pdf`);
     }
 
     function getJumlahHariSptAngka() {
