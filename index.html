@@ -6198,16 +6198,12 @@
       renderRillCostForm();
 
       try {
-        const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
-        if (sesi && sesi.role) terapkanSesiLogin(sesi.role, sesi.nama);
-      } catch (_) {}
-    });
-  </script>
-</body>
-</html>
-sesi.role) terapkanSesiLogin(sesi.role, sesi.nama);
-      } catch (_) {}
-    });
-  </script>
+    const sesi = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
+    if (sesi && sesi.role) {
+      terapkanSesiLogin(sesi.role, sesi.nama);
+    }
+  } catch (_) {}
+});
+</script>
 </body>
 </html>
