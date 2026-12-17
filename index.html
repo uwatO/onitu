@@ -2881,8 +2881,11 @@
       <div style="width:84px;height:84px;margin:0 auto 12px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
         <img src="./onitu-kumbang.webp" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/uwato/onitu/main/onitu-kumbang.webp';" alt="Logo ONITU" style="width:72px;height:72px;object-fit:contain;" />
       </div>
-      <h2 style="color:#0f172a;font-size:1.25rem;margin-bottom:4px;">ONITU MU</h2>
-      <p style="color:#475569;font-size:0.82rem;margin-bottom:20px;">PT. SAKUA MANDIRI LUMANDA<br><strong>Login Sistem Pasaku</strong></p>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Welcome Onitu</h2>
+        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">🪓</p>
+        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in to Pasaku</strong>
+      </div>
 
       <div style="text-align:left;margin-bottom:12px;">
         <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
@@ -3082,10 +3085,10 @@
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7('download')">
-            Download
+            Unduh
           </button>
           <button type="button" id="btnShareWaSpt" class="btn-download-big" style="background:linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;" onclick="unduhPdfSptPersisIndex7('wa')">
-            Send to WhatsApp
+            Kirim via Whatsapp
           </button>
         </div>
 
@@ -6173,12 +6176,12 @@
       const badge = document.getElementById("onituNetStatus");
       if (!badge) return;
 
-      badge.textContent = "🟡 Mengecek DB...";
+      badge.textContent = "🟡 Checking";
       badge.style.background = "rgba(245,158,11,0.18)";
       badge.style.color = "#b45309";
 
       if (!navigator.onLine || !supabaseClient) {
-        badge.textContent = "🔴 DB Terputus";
+        badge.textContent = "🔴 Disconnected";
         badge.style.background = "rgba(239,68,68,0.15)";
         badge.style.color = "#b91c1c";
         return;
@@ -6192,12 +6195,12 @@
 
         if (error) throw error;
 
-        badge.textContent = "🟢 DB Terhubung";
+        badge.textContent = "🟢 Connected";
         badge.style.background = "rgba(16,185,129,0.16)";
         badge.style.color = "#047857";
       } catch (err) {
         console.warn("Koneksi Supabase gagal:", err);
-        badge.textContent = "🔴 DB Terputus";
+        badge.textContent = "🔴 Disconnected";
         badge.style.background = "rgba(239,68,68,0.15)";
         badge.style.color = "#b91c1c";
       }
