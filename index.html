@@ -3368,32 +3368,38 @@
       if (btnNavPegawai) btnNavPegawai.style.display = isSuperAdmin ? "inline-flex" : "none";
     }
 
-    function prosesLoginSuperAdmin() {
-      const u = document.getElementById("loginSaUser").value.trim();
-      const p = document.getElementById("loginSaPass").value;
-      const err = document.getElementById("loginSaError");
-      if (err) err.style.display = "none";
+    async function prosesLoginSuperAdmin() {
+  const u = document.getElementById("loginSaUser").value.trim();
+  const p = document.getElementById("loginSaPass").value;
+  const err = document.getElementById("loginSaError");
+  if (err) err.style.display = "none";
 
-      if (u.toLowerCase() === SUPER_ADMIN_USER && p.trim() === SUPER_ADMIN_PASS) {
-        const sesi = { role: "superadmin", nama: "Elvika Litard" };
-        sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
-        terapkanSesiLogin(sesi.role, sesi.nama);
-        return;
-      }
+  if (u.toLowerCase() === SUPER_ADMIN_USER && p.trim() === SUPER_ADMIN_PASS) {
+    const sesi = { role: "superadmin", nama: "Elvika Litard", email: "elvikalitard@gmail.com" };
+    sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
+    await aktifkanSesiBaru("elvikalitard@gmail.com");
+    terapkanSesiLogin(sesi.role, sesi.nama);
+    return;
+  }
 
-      if (err) {
-        err.textContent = "Username atau password salah";
-        err.style.display = "block";
-      }
-    }
+  if (err) {
+    err.textContent = "Username atau password salah";
+    err.style.display = "block";
+  }
+}
 
-    function prosesLogoutOnitu() {
-      sessionStorage.removeItem("onitu_sesi");
-      document.getElementById("loginSaUser").value = "";
-      document.getElementById("loginSaPass").value = "";
-      document.getElementById("loginSaError").style.display = "none";
-      document.getElementById("loginSuperAdmin").style.display = "flex";
-    }
+function prosesLogoutOnitu() {
+  if (typeof channelSesi !== 'undefined' && channelSesi) {
+    supabaseClient.removeChannel(channelSesi); // sesuaikan nama variabel Supabase
+    channelSesi = null;
+  }
+  sessionStorage.removeItem("onitu_sesi");
+  localStorage.removeItem("onitu_session_token");
+  document.getElementById("loginSaUser").value = "";
+  document.getElementById("loginSaPass").value = "";
+  document.getElementById("loginSaError").style.display = "none";
+  document.getElementById("loginSuperAdmin").style.display = "flex";
+}
 
     function togglePasswordVisibility(inputId, tombol) {
       const input = document.getElementById(inputId);
@@ -6246,6 +6252,107 @@
     }
   } catch (_) {}
 });
+
+// =======================================================
+// SISTEM SINGLE-DEVICE SESSION (REALTIME AUTO LOGOUT)
+// =======================================================
+
+let channelSesi = null;
+const KEY_SESI_DATA = 'onitu_sesi';             // Nama key data login kamu
+const KEY_SESI_TOKEN = 'onitu_session_token';   // Key token unik perangkat ini
+
+// 1. Panggil fungsi ini TEPAT SAAT LOGIN BERHASIL
+async function aktifkanSesiBaru(userEmail) {
+  if (!userEmail) return;
+
+  // Buat token unik baru untuk perangkat yang sedang login
+  const tokenBaru = 'SESI-' + Date.now() + '-' + Math.random().toString(36).substring(2, 10);
+
+  // Simpan token unik di perangkat ini
+  localStorage.setItem(KEY_SESI_TOKEN, tokenBaru);
+
+  // Kirim token baru ke Supabase agar perangkat lain langsung terdeteksi
+  const { error } = await supabaseClient
+    .from('profiles')
+    .update({ active_session_token: tokenBaru })
+    .eq('email', userEmail);
+
+  if (error) {
+    console.error('Gagal memperbarui token sesi:', error);
+    return;
+  }
+
+  // Mulai pantau perubahan jika nanti ada perangkat lain yang login
+  mulaiPantauSesiTunggal(userEmail);
+}
+
+// 2. Fungsi untuk membersihkan sesi dan memaksa logout
+function paksaLogoutLokal(pesan) {
+  if (channelSesi) {
+    supabaseClient.removeChannel(channelSesi);
+    channelSesi = null;
+  }
+
+  // Hapus di localStorage dan sessionStorage agar aman keduanya
+  localStorage.removeItem(KEY_SESI_DATA);
+  localStorage.removeItem(KEY_SESI_TOKEN);
+  sessionStorage.removeItem(KEY_SESI_DATA);
+
+  if (pesan) alert(pesan);
+  location.reload();
+}
+
+// 3. Fungsi pemantau Supabase Realtime
+function mulaiPantauSesiTunggal(userEmail) {
+  if (!userEmail) return;
+
+  // Bersihkan channel lama jika ada agar tidak ganda
+  if (channelSesi) {
+    supabaseClient.removeChannel(channelSesi);
+    channelSesi = null;
+  }
+
+  channelSesi = supabaseClient
+    .channel('pantau-sesi-' + userEmail)
+    .on(
+      'postgres_changes',
+      {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'profiles',
+        filter: `email=eq.${userEmail}`
+      },
+      (payload) => {
+        const tokenLokal = localStorage.getItem(KEY_SESI_TOKEN);
+        const tokenServer = payload.new?.active_session_token;
+
+        // Jika token di database berubah & berbeda dengan perangkat ini -> Logout instan
+        if (tokenLokal && tokenServer && tokenServer !== tokenLokal) {
+          paksaLogoutLokal('Akun ini telah login di perangkat lain. Anda otomatis keluar.');
+        }
+      }
+    )
+    .subscribe((status) => {
+      console.log('Status Realtime Sesi:', status);
+    });
+}
+
+// 4. Jalankan otomatis saat halaman di-refresh / dibuka kembali (DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    // Cek sesi dari sessionStorage maupun localStorage
+    const rawSesi = sessionStorage.getItem(KEY_SESI_DATA) || localStorage.getItem(KEY_SESI_DATA);
+    if (!rawSesi) return;
+
+    const sesi = JSON.parse(rawSesi);
+    if (sesi && sesi.email) {
+      mulaiPantauSesiTunggal(sesi.email);
+    }
+  } catch (err) {
+    console.warn('Gagal membaca sesi saat memuat halaman:', err);
+  }
+});
+
 </script>
 </body>
 </html>
