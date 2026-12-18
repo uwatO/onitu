@@ -1,6 +1,6 @@
 {
   "appId": "id.onitu.mu",
   "appName": "ONITU MU",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false
 }
