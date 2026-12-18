@@ -3120,6 +3120,8 @@
             Send via WhatsApp
           </button>
         </div>
+      </div>
+    </div>
 
   </main>
 
@@ -4728,38 +4730,105 @@ function prosesLogoutOnitu() {
       return await hasil.save({ useObjectStreams: true, addDefaultPage: false });
     }
 
+    function simpanPdfAman(pdfBlob, namaFile, docFallback = null) {
+      const namaBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+
+      try {
+        // 1. Prioritaskan Web Share API untuk file (sangat ampuh di Android WebView/APK)
+        let pdfFile = null;
+        try {
+          pdfFile = new File([pdfBlob], namaBersih, { type: "application/pdf" });
+        } catch (e) {
+          pdfFile = null;
+        }
+        if (pdfFile && navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          navigator.share({
+            files: [pdfFile],
+            title: namaBersih
+          }).catch(err => {
+            if (err && err.name !== "AbortError") {
+              console.log("Fallback setelah batal/gagal share:", err);
+            }
+          });
+          return true;
+        }
+
+        // 2. Fallback untuk WebView/Chrome biasa dengan target="_blank"
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = namaBersih;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
+        return true;
+      } catch (e) {
+        // 3. Fallback terakhir bawaan jsPDF
+        if (docFallback && typeof docFallback.save === "function") {
+          docFallback.save(namaBersih);
+          return true;
+        }
+        throw e;
+      }
+    }
+
+    function bukaWhatsAppAman(nomorTujuan, pesanTeks) {
+      const nomor = nomorTujuan ? String(nomorTujuan).replace(/\D/g, "") : "";
+      const urlWa = nomor
+        ? `https://wa.me/${nomor}?text=${encodeURIComponent(pesanTeks)}`
+        : `https://wa.me/?text=${encodeURIComponent(pesanTeks)}`;
+
+      // Gunakan tag <a> sementara agar WebView mengizinkan intent eksternal ke WhatsApp
+      const link = document.createElement("a");
+      link.href = urlWa;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
       const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
-      const file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
+      const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
+      let file;
+      try {
+        file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
+      } catch (e) {
+        file = null;
+      }
 
-      // Untuk HP (Android/iOS Chrome) - langsung buka menu Bagikan ke WhatsApp
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      // 1. Untuk HP/APK yang mendukung Web Share API untuk file
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             title: namaFileBersih,
-            text: "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, ""),
+            text: pesanWa,
             files: [file]
           });
           return true;
         } catch (err) {
-          if (err.name === "AbortError") return false; // pengguna membatalkan
+          if (err && err.name === "AbortError") return false;
         }
       }
 
-      // Untuk PC/Laptop - otomatis unduh PDF biasa
-      const url = URL.createObjectURL(pdfBlob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = namaFileBersih;
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
+      simpanPdfAman(pdfBlob, namaFileBersih);
+      bukaWhatsAppAman("", pesanWa);
       return true;
     }
 
     async function unduhPdfSptPersisIndex7(mode = "download") {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert("Library pembuat PDF (jsPDF) belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
+        return;
+      }
       if (!jenisSpt || !daftarPejabat[jenisSpt]) {
         alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
         return;
@@ -4791,15 +4860,7 @@ function prosesLogoutOnitu() {
         if (mode === "wa") {
           await kirimSptKeWhatsApp(pdfBlob, namaFileBersih);
         } else {
-          const url = URL.createObjectURL(pdfBlob);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = namaFileBersih;
-          link.style.display = "none";
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 30000);
+          simpanPdfAman(pdfBlob, namaFileBersih, doc);
         }
       } catch (error) {
         console.error("Gagal membuat PDF SPT + lampiran:", error);
