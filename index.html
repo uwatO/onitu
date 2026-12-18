@@ -4734,32 +4734,11 @@ function prosesLogoutOnitu() {
       const namaBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
 
       try {
-        // 1. Prioritaskan Web Share API untuk file (sangat ampuh di Android WebView/APK)
-        let pdfFile = null;
-        try {
-          pdfFile = new File([pdfBlob], namaBersih, { type: "application/pdf" });
-        } catch (e) {
-          pdfFile = null;
-        }
-        if (pdfFile && navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-          navigator.share({
-            files: [pdfFile],
-            title: namaBersih
-          }).catch(err => {
-            if (err && err.name !== "AbortError") {
-              console.log("Fallback setelah batal/gagal share:", err);
-            }
-          });
-          return true;
-        }
-
-        // 2. Fallback untuk WebView/Chrome biasa dengan target="_blank"
+        // Langsung unduh file PDF tanpa memunculkan popup Share bawaan Windows/HP
         const blobUrl = URL.createObjectURL(pdfBlob);
         const link = document.createElement("a");
         link.href = blobUrl;
         link.download = namaBersih;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
         link.style.display = "none";
         document.body.appendChild(link);
         link.click();
@@ -4768,7 +4747,7 @@ function prosesLogoutOnitu() {
         setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
         return true;
       } catch (e) {
-        // 3. Fallback terakhir bawaan jsPDF
+        // Fallback terakhir bawaan jsPDF
         if (docFallback && typeof docFallback.save === "function") {
           docFallback.save(namaBersih);
           return true;
