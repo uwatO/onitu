@@ -1,7 +1,6 @@
-
 {
   "id": "/onitu/",
-  "name": "ONITU MU - Aplikasi Perjalanan Dinas Bappeda Litbang Kolaka Timur",
+  "name": "PASAKU",
   "short_name": "ONITU MU",
   "description": "Aplikasi Administrasi Surat Perintah Tugas (SPT), SPD, RILL, dan Tanda Bukti Kas Bappeda Litbang Kabupaten Kolaka Timur (Mode Online & Offline)",
   "start_url": "./index.html",
@@ -35,7 +34,7 @@
   "screenshots": [
     {
       "src": "./screenshots/beranda.png",
-      "sizes": "1280x720",
+      "sizes": "1365x653",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Beranda ONITU MU"
