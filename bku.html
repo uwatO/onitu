@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanda Bukti Kas (TBK) - 1/2 F4 Landscape</title>
+  <style>
+    @page {
+      size: 215mm 165mm;
+      margin: 8mm 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e5e7eb;
+      font-family: Cambria, "Cambria (Headings)", Georgia, serif;
+      color: #000;
+    }
+
+    .toolbar {
+      max-width: 215mm;
+      margin: 0 auto 12px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-tbk {
+      width: 215mm;
+      min-height: 150mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 8mm 10mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ---- HEADER 3 KOLOM ---- */
+    .tbk-header {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 1px solid #000;
+      margin-bottom: 10pt;
+    }
+    .tbk-header td {
+      vertical-align: top;
+      padding: 2pt 6pt 5pt 6pt;
+    }
+    .tbk-h-left {
+      width: 27%;
+      text-align: center;
+      border-right: 1px solid #000;
+      font-weight: 700;
+      font-size: 10pt;
+    }
+    .tbk-h-left .tahun {
+      margin-top: 8pt;
+      font-size: 10.5pt;
+    }
+    .tbk-h-mid {
+      width: 38%;
+      border-right: 1px solid #000;
+      padding-left: 8pt !important;
+    }
+    .tbk-h-mid .title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 16pt;
+      text-decoration: underline;
+      line-height: 1.1;
+      margin-bottom: 2pt;
+    }
+    .tbk-h-mid .no-row {
+      font-size: 10pt;
+      margin: 2pt 0 4pt 0;
+    }
+    .tbk-h-mid .beban {
+      text-align: center;
+      font-weight: 700;
+      font-size: 10pt;
+    }
+    .tbk-h-right {
+      width: 35%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 10pt;
+    }
+    .kode-box {
+      border: 2px solid #000;
+      height: 19pt;
+      width: 85%;
+      margin: 6pt auto 0 auto;
+    }
+
+    /* ---- BODY / RINCIAN ---- */
+    .tbk-body {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      line-height: 1.3;
+    }
+    .tbk-body td {
+      vertical-align: top;
+      padding: 3pt 2pt;
+    }
+    .lbl {
+      width: 15%;
+      white-space: nowrap;
+    }
+    .col {
+      width: 12pt;
+      text-align: center;
+    }
+    .val {
+      text-align: justify;
+    }
+
+    /* ---- KOTAK JAJAR GENJANG (SKEW) ---- */
+    .skew-row {
+      display: flex;
+      align-items: center;
+      gap: 8pt;
+      margin-bottom: 5pt;
+    }
+    .skew-box {
+      border: 1px solid #000;
+      transform: skewX(-22deg);
+      padding: 3pt 10pt;
+      display: inline-block;
+      min-height: 20pt;
+      background: #fff;
+    }
+    .skew-box span {
+      display: block;
+      transform: skewX(22deg);
+      white-space: nowrap;
+    }
+    .skew-nominal {
+      width: 118pt;
+      text-align: center;
+    }
+    .skew-huruf-1 {
+      flex: 1;
+      text-align: left;
+    }
+    .skew-huruf-2 {
+      width: 97%;
+      margin-left: 6pt;
+      text-align: left;
+    }
+
+    /* ---- KOTAK BUKTI SAH & PEMBAYARAN ---- */
+    .bukti-wrap {
+      margin-top: 6pt;
+    }
+    .bukti-box {
+      border: 1px solid #000;
+      padding: 6pt 7pt;
+      font-size: 8.5pt;
+      line-height: 1.28;
+      text-align: justify;
+      width: 138pt;
+      white-space: normal;
+    }
+
+    /* ---- TANDA TANGAN 3 KOLOM ---- */
+    .tbk-sign {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14pt;
+      font-size: 10pt;
+    }
+    .tbk-sign td {
+      width: 33.33%;
+      text-align: center;
+      vertical-align: top;
+      padding: 0;
+    }
+    .tbk-sign .cell-box {
+      border-top: 1px solid #000;
+      border-left: 1px solid #000;
+      border-right: 1px solid #000;
+    }
+    .tbk-sign .cell-box-mid {
+      border-top: 1px solid #000;
+      border-right: 1px solid #000;
+    }
+    .tbk-sign .sign-top {
+      padding: 3pt 4pt 1pt 4pt;
+      line-height: 1.3;
+    }
+    .tbk-sign .jabatan-bar {
+      font-weight: 700;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+      padding: 2pt 4pt;
+    }
+    .tbk-sign .sign-space {
+      height: 44pt;
+    }
+    .tbk-sign .sign-name {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .tbk-sign .sign-meta {
+      font-size: 9.5pt;
+      padding-bottom: 2pt;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .page-tbk {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF (1/2 F4)</button>
+  </div>
+
+  <div class="page-tbk">
+    <!-- HEADER 3 KOLOM -->
+    <table class="tbk-header">
+      <tr>
+        <td class="tbk-h-left">
+          TAHUN ANGGARAN
+          <div class="tahun">2026</div>
+        </td>
+        <td class="tbk-h-mid">
+          <div class="title">Tanda Bukti Kas</div>
+          <div class="no-row">No.</div>
+          <div class="beban">Beban: UP/GU/TU/LS</div>
+        </td>
+        <td class="tbk-h-right">
+          KODE REKENING
+          <div class="kode-box"></div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- ISI UTAMA -->
+    <table class="tbk-body">
+      <tr>
+        <td class="lbl">Terima dari</td>
+        <td class="col">:</td>
+        <td class="val">Bendahara Pengeluaran Badan Perencanaan Pembangunan Daerah, Penelitian dan Pengembangan Kabupaten Kolaka Timur di Tirawuta.</td>
+      </tr>
+      <tr>
+        <td class="lbl" style="padding-top:8pt;">Uang Sebesar</td>
+        <td class="col" style="padding-top:8pt;">:</td>
+        <td style="padding-top:4pt;">
+          <div class="skew-row">
+            <span>Rp.</span>
+            <div class="skew-box skew-nominal"><span>1.260.000</span></div>
+            <span>dengan huruf</span>
+            <div class="skew-box skew-huruf-1"><span>Satu Juta Dua Ratus Enam -</span></div>
+          </div>
+          <div class="skew-box skew-huruf-2">
+            <span>Puluh Ribu Rupiah ==================================</span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding-top:10pt; white-space:nowrap;">
+          Yaitu untuk pembayaran:
+          <div class="bukti-wrap">
+            <div class="bukti-box">
+              Surat-surat bukti yang sah berupa surat pesanan/Surat Perintah Kerja/Berita Acara, dan lain-lain dilampirkan.
+            </div>
+          </div>
+        </td>
+        <td class="val" style="padding-top:10pt; padding-left:8pt;">
+          Bayar Perjalanan Dinas Luar Daerah (Kota Kendari) Dalam Rangka Menghadiri kegiatan Konsultasi Publik Penyusunan Dokumen Rencana Aksi Daerah Perkebunan Kelapa Sawit Berkelanjutan (RAD-KSB) Provinsi Sulawesi Tenggara Tahun 2025-2029. Pada tanggal 16 s.d. 17 Desember 2026, an. I MADE ARIAWAN, S.Si. sesuai SPT dan SPPD terlampir.
+        </td>
+      </tr>
+    </table>
+
+    <!-- TANDA TANGAN 3 KOLOM -->
+    <table class="tbk-sign">
+      <tr>
+        <!-- KOLOM 1: PA -->
+        <td class="cell-box">
+          <div class="sign-top">
+            Setuju dibayar<br />
+            Atasan Langsung
+          </div>
+          <div class="jabatan-bar">Pengguna Anggaran</div>
+          <div class="sign-space"></div>
+          <div class="sign-name">Ferry Armeinus, S.T., M.Eng.Sc.</div>
+          <div class="sign-meta">
+            Pembina Tk. I, Gol. IV/b<br />
+            NIP. 19770515 200112 1 006
+          </div>
+        </td>
+
+        <!-- KOLOM 2: BENDAHARA -->
+        <td class="cell-box-mid">
+          <div class="sign-top">
+            Telah dibayar lunas<br />
+            Tgl. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Desember 2026
+          </div>
+          <div class="jabatan-bar">Bendahara Pengeluaran</div>
+          <div class="sign-space"></div>
+          <div class="sign-name">Sukma, S.A.B.</div>
+          <div class="sign-meta">
+            NIP. 19990320 202506 2 004
+          </div>
+        </td>
+
+        <!-- KOLOM 3: YANG MENERIMA -->
+        <td>
+          <div class="sign-top">
+            Tirawuta. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Desember 2026<br />
+            Yang Menerima,
+          </div>
+          <div style="height:17pt;"></div>
+          <div class="sign-space"></div>
+          <div class="sign-name">I Made Ariawan, S.Si.</div>
+          <div class="sign-meta">
+            Alamat: Tirawuta
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</body>
+</html>

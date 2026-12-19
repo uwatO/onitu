@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Perjalanan Dinas (SPD) - F4</title>
+  <style>
+    @page {
+      size: 215mm 330mm;
+      margin: 10mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e5e7eb;
+      font-family: Tahoma, Geneva, Verdana, sans-serif;
+      color: #000;
+    }
+
+    .toolbar {
+      max-width: 215mm;
+      margin: 0 auto 12px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-f4 {
+      width: 215mm;
+      min-height: 330mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 12mm 14mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ---- KOP SURAT (ARIAL) ---- */
+    .kop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-bottom: 2pt;
+    }
+    .kop-logo-cell {
+      width: 68pt;
+      vertical-align: middle;
+      text-align: left;
+      padding-bottom: 4pt;
+    }
+    .kop-logo-cell img {
+      width: 58pt;
+      height: auto;
+      display: block;
+    }
+    .kop-text-cell {
+      vertical-align: middle;
+      text-align: center;
+      padding-right: 48pt;
+      padding-bottom: 4pt;
+      line-height: 1.18;
+    }
+    .kop-pemkab {
+      font-size: 12.5pt;
+      font-weight: 700;
+      letter-spacing: 0.3pt;
+    }
+    .kop-opd {
+      font-size: 13.5pt;
+      font-weight: 700;
+    }
+    .kop-alamat {
+      font-size: 8.5pt;
+      font-weight: 400;
+      margin-top: 2pt;
+    }
+    .kop-line-thin {
+      border-top: 1px solid #000;
+      margin-bottom: 1.5pt;
+    }
+    .kop-line-thick {
+      border-top: 2.5px solid #000;
+      margin-bottom: 10pt;
+    }
+
+    /* ---- BODY SPD (TAHOMA) ---- */
+    .doc-spd {
+      font-family: Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.28;
+      color: #000;
+    }
+
+    .spd-meta-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10pt;
+    }
+    .spd-meta {
+      border-collapse: collapse;
+      font-size: 9.5pt;
+    }
+    .spd-meta td {
+      padding: 1pt 2pt;
+      vertical-align: top;
+    }
+    .spd-meta .m-lbl {
+      width: 72pt;
+    }
+    .spd-meta .m-col {
+      width: 10pt;
+      text-align: center;
+    }
+    .spd-meta .m-val {
+      min-width: 135pt;
+    }
+
+    .spd-title {
+      text-align: center;
+      font-size: 11pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 10pt;
+      letter-spacing: 0.3pt;
+    }
+
+    /* ---- TABEL UTAMA SPD ---- */
+    .spd-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000;
+      font-size: 9.5pt;
+    }
+    .spd-table td,
+    .spd-table th {
+      border: 1px solid #000;
+      padding: 4pt 5pt;
+      vertical-align: top;
+    }
+    .c-no {
+      width: 24pt;
+      text-align: center;
+    }
+    .c-lbl {
+      width: 44%;
+    }
+    .c-val {
+      text-align: justify;
+    }
+    .sub-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .sub-grid td {
+      border: 0 !important;
+      padding: 0 2pt 1.5pt 0 !important;
+      vertical-align: top;
+    }
+    .sub-grid .s-k {
+      width: 14pt;
+    }
+
+    
+/* ---- TANDA TANGAN & TEMBUSAN ---- */
+.spd-footer {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4pt;
+  font-size: 9.5pt;
+}
+
+.spd-footer td {
+  vertical-align: top;
+  padding: 0;
+}
+
+.spd-tembusan {
+  width: 55%;
+  padding-left: 27pt !important;
+  padding-top: 0 !important;
+  white-space: nowrap;
+}
+
+.spd-sign {
+  width: 45%;
+  padding-top: 12pt !important;
+}
+
+    .spd-sign-meta {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 12pt;
+    }
+    .spd-sign-meta td {
+      padding: 1pt 2pt;
+      vertical-align: top;
+    }
+    .spd-sign-meta .sm-lbl {
+      width: 82pt;
+    }
+    .spd-sign-meta .sm-col {
+      width: 10pt;
+      text-align: center;
+    }
+    .spd-sign-block {
+      text-align: left;
+      padding-left: 2pt;
+    }
+    .spd-sign-space {
+      height: 48pt;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .page-f4 {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF (F4)</button>
+  </div>
+
+  <div class="page-f4">
+    <!-- KOP SURAT (ARIAL) -->
+    <table class="kop-table">
+      <tr>
+        <td class="kop-logo-cell">
+          <img src="https://raw.githubusercontent.com/uwatO/onitu/main/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo Kolaka Timur" onerror="this.style.visibility='hidden'" />
+        </td>
+        <td class="kop-text-cell">
+          <div class="kop-pemkab">PEMERINTAH KABUPATEN KOLAKA TIMUR</div>
+          <div class="kop-opd">BADAN PERENCANAAN PEMBANGUNAN DAERAH,<br />PENELITIAN DAN PENGEMBANGAN</div>
+          <div class="kop-alamat">
+            Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,<br />
+            Sulawesi Tenggara, Pos-el: bappeda@kolakatimurkab.go.id
+          </div>
+        </td>
+      </tr>
+    </table>
+    <div class="kop-line-thin"></div>
+    <div class="kop-line-thick"></div>
+
+    <!-- BODY SPD (TAHOMA) -->
+    <div class="doc-spd">
+      <div class="spd-meta-wrap">
+        <table class="spd-meta">
+          <tr>
+            <td class="m-lbl">Lampiran Ke</td>
+            <td class="m-col">:</td>
+            <td class="m-val"></td>
+          </tr>
+          <tr>
+            <td class="m-lbl">Kode No.</td>
+            <td class="m-col">:</td>
+            <td class="m-val">000.1.2.3/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /BAPPEDA/2026</td>
+          </tr>
+          <tr>
+            <td class="m-lbl">Nomor</td>
+            <td class="m-col">:</td>
+            <td class="m-val"></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="spd-title">SURAT PERJALANAN DINAS (SPD)</div>
+
+      <table class="spd-table">
+        <tr>
+          <td class="c-no">1.</td>
+          <td class="c-lbl">Pengguna Anggaran / Kuasa Pengguna Anggaran /<br />Pejabat Pembuat Komitmen</td>
+          <td colspan="2" class="c-val">Ferry Armeinus, S.T., M.Eng.Sc.</td>
+        </tr>
+        <tr>
+          <td class="c-no">2.</td>
+          <td class="c-lbl">Nama/NIP Pegawai yang Melaksanakan Perjalanan Dinas</td>
+          <td colspan="2" class="c-val">
+            I Made Ariawan, S.Si.<br />
+            19811208 201504 1 001
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no">3.</td>
+          <td class="c-lbl">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>Pangkat dan Golongan</td></tr>
+              <tr><td class="s-k">b.</td><td>Jabatan</td></tr>
+              <tr><td class="s-k">c.</td><td>Tingkat Biaya Perjalanan Dinas</td></tr>
+            </table>
+          </td>
+          <td colspan="2" class="c-val">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>Penata Tk. I, Gol. III/d</td></tr>
+              <tr><td class="s-k">b.</td><td>Kepala Sub Bagian Program Bappeda Litbang</td></tr>
+              <tr><td class="s-k">c.</td><td>C.</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no">4.</td>
+          <td class="c-lbl">Maksud Perjalanan Dinas</td>
+          <td colspan="2" class="c-val">
+            Menghadiri kegiatan Konsultasi Publik Penyusunan Dokumen Rencana Aksi Daerah Perkebunan Kelapa Sawit Berkelanjutan (RAD-KSB) Provinsi Sulawesi Tenggara Tahun 2025-2029.
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no">5.</td>
+          <td class="c-lbl">Alat Angkut yang digunakan</td>
+          <td colspan="2" class="c-val">Mobil, dll</td>
+        </tr>
+        <tr>
+          <td class="c-no">6.</td>
+          <td class="c-lbl">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>Tempat berangkat</td></tr>
+              <tr><td class="s-k">b.</td><td>Tempat tujuan</td></tr>
+            </table>
+          </td>
+          <td colspan="2" class="c-val">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>Tirawuta</td></tr>
+              <tr><td class="s-k">b.</td><td>Kota Kendari</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no">7.</td>
+          <td class="c-lbl">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>Lamanya perjalanan Dinas</td></tr>
+              <tr><td class="s-k">b.</td><td>Tanggal berangkat</td></tr>
+              <tr><td class="s-k">c.</td><td>Tanggal harus kembali</td></tr>
+            </table>
+          </td>
+          <td colspan="2" class="c-val">
+            <table class="sub-grid">
+              <tr><td class="s-k">a.</td><td>2 (Dua) hari</td></tr>
+              <tr><td class="s-k">b.</td><td>16 Desember 2026</td></tr>
+              <tr><td class="s-k">c.</td><td>17 Desember 2026</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no" rowspan="4">8.</td>
+          <td class="c-lbl">Pengikut:</td>
+          <td style="width:26%; text-align:center;">Tanggal Lahir</td>
+          <td style="width:26%; text-align:center;">Keterangan</td>
+        </tr>
+        <tr>
+          <td class="c-lbl">1.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="c-lbl">2.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="c-lbl">3.</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="c-no">9.</td>
+          <td class="c-lbl">
+            Pembebanan Anggaran<br />
+            <table class="sub-grid" style="margin-top:2pt;">
+              <tr><td class="s-k">a.</td><td>Instansi</td></tr>
+              <tr><td class="s-k">b.</td><td>Mata Anggaran</td></tr>
+            </table>
+          </td>
+          <td colspan="2" class="c-val">
+            <br />
+            <table class="sub-grid" style="margin-top:2pt;">
+              <tr><td class="s-k">a.</td><td>Bappeda Litbang Kab. Kolaka Timur</td></tr>
+              <tr><td class="s-k">b.</td><td></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-no">10.</td>
+          <td class="c-lbl">Keterangan lain-lain</td>
+          <td colspan="2"></td>
+        </tr>
+      </table>
+
+      <!-- FOOTER & TANDA TANGAN -->
+      <table class="spd-footer">
+        <tr>
+          <td class="spd-tembusan">
+            Tembusan disampaikan kepada :
+          </td>
+          <td class="spd-sign">
+            <table class="spd-sign-meta">
+              <tr>
+                <td class="sm-lbl">Dikeluarkan di</td>
+                <td class="sm-col">:</td>
+                <td>Tirawuta</td>
+              </tr>
+              <tr>
+                <td class="sm-lbl">Pada Tanggal</td>
+                <td class="sm-col">:</td>
+                <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Desember 2026</td>
+              </tr>
+            </table>
+            <div class="spd-sign-block">
+              PA/KPA/PPK
+              <div class="spd-sign-space"></div>
+              Ferry Armeinus, S.T., M.Eng.Sc.<br />
+              NIP. 19770515 200112 1 006
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>
