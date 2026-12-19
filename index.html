@@ -3228,16 +3228,16 @@
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px;">
-  <button type="button" class="btn-download-big" disabled style="font-size:12px; padding:0 6px;" onclick="unduhPdfRillF4()">
+  <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
     RILL
   </button>
-  <button type="button" class="btn-download-big" disabled style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="unduhPdfTandaBuktiKas()">
+  <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('bku.html')">
     TBK
   </button>
-  <button type="button" class="btn-download-big" disabled style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="unduhPdfSpdF4()">
+  <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
     SPD
   </button>
-  <button type="button" class="btn-download-big" disabled style="font-size:11px; padding:0 4px; background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="unduhPdfLhp()">
+  <button type="button" class="btn-download-big" style="font-size:11px; padding:0 4px; background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">
     LHP
   </button>
 </div>
@@ -6514,6 +6514,38 @@ document.addEventListener('DOMContentLoaded', () => {
     console.warn('Gagal membaca sesi saat memuat halaman:', err);
   }
 });
+function bukaDokumenHtml(namaFile) {
+  const empId = String(document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || "");
+  const emp = masterPegawai.find(p => String(p.id) === empId) || null;
+  const bendahara = typeof getBendaharaAktif === "function" ? getBendaharaAktif() : null;
+  const kepala = typeof getKepalaBadanAktif === "function" ? getKepalaBadanAktif() : null;
+
+  const paketData = {
+    pegawai: emp,
+    bendahara: bendahara,
+    kepala: kepala,
+    nomorUrutSpt: document.getElementById("nomorUrutSpt")?.value.trim() || "",
+    kodePerjadin: typeof kodePerjadin !== "undefined" ? kodePerjadin : "ST.DL",
+    berangkat: document.getElementById("rillBerangkat")?.value || "Tirawuta",
+    tujuan: document.getElementById("tempatTujuan")?.value || "Kota Kendari",
+    tglBerangkat: document.getElementById("tglBerangkat")?.value || "",
+    tglKembali: document.getElementById("tglKembali")?.value || "",
+    tglDitetapkan: document.getElementById("tglDitetapkan")?.value || "",
+    lamaPerjalanan: document.getElementById("rillLama")?.value || document.getElementById("lamaPerjalanan")?.value || "",
+    maksudPerjalanan: document.getElementById("maksudPerjalanan")?.value.trim() || "",
+    dasarSurat: (typeof dasarSuratList !== "undefined" ? dasarSuratList : []).filter(Boolean),
+    biayaRill: rillState.items || [],
+    totalBiaya: typeof hitungTotalRill === "function" ? hitungTotalRill() : 0,
+    lhp: {
+      hasil: document.getElementById("lhpHasil")?.value.trim() || "",
+      manfaat: document.getElementById("lhpCapaian")?.value.trim() || "",
+      saran: document.getElementById("lhpSaran")?.value.trim() || ""
+    }
+  };
+
+  localStorage.setItem("onitu_paket_dokumen", JSON.stringify(paketData));
+  window.open("./" + namaFile, "_blank");
+}
 
 </script>
 </body>
