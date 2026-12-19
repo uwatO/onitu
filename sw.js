@@ -1,8 +1,12 @@
-const CACHE_NAME = "onitu-mu-offline-v2";
+const CACHE_NAME = "onitu-mu-offline-v3";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./bku.html",
+  "./lhp.html",
+  "./rill.html",
+  "./spd.html",
   "./manifest.json",
   "./onitu-kumbang.webp",
   "./Lambang_Kabupaten_Kolaka_Timur.png",
@@ -80,7 +84,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Untuk navigasi halaman (index.html): Network-First dengan fallback ke cache offline
+  // Untuk navigasi halaman (index.html, bku.html, lhp.html, rill.html, spd.html): Network-First dengan fallback ke cache offline
   if (req.mode === "navigate") {
     event.respondWith(
       (async () => {
@@ -88,15 +92,15 @@ self.addEventListener("fetch", (event) => {
           const networkResp = await fetch(req);
           if (networkResp && networkResp.ok) {
             const cache = await caches.open(CACHE_NAME);
-            cache.put("./index.html", networkResp.clone());
+            cache.put(req, networkResp.clone());
           }
           return networkResp;
         } catch (_) {
-          const cachedIndex =
+          const cachedPage =
             (await caches.match(req, { ignoreSearch: true })) ||
             (await caches.match("./index.html")) ||
             (await caches.match("./"));
-          return cachedIndex || Response.error();
+          return cachedPage || Response.error();
         }
       })()
     );
