@@ -413,22 +413,28 @@
     txt(n?.nextElementSibling?.nextElementSibling, "NIP. " + (data.mengetahui?.nip || ""));
 
     if (right) {
-      Array.from(right.childNodes).forEach(node => {
-        if (node.nodeType === 3 && /Tirawuta/.test(node.textContent)) {
-          node.nodeValue = "Tirawuta, " + (data.tanggalSpt || "") + "\n            ";
+          const listPegawai = Array.isArray(data.pegawaiList) && data.pegawaiList.length > 0
+            ? data.pegawaiList
+            : [{ nama: data.nama || "", nip: data.nip || "" }];
+
+          let html = `Tirawuta, ${data.tanggalSpt || ""}<br />Pelaksana SPD,`;
+          listPegawai.forEach((p, idx) => {
+            html += `
+              <div class="pelaksana-item">
+                <table class="pelaksana-table">
+                  <tr>
+                    <td class="p-no">${idx + 1}.</td>
+                    <td>
+                      <div class="sign-name">${p.nama || ""}</div>
+                      <div>NIP. ${p.nip || ""}</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            `;
+          });
+          right.innerHTML = html;
         }
-      });
-      const container = right.querySelectorAll(".pelaksana-item");
-      container.forEach((el, i) => {
-        if (i === 0) {
-          const sn = el.querySelector(".sign-name");
-          txt(sn, data.nama || "");
-          txt(sn?.nextElementSibling, data.nip ? "NIP. " + data.nip : "");
-        } else {
-          el.style.display = "none";
-        }
-      });
-    }
   }
 })();
 </script>
