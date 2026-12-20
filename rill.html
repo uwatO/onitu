@@ -469,12 +469,12 @@
     el.appendChild(wrap);
   };
         const vals = document.querySelectorAll(".riil-info .col-val");
-      const eselonTampil = data.eselon || (
-        /Kepala Badan/i.test(data.jabatan || "") ? "II/b" :
-        /Sekretaris/i.test(data.jabatan || "") ? "III/a" :
-        /Kepala Bidang/i.test(data.jabatan || "") ? "III/b" :
-        /Kepala Sub/i.test(data.jabatan || "") ? "IV/a" : ""
-      );
+            const eselonTampil = String(data.eselon || (
+        /Kepala Badan/i.test(data.jabatan || "") ? "II" :
+        /Sekretaris/i.test(data.jabatan || "") ? "III" :
+        /Kepala Bidang/i.test(data.jabatan || "") ? "III" :
+        /Kepala Sub/i.test(data.jabatan || "") ? "IV" : ""
+      )).replace(/[\/.][a-z]$/i, "").trim();
       [employee, data.jabatan, eselonTampil, data.pangkatGol, data.tempatBerangkat, data.tempatTujuan, duration, purpose].forEach((v, i) => {
     if (vals[i]) {
       if (i === 0) {
