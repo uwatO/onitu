@@ -3777,7 +3777,24 @@ function prosesLogoutOnitu() {
         if (!grouped[g]) grouped[g] = [];
         grouped[g].push(p);
       });
-
+Object.keys(grouped).forEach(namaKelompok => {
+  const k = namaKelompok.toLowerCase();
+  grouped[namaKelompok].sort((a, b) => {
+    const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
+    const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
+    if (k.includes("paruh")) {
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    } else if (k.includes("pppk")) {
+      const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
+      if (diff !== 0) return diff;
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    } else {
+      const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
+      if (diff !== 0) return diff;
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    }
+  });
+});
       list.innerHTML = URUTAN_KELOMPOK_JABATAN.filter(g => grouped[g].length > 0).map(g => `
         <div class="v53-group" style="margin-bottom:8px; padding:10px 12px 8px;">
           <h3 style="margin:0 0 8px; font-size:12.5px; font-weight:800; color:#0369a1;">${escapeHtml(g)}</h3>
@@ -5431,6 +5448,24 @@ filtered.sort((a, b) => {
         grouped[g].push(p);
       });
 
+Object.keys(grouped).forEach(namaKelompok => {
+  const k = namaKelompok.toLowerCase();
+  grouped[namaKelompok].sort((a, b) => {
+    const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
+    const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
+    if (k.includes("paruh")) {
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    } else if (k.includes("pppk")) {
+      const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
+      if (diff !== 0) return diff;
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    } else {
+      const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
+      if (diff !== 0) return diff;
+      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+    }
+  });
+});
       const groupsToShow = URUTAN_KELOMPOK_JABATAN.filter(g => grouped[g].length > 0);
       if (groupsToShow.length === 0) {
         list.innerHTML = `<div class="assigned-empty-state" style="margin:12px 0;">Tidak ada pegawai yang sesuai filter.</div>`;
