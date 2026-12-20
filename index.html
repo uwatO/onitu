@@ -5255,11 +5255,16 @@ function prosesLogoutOnitu() {
         })),
         total,
         terbilang: total > 0 ? `${terbilang(total)} Rupiah` : "Nol Rupiah",
+        pegawaiList: (typeof selectedEmployees !== "undefined" ? selectedEmployees : []).map(p => ({
+            nama: p.nama || "",
+            nip: p.nip || ""
+        })),
         savedAt: new Date().toISOString()
-      };
-    }
+    };
+		
+}
 
-    function bukaDokumenHtml(fileName) {
+function bukaDokumenHtml(fileName) {
       try {
         const payload = getRillPayloadData();
         localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
