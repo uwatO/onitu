@@ -443,20 +443,24 @@
       meta.appendChild(document.createTextNode("NIP. " + (data.mengetahui.nip || "")));
     }
   }
-  if (sign[1]) {
-    const n = sign[1].querySelector(".sign-name");
-    txt(n, data.bendahara?.nama || "");
-    txt(n?.nextElementSibling, "NIP. " + (data.bendahara?.nip || ""));
-    const top = sign[1].querySelector(".sign-top");
-    if (top) top.innerHTML = "Telah dibayar lunas<br />Tgl. " + (data.tanggalSpt || "");
-  }
-  if (sign[2]) {
-    const n = sign[2].querySelector(".sign-name");
-    txt(n, employee);
-    txt(n?.nextElementSibling, "Alamat: " + (data.tempatBerangkat || "Tirawuta"));
-    const top = sign[2].querySelector(".sign-top");
-    if (top) top.innerHTML = "Tirawuta, " + (data.tanggalSpt || "") + "<br />Yang Menerima,";
-  }
+  const rawTgl = String(data.tanggalSpt || "").trim();
+    const bulanTahun = rawTgl.replace(/^\d{1,2}\s+/, "") || "Desember 2026";
+    const tglKosong = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; " + bulanTahun;
+
+    if (sign[1]) {
+      const n = sign[1].querySelector(".sign-name");
+      txt(n, data.bendahara?.nama || "");
+      txt(n?.nextElementSibling, "NIP. " + (data.bendahara?.nip || ""));
+      const top = sign[1].querySelector(".sign-top");
+      if (top) top.innerHTML = "Telah dibayar lunas<br />Tgl. " + tglKosong;
+    }
+    if (sign[2]) {
+      const n = sign[2].querySelector(".sign-name");
+      txt(n, employee);
+      txt(n?.nextElementSibling, "Alamat: " + (data.tempatBerangkat || "Tirawuta"));
+      const top = sign[2].querySelector(".sign-top");
+      if (top) top.innerHTML = "Tirawuta, " + tglKosong + "<br />Yang Menerima,";
+    }
 })();
 </script>
 
