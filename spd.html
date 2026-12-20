@@ -501,7 +501,10 @@
 
   // Tanggal Dikeluarkan & Penandatangan PA/KPA/PPK
   const signMeta = document.querySelectorAll(".spd-sign-meta tr");
-  if (signMeta[1]) txt(signMeta[1].lastElementChild, data.tanggalSpt || "");
+  if (signMeta[1]) {
+  const tglBulanTahun = String(data.tanggalSpt || "").replace(/^\s*\d+\s*/, "");
+  signMeta[1].lastElementChild.innerHTML = `&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${tglBulanTahun}`;
+}
 
   if (data.mengetahui?.nama) {
     const signBlock = document.querySelector(".spd-sign-block");
