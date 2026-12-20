@@ -417,7 +417,8 @@
             ? data.pegawaiList
             : [{ nama: data.nama || "", nip: data.nip || "" }];
 
-          let html = `Tirawuta, ${data.tanggalSpt || ""}<br />Pelaksana SPD,`;
+          const tglBulanTahun = String(data.tanggalSpt || "").replace(/^\s*\d+\s*/, "");
+let html = `Tirawuta, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${tglBulanTahun}<br />Pelaksana SPD,`;
           listPegawai.forEach((p, idx) => {
             html += `
               <div class="pelaksana-item">
