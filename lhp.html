@@ -358,30 +358,77 @@
 (function () {
   "use strict";
   let data = null;
-  try { data = JSON.parse(localStorage.getItem("onitu_last_rill_payload") || sessionStorage.getItem("onitu_last_rill_payload") || "null"); } catch (_) {}
-  if (!data) { console.warn("Data ONITU belum tersedia. Buka dokumen melalui menu ONITU."); return; }
+  try {
+    data = JSON.parse(
+      localStorage.getItem("onitu_last_rill_payload") ||
+      sessionStorage.getItem("onitu_last_rill_payload") ||
+      "null"
+    );
+  } catch (_) {}
+  if (!data) {
+    console.warn("Data ONITU belum tersedia. Buka dokumen melalui menu ONITU.");
+    return;
+  }
+
   const txt = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
-  const set = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
-  const money = n => new Intl.NumberFormat("id-ID").format(Number(n) || 0);
-  const fmtDate = v => v || "";
-  const duration = data.lamaPerjalanan || "";
-  const purpose = data.maksudPerjalanan || "";
-  const employee = data.nama || "";
-  const nip = data.nip || "";
-  const fullEmployee = nip ? employee + "\n" + nip : employee;
-  const items = Array.isArray(data.items) ? data.items : [];
-  const byNo = n => items.find(x => Number(x.no) === n) || {};
-  const rupiahCell = (el, amount) => { if (!el) return; el.innerHTML = ""; const wrap=document.createElement("div"); wrap.className="rp-flex"; const a=document.createElement("span"); a.textContent="Rp"; const b=document.createElement("span"); b.textContent=money(amount); wrap.append(a,b); el.appendChild(wrap); };
-  const rows=Array.from(document.querySelectorAll(".lhp-table tr"));
-  const basis=Array.isArray(data.dasarSurat)?data.dasarSurat:[]; const dasar=rows[0]?.querySelector(".dasar-list");
-  if(dasar) { dasar.innerHTML=""; basis.forEach((v,i)=>{ const tr=document.createElement("tr"); const no=document.createElement("td"); no.className="dasar-no"; no.textContent=(i+1)+"."; const td=document.createElement("td"); td.textContent=v; tr.append(no,td); dasar.appendChild(tr); }); }
-  const purposeCell=rows[1]?.querySelector(".lhp-val"); txt(purposeCell,purpose);
-  // Bagian III-V hanya diisi jika pengguna sudah mengisi kolom manual di ONITU; tidak memakai teks contoh bawaan.
-  txt(rows[2]?.querySelector(".lhp-val"),data.lhpHasil||"");
-  txt(rows[3]?.querySelector(".lhp-val"),data.lhpCapaian||"");
-  txt(rows[4]?.querySelector(".lhp-val"),data.lhpSaran||"");
-  const sign=document.querySelector(".lhp-sign"); if(sign) { const left=sign.querySelector(".lhp-sign-left"); const right=sign.querySelector(".lhp-sign-right"); const n=left?.querySelector(".sign-name"); txt(n,data.mengetahui?.nama||""); txt(n?.nextElementSibling,data.mengetahui?.pangkatGol||""); txt(n?.nextElementSibling?.nextElementSibling,"NIP. "+(data.mengetahui?.nip||""));
-    if(right) { Array.from(right.childNodes).forEach(node=>{ if(node.nodeType===3 && /Tirawuta/.test(node.textContent)) node.nodeValue="Tirawuta, "+(data.tanggalSpt||"")+"\n            "; }); const container=right.querySelectorAll(".pelaksana-item"); container.forEach((el,i)=>{ const empName=i===0?employee:""; const empNip=i===0?nip:""; const sn=el.querySelector(".sign-name"); txt(sn,empName); txt(sn?.nextElementSibling,empNip?"NIP. "+empNip:""); if(i>0) el.style.display="none"; }); } }
+
+  // Ambil HANYA baris utama .lhp-table (abaikan tr di dalam .dasar-list)
+  const tbody = document.querySelector(".lhp-table > tbody") || document.querySelector(".lhp-table");
+  const rows = Array.from(tbody.children).filter(el => el.tagName === "TR");
+
+  // I. Dasar
+  const basis = Array.isArray(data.dasarSurat) ? data.dasarSurat : [];
+  const dasar = rows[0]?.querySelector(".dasar-list");
+  if (dasar && basis.length) {
+    dasar.innerHTML = "";
+    basis.forEach((v, i) => {
+      const tr = document.createElement("tr");
+      const no = document.createElement("td");
+      no.className = "dasar-no";
+      no.textContent = (i + 1) + ".";
+      const td = document.createElement("td");
+      td.textContent = v;
+      tr.append(no, td);
+      dasar.appendChild(tr);
+    });
+  }
+
+  // II. Maksud dan Tujuan
+  txt(rows[1]?.querySelector(":scope > .lhp-val"), data.maksudPerjalanan || "");
+
+  // III. Hasil, IV. Manfaat yang diperoleh, V. Kesimpulan dan Saran
+  txt(rows[2]?.querySelector(":scope > .lhp-val"), data.lhpHasil || "");
+  txt(rows[3]?.querySelector(":scope > .lhp-val"), data.lhpCapaian || "");
+  txt(rows[4]?.querySelector(":scope > .lhp-val"), data.lhpSaran || "");
+
+  // Tanda Tangan
+  const sign = document.querySelector(".lhp-sign");
+  if (sign) {
+    const left = sign.querySelector(".lhp-sign-left");
+    const right = sign.querySelector(".lhp-sign-right");
+    const n = left?.querySelector(".sign-name");
+    txt(n, data.mengetahui?.nama || "");
+    txt(n?.nextElementSibling, data.mengetahui?.pangkatGol || "");
+    txt(n?.nextElementSibling?.nextElementSibling, "NIP. " + (data.mengetahui?.nip || ""));
+
+    if (right) {
+      Array.from(right.childNodes).forEach(node => {
+        if (node.nodeType === 3 && /Tirawuta/.test(node.textContent)) {
+          node.nodeValue = "Tirawuta, " + (data.tanggalSpt || "") + "\n            ";
+        }
+      });
+      const container = right.querySelectorAll(".pelaksana-item");
+      container.forEach((el, i) => {
+        if (i === 0) {
+          const sn = el.querySelector(".sign-name");
+          txt(sn, data.nama || "");
+          txt(sn?.nextElementSibling, data.nip ? "NIP. " + data.nip : "");
+        } else {
+          el.style.display = "none";
+        }
+      });
+    }
+  }
 })();
 </script>
 

@@ -174,31 +174,30 @@
       width: 14pt;
     }
 
-    
-/* ---- TANDA TANGAN & TEMBUSAN ---- */
-.spd-footer {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 4pt;
-  font-size: 9.5pt;
-}
+    /* ---- TANDA TANGAN & TEMBUSAN ---- */
+    .spd-footer {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4pt;
+      font-size: 9.5pt;
+    }
 
-.spd-footer td {
-  vertical-align: top;
-  padding: 0;
-}
+    .spd-footer td {
+      vertical-align: top;
+      padding: 0;
+    }
 
-.spd-tembusan {
-  width: 55%;
-  padding-left: 27pt !important;
-  padding-top: 0 !important;
-  white-space: nowrap;
-}
+    .spd-tembusan {
+      width: 55%;
+      padding-left: 27pt !important;
+      padding-top: 0 !important;
+      white-space: nowrap;
+    }
 
-.spd-sign {
-  width: 45%;
-  padding-top: 12pt !important;
-}
+    .spd-sign {
+      width: 45%;
+      padding-top: 12pt !important;
+    }
 
     .spd-sign-meta {
       border-collapse: collapse;
@@ -448,28 +447,74 @@
 (function () {
   "use strict";
   let data = null;
-  try { data = JSON.parse(localStorage.getItem("onitu_last_rill_payload") || sessionStorage.getItem("onitu_last_rill_payload") || "null"); } catch (_) {}
-  if (!data) { console.warn("Data ONITU belum tersedia. Buka dokumen melalui menu ONITU."); return; }
+  try {
+    data = JSON.parse(
+      localStorage.getItem("onitu_last_rill_payload") ||
+      sessionStorage.getItem("onitu_last_rill_payload") ||
+      "null"
+    );
+  } catch (_) {}
+  if (!data) {
+    console.warn("Data ONITU belum tersedia. Buka dokumen melalui menu ONITU.");
+    return;
+  }
+
   const txt = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
-  const set = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
-  const money = n => new Intl.NumberFormat("id-ID").format(Number(n) || 0);
-  const fmtDate = v => v || "";
-  const duration = data.lamaPerjalanan || "";
-  const purpose = data.maksudPerjalanan || "";
-  const employee = data.nama || "";
-  const nip = data.nip || "";
-  const fullEmployee = nip ? employee + "\n" + nip : employee;
-  const items = Array.isArray(data.items) ? data.items : [];
-  const byNo = n => items.find(x => Number(x.no) === n) || {};
-  const rupiahCell = (el, amount) => { if (!el) return; el.innerHTML = ""; const wrap=document.createElement("div"); wrap.className="rp-flex"; const a=document.createElement("span"); a.textContent="Rp"; const b=document.createElement("span"); b.textContent=money(amount); wrap.append(a,b); el.appendChild(wrap); };
-  const rows=Array.from(document.querySelectorAll(".spd-table tr"));
-  const valCell=i=>rows[i]?.querySelector(".c-val");
-  txt(valCell(1),fullEmployee);
-  const sub3=valCell(2)?.querySelectorAll(".sub-grid tr"); if(sub3?.[0]) txt(sub3[0].cells[1],data.pangkatGol||""); if(sub3?.[1]) txt(sub3[1].cells[1],data.jabatan||"");
-  txt(valCell(3),purpose);
-  const sub6=valCell(5)?.querySelectorAll(".sub-grid tr"); if(sub6?.[0]) txt(sub6[0].cells[1],data.tempatBerangkat||"Tirawuta"); if(sub6?.[1]) txt(sub6[1].cells[1],data.tempatTujuan||"");
-  const sub7=valCell(6)?.querySelectorAll(".sub-grid tr"); if(sub7?.[0]) txt(sub7[0].cells[1],duration); if(sub7?.[1]) txt(sub7[1].cells[1],data.tglBerangkat||""); if(sub7?.[2]) txt(sub7[2].cells[1],data.tglKembali||"");
-  const signMeta=document.querySelectorAll(".spd-sign-meta tr"); if(signMeta[1]) txt(signMeta[1].lastElementChild," "+(data.tanggalSpt||""));
+
+  // Ambil HANYA baris utama .spd-table (abaikan tr di dalam .sub-grid)
+  const tbody = document.querySelector(".spd-table > tbody") || document.querySelector(".spd-table");
+  const rows = Array.from(tbody.children).filter(el => el.tagName === "TR");
+  const valCell = i => rows[i]?.querySelector(":scope > .c-val");
+
+  // 1. PA/KPA/PPK
+  if (data.mengetahui?.nama) txt(valCell(0), data.mengetahui.nama);
+
+  // 2. Nama / NIP Pegawai
+  const cell2 = valCell(1);
+  if (cell2) {
+    cell2.innerHTML = "";
+    cell2.appendChild(document.createTextNode(data.nama || ""));
+    if (data.nip) {
+      cell2.appendChild(document.createElement("br"));
+      cell2.appendChild(document.createTextNode(data.nip));
+    }
+  }
+
+  // 3. Pangkat/Golongan & Jabatan
+  const sub3 = valCell(2)?.querySelectorAll(".sub-grid tr");
+  if (sub3?.[0]) txt(sub3[0].cells[1], data.pangkatGol || "-");
+  if (sub3?.[1]) txt(sub3[1].cells[1], data.jabatan || "-");
+
+  // 4. Maksud Perjalanan Dinas
+  txt(valCell(3), data.maksudPerjalanan || "");
+
+  // 6. Tempat Berangkat & Tempat Tujuan
+  const sub6 = valCell(5)?.querySelectorAll(".sub-grid tr");
+  if (sub6?.[0]) txt(sub6[0].cells[1], data.tempatBerangkat || "Tirawuta");
+  if (sub6?.[1]) txt(sub6[1].cells[1], data.tempatTujuan || "");
+
+  // 7. Lamanya, Tanggal Berangkat, Tanggal Kembali
+  const sub7 = valCell(6)?.querySelectorAll(".sub-grid tr");
+  if (sub7?.[0]) txt(sub7[0].cells[1], data.lamaPerjalanan || "");
+  if (sub7?.[1]) txt(sub7[1].cells[1], data.tglBerangkat || "");
+  if (sub7?.[2]) txt(sub7[2].cells[1], data.tglKembali || "");
+
+  // Tanggal Dikeluarkan & Penandatangan PA/KPA/PPK
+  const signMeta = document.querySelectorAll(".spd-sign-meta tr");
+  if (signMeta[1]) txt(signMeta[1].lastElementChild, data.tanggalSpt || "");
+
+  if (data.mengetahui?.nama) {
+    const signBlock = document.querySelector(".spd-sign-block");
+    if (signBlock) {
+      const space = signBlock.querySelector(".spd-sign-space");
+      signBlock.innerHTML = "";
+      signBlock.appendChild(document.createTextNode("PA/KPA/PPK"));
+      if (space) signBlock.appendChild(space);
+      signBlock.appendChild(document.createTextNode(data.mengetahui.nama));
+      signBlock.appendChild(document.createElement("br"));
+      signBlock.appendChild(document.createTextNode("NIP. " + (data.mengetahui.nip || "")));
+    }
+  }
 })();
 </script>
 
