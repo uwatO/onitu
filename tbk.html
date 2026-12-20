@@ -420,15 +420,17 @@
             }
 
             if (box2 && second) {
+              box2.style.overflow = "hidden";
+              box2.style.maxWidth = "100%";
               second.style.display = "flex";
               second.style.alignItems = "center";
               second.style.width = "100%";
+              second.style.maxWidth = "100%";
               second.style.overflow = "hidden";
               second.innerHTML =
                 `<span style="white-space:nowrap;flex-shrink:0;">${teks2}</span>` +
-                `<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;letter-spacing:0;margin-left:${teks2 ? "4px" : "0"};">${"=".repeat(80)}</span>`;
+                `<span style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;letter-spacing:0;margin-left:${teks2 ? "4px" : "0"};">${"=".repeat(120)}</span>`;
             }
-    }
   }
 
 
