@@ -5255,10 +5255,15 @@ function prosesLogoutOnitu() {
         })),
         total,
         terbilang: total > 0 ? `${terbilang(total)} Rupiah` : "Nol Rupiah",
-        pegawaiList: (typeof selectedEmployees !== "undefined" ? selectedEmployees : []).map(p => ({
+                pegawaiList: urutkanPegawaiBerdasarkanKelompok(
+          selectedIds
+            .map(id => masterPegawai.find(p => String(p.id) === String(id)))
+            .filter(Boolean)
+        ).map(p => ({
             nama: p.nama || "",
             nip: p.nip || ""
         })),
+
         savedAt: new Date().toISOString()
     };
 		
