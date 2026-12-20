@@ -5358,6 +5358,29 @@ function bukaDokumenHtml(fileName) {
       modal.setAttribute("aria-hidden", "true");
     }
 
+function nilaiGolonganPNS(gol) {
+  const s = String(gol || "").toUpperCase();
+  const match = s.match(/\b(IV|III|II|I)\s*\/\s*([A-E])\b/);
+  if (!match) return 0;
+  const tingkat = { IV: 40, III: 30, II: 20, I: 10 }[match[1]] || 0;
+  const ruang = { E: 5, D: 4, C: 3, B: 2, A: 1 }[match[2]] || 0;
+  return tingkat + ruang;
+}
+
+function nilaiGolonganPPPK(gol) {
+  const s = String(gol || "").toUpperCase();
+  const match = s.match(/GOL\.?\s*(XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\b/);
+  if (!match) return 0;
+  const map = {
+    I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9,
+    X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17
+  };
+  return map[match[1]] || 0;
+}
+
+function bersihNip(nip) {
+  return String(nip || "").replace(/\D/g, "");
+}
     function renderMasterPegawaiV53() {
       const list = document.getElementById("v53MasterList");
       if (!list) return;
@@ -5377,6 +5400,23 @@ function bukaDokumenHtml(fileName) {
         return true;
       });
 
+filtered.sort((a, b) => {
+  const statusA = isPppkPenuh(a) ? "PPPK Penuh Waktu" : (isPppkParuh(a) ? "PPPK Paruh Waktu" : "PNS");
+  const statusB = isPppkPenuh(b) ? "PPPK Penuh Waktu" : (isPppkParuh(b) ? "PPPK Paruh Waktu" : "PNS");
+
+  const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
+  const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
+
+  if (statusA === "PNS" && statusB === "PNS") {
+    const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
+    if (diff !== 0) return diff;
+  } else if (statusA === "PPPK Penuh Waktu" && statusB === "PPPK Penuh Waktu") {
+    const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
+    if (diff !== 0) return diff;
+  }
+
+  return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+});
       const grouped = Object.fromEntries(URUTAN_KELOMPOK_JABATAN.map(g => [g, []]));
       filtered.forEach(p => {
         const g = detectGroupV53(p);
