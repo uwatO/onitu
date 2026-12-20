@@ -468,8 +468,14 @@
     wrap.append(a, b);
     el.appendChild(wrap);
   };
-  const vals = document.querySelectorAll(".riil-info .col-val");
-  [employee, data.jabatan, data.eselon || "", data.pangkatGol, data.tempatBerangkat, data.tempatTujuan, duration, purpose].forEach((v, i) => {
+        const vals = document.querySelectorAll(".riil-info .col-val");
+      const eselonTampil = data.eselon || (
+        /Kepala Badan/i.test(data.jabatan || "") ? "II/b" :
+        /Sekretaris/i.test(data.jabatan || "") ? "III/a" :
+        /Kepala Bidang/i.test(data.jabatan || "") ? "III/b" :
+        /Kepala Sub/i.test(data.jabatan || "") ? "IV/a" : ""
+      );
+      [employee, data.jabatan, eselonTampil, data.pangkatGol, data.tempatBerangkat, data.tempatTujuan, duration, purpose].forEach((v, i) => {
     if (vals[i]) {
       if (i === 0) {
         vals[i].innerHTML = "";
