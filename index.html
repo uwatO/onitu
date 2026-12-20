@@ -5309,23 +5309,30 @@ function bukaDokumenHtml(fileName) {
       return "Pelaksana/Staf PNS";
     }
 
-    function urutkanPegawaiBerdasarkanKelompok(daftar) {
+        function urutkanPegawaiBerdasarkanKelompok(daftar) {
       return [...daftar].sort((a, b) => {
         const gA = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(a));
         const gB = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(b));
         const idxA = gA === -1 ? 99 : gA;
         const idxB = gB === -1 ? 99 : gB;
         if (idxA !== idxB) return idxA - idxB;
-        return String(a.id).localeCompare(String(b.id), undefined, { numeric: true });
+
+        const nipA = String(a.nip || "").replace(/\s+/g, "");
+        const nipB = String(b.nip || "").replace(/\s+/g, "");
+        if (nipA && nipB) return nipA.localeCompare(nipB);
+        if (nipA) return -1;
+        if (nipB) return 1;
+        return String(a.nama || "").localeCompare(String(b.nama || ""));
       });
     }
 
-    function setFilterPegawaiPopup(filterKey, btnEl) {
+          function setFilterPegawaiPopup(filterKey, btnEl) {
       activePopupPegawaiFilter = filterKey || "ALL";
       document.querySelectorAll(".popup-stat-filter").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       renderMasterPegawaiV53();
     }
+
 
     function bukaMasterPegawaiV53() {
       const modal = document.getElementById("v53MasterModal");
