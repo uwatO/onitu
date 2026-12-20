@@ -351,5 +351,65 @@
     </table>
   </div>
 
+<script id="onitu-document-integration">
+(function(){
+ const KEY='onitu_last_rill_payload';
+ let p=null; try{p=JSON.parse(sessionStorage.getItem(KEY)||localStorage.getItem(KEY)||'null')}catch(e){}
+ if(!p){console.warn('Data ONITU belum ditemukan. Buka dokumen melalui menu ONITU.');return;}
+ const fmt=v=>v||'';
+ const put=(el,v)=>{if(el && v!==undefined && v!==null && String(v)!=='') el.textContent=String(v)};
+ const all=(sel)=>Array.from(document.querySelectorAll(sel));
+ const setAt=(sel,i,v)=>put(all(sel)[i],v);
+ const replaceText=(oldVal,newVal)=>{if(!oldVal||newVal==null)return; const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes(oldVal))n.nodeValue=n.nodeValue.split(oldVal).join(String(newVal));}};
+ const fullDate=(v)=>v||'';
+ const emp=fmt(p.nama), tujuan=fmt(p.tempatTujuan), asal=fmt(p.tempatBerangkat), maksud=fmt(p.maksudPerjalanan),
+       nip=fmt(p.nip), jab=fmt(p.jabatan), pangkat=fmt(p.pangkatGol), lama=fmt(p.lamaPerjalanan),
+       t1=fullDate(p.tglBerangkat), t2=fullDate(p.tglKembali), tgl=fmt(p.tanggalSpt),
+       bend=fmt(p.bendahara&&p.bendahara.nama), bendNip=fmt(p.bendahara&&p.bendahara.nip),
+       kep=fmt(p.mengetahui&&p.mengetahui.nama), kepNip=fmt(p.mengetahui&&p.mengetahui.nip),
+       total=Number(p.total||0).toLocaleString('id-ID'), terbilang=fmt(p.terbilang);
+ if(document.body.classList.contains('doc-riil') || document.querySelector('.riil-cost')){
+   const vals=[emp,jab,'',pangkat,asal,tujuan,lama,maksud]; vals.forEach((v,i)=>setAt('td.col-val',i,v));
+   all('.riil-terbilang').forEach(e=>put(e,'Terbilang: '+terbilang));
+   const totalCell=all('.riil-cost .c-jumlah').slice(-1)[0]; if(totalCell){const spans=totalCell.querySelectorAll('span');if(spans.length>1)put(spans[1],total);}
+   const sign=all('.riil-sign .sign-name'); if(sign.length){put(sign[0],emp);put(sign[1],bend);put(sign[2],kep);}
+   const nipEls=all('.riil-sign div'); nipEls.forEach(e=>{const t=e.textContent.trim();if(t.startsWith('NIP')){if(nip && !e.dataset.onituSet){e.textContent='NIP. '+nip;e.dataset.onituSet='1';}}});
+ }
+ if(document.querySelector('.tbk-sign')){
+   setAt('.tahun',0,new Date().getFullYear());
+   const spans=all('.tbk-main span'); spans.forEach(e=>{if(/^1\.260\.000$/.test(e.textContent.trim()))put(e,total);});
+   replaceText('I Made Ariawan, S.Si.',emp); replaceText('Sukma, S.A.B.',bend); replaceText('Ferry Armeinus, S.T., M.Eng.Sc.',kep);
+   replaceText('NIP. 19990320 202506 2 004',bendNip?'NIP. '+bendNip:'');
+   replaceText('NIP. 19811208 201504 1 001',nip?'NIP. '+nip:'');
+   replaceText('Kota Kendari',tujuan); replaceText('Tirawuta',asal);
+   replaceText('1.260.000',total); replaceText('Satu Juta Dua Ratus Enam Puluh Ribu Rupiah',terbilang);
+   replaceText('16–17 Desember 2026',t1+(t2?' s.d. '+t2:''));
+   replaceText('16–17 Desember 2026',t1+(t2?' s.d. '+t2:''));
+   replaceText('2026',String(new Date().getFullYear()));
+ }
+ if(document.querySelector('.spd-title')){
+   setAt('.m-val',0,p.nomorSptLengkap||'');
+   const cv=all('td.c-val');
+   if(cv.length>0)put(cv[0],kep);
+   if(cv.length>1)put(cv[1],emp+(nip?' '+nip:''));
+   if(cv.length>2)put(cv[2],maksud);
+   if(cv.length>4)put(cv[4],asal);
+   if(cv.length>5)put(cv[5],tujuan);
+   const vals=all('td');
+   vals.forEach(e=>{const t=e.textContent.trim();if(t==='Penata Tk. I, Gol. III/d')put(e,pangkat);if(t==='Kepala Sub Bagian Program Bappeda Litbang')put(e,jab);if(/^2 \(Dua\) hari$/.test(t))put(e,lama);if(t==='16 Desember 2026')put(e,t1);if(t==='17 Desember 2026')put(e,t2);if(t==='Tirawuta')put(e,asal);if(t==='Kota Kendari')put(e,tujuan);});
+   replaceText('Ferry Armeinus, S.T., M.Eng.Sc.',kep); replaceText('I Made Ariawan, S.Si.',emp); replaceText('19811208 201504 1 001',nip);
+ }
+ if(document.querySelector('.lhp-title')){
+   const dasar=Array.isArray(p.dasarSurat)?p.dasarSurat:[];
+   const dasarRows=all('.dasar-list td:not(.dasar-no)'); dasarRows.forEach((e,i)=>put(e,dasar[i]||''));
+   setAt('.lhp-val',0,maksud); // first narrative field is purpose
+   const manual=[p.lhpHasil,p.lhpCapaian,p.lhpSaran]; const lhpVals=all('.lhp-val');
+   // Sections III-V are deliberately left editable/manual, only fill when ONITU has values.
+   manual.forEach((v,i)=>{if(v)put(lhpVals[i+1],v)});
+   replaceText('I Made Ariawan, S.Si.',emp); replaceText('19811208 201504 1 001',nip);
+   replaceText('Ferry Armeinus, S.T., M.Eng.Sc.',kep); replaceText('19770515 200112 1 006',kepNip);
+ }
+})();
+</script>
 </body>
 </html>
