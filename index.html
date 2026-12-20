@@ -4836,7 +4836,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
-            title: namaFileBersih,
+            title: namaFileBersih.replace(/\.pdf$/i, ""),
             text: pesanWa,
             files: [file]
           });
