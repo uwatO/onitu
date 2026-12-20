@@ -521,7 +521,8 @@
       txt(n?.nextElementSibling, "NIP. : " + (data.bendahara?.nip || ""));
       for (const node of tds[1].childNodes) {
         if (node.nodeType === 3 && /Tirawuta/.test(node.textContent)) {
-          node.nodeValue = "Tirawuta, " + (data.tanggalSpt || "") + "\n            ";
+          const tglBulanTahun = String(data.tanggalSpt || "").replace(/^\s*\d+\s*/, "");
+node.nodeValue = "Tirawuta, \u00A0\u00A0\u00A0\u00A0\u00A0\u00A0 " + tglBulanTahun;
         }
       }
     }
