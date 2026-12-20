@@ -4650,8 +4650,38 @@ Object.keys(grouped).forEach(namaKelompok => {
         }
       }
 
-      const tujuanNamaFile = (tujuan || "TANPA TUJUAN").trim().toLocaleUpperCase("id-ID").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, " ");
-      const namaFilePdf = `SPT_${tujuanNamaFile.replace(/(?:\.pdf)+$/i, "")}.pdf`;
+      const namaBulanSingkat = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+const formatTglNamaFile = (tgl1, tgl2) => {
+  if (!tgl1) return "";
+  const [y1, m1, d1] = tgl1.split("-").map(Number);
+  if (!tgl2 || tgl1 === tgl2) {
+    return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}`;
+  }
+  const [y2, m2, d2] = tgl2.split("-").map(Number);
+  if (y1 === y2 && m1 === m2) {
+    return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${y1}`;
+  }
+  if (y1 === y2) {
+    return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${y1}`;
+  }
+  return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}-${d2} ${namaBulanSingkat[m2 - 1]} ${y2}`;
+};
+
+const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
+  .trim()
+  .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
+  .replace(/[\\/:*?"<>|]/g, "")
+  .replace(/(\.pdf)+$/i, "")
+  .replace(/\s+/g, " ")
+  .toLowerCase()
+  .replace(/\b\w/g, c => c.toUpperCase());
+
+const tglNamaFile = formatTglNamaFile(
+  document.getElementById("tglBerangkat")?.value,
+  document.getElementById("tglKembali")?.value
+);
+
+const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
