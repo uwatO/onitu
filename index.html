@@ -3231,7 +3231,7 @@
         <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
           RILL
         </button>
-        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
+        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('bku.html')">
           TBK
         </button>
         <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
@@ -5196,7 +5196,7 @@ function prosesLogoutOnitu() {
       const t2Val = document.getElementById("tglKembali")?.value || "";
       const tglSptVal = document.getElementById("tglDitetapkan")?.value || "";
       const noTengah = (document.getElementById("nomorUrutSpt")?.value || "").trim();
-      const tahun = new Date().getFullYear();
+      const tahun = tglSptVal ? String(tglSptVal).slice(0, 4) : String(new Date().getFullYear());
       const kode = kecamatanDalamDaerah.includes(document.getElementById("tempatTujuan")?.value || "") ? "ST.DD" : "ST.DL";
       const nomorSptLengkap = noTengah
         ? `800.1.11.1/${noTengah}/${kode}/BAPPEDA/${tahun}`
@@ -5205,14 +5205,18 @@ function prosesLogoutOnitu() {
       const dasarValid = Array.from(document.querySelectorAll("#dasarSuratContainer .dasar-input-inline"))
         .map(el => el.value.trim())
         .filter(Boolean);
+      const daftarPenandatangan = daftarPejabat[jenisSpt] || [];
+      const indeksPenandatangan = Number(document.getElementById("selectPejabat")?.value || 0);
+      const pejabatSpt = daftarPenandatangan[indeksPenandatangan] || daftarPenandatangan[0] || null;
 
       return {
         nomorSptLengkap,
         tanggalSpt: tglSptVal ? formatTanggalIndo(tglSptVal) : formatTanggalIndo(formatIsoLocal(new Date())),
-        nama: document.getElementById("rillNama")?.value || emp?.nama || "",
+        nama: emp?.nama || document.getElementById("rillNama")?.value || "",
         nip: emp?.nip || "",
-        pangkatGol: document.getElementById("rillPangkat")?.value || emp?.pangkatGol || "",
-        jabatan: document.getElementById("rillJabatan")?.value || emp?.jabatan || "",
+        pangkatGol: emp?.pangkatGol || document.getElementById("rillPangkat")?.value || "",
+        jabatan: emp?.jabatan || document.getElementById("rillJabatan")?.value || "",
+        eselon: emp?.eselon || emp?.tingkatEselon || "",
         tempatBerangkat: document.getElementById("rillBerangkat")?.value || "Tirawuta",
         tempatTujuan: document.getElementById("rillTujuan")?.value || document.getElementById("tempatTujuan")?.value || "Kota Kendari",
         tglBerangkat: t1Val ? formatTanggalIndo(t1Val) : "",
@@ -5225,8 +5229,20 @@ function prosesLogoutOnitu() {
         lhpHasil: (document.getElementById("lhpHasil")?.value || "").trim(),
         lhpCapaian: (document.getElementById("lhpCapaian")?.value || "").trim(),
         lhpSaran: (document.getElementById("lhpSaran")?.value || "").trim(),
-        bendahara: bend ? { nama: bend.nama, nip: bend.nip || "" } : { nama: "", nip: "" },
-        mengetahui: kep ? { nama: kep.nama, nip: kep.nip || "" } : { nama: "", nip: "" },
+        // Identitas pejabat dipisahkan berdasarkan fungsi dokumen.
+        bendahara: bend ? { nama: bend.nama, nip: bend.nip || "", pangkatGol: bend.pangkatGol || "", jabatan: bend.jabatan || "" } : { nama: "", nip: "" },
+        mengetahui: kep ? { nama: kep.nama, nip: kep.nip || "", pangkatGol: kep.pangkatGol || "", jabatan: kep.jabatan || "" } : { nama: "", nip: "" },
+        penandatanganSpt: pejabatSpt ? {
+          kategori: jenisSpt,
+          label: pejabatSpt.label || "",
+          nama: jenisTtd === "BASAH" ? (pejabatSpt.namaBasah || pejabatSpt.namaTte || "") : (pejabatSpt.namaTte || pejabatSpt.namaBasah || ""),
+          namaBasah: pejabatSpt.namaBasah || pejabatSpt.namaTte || "",
+          namaTte: pejabatSpt.namaTte || pejabatSpt.namaBasah || "",
+          nip: pejabatSpt.nip || "",
+          pangkat: pejabatSpt.pangkat || "",
+          jabatan: pejabatSpt.jabatan || "",
+          jenisTandaTangan: jenisTtd
+        } : null,
         items: rillState.items.map((it, idx) => ({
           no: it.no,
           label: RILL_ITEMS_CONFIG[idx].label,
