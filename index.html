@@ -5401,16 +5401,23 @@ function bersihNip(nip) {
       });
 
 filtered.sort((a, b) => {
-  const statusA = isPppkPenuh(a) ? "PPPK Penuh Waktu" : (isPppkParuh(a) ? "PPPK Paruh Waktu" : "PNS");
-  const statusB = isPppkPenuh(b) ? "PPPK Penuh Waktu" : (isPppkParuh(b) ? "PPPK Paruh Waktu" : "PNS");
+  const grpA = String(detectGroupV53(a) || "").toLowerCase();
+  const grpB = String(detectGroupV53(b) || "").toLowerCase();
 
   const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
   const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
 
-  if (statusA === "PNS" && statusB === "PNS") {
+  const isPppkPenuhA = grpA.includes("pppk penuh");
+  const isPppkPenuhB = grpB.includes("pppk penuh");
+  const isPppkParuhA = grpA.includes("pppk paruh");
+  const isPppkParuhB = grpB.includes("pppk paruh");
+
+  if (!isPppkPenuhA && !isPppkParuhA && !isPppkPenuhB && !isPppkParuhB) {
+    // Sama-sama PNS
     const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
     if (diff !== 0) return diff;
-  } else if (statusA === "PPPK Penuh Waktu" && statusB === "PPPK Penuh Waktu") {
+  } else if (isPppkPenuhA && isPppkPenuhB) {
+    // Sama-sama PPPK Penuh Waktu
     const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
     if (diff !== 0) return diff;
   }
