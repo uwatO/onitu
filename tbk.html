@@ -45,7 +45,7 @@
       min-height: 150mm;
       margin: 0 auto;
       background: #fff;
-      padding: 8mm 10mm;
+      padding: 8mm 14mm 8mm 4mm;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
@@ -385,9 +385,11 @@
     const words = (data.terbilang || "Nol Rupiah").replace(/\s*Rupiah$/i, "");
     const first = bodyRows[1].querySelector(".skew-huruf-1 span");
     const second = bodyRows[1].querySelector(".skew-huruf-2 span");
-    const cut = Math.ceil(words.length / 2);
-    txt(first, words.slice(0, cut));
-    txt(second, words.slice(cut) + " Rupiah ==================================");
+    let cut = Math.ceil(words.length / 2);
+    const spaceIdx = words.lastIndexOf(" ", cut);
+    if (spaceIdx > 0) cut = spaceIdx;
+    txt(first, words.slice(0, cut).trim() + " -");
+    txt(second, words.slice(cut).trim() + " Rupiah ==================================");
   }
 
   // Baris 3 (index 2): Uraian Pembayaran
