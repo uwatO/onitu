@@ -3401,6 +3401,45 @@
         padding: 8px 4px !important;
       }
     }
+/* Saklar TTE / TTB di header Penandatanganan SPT */
+.ttd-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.ttd-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.ttd-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #cbd5e1; /* Warna OFF (TTB) */
+  border-radius: 999px;
+  transition: 0.25s;
+}
+.ttd-slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: 0.25s;
+}
+.ttd-switch input:checked + .ttd-slider {
+  background: linear-gradient(135deg, #00A8E8, #0077b6); /* Warna ON (TTE) */
+}
+.ttd-switch input:checked + .ttd-slider::before {
+  transform: translateX(22px);
+}
 
 </style>
 </head>
@@ -3488,9 +3527,9 @@
       </div>
 
       <!-- 3. DETAIL PERJALANAN -->
-      <div class="glass-card master-style-card card-bottom-sym card-grow" id="detailPerjalanan">
-        <div>
-          <div class="card-header">
+      <div class="card-header">
+  <div class="card-title">Detail Perjalanan</div>
+   </div>
             <div class="card-title">🗓️ Detail Perjalanan</div>
           </div>
           <div class="form-grid-2">
@@ -3540,15 +3579,18 @@
 
         <div class="selected-counter-bar">
           <span id="selectedCountText">0 Pegawai Dipilih</span>
-          <button type="button" style="background:transparent; border:none; color:#dc2626; font-weight:700; font-size:12px; cursor:pointer;" onclick="kosongkanPilihan()">Reset</button>
         </div>
       </div>
 
       <!-- PENANDATANGANAN SPT -->
       <div class="glass-card master-style-card card-bottom-sym">
         <div>
-          <div class="card-header">
-            <div class="card-title">✒️ Penandatanganan SPT</div>
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div class="card-title">Penandatanganan SPT</div>
+            <label class="ttd-switch" title="ON: TTE | OFF: TTB">
+              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+              <span class="ttd-slider"></span>
+            </label>
           </div>
 
           <div class="signer-tabs">
@@ -3580,16 +3622,17 @@
               <input type="text" id="nipPejabat" class="glass-input" readonly />
             </div>
           </div>
-        </div>
 
-        <div>
-          <label class="field-label">Jenis Tanda Tangan</label>
-            <div class="tte-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important;"> 
-            <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
-              Tanda Tangan Elektronik
-            </div>
-            <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
-              Tanda Tangan Basah
+          <!-- Disembunyikan agar fungsi setJenisTtd() di JS tidak error -->
+          <div style="display: none;">
+            <label class="field-label">Jenis Tanda Tangan</label>
+            <div class="tte-grid">
+              <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
+                Tanda Tangan Elektronik
+              </div>
+              <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
+                Tanda Tangan Basah
+              </div>
             </div>
           </div>
         </div>
