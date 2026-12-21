@@ -5677,7 +5677,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
         return `
           <div class="rill-cost-row">
             <div class="rill-cost-head">
-              <span>${cfg.no}. ${escapeHtml(cfg.label)}</span>
+              <span>${escapeHtml(cfg.label)}</span>
               ${cfg.isHotel && it.tanpaBuktiHotel ? `<span style="font-size:10px; padding:1px 6px; border-radius:99px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">30%</span>` : ""}
             </div>
             <div class="rill-cost-inputs ${cfg.hasQty ? '' : 'no-qty'}">
