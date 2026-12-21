@@ -2949,6 +2949,7 @@
       <div class="onitu-nav-switch" role="tablist" aria-label="Pilih Modul Dokumen">
         <button type="button" class="onitu-nav-btn active" id="navBtnSpt" onclick="switchOnituModule('SPT')">📋 SURAT PERINTAH TUGAS</button>
         <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">💳 RINCIAN BIAYA PERJALANAN</button>
+        <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">📑 LHP</button>
       </div>
       <span id="badgeKodeSpt" style="display:none;"></span>
     </div>
@@ -3188,24 +3189,7 @@
 
     <!-- KOLOM KANAN RILL: PENANDATANGAN, ARSIP & UNDUH PDF F4 -->
     <div class="col-stack">
-      <!-- ISIAN LHP: hanya tiga bagian yang diisi manual -->
-      <div class="glass-card master-style-card" id="rillLhpCard">
-        <div class="card-header">
-          <div class="card-title">📑 Laporan Hasil Perjalanan</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div>
-            <label class="field-label">Dasar Surat</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpDasar" placeholder="Otomatis dari Dasar Surat SPT..." readonly></textarea>
-          </div>
-          <div>
-            <label class="field-label">Maksud Perjalanan</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpMaksud" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly></textarea>
-          </div>
-          <div>
-            <label class="field-label">Hasil</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..."></textarea>
-          </div>
+      
           <div>
             <label class="field-label">Manfaat yang diperoleh</label>
             <textarea class="glass-textarea lhp-textarea" id="lhpCapaian" placeholder="Tuliskan manfaat yang diperoleh dari perjalanan dinas..."></textarea>
@@ -3250,7 +3234,44 @@
     </div>
 
   </main>
+<!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
+  <main class="workspace-grid workspace-hidden" id="workspaceLhp" style="grid-template-columns: 1fr; max-width: 720px;">
+    <div class="col-stack">
+      <!-- ISIAN LHP -->
+      <div class="glass-card master-style-card" id="rillLhpCard">
+        <div class="card-header">
+          <div class="card-title">📑 Laporan Hasil Perjalanan</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <label class="field-label">Dasar Surat</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpDasar" placeholder="Otomatis dari Dasar Surat SPT..." readonly></textarea>
+          </div>
+          <div>
+            <label class="field-label">Maksud Perjalanan</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpMaksud" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly></textarea>
+          </div>
+          <div>
+            <label class="field-label">Hasil</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Manfaat yang diperoleh</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpCapaian" placeholder="Tuliskan manfaat yang diperoleh dari perjalanan dinas..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Kesimpulan dan Saran</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpSaran" placeholder="Tuliskan kesimpulan dan saran..."></textarea>
+          </div>
+        </div>
+      </div>
 
+      <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">
+        Cetak / Buka LHP
+      </button>
+    </div>
+  </main>
+	
   <!-- DATA OTOMATIS LHP: disimpan tersembunyi karena sumbernya berasal dari SPT -->
   <div id="lhpAutoData" hidden>
     <input id="lhpNama" />
@@ -4938,20 +4959,24 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
     }
 
     function switchOnituModule(mod) {
-      const isRill = mod === "RILL";
       const wsSpt = document.getElementById("workspaceSpt");
       const wsRill = document.getElementById("workspaceRill");
+      const wsLhp = document.getElementById("workspaceLhp");
 
-      if (wsSpt) wsSpt.classList.toggle("workspace-hidden", isRill);
-      if (wsRill) wsRill.classList.toggle("workspace-hidden", !isRill);
+      if (wsSpt) wsSpt.classList.toggle("workspace-hidden", mod !== "SPT");
+      if (wsRill) wsRill.classList.toggle("workspace-hidden", mod !== "RILL");
+      if (wsLhp) wsLhp.classList.toggle("workspace-hidden", mod !== "LHP");
 
-      document.getElementById("navBtnSpt")?.classList.toggle("active", !isRill);
-      document.getElementById("navBtnRill")?.classList.toggle("active", isRill);
+      document.getElementById("navBtnSpt")?.classList.toggle("active", mod === "SPT");
+      document.getElementById("navBtnRill")?.classList.toggle("active", mod === "RILL");
+      document.getElementById("navBtnLhp")?.classList.toggle("active", mod === "LHP");
 
-      if (isRill) {
+      if (mod === "RILL") {
         sinkronkanDataSptKeRill();
         renderRillDropdowns();
         renderRillCostForm();
+      } else if (mod === "LHP") {
+        sinkronkanDataSptKeRill();
         isiUlangDataLhp();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
