@@ -2896,9 +2896,9 @@
     #rillLhpCard .field-label { margin-bottom:3px; }
     #rillLhpCard .field-label { display:block; margin-bottom:5px; }
     @media (max-width: 700px) {
-      .onitu-nav-switch { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 20px); }
-      .onitu-nav-btn { font-size: 9.5px !important; padding: 5px 8px !important; }
-    }
+  .onitu-nav-switch { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; width: 100% !important; max-width: calc(100vw - 24px); border-radius: 999px !important; }
+  .onitu-nav-btn { font-size: 10px !important; padding: 7px 4px !important; white-space: nowrap !important; justify-content: center !important; }
+}
     html[data-theme="dark"] #workspaceRill .lhp-textarea { background: rgba(11,19,33,.85); color:#f1f5f9; border-color:rgba(148,197,233,.24); }
 
   </style>
