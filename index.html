@@ -2901,6 +2901,134 @@
 }
     html[data-theme="dark"] #workspaceRill .lhp-textarea { background: rgba(11,19,33,.85); color:#f1f5f9; border-color:rgba(148,197,233,.24); }
 
+
+    /* =====================================================================
+       OPTIMASI RESPONSIF TERPADU: PC, LAPTOP, IPAD GEN 11 & GALAXY A56 5G
+       ===================================================================== */
+
+    /* 1. PC & Monitor Lebar (>= 1367px) — 3 kolom penuh pas 1 layar */
+    @media (min-width: 1367px) {
+      .workspace-grid {
+        max-width: 1520px;
+        grid-template-columns: 1fr 1.08fr 0.94fr;
+        gap: 14px;
+      }
+    }
+
+    /* 2. Laptop Standar / Pendek (1200px - 1366px, mis. 1366x768) */
+    @media (min-width: 1200px) and (max-height: 760px) {
+      html, body {
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+      }
+      .workspace-grid {
+        height: auto !important;
+        min-height: calc(100vh - 54px);
+      }
+    }
+
+    /* 3. iPad Gen 11 Lanskap (901px - 1199px) — 2 kolom rapi agar tidak sempit */
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .workspace-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      /* Kolom ke-3 (Unduh / Penandatangan RILL) melebar penuh di bawah agar seimbang */
+      .workspace-grid > .col-stack:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+      .topbar {
+        grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr) !important;
+      }
+      .page-header-left {
+        grid-column: auto !important;
+      }
+    }
+
+    /* 4. iPad Gen 11 Potret (601px - 900px) — 1 kolom lega dengan form 2 kolom */
+    @media (min-width: 601px) and (max-width: 900px) {
+      body {
+        padding: 0 14px 24px !important;
+      }
+      .topbar {
+        grid-template-columns: 1fr auto !important;
+        padding: 8px 14px !important;
+        margin: 0 -14px 12px -14px !important;
+      }
+      .page-header-left {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+      }
+      .onitu-nav-switch {
+        display: inline-grid !important;
+        grid-template-columns: repeat(3, minmax(110px, 1fr)) !important;
+        gap: 4px !important;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .glass-card, .master-style-card {
+        padding: 14px 16px !important;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px 12px !important;
+      }
+      .glass-input, .glass-select, .pejabat-picker-btn {
+        min-height: 40px;
+        font-size: 13.5px !important;
+      }
+      .emp-list {
+        max-height: 220px !important;
+      }
+    }
+
+    /* 5. Samsung Galaxy A56 5G & Smartphone (<= 600px) */
+    @media (max-width: 600px) {
+      .topbar {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      .page-header-left {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+      }
+      .onitu-nav-switch {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        gap: 4px !important;
+        padding: 3px !important;
+      }
+      .onitu-nav-btn {
+        font-size: 11px !important;
+        padding: 8px 4px !important;
+        min-height: 36px !important;
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .btn-download-big {
+        min-height: 44px !important;
+        font-size: 13px !important;
+      }
+      /* Pastikan popup modal tidak melebihi layar Galaxy A56 5G */
+      #v53MasterModal .v53-master-dialog,
+      #v53FormOverlay .v53-form-card,
+      #modalPilihPegawai.calendar-popover .modal-box,
+      #modalPilihPejabat.calendar-popover .modal-box {
+        width: calc(100vw - 16px) !important;
+        max-width: calc(100vw - 16px) !important;
+        left: 8px !important;
+        right: 8px !important;
+        max-height: 86dvh !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2956,7 +3084,7 @@
         title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
         style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:0; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
       <div class="onitu-header-actions">
-        <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiv53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
+        <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiV53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
           💼 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
         </button>
         <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
@@ -3220,8 +3348,9 @@
         <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
           SPD
         </button>
-        </div>
-    </div>
+      </div>
+      </div> <!-- penutup .glass-card Penandatangan -->
+    </div> <!-- penutup .col-stack -->
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
