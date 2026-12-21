@@ -3195,6 +3195,14 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <div>
+            <label class="field-label">Dasar Surat</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpDasar" placeholder="Otomatis dari Dasar Surat SPT..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">Maksud Perjalanan</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpMaksud" placeholder="Otomatis dari Maksud Perjalanan SPT..."></textarea>
+          </div>
+          <div>
             <label class="field-label">Hasil</label>
             <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..."></textarea>
           </div>
@@ -3251,9 +3259,7 @@
     <input id="lhpBerangkat" />
     <input id="lhpKembali" />
     <input id="lhpTanggal" />
-    <textarea id="lhpDasar"></textarea>
-    <textarea id="lhpMaksud"></textarea>
-  </div>
+</div>
 
   <!-- MODAL PILIH TEMPAT TUJUAN (RINGKAS GAYA KALENDER) -->
   <div class="tujuan-popover-backdrop" id="modalTempatTujuan">
@@ -3658,7 +3664,7 @@ function prosesLogoutOnitu() {
       container.innerHTML = dasarSuratList.map((item, idx) => `
         <div class="dasar-item">
           <strong style="color:#64748b;">${idx + 1}.</strong>
-          <input type="text" class="dasar-input-inline" value="${escapeHtml(item)}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value" />
+          <input type="text" class="dasar-input-inline" value="${escapeHtml(item)}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value; isiUlangDataLhp();" />
           ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🚮</button>` : ""}
         </div>
       `).join("");
@@ -5063,6 +5069,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       if (document.getElementById("rillCostContainer")) {
         renderRillCostForm();
       }
+      isiUlangDataLhp();
     }
 
     function renderRillDropdowns() {
