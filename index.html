@@ -3584,7 +3584,7 @@
 
         <div>
           <label class="field-label">Jenis Tanda Tangan</label>
-          <div class="tte-grid">
+            <div class="tte-grid" style="display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important;"> 
             <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
               Tanda Tangan Elektronik
             </div>
@@ -3603,11 +3603,13 @@
         <div class="card-header">
           <div class="card-title">💾 Unduh SPT</div>
         </div>
-        <label class="field-label">Margins</label>
-        <div class="paper-options">
-          <div class="paper-pill active" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
-          <div class="paper-pill" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
-        </div>
+        <div style="display: none;">
+  <label class="field-label">Margins</label>
+  <div class="paper-options">
+    <div class="paper-pill" id="paperA4" onclick="setPaper('A4')">🔘 A4</div>
+    <div class="paper-pill active" id="paperF4" onclick="setPaper('F4')">⚪ F4</div>
+  </div>
+</div>
         <div style="margin:10px 0 12px; padding:10px; border:1px solid rgba(120,165,190,.42); border-radius:12px; background:rgba(255,255,255,.42);">
           <label class="field-label" for="sptLampiranInput">Lampiran Surat</label>
           <input type="file" id="sptLampiranInput" accept="application/pdf,.pdf" multiple
