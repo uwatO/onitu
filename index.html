@@ -3890,6 +3890,17 @@
           </select>
         </label>
         <label>Pangkat/Golongan<input id="v53Pangkat" type="text" placeholder="Contoh: Penata Tk. I, Gol. III/d"></label>
+        <label>Eselon
+          <select id="v53Eselon">
+            <option value="">- Non Eselon -</option>
+            <option value="II.a">II</option>
+            <option value="II.b">II</option>
+            <option value="III.a">III</option>
+            <option value="III.b">III</option>
+            <option value="IV.a">IV</option>
+            <option value="IV.b">IV</option>
+          </select>
+        </label>
         <label class="v53-wide">Jabatan Utama (Ditampilkan di SPT)<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
         <label class="v53-wide">Jabatan Tambahan (Khusus Bendahara RILL — tidak tampil di SPT)
           <select id="v53JabatanTambahan">
@@ -5781,7 +5792,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
         nip: emp?.nip || "",
         pangkatGol: emp?.pangkatGol || document.getElementById("rillPangkat")?.value || "",
         jabatan: emp?.jabatan || document.getElementById("rillJabatan")?.value || "",
-        eselon: emp?.eselon || emp?.tingkatEselon || "",
+        eselon: emp?.eselon || emp?.extra_data?.eselon || emp?.tingkatEselon || "",
         tempatBerangkat: document.getElementById("rillBerangkat")?.value || "Tirawuta",
         tempatTujuan: document.getElementById("rillTujuan")?.value || document.getElementById("tempatTujuan")?.value || "Kota Kendari",
         tglBerangkat: t1Val ? formatTanggalIndo(t1Val) : "",
@@ -6065,6 +6076,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         document.getElementById("v53Pangkat").value = p.pangkatGol || "";
         document.getElementById("v53Jabatan").value = p.jabatan || "";
         document.getElementById("v53JabatanTambahan").value = getJabatanTambahanPegawai(p);
+        document.getElementById("v53Eselon").value = p.eselon || p?.extra_data?.eselon || "";
       } else {
         document.getElementById("v53Nama").value = "";
         document.getElementById("v53Nip").value = "";
@@ -6072,6 +6084,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         document.getElementById("v53Pangkat").value = "";
         document.getElementById("v53Jabatan").value = "Staf Bappeda Litbang";
         document.getElementById("v53JabatanTambahan").value = "";
+        document.getElementById("v53Eselon").value = "";
       }
 
       overlay.classList.add("open");
@@ -6120,6 +6133,7 @@ Object.keys(grouped).forEach(namaKelompok => {
       const pangkatGol = document.getElementById("v53Pangkat").value.trim() || "-";
       const jabatan = document.getElementById("v53Jabatan").value.trim() || "Staf Bappeda Litbang";
       const jabatanTambahan = document.getElementById("v53JabatanTambahan").value;
+      const eselon = document.getElementById("v53Eselon").value;
 
       if (!nama) return alert("Nama lengkap wajib diisi.");
 
@@ -6143,10 +6157,12 @@ Object.keys(grouped).forEach(namaKelompok => {
         target.pangkatGol = pangkatGol;
         target.jabatan = jabatan;
         target.jabatanTambahan = jabatanTambahan;
+        target.eselon = eselon;
         target.extra_data = {
           ...(target.extra_data || {}),
           employee_group: group,
-          jabatan_tambahan: jabatanTambahan
+          jabatan_tambahan: jabatanTambahan,
+          eselon: eselon
         };
       } else {
         const maxId = masterPegawai.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
@@ -6158,9 +6174,11 @@ Object.keys(grouped).forEach(namaKelompok => {
           pangkatGol,
           jabatan,
           jabatanTambahan,
+          eselon,
           extra_data: {
             employee_group: group,
-            jabatan_tambahan: jabatanTambahan
+            jabatan_tambahan: jabatanTambahan,
+            eselon: eselon
           }
         };
         masterPegawai.push(newEmp);
@@ -6241,6 +6259,7 @@ Object.keys(grouped).forEach(namaKelompok => {
             pangkatGol: row.pangkat_gol || row.pangkatGol || "-",
             jabatan: row.jabatan || "",
             jabatanTambahan: row?.extra_data?.jabatan_tambahan || "",
+            eselon: row.eselon || row?.extra_data?.eselon || "",
             extra_data: row.extra_data || {}
           }));
           updateStatistik();
