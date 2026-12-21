@@ -2939,9 +2939,6 @@
         <div class="brand-instansi-utama">BIO KONDI</div>
         <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2026</div>
         <div class="onitu-header-date" id="pageDate" style="display:block; font-size:9.5px; color:#0284c7; font-weight:700; margin-top:1px;"></div>
-        <button type="button" id="onituNetStatus" onclick="cekKoneksiSupabase()"
-          title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
-          style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:2px; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
       </div>
     </div>
 
@@ -2949,19 +2946,24 @@
       <div class="onitu-nav-switch" role="tablist" aria-label="Pilih Modul Dokumen">
         <button type="button" class="onitu-nav-btn active" id="navBtnSpt" onclick="switchOnituModule('SPT')">📋 SPT</button>
         <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">💳 RINCIAN</button>
-        <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">📑 LHP</button>
+        <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">📄 LHP</button>
       </div>
       <span id="badgeKodeSpt" style="display:none;"></span>
     </div>
 
-    <div class="onitu-header-actions">
-      <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiV53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
-        💼 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
-      </button>
-      <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+      <button type="button" id="onituNetStatus" onclick="cekKoneksiSupabase()"
+        title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
+        style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:0; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
+      <div class="onitu-header-actions">
+        <button type="button" class="btn-nav-pegawai" id="btnNavDataPegawai" onclick="bukaMasterPegawaiv53()" title="Kelola Data Pegawai (Tambah / Mutasi / Keluar)">
+          💼 Data Pegawai <span class="nav-pegawai-badge" id="navTotalPegawaiBadge">38</span>
+        </button>
+        <button type="button" class="btn-logout" onclick="prosesLogoutOnitu()" title="Logout / Ganti Akun">Logout</button>
+      </div>
     </div>
   </header>
-
+      
   <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT - TAMPIL AWAL) -->
   <main class="workspace-grid" id="workspaceSpt">
 
