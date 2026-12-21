@@ -4104,7 +4104,7 @@ function prosesLogoutOnitu() {
     ];
     let jenisSpt = "";
     let jenisTtd = "TTE";
-    let jenisKertas = "A4";
+    let jenisKertas = "F4";
     let kodePerjadin = "ST.DL";
 
     const daftarPejabat = {
@@ -4530,7 +4530,7 @@ Object.keys(grouped).forEach(namaKelompok => {
     }
 
     function setPaper(paper) {
-      jenisKertas = paper;
+      jenisKertas = "F4";
       document.getElementById("paperA4").classList.toggle("active", paper === "A4");
       document.getElementById("paperF4").classList.toggle("active", paper === "F4");
       document.getElementById("paperA4").textContent = (paper === "A4" ? "🔘 " : "⚪ ") + "A4";
