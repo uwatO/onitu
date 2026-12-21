@@ -3130,7 +3130,7 @@
   <!-- MAIN 3-COLUMN WORKSPACE (MODUL RILL - TERSEMBUNYI AWAL) -->
   <main class="workspace-grid workspace-hidden" id="workspaceRill">
 
-    <!-- KOLOM KIRI RILL: PELAKSANA & DATA PERJALANAN (TANPA ESELON) -->
+<!-- KOLOM KIRI RILL: PELAKSANA & DATA PERJALANAN (TANPA ESELON) -->
     <div class="col-stack">
       <div class="glass-card master-style-card card-grow">
         <div class="card-header">
@@ -3142,34 +3142,36 @@
           <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
         </div>
 
-        <div class="form-grid-2" style="margin-bottom:8px;">
+        <div class="form-grid-2" style="margin-bottom:0px;">
           <div>
             <label class="field-label">Pejabat Pelaksana</label>
             <input type="text" id="rillNama" class="glass-input" readonly />
           </div>
-          <div>
-            <label class="field-label">Pangkat / Golongan</label>
-            <input type="text" id="rillPangkat" class="glass-input" readonly />
-          </div>
-          <div class="v53-wide">
-            <label class="field-label">Jabatan</label>
-            <input type="text" id="rillJabatan" class="glass-input" readonly />
-          </div>
-          <div>
-            <label class="field-label">Tempat Berangkat</label>
-            <input type="text" id="rillBerangkat" class="glass-input" value="Tirawuta" readonly />
-          </div>
-          <div>
-            <label class="field-label">Tempat Tujuan</label>
-            <input type="text" id="rillTujuan" class="glass-input" readonly />
-          </div>
-          <div class="v53-wide">
-            <label class="field-label">Lama Perjalanan</label>
-            <input type="text" id="rillLama" class="glass-input" readonly />
+          <div style="display:none;">
+            <div>
+              <label class="field-label">Pangkat / Golongan</label>
+              <input type="text" id="rillPangkat" class="glass-input" readonly />
+            </div>
+            <div class="v53-wide">
+              <label class="field-label">Jabatan</label>
+              <input type="text" id="rillJabatan" class="glass-input" readonly />
+            </div>
+            <div>
+              <label class="field-label">Tempat Berangkat</label>
+              <input type="text" id="rillBerangkat" class="glass-input" value="Tirawuta" readonly />
+            </div>
+            <div>
+              <label class="field-label">Tempat Tujuan</label>
+              <input type="text" id="rillTujuan" class="glass-input" readonly />
+            </div>
+            <div class="v53-wide">
+              <label class="field-label">Lama Perjalanan</label>
+              <input type="text" id="rillLama" class="glass-input" readonly />
+            </div>
           </div>
         </div>
 
-        <div class="rill-maksud-wrap" style="display:flex; flex-direction:column;">
+        <div class="rill-maksud-wrap" style="display:none; flex-direction:column;">
           <label class="field-label">Maksud Perjalanan</label>
           <textarea id="rillMaksud" class="glass-textarea" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly></textarea>
         </div>
