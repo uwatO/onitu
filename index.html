@@ -4491,6 +4491,25 @@ body {
 body::before {
   height: calc(88px + env(safe-area-inset-top)) !important;
 }
+/* PADATKAN FORM LHP AGAR MUAT 1 LAYAR HP TANPA SCROLL */
+#workspaceLhp textarea {
+  min-height: 54px !important;
+  height: 54px !important;
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+#workspaceLhp label {
+  margin-bottom: 3px !important;
+  margin-top: 6px !important;
+  font-size: 12.5px !important;
+}
+
+#workspaceLhp .card,
+#workspaceLhp .form-card {
+  padding: 12px 14px !important;
+}
 	  
 </style>
 </head>
