@@ -4657,6 +4657,40 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
 }
 	  
+/* PAS & SEIMBANG ATAS-BAWAH DI TAB LHP TANPA SCROLL */
+#workspaceLhp {
+  height: calc(100dvh - 152px) !important; /* Turunkan dari 168px ke 152px agar memenuhi layar sampai nav bawah */
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: -10px 0 0 0 !important; /* Tarik kartu ke atas agar jarak dari header lebih rapat */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important; /* Sebar kartu & tombol merata dari atas ke bawah */
+}
+
+#workspaceLhp .card,
+#workspaceLhp .form-card {
+  padding: 12px 14px !important;
+  margin-bottom: 10px !important;
+  flex: 1 !important; /* Biar kartu mengisi ruang kosong dengan proporsional */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-evenly !important;
+}
+
+#workspaceLhp textarea {
+  min-height: 60px !important; /* Dinaikkan sedikit dari 46px agar teks Dasar Surat tidak terpotong */
+  height: 60px !important;
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+#workspaceLhp label {
+  margin: 6px 0 3px 0 !important;
+  font-size: 12.5px !important;
+}
+	  
 </style>
 </head>
 <body>
