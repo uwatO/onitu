@@ -4455,7 +4455,43 @@ html:not([data-theme="dark"]) .cs-item.active {
 .v53-form-grid label {
   overflow: visible !important;
 }
-   
+/* ATUR BATAS ATAS SCROLL DI TAB LHP & SERAGAMKAN SEMUA MENU */
+#workspaceLhp,
+#workspaceRill,
+#workspaceSpt,
+#workspacePegawai {
+  padding-top: 8px !important;
+  margin-top: 0 !important;
+}
+
+/* Pastikan tirai gradien atas cukup tinggi menahan teks yang naik saat scroll */
+body::before {
+  height: calc(86px + env(safe-area-inset-top)) !important;
+}
+/* SERAGAMKAN JARAK ATAS KARTU PERTAMA DI PEGAWAI, SPT, RILL, & LHP */
+body {
+  padding-top: calc(92px + env(safe-area-inset-top)) !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: calc(92px + env(safe-area-inset-top)) !important;
+  }
+}
+
+#workspacePegawai,
+#workspaceSpt,
+#workspaceRill,
+#workspaceLhp {
+  padding-top: 8px !important;
+  margin-top: 0 !important;
+}
+
+/* Pastikan tirai gradien atas tetap rapi mengikuti tinggi header */
+body::before {
+  height: calc(88px + env(safe-area-inset-top)) !important;
+}
+	  
 </style>
 </head>
 <body>
