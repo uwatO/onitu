@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+	<script>
+  (function() {
+    const savedTheme = localStorage.getItem('onitu_theme') || localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONITU MU</title>
@@ -4519,6 +4525,136 @@ body::before {
 #workspaceLhp label {
   margin: 5px 0 2px 0 !important;
   font-size: 12px !important;
+}
+/* TAMPILAN LOGIN SERAGAM DARK GLASS & MODE TERANG */
+
+/* --- MODE GELAP --- */
+html[data-theme="dark"] #loginScreen,
+html[data-theme="dark"] #loginOverlay,
+html[data-theme="dark"] .login-wrapper,
+html[data-theme="dark"] .login-screen {
+  background: radial-gradient(circle at top, #0f2544 0%, #07111f 100%) !important;
+}
+
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .login-box,
+html[data-theme="dark"] .auth-card {
+  background: rgba(13, 24, 41, 0.88) !important;
+  border: 1px solid rgba(148, 197, 233, 0.25) !important;
+  border-radius: 20px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+html[data-theme="dark"] .login-card h1,
+html[data-theme="dark"] .login-card h2,
+html[data-theme="dark"] .login-card label,
+html[data-theme="dark"] .login-box h1,
+html[data-theme="dark"] .login-box label {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .login-card input,
+html[data-theme="dark"] .login-box input {
+  background: rgba(15, 28, 46, 0.9) !important;
+  border: 1px solid rgba(148, 197, 233, 0.28) !important;
+  color: #f8fafc !important;
+  border-radius: 10px !important;
+}
+
+html[data-theme="dark"] .login-card input::placeholder,
+html[data-theme="dark"] .login-box input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* --- MODE TERANG --- */
+html:not([data-theme="dark"]) #loginScreen,
+html:not([data-theme="dark"]) #loginOverlay,
+html:not([data-theme="dark"]) .login-wrapper,
+html:not([data-theme="dark"]) .login-screen {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%) !important;
+}
+
+html:not([data-theme="dark"]) .login-card,
+html:not([data-theme="dark"]) .login-box,
+html:not([data-theme="dark"]) .auth-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 20px !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not([data-theme="dark"]) .login-card input,
+html:not([data-theme="dark"]) .login-box input {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 10px !important;
+}
+
+/* --- TOMBOL LOGIN (SAMA DI KEDUA MODE) --- */
+.login-card button[type="submit"],
+.login-box button[type="submit"],
+.login-card .btn-login,
+.login-box .btn-login {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35) !important;
+}
+/* TERAPKAN TEMA GELAP & TERANG KHUSUS #loginSuperAdmin */
+
+/* --- MODE GELAP --- */
+html[data-theme="dark"] #loginSuperAdmin {
+  background: radial-gradient(circle at top, #0f2544 0%, #07111f 100%) !important;
+}
+
+html[data-theme="dark"] #loginSuperAdmin > div {
+  background: rgba(13, 24, 41, 0.90) !important;
+  border: 1px solid rgba(148, 197, 233, 0.25) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* Kotak Logo Kumbang di Mode Gelap */
+html[data-theme="dark"] #loginSuperAdmin > div > div:first-child {
+  background: rgba(15, 28, 46, 0.95) !important;
+  border: 1px solid rgba(148, 197, 233, 0.25) !important;
+}
+
+html[data-theme="dark"] #loginSuperAdmin h1,
+html[data-theme="dark"] #loginSuperAdmin h2,
+html[data-theme="dark"] #loginSuperAdmin h3,
+html[data-theme="dark"] #loginSuperAdmin p,
+html[data-theme="dark"] #loginSuperAdmin label {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #loginSuperAdmin input {
+  background: rgba(15, 28, 46, 0.92) !important;
+  border: 1px solid rgba(148, 197, 233, 0.28) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] #loginSuperAdmin input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* --- MODE TERANG --- */
+html:not([data-theme="dark"]) #loginSuperAdmin {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%) !important;
+}
+
+html:not([data-theme="dark"]) #loginSuperAdmin > div {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
 }
 	  
 </style>
