@@ -6669,18 +6669,39 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
-      const barisUntuk = doc.splitTextToSize(kalimatUntuk, rightM - colNumX);
+      const lebarUntuk = rightM - colNumX;
+            const teksUntukBersih = String(kalimatUntuk || "").replace(/\s+/g, " ").trim();
+            const barisUntuk = doc.splitTextToSize(teksUntukBersih, lebarUntuk);
 
-barisUntuk.forEach((baris) => {
-  if (y > pageBottom) {
-    doc.addPage();
-    y = 20;
-  }
-  doc.text(baris, colNumX, y);
-  y += lineH;
-});
+            barisUntuk.forEach((baris, idx) => {
+                if (y > pageBottom) {
+                    doc.addPage();
+                    y = 20;
+                }
+                const kata = baris.trim().split(" ");
+                if (idx < barisUntuk.length - 1 && kata.length > 1) {
+                    const totalLebarKata = kata.reduce((total, item) => total + doc.getTextWidth(item), 0);
+                    const sisaLebar = lebarUntuk - totalLebarKata;
+                    const jarakKata = sisaLebar / (kata.length - 1);
+                    if (sisaLebar > 0 && jarakKata < 15) {
+                        let posisiX = colNumX;
+                        kata.forEach((item, i) => {
+                            doc.text(item, posisiX, y);
+                            posisiX += doc.getTextWidth(item);
+                            if (i < kata.length - 1) {
+                                posisiX += jarakKata;
+                            }
+                        });
+                    } else {
+                        doc.text(baris.trim(), colNumX, y);
+                    }
+                } else {
+                    doc.text(baris.trim(), colNumX, y);
+                }
+                y += lineH;
+            });
 
-y += 8;
+            y += 8;
 
       const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
       if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
