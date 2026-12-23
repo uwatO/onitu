@@ -5988,19 +5988,26 @@ Object.keys(grouped).forEach(namaKelompok => {
   const vh = window.innerHeight;
   const margin = 16;
 
-  // Lebar proporsional dan rapi di HP maupun PC
+  // Lebar proporsional di HP maupun PC
   const targetW = Math.min(vw - margin * 2, 420);
   box.style.width = `${targetW}px`;
   box.style.maxWidth = `${targetW}px`;
   box.style.height = "auto";
   box.style.maxHeight = `${vh - margin * 2}px`;
+  box.style.margin = "0";
 
-  // Posisikan tepat di tengah layar (horizontal & vertikal)
+  // Matikan transform agar tidak bentrok dengan CSS bawaan
   box.style.position = "fixed";
-  box.style.left = "50%";
-  box.style.top = "50%";
-  box.style.transform = "translate(-50%, -50%)";
-  }
+  box.style.transform = "none";
+
+  // Hitung titik tengah dalam satuan piksel (px)
+  const rect = box.getBoundingClientRect();
+  const leftPx = Math.max(margin, Math.round((vw - rect.width) / 2));
+  const topPx = Math.max(margin, Math.round((vh - rect.height) / 2));
+
+  box.style.left = `${leftPx}px`;
+  box.style.top = `${topPx}px`;
+}
 
     function bukaModalPilihPejabat() {
       if (jenisSpt !== "BUPATI") return;
