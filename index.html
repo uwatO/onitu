@@ -1882,10 +1882,21 @@
     }
 
     #modalPilihPejabat.calendar-popover .modal-box {
-      width: auto;
-      max-width: calc(100vw - 16px);
-      overflow-y: auto;
-    }
+  width: auto;
+  max-width: calc(100vw - 16px);
+  overflow-y: auto;
+}
+
+#modalPilihPegawai.calendar-popover .modal-box {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  max-height: calc(100dvh - 32px) !important;
+  width: min(440px, calc(100vw - 24px)) !important;
+  overflow-y: auto;
+}
 
     #modalPilihPegawai .card-header,
     #modalPilihPejabat .card-header,
