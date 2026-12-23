@@ -6,8 +6,8 @@
   <title>Tanda Bukti Kas (TBK) - 1/2 F4 Landscape</title>
   <style>
     @page {
-      size: 215mm 165mm;
-      margin: 8mm 10mm;
+      size: 215mm 165mm landscape;
+      margin: 6mm 8mm;
     }
 
     * {
@@ -222,19 +222,33 @@
     }
 
     @media print {
-      body {
-        background: #fff;
-        padding: 0;
+      @page {
+        size: 215mm 165mm landscape;
+        margin: 6mm 8mm;
+      }
+      html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .toolbar {
         display: none !important;
       }
       .page-tbk {
-        width: 100%;
-        min-height: auto;
-        margin: 0;
-        padding: 0;
-        box-shadow: none;
+        width: 199mm !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        break-inside: avoid-page;
+        page-break-inside: avoid;
       }
     }
   </style>
@@ -351,7 +365,6 @@
     </table>
   </div>
 
-
 <script>
 (function () {
   "use strict";
@@ -378,7 +391,7 @@
 
   const bodyRows = document.querySelectorAll(".tbk-body tr");
 
-    // Baris 2 (index 1): Nominal & Terbilang (otomatis ukur lebar Kotak 1)
+  // Baris 2 (index 1): Nominal & Terbilang (otomatis ukur lebar Kotak 1)
   if (bodyRows[1]) {
     const box = bodyRows[1].querySelector(".skew-nominal span");
     txt(box, money(data.total));
@@ -390,12 +403,11 @@
 
     if (box1 && first && second) {
       const tokens = wordsRaw.split(/\s+/).filter(Boolean);
-      const maxW = box1.clientWidth - 26; // ruang dalam kotak dikurangi padding kiri-kanan
+      const maxW = box1.clientWidth - 26;
 
       let line1 = "";
       let idx = 0;
 
-      // Coba masukkan kata satu per satu selama masih muat di Kotak 1
       for (let i = 0; i < tokens.length; i++) {
         const testText = line1 ? (line1 + " " + tokens[i]) : tokens[i];
         const suffix = (i < tokens.length - 1) ? " -" : " Rupiah =";
@@ -420,7 +432,6 @@
     }
   }
 
-
   // Baris 3 (index 2): Uraian Pembayaran
   if (bodyRows[2]) {
     const val = bodyRows[2].querySelector(".val");
@@ -444,23 +455,23 @@
     }
   }
   const rawTgl = String(data.tanggalSpt || "").trim();
-    const bulanTahun = rawTgl.replace(/^\d{1,2}\s+/, "") || "Desember 2026";
-    const tglKosong = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; " + bulanTahun;
+  const bulanTahun = rawTgl.replace(/^\d{1,2}\s+/, "") || "Desember 2026";
+  const tglKosong = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; " + bulanTahun;
 
-    if (sign[1]) {
-      const n = sign[1].querySelector(".sign-name");
-      txt(n, data.bendahara?.nama || "");
-      txt(n?.nextElementSibling, "NIP. " + (data.bendahara?.nip || ""));
-      const top = sign[1].querySelector(".sign-top");
-      if (top) top.innerHTML = "Telah dibayar lunas<br />Tgl. " + tglKosong;
-    }
-    if (sign[2]) {
-      const n = sign[2].querySelector(".sign-name");
-      txt(n, employee);
-      txt(n?.nextElementSibling, "Alamat: " + (data.tempatBerangkat || "Tirawuta"));
-      const top = sign[2].querySelector(".sign-top");
-      if (top) top.innerHTML = "Tirawuta, " + tglKosong + "<br />Yang Menerima,";
-    }
+  if (sign[1]) {
+    const n = sign[1].querySelector(".sign-name");
+    txt(n, data.bendahara?.nama || "");
+    txt(n?.nextElementSibling, "NIP. " + (data.bendahara?.nip || ""));
+    const top = sign[1].querySelector(".sign-top");
+    if (top) top.innerHTML = "Telah dibayar lunas<br />Tgl. " + tglKosong;
+  }
+  if (sign[2]) {
+    const n = sign[2].querySelector(".sign-name");
+    txt(n, employee);
+    txt(n?.nextElementSibling, "Alamat: " + (data.tempatBerangkat || "Tirawuta"));
+    const top = sign[2].querySelector(".sign-top");
+    if (top) top.innerHTML = "Tirawuta, " + tglKosong + "<br />Yang Menerima,";
+  }
 })();
 </script>
 
