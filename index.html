@@ -5111,7 +5111,7 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
             </button>
           </div>
 
-          <div class="form-grid-2" style="margin-bottom:10px;">
+          <div class="form-grid-2" id="wrapPejabatNip" style="display: none; margin-bottom: 10px;">
             <div>
               <label class="field-label">Pejabat Penandatangan</label>
               <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
@@ -5975,9 +5975,12 @@ Object.keys(grouped).forEach(namaKelompok => {
         btnPicker.tabIndex = isBupati ? 0 : -1;
       }
 
-      inputIdx.value = "0";
-      syncNipPejabat();
-    }
+                  inputIdx.value = "0";
+            syncNipPejabat();
+            if (isBupati) {
+              bukaModalPilihPejabat();
+            }
+          }
 
     function samakanUkuranDanPosisiPejabatPopup(box) {
       const anchor = document.getElementById("btnPilihPejabat") || document.getElementById("pejabatTerpilihLabel");
