@@ -6669,7 +6669,18 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
-      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
+      const barisUntuk = doc.splitTextToSize(kalimatUntuk, rightM - colNumX);
+
+barisUntuk.forEach((baris) => {
+  if (y > pageBottom) {
+    doc.addPage();
+    y = 20;
+  }
+  doc.text(baris, colNumX, y);
+  y += lineH;
+});
+
+y += 8;
 
       const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
       if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
