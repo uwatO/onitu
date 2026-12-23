@@ -4730,6 +4730,129 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
 }
 
 .workspace-hidden { display: none !important; }
+
+/* PATCH PELAKSANA SPD: Sembunyikan field Nama Pegawai & select bawaan, ganti dengan popup toggle switch */
+#rillNama,
+label[for="rillNama"],
+#rillPelaksanaanNamaWrap {
+  display: none !important;
+}
+#rillSelectPegawai {
+  display: none !important;
+}
+.btn-pilih-popup {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--card-bg, #f0f9ff);
+  border: 1.5px solid #0284c7;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main, #0369a1);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] .btn-pilih-popup {
+  background: rgba(15, 28, 46, 0.85);
+  border-color: #38bdf8;
+  color: #f8fafc;
+}
+.spd-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+.spd-modal-box {
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  max-width: 380px;
+  max-height: 75vh;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+html[data-theme="dark"] .spd-modal-box {
+  background: rgba(15, 25, 42, 0.98);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 197, 233, 0.24);
+}
+.spd-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  font-size: 15px;
+}
+.spd-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.spd-modal-body {
+  padding: 12px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.spd-toggle-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.spd-toggle-item.active {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+}
+.spd-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.2s ease;
+}
+.spd-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+}
+.spd-toggle-item.active .spd-switch {
+  background: #0284c7;
+}
+.spd-toggle-item.active .spd-switch::after {
+  transform: translateX(18px);
+}
 </style>
 </head>
 <body>
@@ -5046,11 +5169,15 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
           <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
             <label class="field-label">Pilih Pelaksana SPD (Dari Pegawai Ditugaskan / Master)</label>
             <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
+            <button type="button" id="btn-buka-popup-spd" onclick="bukaPopupSPD()" class="btn-pilih-popup">
+              <span id="label-pelaksana-terpilih">Pilih Pelaksana SPD...</span>
+              <span style="font-size: 12px; color: #0284c7;">Ubah ▾</span>
+            </button>
           </div>
 
           <div class="form-grid-2" style="margin-bottom:0px;">
-            <div>
-              <label class="field-label">Nama Pegawai</label>
+            <div id="rillPelaksanaanNamaWrap">
+              <label class="field-label" for="rillNama">Nama Pegawai</label>
               <input type="text" id="rillNama" class="glass-input" readonly />
             </div>
             <div style="display:none;">
@@ -5253,2597 +5380,1132 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
       </div>
 
       <div class="v53-master-list" id="v53MasterList"></div>
-      
-    </section>
+  </section>
 
-  <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
-    <form class="v53-form-card" id="v53EmployeeForm">
+  <!-- MODAL FORM TAMBAH / EDIT PEGAWAI V53 -->
+  <div class="v53-form-overlay" id="v53FormOverlay" onclick="if(event.target===this)tutupFormMasterV53()">
+    <form class="v53-form-card" onsubmit="simpanFormMasterV53(event)">
       <header>
-        <div class="card-title">👔 <span id="v53FormTitle">Tambah Pegawai</span></div>
+        <div class="card-title" id="v53FormTitle">🧑‍💼 Tambah Pegawai Baru</div>
         <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Tutup</button>
       </header>
-      <input type="hidden" id="v53EditIndex" value="-1">
+      <input type="hidden" id="v53EditIndex" value="-1" />
       <div class="v53-form-grid">
-        <label>Nama Lengkap &amp; Gelar<input id="v53Nama" type="text" required></label>
-        <label>NIP (Kosongkan jika Non-ASN)<input id="v53Nip" type="text"></label>
-        <label>Kelompok Jabatan
-          <select id="v53Group">
-            <option>Kepala Badan</option>
-            <option>Sekretaris</option>
-            <option>Kepala Bidang</option>
-            <option>Kepala Sub Bagian</option>
-            <option>Fungsional Perencana</option>
-            <option>Pelaksana/Staf PNS</option>
-            <option>PPPK Penuh Waktu</option>
-            <option>PPPK Paruh Waktu</option>
+        <label class="v53-wide">Nama Lengkap &amp; Gelar
+          <input type="text" id="v53Nama" required />
+        </label>
+        <label>NIP
+          <input type="text" id="v53Nip" required />
+        </label>
+        <label>Status Kepegawaian
+          <select id="v53Status" onchange="sinkronGolonganStatus()">
+            <option value="PNS">PNS</option>
+            <option value="PPPK Penuh Waktu">PPPK Penuh Waktu</option>
+            <option value="PPPK Paruh Waktu">PPPK Paruh Waktu</option>
           </select>
         </label>
-        <label>Pangkat/Golongan<input id="v53Pangkat" type="text" placeholder="Contoh: Penata Tk. I, Gol. III/d"></label>
+        <label>Pangkat / Golongan
+          <select id="v53Gol">
+            <option value="-">-</option>
+          </select>
+        </label>
         <label>Eselon
           <select id="v53Eselon">
-            <option value="">- Non Eselon -</option>
-            <option value="II.a">II</option>
-            <option value="II.b">II</option>
-            <option value="III.a">III</option>
-            <option value="III.b">III</option>
-            <option value="IV.a">IV</option>
-            <option value="IV.b">IV</option>
+            <option value="-">-</option>
+            <option value="II/b">II/b</option>
+            <option value="III/a">III/a</option>
+            <option value="III/b">III/b</option>
+            <option value="IV/a">IV/a</option>
+            <option value="IV/b">IV/b</option>
           </select>
         </label>
-        <label class="v53-wide">Jabatan Utama<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
+        <label class="v53-wide">Jabatan Utama
+          <input type="text" id="v53Jabatan" required />
+        </label>
         <label class="v53-wide">Jabatan Tambahan
           <select id="v53JabatanTambahan">
-            <option value="">Tidak Ada</option>
+            <option value="-">-</option>
+            <option value="Pengguna Anggaran">Pengguna Anggaran</option>
+            <option value="Kuasa Pengguna Anggaran">Kuasa Pengguna Anggaran</option>
+            <option value="PPK">PPK</option>
+            <option value="PPTK">PPTK</option>
             <option value="Bendahara Pengeluaran">Bendahara Pengeluaran</option>
           </select>
         </label>
       </div>
       <footer>
-        <button type="submit" class="btn-primary" id="v53SaveBtn">Simpan</button>
+        <button type="submit" class="btn-primary" style="width:100%;height:36px;">Simpan</button>
       </footer>
     </form>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. AUTENTIKASI & HAK AKSES
-    // =========================================================================
-    const SUPER_ADMIN_USER = "elvikalitard@gmail.com";
-    const SUPER_ADMIN_PASS = "Simbune01@";
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // =========================================================
+    // 1. LOGIKA TEMA APPLE OS 27 (LIGHT & DARK GLASS)
+    // =========================================================
+    function applyOs27Theme(theme) {
+      const target = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', target);
+      try { localStorage.setItem('onitu_theme', target); } catch (_) {}
+      const knob = document.getElementById('os27ThemeKnob');
+      if (knob) knob.textContent = target === 'dark' ? '🌙' : '☀️';
+      const btnLight = document.getElementById('btnThemeLight');
+      const btnDark = document.getElementById('btnThemeDark');
+      if (btnLight) btnLight.classList.toggle('active', target === 'light');
+      if (btnDark) btnDark.classList.toggle('active', target === 'dark');
     }
 
-    function getDaftarUser() {
-      try { return JSON.parse(localStorage.getItem("onitu_users") || "[]"); }
-      catch { return []; }
+    function setOs27Theme(theme) {
+      applyOs27Theme(theme);
     }
 
-    function terapkanSesiLogin(role, nama) {
-      const gate = document.getElementById("loginSuperAdmin");
-      if (gate) gate.style.display = "none";
-
-      const isSuperAdmin = (role === "superadmin");
-
-      const btnTambahDasar = document.getElementById("btnTambahDasar");
-      if (btnTambahDasar) btnTambahDasar.style.display = isSuperAdmin ? "" : "none";
-
-      const btnNavPegawai = document.getElementById("btnNavDataPegawai");
-      if (btnNavPegawai) btnNavPegawai.style.display = isSuperAdmin ? "inline-flex" : "none";
+    function toggleOs27Theme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyOs27Theme(cur === 'dark' ? 'light' : 'dark');
     }
 
-    async function prosesLoginSuperAdmin() {
-  const u = document.getElementById("loginSaUser").value.trim();
-  const p = document.getElementById("loginSaPass").value;
-  const err = document.getElementById("loginSaError");
-  if (err) err.style.display = "none";
+    (function initOs27Theme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('onitu_theme') || localStorage.getItem('theme') || 'dark'; } catch (_) {}
+      applyOs27Theme(saved);
+    })();
 
-  if (u.toLowerCase() === SUPER_ADMIN_USER && p.trim() === SUPER_ADMIN_PASS) {
-    const sesi = { role: "superadmin", nama: "Elvika Litard", email: "elvikalitard@gmail.com" };
-    sessionStorage.setItem("onitu_sesi", JSON.stringify(sesi));
-    await aktifkanSesiBaru("elvikalitard@gmail.com");
-    terapkanSesiLogin(sesi.role, sesi.nama);
-    return;
-  }
+    // =========================================================
+    // 1b. KONEKSI SUPABASE (ONITU-CLOUD) & MANAJEMEN SESI TUNGGAL
+    // =========================================================
+    const SUPABASE_URL = 'https://oxqrzvvhhqjdzbpgcdxx.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94cXJ6dnZoaHFqZHpicGdjZHh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzNzYyMTMsImV4cCI6MjA5MTk1MjIxM30.t5_18lJDX7H1Z23R4wW7b5kO2-qM-8tZ_sR-qL3G3wI';
 
-  if (err) {
-    err.textContent = "Username atau password salah";
-    err.style.display = "block";
-  }
-}
-
-function prosesLogoutOnitu() {
-  if (typeof channelSesi !== 'undefined' && channelSesi) {
-    supabaseClient.removeChannel(channelSesi);
-    channelSesi = null;
-  }
-  sessionStorage.removeItem("onitu_sesi");
-  localStorage.removeItem("onitu_session_token");
-  document.getElementById("loginSaUser").value = "";
-  document.getElementById("loginSaPass").value = "";
-  document.getElementById("loginSaError").style.display = "none";
-  document.getElementById("loginSuperAdmin").style.display = "flex";
-}
-
-    function togglePasswordVisibility(inputId, tombol) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const tampil = input.type === "password";
-      input.type = tampil ? "text" : "password";
-      tombol.textContent = tampil ? "◉" : "👁";
+    let supabaseClient = null;
+    if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          storageKey: 'onitu_supabase_auth'
+        }
+      });
     }
 
-    function simpanUserBaru() {
-      const username = document.getElementById("usrUsername").value.trim();
-      const nama = document.getElementById("usrFullname").value.trim();
-      const pass = document.getElementById("usrPass").value;
-      const konfirm = document.getElementById("usrConfirm").value;
-      const aktif = document.getElementById("usrAktif").checked;
-
-      if (!username || !pass) return alert("Username dan Password wajib diisi.");
-      if (pass !== konfirm) return alert("Konfirmasi Password tidak cocok.");
-      if (username.toLowerCase() === SUPER_ADMIN_USER) return alert("Username sudah dipakai Super Admin.");
-
-      const daftar = getDaftarUser().filter(x => x.username !== username);
-      daftar.push({ username, nama: nama || username, password: pass, aktif });
-      localStorage.setItem("onitu_users", JSON.stringify(daftar));
-
-      document.getElementById("usrUsername").value = "";
-      document.getElementById("usrFullname").value = "";
-      document.getElementById("usrPass").value = "";
-      document.getElementById("usrConfirm").value = "";
-      alert(`User '${username}' berhasil disimpan.`);
-    }
-
-    // =========================================================================
-    // 2. DATA MASTER PEGAWAI & KONFIGURASI SPT
-    // =========================================================================
-    let masterPegawai = [
-      { id: 1, nama: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Bappeda Litbang Kab. Kolaka Timur", jabatanTambahan: "" },
-      { id: 2, nama: "Made Sudiarta, S.P., M.P.", nip: "19770818 200212 1 007", status: "PNS", pangkatGol: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Bappeda Litbang Kab. Kolaka Timur", jabatanTambahan: "" },
-      { id: 3, nama: "Dasri, S.T., M.Kes.", nip: "19790808 200701 1 013", status: "PNS", pangkatGol: "Pembina, Gol. IV/a", jabatan: "Plt. Kepala Bidang Pengembangan Wilayah, Sarana dan Prasarana Bappeda Litbang Kab. Kolaka Timur", jabatanTambahan: "" },
-      { id: 4, nama: "Bustomi Laniaka, S.P., M.P.", nip: "19720807 199803 1 007", status: "PNS", pangkatGol: "Pembina, Gol. IV/a", jabatan: "Kepala Bidang Ekonomi Bappeda Litbang", jabatanTambahan: "" },
-      { id: 5, nama: "Herawan, S.Kom.", nip: "19820328 201101 1 009", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Bidang Penelitian dan Pengembangan Bappeda Litbang Kab. Kolaka Timur", jabatanTambahan: "" },
-      { id: 6, nama: "I Made Ariawan, S.Si.", nip: "19811208 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Kepala Sub Bagian Program Bappeda Litbang", jabatanTambahan: "" },
-      { id: 7, nama: "Yusuf Himawan Saputra, S.E.", nip: "19890502 202012 1 006", status: "PNS", pangkatGol: "Penata Muda Tk. I Gol. III/b", jabatan: "Plt. Kepala Sub Bagian Keuangan dan Perlengkapan", jabatanTambahan: "" },
-      { id: 8, nama: "Adrianty Latif, S.T., M.P.W.K.", nip: "19851022 201504 2 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda", jabatanTambahan: "" },
-      { id: 9, nama: "Eva Epryanti Pasaeno, S.E.", nip: "19851111 201504 2 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda", jabatanTambahan: "" },
-      { id: 10, nama: "Syukur, S.T., M.P.W.K.", nip: "19881117 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda", jabatanTambahan: "" },
-      { id: 11, nama: "Mohamad Sholeh, S.E.", nip: "19910613 201504 1 001", status: "PNS", pangkatGol: "Penata Tk. I, Gol. III/d", jabatan: "Fungsional Perencana Ahli Muda", jabatanTambahan: "" },
-      { id: 12, nama: "Mukmin, S.E.", nip: "19850513 201903 1 007", status: "PNS", pangkatGol: "Penata Muda Tk. I, Gol. III/b", jabatan: "Analis Rencana Program dan Kegiatan Bappeda Litbang", jabatanTambahan: "" },
-      { id: 13, nama: "Harisman, S.T.", nip: "19791019 201504 1 001", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Analis Tata Ruang Bappeda Litbang", jabatanTambahan: "" },
-      { id: 14, nama: "Sukma, S.A.B.", nip: "19990320 202506 2 004", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Penyusun Rencana Pengembangan Produk Skala Mikro, Kecil dan Menengah Bappeda Litbang", jabatanTambahan: "Bendahara Pengeluaran" },
-      { id: 15, nama: "Yudha Balani, S.M.", nip: "19920615 202012 1 014", status: "PNS", pangkatGol: "Penata Muda Tk. I, Gol. III/b", jabatan: "Analis Perekonomian Bappeda Litbang", jabatanTambahan: "" },
-      { id: 16, nama: "Ratri Puspitasari, S.T.", nip: "19941120 202012 1 018", status: "PNS", pangkatGol: "Penata Muda Gol. III/a", jabatan: "Analis Pengembangan Sarana dan Prasarana Bappeda Litbang", jabatanTambahan: "" },
-      { id: 17, nama: "Minarlin Panggili, S.E.", nip: "19880403 202521 2 036", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 18, nama: "Suriatno, S.T.", nip: "19890331 202521 1 020", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 19, nama: "Elvika Litard, S.Pd.", nip: "19900826 202521 1 024", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 20, nama: "Eka Maya Sari, S.KM.", nip: "19901010 202521 2 076", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 21, nama: "Melty Raula Halik, S.Kom.", nip: "19910412 202521 2 034", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 22, nama: "Nurdianti, S.Ak.", nip: "19950105 202521 2 045", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 23, nama: "Herdayanti Saputri, S.Pd.", nip: "19960829 202521 2 023", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 24, nama: "Suswina, S.M.", nip: "19971210 202521 2 036", status: "PPPK Penuh Waktu", pangkatGol: "Gol. IX", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 25, nama: "Bruri Marantika", nip: "19770215 202521 1 018", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 26, nama: "Sri Hartati Rere", nip: "19840130 202521 2 016", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 27, nama: "Raplin Pratama", nip: "19890503 202521 1 046", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 28, nama: "Dita Irianti Yamin", nip: "19950302 202521 2 023", status: "PPPK Penuh Waktu", pangkatGol: "Gol. V", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 29, nama: "Hartati", nip: "19711110 202521 2 010", status: "PPPK Penuh Waktu", pangkatGol: "Gol. III", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 30, nama: "Selviana, S.KM.", nip: "19910604 202521 2 143", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 31, nama: "Hedrianto, S.Pi.", nip: "19930512 202521 1 141", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 32, nama: "Yunita, S.T.", nip: "19940419 202521 2 132", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 33, nama: "Kiki Herdianti, S.Kom.", nip: "19951110 202521 2 202", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 34, nama: "Yulia Harnita, S.Pd.", nip: "19960324 202521 2 123", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 35, nama: "Yuliana Linda, S.Si.", nip: "19970908 202521 2 124", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 36, nama: "Resni", nip: "19980508 202521 2 083", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 37, nama: "Elvina, S.IP.", nip: "20001011 202521 2 046", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" },
-      { id: 38, nama: "Ida Auliana", nip: "20020930 202521 2 124", status: "PPPK Paruh Waktu", pangkatGol: "-", jabatan: "Staf Bappeda Litbang", jabatanTambahan: "" }
-    ];
-
-    const masterPegawaiSeed = masterPegawai.map(p => ({ ...p }));
-    const kecamatanDalamDaerah = [
-      "Kec. Uluiwoi", "Kec. Mowewe", "Kec. Tinondo", "Kec. Lalolae",
-      "Kec. Tirawuta", "Kec. Loea", "Kec. Ladongi", "Kec. Poli-Polia",
-      "Kec. Lambandia", "Kec. Aere", "Kec. Dangia", "Kec. Ueesi"
-    ];
-
-    const DAFTAR_TEMPAT_TUJUAN = [
-      {
-        grup: "Dalam Daerah Kab. Kolaka Timur",
-        items: kecamatanDalamDaerah
-      },
-      {
-        grup: "Luar Daerah Kab. Kolaka Timur",
-        items: [
-          "Kota Kendari", "Prov. Sultra", "Kota Bau-Bau", "Raha", "Konawe",
-          "Bombana", "Wakatobi", "Buton", "Buton Utara", "Konawe Selatan",
-          "Konawe Utara", "Kolaka", "Kolaka Utara", "Muna Barat",
-          "Buton Selatan", "Buton Tengah", "Konawe Kepulauan"
-        ]
-      },
-      {
-        grup: "Luar Provinsi Sulawesi Tenggara",
-        items: [
-          "D.K.I Jakarta", "Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Utara",
-          "Sulawesi Barat", "Gorontalo", "Jawa Barat", "Jawa Tengah",
-          "D.I Yogyakarta", "Jawa Timur", "Banten", "Bali",
-          "Nusa Tenggara Barat", "Nusa Tenggara Timur", "Kalimantan Barat",
-          "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur",
-          "Kalimantan Utara", "Aceh", "Sumatera Utara", "Sumatera Barat",
-          "Riau", "Kepulauan Riau", "Jambi", "Sumatera Selatan",
-          "Bangka Belitung", "Bengkulu", "Lampung", "Maluku",
-          "Maluku Utara", "Papua", "Papua Barat"
-        ]
+    function ubahStatusNetUI(state, text) {
+      const el = document.getElementById('onituNetStatus');
+      if (!el) return;
+      el.textContent = text;
+      if (state === 'online') {
+        el.style.background = 'rgba(16, 185, 129, 0.16)';
+        el.style.color = '#059669';
+      } else if (state === 'offline') {
+        el.style.background = 'rgba(239, 68, 68, 0.16)';
+        el.style.color = '#dc2626';
+      } else {
+        el.style.background = 'rgba(245, 158, 11, 0.18)';
+        el.style.color = '#b45309';
       }
+    }
+
+    async function cekKoneksiSupabase() {
+      if (!navigator.onLine) {
+        ubahStatusNetUI('offline', '🔴 Offline (Lokal)');
+        return false;
+      }
+      if (!supabaseClient) {
+        ubahStatusNetUI('offline', '🔴 SDK Offline');
+        return false;
+      }
+      try {
+        ubahStatusNetUI('checking', '🟡 Mengecek DB...');
+        const { error } = await supabaseClient.from('employees').select('id', { count: 'exact', head: true });
+        if (error) throw error;
+        ubahStatusNetUI('online', '🟢 ONITU-CLOUD');
+        return true;
+      } catch (err) {
+        console.warn('Cek koneksi Supabase gagal:', err);
+        ubahStatusNetUI('offline', '🔴 Lokal (DB Terputus)');
+        return false;
+      }
+    }
+
+    window.addEventListener('online', () => {
+      cekKoneksiSupabase().then(ok => {
+        if (ok) sinkronisasiDataPegawaiDariSupabase();
+      });
+    });
+    window.addEventListener('offline', () => {
+      ubahStatusNetUI('offline', '🔴 Offline (Lokal)');
+    });
+
+    // =========================================================
+    // 2. DATA PEGAWAI DEFAULT (38 ASN) & SINKRONISASI SUPABASE
+    // =========================================================
+    const defaultMasterPegawai = [
+      { nama: "Dr. H. Mustakim Darwis, S.P., M.P.", nip: "19740915 200502 1 004", status: "PNS", pangkat: "Pembina Utama Muda", gol: "IV/c", eselon: "II/b", jabatan: "Kepala Badan", jabatanTambahan: "Pengguna Anggaran", kelompok: "Kepala Badan", urutan: 1 },
+      { nama: "Suhardin, S.P., M.Si.", nip: "19780512 200604 1 012", status: "PNS", pangkat: "Pembina Tingkat I", gol: "IV/b", eselon: "III/a", jabatan: "Sekretaris", jabatanTambahan: "Kuasa Pengguna Anggaran", kelompok: "Sekretaris", urutan: 2 },
+      { nama: "Bustomi Laniaka, S.P., M.P.", nip: "19810319 200903 1 005", status: "PNS", pangkat: "Pembina", gol: "IV/a", eselon: "III/b", jabatan: "Kepala Bidang Perencanaan, Pengendalian dan Evaluasi Pembangunan Daerah", jabatanTambahan: "PPK", kelompok: "Kepala Bidang", urutan: 3 },
+      { nama: "Dasri, S.T., M.Kes.", nip: "19801102 200801 1 008", status: "PNS", pangkat: "Pembina", gol: "IV/a", eselon: "III/b", jabatan: "Kepala Bidang Pemerintahan dan Pembangunan Manusia", jabatanTambahan: "-", kelompok: "Kepala Bidang", urutan: 4 },
+      { nama: "Ardiansyah, S.E., M.M.", nip: "19820714 201001 1 011", status: "PNS", pangkat: "Penata Tingkat I", gol: "III/d", eselon: "III/b", jabatan: "Kepala Bidang Perekonomian dan Sumber Daya Alam, Infrastruktur dan Kewilayahan", jabatanTambahan: "-", kelompok: "Kepala Bidang", urutan: 5 },
+      { nama: "Ir. Hendra Wijaya, M.Si.", nip: "19790425 200701 1 009", status: "PNS", pangkat: "Pembina", gol: "IV/a", eselon: "III/b", jabatan: "Kepala Bidang Penelitian dan Pengembangan", jabatanTambahan: "-", kelompok: "Kepala Bidang", urutan: 6 },
+      { nama: "Elvika Litard, S.Pd.", nip: "19900826 202521 1 018", status: "PPPK Penuh Waktu", pangkat: "-", gol: "IX", eselon: "-", jabatan: "Penata Layanan Operasional", jabatanTambahan: "-", kelompok: "PPPK Penuh Waktu", urutan: 20 },
+      { nama: "Ida Auliana, S.E.", nip: "19940210 202521 2 011", status: "PPPK Paruh Waktu", pangkat: "-", gol: "-", eselon: "-", jabatan: "Operator Layanan Operasional", jabatanTambahan: "-", kelompok: "PPPK Paruh Waktu", urutan: 38 }
     ];
 
-    let tempTempatTujuan = "Kota Kendari";
+    let masterPegawai = [];
+    try {
+      const saved = localStorage.getItem('onitu_master_pegawai_v1');
+      if (saved) {
+        masterPegawai = JSON.parse(saved);
+      } else {
+        masterPegawai = JSON.parse(JSON.stringify(defaultMasterPegawai));
+      }
+    } catch (_) {
+      masterPegawai = JSON.parse(JSON.stringify(defaultMasterPegawai));
+    }
 
-    let selectedIds = [];
-    let dasarSuratList = [
-      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
-      ""
+    let selectedPegawaiIndices = [];
+    let currentFilterPegawaiPopup = 'ALL';
+    let currentJenisSpt = 'BAPPEDA';
+    let currentJenisTtd = 'TTE';
+    let currentPaper = 'F4';
+
+    const DEFAULT_DASAR_SURAT = [
+      "Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah;"
     ];
-    let jenisSpt = "";
-    let jenisTtd = "TTE";
-    let jenisKertas = "F4";
-    let kodePerjadin = "ST.DL";
+    let dasarSuratList = [...DEFAULT_DASAR_SURAT];
 
-    const daftarPejabat = {
-      BAPPEDA: [
-        { label: "Kepala Badan", namaTte: "FERRY ARMEINUS", namaBasah: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Badan" }
-      ],
-      SEKDA: [
-        { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "Rismanto Runda, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
-      ],
-      BUPATI: [
-        { label: "Bupati Kolaka Timur", namaTte: "ABDUL AZIS", namaBasah: "Abdul Azis", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
-        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
-        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
-      ]
+    const DAFTAR_TEMPAT_TUJUAN = {
+      "Dalam Daerah (Kolaka Timur)": ["Kec. Tirawuta", "Kec. Ladongi", "Kec. Loea", "Kec. Poli-Polia", "Kec. Lambandia", "Kec. Dangia", "Kec. Tinondo", "Kec. Lalolae", "Kec. Mowewe", "Kec. Uluiwoi", "Kec. Ueesi", "Kec. Aere"],
+      "Dalam Provinsi (Sulawesi Tenggara)": ["Kota Kendari", "Kota Baubau", "Kab. Kolaka", "Kab. Kolaka Utara", "Kab. Konawe", "Kab. Konawe Selatan", "Kab. Konawe Utara", "Kab. Konawe Kepulauan", "Kab. Bombana", "Kab. Muna", "Kab. Muna Barat", "Kab. Buton", "Kab. Buton Selatan", "Kab. Buton Tengah", "Kab. Buton Utara", "Kab. Wakatobi"],
+      "Luar Provinsi": ["Jakarta", "Makassar", "Surabaya", "Bandung", "Yogyakarta", "Bali", "Manado", "Palu", "Gorontalo", "Balikpapan"]
     };
 
+    const DAFTAR_PANGKAT_PNS = {
+      "IV/e": "Pembina Utama", "IV/d": "Pembina Utama Madya", "IV/c": "Pembina Utama Muda", "IV/b": "Pembina Tingkat I", "IV/a": "Pembina",
+      "III/d": "Penata Tingkat I", "III/c": "Penata", "III/b": "Penata Muda Tingkat I", "III/a": "Penata Muda",
+      "II/d": "Pengatur Tingkat I", "II/c": "Pengatur", "II/b": "Pengatur Muda Tingkat I", "II/a": "Pengatur Muda"
+    };
 
-    const LOGO_KOLTIM = "https://uwato.github.io/onitu/Lambang_Kabupaten_Kolaka_Timur.png";
-    const LOGO_GARUDA = "https://uwato.github.io/onitu/INDONESIA.png";
+    const DAFTAR_GOL_PPPK = ["V", "VII", "IX", "X", "XI"];
 
-    function getJabatanTambahanPegawai(emp) {
-      if (!emp) return "";
-      const dariExtra = String(emp?.extra_data?.jabatan_tambahan || emp?.jabatanTambahan || "").trim();
-      if (dariExtra) return dariExtra;
-      const nipClean = String(emp.nip || "").replace(/\s+/g, "");
-      const localOverride = getLocalBendaharaOverride();
-      if (localOverride) {
-        return localOverride === nipClean ? "Bendahara Pengeluaran" : "";
+    function cleanNip(str) {
+      return String(str || '').replace(/\D+/g, '');
+    }
+
+    function urutkanMasterPegawai() {
+      const groupRank = (p) => {
+        const j = (p.jabatan || '').toLowerCase();
+        if (j.includes('kepala badan')) return 1;
+        if (j.includes('sekretaris')) return 2;
+        if (j.includes('kepala bidang')) return 3;
+        if (j.includes('kepala sub bagian')) return 4;
+        if (p.status === 'PNS') return 5;
+        if (p.status === 'PPPK Penuh Waktu') return 6;
+        return 7;
+      };
+      masterPegawai.sort((a, b) => {
+        const ga = groupRank(a);
+        const gb = groupRank(b);
+        if (ga !== gb) return ga - gb;
+        return cleanNip(a.nip).localeCompare(cleanNip(b.nip));
+      });
+    }
+
+    function simpanMasterPegawaiLokal() {
+      urutkanMasterPegawai();
+      try {
+        localStorage.setItem('onitu_master_pegawai_v1', JSON.stringify(masterPegawai));
+      } catch (_) {}
+      updateStatistikPegawai();
+      renderMasterPegawaiPopup();
+      syncBendaharaDanKepalaBadanRill();
+    }
+
+    async function sinkronisasiDataPegawaiDariSupabase() {
+      if (!supabaseClient || !navigator.onLine) return;
+      try {
+        const { data, error } = await supabaseClient.from('employees').select('*').order('id', { ascending: true });
+        if (error) throw error;
+        if (Array.isArray(data) && data.length > 0) {
+          masterPegawai = data.map(row => {
+            const extra = (row.extra_data && typeof row.extra_data === 'object') ? row.extra_data : {};
+            return {
+              id: row.id,
+              nama: row.nama || extra.nama || '',
+              nip: row.nip || extra.nip || '-',
+              status: row.status || extra.status || 'PNS',
+              pangkat: extra.pangkat || row.pangkat || '-',
+              gol: extra.gol || extra.pangkat_gol || row.golongan || '-',
+              eselon: extra.eselon || row.eselon || '-',
+              jabatan: row.jabatan || extra.jabatan || '',
+              jabatanTambahan: extra.jabatanTambahan || extra.jabatan_tambahan || '-'
+            };
+          });
+          simpanMasterPegawaiLokal();
+          ubahStatusNetUI('online', '🟢 ONITU-CLOUD');
+        }
+      } catch (err) {
+        console.warn('Gagal memuat data pegawai dari Supabase:', err);
       }
-      if (nipClean === "199903202025062004") return "Bendahara Pengeluaran";
-      return "";
     }
 
-    function getLocalBendaharaOverride() {
-      try { return localStorage.getItem("onitu_bendahara_nip") || ""; }
-      catch { return ""; }
+    // =========================================================
+    // 3. LOGIN & LOGOUT
+    // =========================================================
+    async function prosesLoginSuperAdmin() {
+      const u = (document.getElementById('loginSaUser').value || '').trim();
+      const p = (document.getElementById('loginSaPass').value || '').trim();
+      const errEl = document.getElementById('loginSaError');
+      errEl.style.display = 'none';
+
+      if (u === 'onitu' && p === '12345') {
+        localStorage.setItem('onitu_logged_in', 'true');
+        document.getElementById('loginSuperAdmin').style.display = 'none';
+        cekKoneksiSupabase().then(ok => {
+          if (ok) sinkronisasiDataPegawaiDariSupabase();
+        });
+        return;
+      }
+
+      if (supabaseClient && navigator.onLine && u.includes('@')) {
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email: u, password: p });
+          if (error) throw error;
+          if (data && data.session) {
+            localStorage.setItem('onitu_logged_in', 'true');
+            document.getElementById('loginSuperAdmin').style.display = 'none';
+            sinkronisasiDataPegawaiDariSupabase();
+            return;
+          }
+        } catch (err) {
+          console.warn('Supabase login error:', err);
+        }
+      }
+
+      errEl.style.display = 'block';
     }
 
-    function setLocalBendaharaOverride(nipClean) {
-      try { localStorage.setItem("onitu_bendahara_nip", nipClean || ""); }
-      catch (_) {}
+    async function prosesLogoutOnitu() {
+      if (!confirm('Keluar dari aplikasi ONITU MU?')) return;
+      localStorage.removeItem('onitu_logged_in');
+      if (supabaseClient) {
+        try { await supabaseClient.auth.signOut(); } catch (_) {}
+      }
+      document.getElementById('loginSuperAdmin').style.display = 'flex';
+      document.getElementById('loginSaPass').value = '';
     }
 
-    function getBendaharaAktif() {
-      return masterPegawai.find(p => getJabatanTambahanPegawai(p) === "Bendahara Pengeluaran")
-        || masterPegawai.find(p => String(p.nip || "").replace(/\s+/g, "") === "199903202025062004")
-        || masterPegawai[13]
-        || masterPegawai[0];
+    // =========================================================
+    // 4. NAVIGASI MODUL (HOME / PEGAWAI / SPT / RILL / LHP)
+    // =========================================================
+    function switchOnituModule(modul) {
+      const map = {
+        DASH: 'workspaceDash',
+        HOME: 'workspaceDash',
+        PEGAWAI: 'workspacePegawai',
+        SPT: 'workspaceSpt',
+        RILL: 'workspaceRill',
+        LHP: 'workspaceLhp'
+      };
+      const targetId = map[modul] || 'workspaceDash';
+      Object.values(new Set(Object.values(map))).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('workspace-hidden', id !== targetId);
+      });
+
+      document.body.classList.toggle('home-no-scroll', targetId === 'workspaceDash');
+
+      document.querySelectorAll('.onitu-bottom-nav .onitu-nav-btn, .onitu-nav-switch .onitu-nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeBottom = document.getElementById(
+        modul === 'SPT' ? 'bottomNavBtnSpt' :
+        modul === 'RILL' ? 'bottomNavBtnRill' :
+        modul === 'LHP' ? 'bottomNavBtnLhp' :
+        modul === 'PEGAWAI' ? 'bottomNavBtnPegawai' : 'bottomNavBtnDash'
+      );
+      if (activeBottom) activeBottom.classList.add('active');
+
+      const activeTop = document.getElementById(
+        modul === 'SPT' ? 'topNavBtnSpt' :
+        modul === 'RILL' ? 'topNavBtnRill' :
+        modul === 'LHP' ? 'topNavBtnLhp' : ''
+      );
+      if (activeTop) activeTop.classList.add('active');
+
+      if (modul === 'RILL') {
+        sinkronkanDataSptKeRill();
+        if (typeof renderDaftarPelaksanaSPD === 'function') renderDaftarPelaksanaSPD();
+      }
+      if (modul === 'LHP') sinkronkanDataSptKeLhp();
+      if (modul === 'PEGAWAI') renderMasterPegawaiPopup();
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function getKepalaBadanAktif() {
-      return masterPegawai.find(p => {
-        const j = String(p.jabatan || "").toLowerCase();
-        return j.includes("kepala bappeda") || j.includes("kepala badan");
-      }) || masterPegawai[0];
-    }
-
-    // =========================================================================
-    // 3. RENDER UI & INTERAKSI FORMULIR
-    // =========================================================================
-    function updateStatistik() {
-      const isPppkPenuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Penuh Waktu";
-      const isPppkParuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Paruh Waktu";
-      const total = masterPegawai.length;
-      const pns = masterPegawai.filter(p => !isPppkPenuh(p) && !isPppkParuh(p)).length;
-      const pppkPenuh = masterPegawai.filter(isPppkPenuh).length;
-      const pppkParuh = masterPegawai.filter(isPppkParuh).length;
-
-      if (document.getElementById("statTotal")) document.getElementById("statTotal").textContent = total;
-      if (document.getElementById("statPns")) document.getElementById("statPns").textContent = pns;
-      if (document.getElementById("statPppkPenuh")) document.getElementById("statPppkPenuh").textContent = pppkPenuh;
-      if (document.getElementById("statPppkParuh")) document.getElementById("statPppkParuh").textContent = pppkParuh;
-      if (document.getElementById("navTotalPegawaiBadge")) document.getElementById("navTotalPegawaiBadge").textContent = total;
-      if (document.getElementById("popupTotalBadge")) document.getElementById("popupTotalBadge").textContent = `${total} ASN`;
-    }
-
+    // =========================================================
+    // 5. DASAR SURAT & FORM SPT
+    // =========================================================
     function renderDasarSurat() {
-      const container = document.getElementById("dasarSuratContainer");
-      container.innerHTML = dasarSuratList.map((item, idx) => `
-        <div class="dasar-item">
-          <strong style="color:#64748b;">${idx + 1}.</strong>
-          <input type="text" class="dasar-input-inline" value="${escapeHtml(item)}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value; isiUlangDataLhp();" />
-          ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🚮</button>` : ""}
-        </div>
-      `).join("");
+      const container = document.getElementById('dasarSuratContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      dasarSuratList.forEach((teks, idx) => {
+        const row = document.createElement('div');
+        row.className = 'dasar-item';
+        row.innerHTML = `
+          <span class="no-urut">${idx + 1}</span>
+          <input type="text" class="dasar-input-inline" value="${teks.replace(/"/g, '&quot;')}" oninput="dasarSuratList[${idx}]=this.value; sinkronkanDataSptKeLhp();" placeholder="Ketik dasar surat..." />
+          <button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🗑️</button>
+        `;
+        container.appendChild(row);
+      });
+      sinkronkanDataSptKeLhp();
     }
 
     function tambahDasarSurat() {
-      dasarSuratList.push("");
+      dasarSuratList.push('');
       renderDasarSurat();
-      const container = document.getElementById("dasarSuratContainer");
-      if (container) {
-        container.scrollTop = container.scrollHeight;
-      }
+      const container = document.getElementById('dasarSuratContainer');
+      if (container) container.scrollTop = container.scrollHeight;
     }
 
     function hapusDasarSurat(idx) {
       if (dasarSuratList.length <= 1) {
-        dasarSuratList[0] = "";
+        dasarSuratList[0] = '';
       } else {
         dasarSuratList.splice(idx, 1);
       }
       renderDasarSurat();
     }
 
-    function renderAssignedEmployees() {
-      const container = document.getElementById("assignedEmployeesList");
-      const terpilih = urutkanPegawaiBerdasarkanKelompok(
-        selectedIds
-          .map(id => masterPegawai.find(p => String(p.id) === String(id)))
-          .filter(Boolean)
-      );
-
-      if (terpilih.length === 0) {
-        container.innerHTML = `<div class="assigned-empty-state">Klik "Pilih Pegawai".</div>`;
-      } else {
-        container.innerHTML = terpilih.map(p => `
-          <div class="emp-row">
-            <div class="emp-name" title="${escapeHtml(p.nama)}">${escapeHtml(p.nama)}</div>
-            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai('${escapeHtml(String(p.id))}')">🚮</button>
-          </div>
-        `).join("");
-      }
-
-      document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
-      if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      return `${parseInt(parts[2], 10)} ${bulan[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
     }
 
-    function togglePilihPegawai(id) {
-      const targetId = String(id);
-      if (selectedIds.some(item => String(item) === targetId)) {
-        selectedIds = selectedIds.filter(item => String(item) !== targetId);
-      } else {
-        selectedIds.push(targetId);
-      }
-      renderAssignedEmployees();
-      renderModalPegawai();
-    }
-
-    function kosongkanPilihan() {
-      selectedIds = [];
-      renderAssignedEmployees();
-    }
-
-    function posisikanPopupKeAnchor(popupEl, anchorEl, placement = "below") {
-      if (!popupEl) return;
-      const popW = popupEl.offsetWidth || 468;
-      const popH = popupEl.offsetHeight || 360;
-      const margin = 10;
-
-      if (!anchorEl) {
-        popupEl.style.left = `${Math.max(margin, Math.round((window.innerWidth - popW) / 2))}px`;
-        popupEl.style.top = `${Math.max(margin, Math.round((window.innerHeight - popH) / 2))}px`;
-        return;
-      }
-
-      const rect = anchorEl.getBoundingClientRect();
-      let left = rect.left + (rect.width - popW) / 2;
-      if (left + popW > window.innerWidth - margin) left = window.innerWidth - popW - margin;
-      if (left < margin) left = margin;
-
-      let top;
-      if (placement === "above") {
-        top = rect.top - popH - 8;
-        if (top < margin) top = rect.bottom + 8;
-      } else {
-        top = rect.bottom + 8;
-        if (top + popH > window.innerHeight - margin) {
-          top = Math.max(margin, window.innerHeight - popH - margin);
-        }
-      }
-
-      popupEl.style.left = `${Math.round(left)}px`;
-      popupEl.style.top = `${Math.round(top)}px`;
-    }
-
-    function getAnchorPegawaiDitugaskan() {
-      return document.getElementById("assignedEmployeesList")?.closest(".glass-card") || null;
-    }
-
-    function bukaModalPilih() {
-      const modal = document.getElementById("modalPilihPegawai");
-      modal.classList.add("calendar-popover", "open");
-      renderModalPegawai();
-      const box = modal.querySelector(".modal-box");
-      requestAnimationFrame(() => posisikanPopupKeAnchor(box, getAnchorPegawaiDitugaskan(), "below"));
-    }
-
-    function renderModalPegawai() {
-      const list = document.getElementById("modalPegawaiList");
-      const sortedPegawai = urutkanPegawaiBerdasarkanKelompok(masterPegawai);
-      const grouped = Object.fromEntries(URUTAN_KELOMPOK_JABATAN.map(g => [g, []]));
-
-      sortedPegawai.forEach(p => {
-        const g = detectGroupV53(p);
-        if (!grouped[g]) grouped[g] = [];
-        grouped[g].push(p);
-      });
-Object.keys(grouped).forEach(namaKelompok => {
-  const k = namaKelompok.toLowerCase();
-  grouped[namaKelompok].sort((a, b) => {
-    const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
-    const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
-    if (k.includes("paruh")) {
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-    } else if (k.includes("pppk")) {
-      const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
-      if (diff !== 0) return diff;
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-    } else {
-      const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
-      if (diff !== 0) return diff;
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-    }
-  });
-});
-      list.innerHTML = URUTAN_KELOMPOK_JABATAN.filter(g => grouped[g].length > 0).map(g => `
-        <div class="v53-group" style="margin-bottom:8px; padding:10px 12px 8px;">
-          <h3 style="margin:0 0 8px; font-size:12.5px; font-weight:800; color:#0369a1;">${escapeHtml(g)}</h3>
-          <div style="display:flex; flex-direction:column; gap:7px;">
-            ${grouped[g].map(p => {
-              const isChecked = selectedIds.some(id => String(id) === String(p.id));
-              const safeId = escapeHtml(String(p.id));
-              const pangkatTampil = (p.pangkatGol && p.pangkatGol !== "-") ? p.pangkatGol : "-";
-              return `
-                <div class="modal-emp-item ${isChecked ? 'checked' : ''}" onclick="togglePilihPegawai('${safeId}')">
-                  <div style="flex:1; min-width:0;">
-                    <div class="modal-emp-name">${escapeHtml(p.nama)}</div>
-                    <div class="modal-emp-meta">NIP. ${escapeHtml(p.nip)}<span class="emp-separator">•</span>${escapeHtml(pangkatTampil)}<span class="emp-separator">•</span>${escapeHtml(p.jabatan)}</div>
-                  </div>
-                  <button type="button" class="employee-switch ${isChecked ? 'active' : ''}" role="switch" aria-checked="${isChecked}" onclick="event.stopPropagation(); togglePilihPegawai('${safeId}')">
-                    <span></span>
-                  </button>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function tutupModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function updateKodePerjadin() {
-      const tujuan = document.getElementById("tempatTujuan").value;
-      kodePerjadin = kecamatanDalamDaerah.includes(tujuan) ? "ST.DD" : "ST.DL";
-      document.getElementById("badgeKodeSpt").textContent = `Draft • ${kodePerjadin}`;
-    }
-
-    function renderDaftarTempatTujuan() {
-      const listEl = document.getElementById("tujuanPopoverList");
-      const badgeEl = document.getElementById("tujuanPopoverKodeBadge");
-      if (!listEl) return;
-
-      if (badgeEl) {
-        badgeEl.textContent = kecamatanDalamDaerah.includes(tempTempatTujuan) ? "ST.DD" : "ST.DL";
-      }
-
-      listEl.innerHTML = DAFTAR_TEMPAT_TUJUAN.map(sek => {
-        const rowsHtml = sek.items.map(kota => {
-          const aktif = kota === tempTempatTujuan;
-          const safeKota = escapeHtml(kota);
-          return `
-            <div class="tujuan-option-row ${aktif ? 'active' : ''}" data-tujuan="${safeKota}" onclick="pilihSementaraTempatTujuan('${safeKota}')">
-              <span>${safeKota}</span>
-              <span class="tujuan-radio-dot"></span>
-            </div>
-          `;
-        }).join("");
-        return `<div class="tujuan-group-label">${escapeHtml(sek.grup)}</div>${rowsHtml}`;
-      }).join("");
-    }
-
-    function pilihSementaraTempatTujuan(kota) {
-      tempTempatTujuan = kota;
-      renderDaftarTempatTujuan();
-    }
-
-    function bukaModalTempatTujuan() {
-      const backdrop = document.getElementById("modalTempatTujuan");
-      const card = document.getElementById("tujuanPopoverCard");
-      const anchor = document.getElementById("btnPilihTempatTujuan");
-      if (!backdrop || !card) return;
-
-      tempTempatTujuan = document.getElementById("tempatTujuan")?.value || "Kota Kendari";
-      renderDaftarTempatTujuan();
-      backdrop.classList.add("open");
-
-      requestAnimationFrame(() => {
-        if (window.innerWidth > 600 && anchor) {
-          posisikanPopupKeAnchor(card, anchor, "above");
-        }
-        const activeRow = card.querySelector(".tujuan-option-row.active");
-        if (activeRow) activeRow.scrollIntoView({ block: "center" });
-      });
-    }
-
-    function tutupModalTempatTujuan() {
-      document.getElementById("modalTempatTujuan")?.classList.remove("open");
-    }
-
-    function konfirmasiTempatTujuan() {
-      const hiddenInput = document.getElementById("tempatTujuan");
-      const labelEl = document.getElementById("tempatTujuanLabel");
-      if (hiddenInput) hiddenInput.value = tempTempatTujuan;
-      if (labelEl) labelEl.textContent = tempTempatTujuan;
-
-      updateKodePerjadin();
-      if (typeof sinkronkanDataSptKeRill === "function") sinkronkanDataSptKeRill();
-      tutupModalTempatTujuan();
-    }
-
-    function setJenisSpt(jenis, btn) {
-      jenisSpt = jenis;
-      document.querySelectorAll(".signer-tab").forEach(el => el.classList.remove("active"));
-      btn.classList.add("active");
-
-      const inputIdx = document.getElementById("selectPejabat");
-      const btnPicker = document.getElementById("btnPilihPejabat");
-      const isBupati = (jenis === "BUPATI");
-
-      if (btnPicker) {
-        btnPicker.disabled = !isBupati;
-        btnPicker.classList.toggle("pejabat-terkunci", !isBupati);
-        btnPicker.setAttribute("aria-disabled", String(!isBupati));
-        btnPicker.tabIndex = isBupati ? 0 : -1;
-      }
-
-      inputIdx.value = "0";
-      syncNipPejabat();
-    }
-
-    function samakanUkuranDanPosisiPejabatPopup(box) {
-      const anchor = document.getElementById("btnPilihPejabat") || document.getElementById("pejabatTerpilihLabel");
-      if (!box || !anchor) return;
-      const rect = anchor.getBoundingClientRect();
-      const margin = 8;
-      const baseW = Math.max(150, Math.round(rect.width));
-      const baseH = Math.max(28, Math.round(rect.height));
-
-      box.style.width = `${baseW}px`;
-      box.style.maxWidth = `${baseW}px`;
-      box.style.height = "auto";
-      box.style.minHeight = `${baseH}px`;
-      box.style.maxHeight = `${Math.max(baseH, rect.top - margin - 6)}px`;
-
-      let left = rect.left;
-      if (left + baseW > window.innerWidth - margin) left = window.innerWidth - baseW - margin;
-      if (left < margin) left = margin;
-
-      const actualH = Math.max(baseH, Math.round(box.getBoundingClientRect().height));
-      const top = Math.max(margin, rect.top - actualH - 6);
-
-      box.style.left = `${Math.round(left)}px`;
-      box.style.top = `${Math.round(top)}px`;
-    }
-
-    function bukaModalPilihPejabat() {
-      if (jenisSpt !== "BUPATI") return;
-      const modal = document.getElementById("modalPilihPejabat");
-      if (!modal) return;
-      modal.classList.add("calendar-popover", "open");
-      renderModalPejabat();
-      const box = modal.querySelector(".modal-box");
-      requestAnimationFrame(() => samakanUkuranDanPosisiPejabatPopup(box));
-    }
-
-    function pilihPejabatDariPopup(idx) {
-      const inputIdx = document.getElementById("selectPejabat");
-      if (inputIdx) {
-        inputIdx.value = String(idx);
-      }
-      syncNipPejabat();
-      renderModalPejabat();
-      tutupModal("modalPilihPejabat");
-    }
-
-    function renderModalPejabat() {
-      const list = document.getElementById("modalPejabatList");
-      if (!list) return;
-      const listPejabat = daftarPejabat[jenisSpt] || daftarPejabat.BUPATI || [];
-      const currentIdx = Number(document.getElementById("selectPejabat")?.value || 0);
-
-      list.innerHTML = listPejabat.map((p, idx) => {
-        const isSelected = idx === currentIdx;
-        const namaTampil = p.namaBasah || p.namaTte || "Menyesuaikan penetapan pejabat";
-        const metaParts = [];
-        if (p.namaBasah || p.namaTte) metaParts.push(namaTampil);
-        if (p.nip) metaParts.push(`NIP. ${p.nip}`);
-        const metaText = metaParts.length ? metaParts.join(' • ') : "Pejabat penandatangan SPT";
-
-        return `
-          <div class="modal-emp-item ${isSelected ? 'checked' : ''}" onclick="pilihPejabatDariPopup(${idx})">
-            <div style="flex:1; min-width:0;">
-              <div class="modal-emp-name">${escapeHtml(p.label)}</div>
-              <div class="modal-emp-meta">${escapeHtml(metaText)}</div>
-            </div>
-            <button type="button" class="employee-switch ${isSelected ? 'active' : ''}" role="switch" aria-checked="${isSelected}" onclick="event.stopPropagation(); pilihPejabatDariPopup(${idx})">
-              <span></span>
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function syncNipPejabat() {
-      if (!jenisSpt || !daftarPejabat[jenisSpt]) return;
-      const idx = Number(document.getElementById("selectPejabat").value || 0);
-      const pejabat = daftarPejabat[jenisSpt][idx] || daftarPejabat[jenisSpt][0];
-      const labelEl = document.getElementById("pejabatTerpilihLabel");
-      if (labelEl) {
-        labelEl.textContent = pejabat ? pejabat.label : "-- Pilih Penandatangan SPT --";
-      }
-      document.getElementById("nipPejabat").value = pejabat ? pejabat.nip : "";
-    }
-
-    function setJenisTtd(mode) {
-      jenisTtd = mode;
-      document.getElementById("optTte").classList.toggle("active", mode === "TTE");
-      document.getElementById("optBasah").classList.toggle("active", mode === "BASAH");
-    }
-
-    function setPaper(paper) {
-      jenisKertas = "F4";
-      document.getElementById("paperA4").classList.toggle("active", paper === "A4");
-      document.getElementById("paperF4").classList.toggle("active", paper === "F4");
-      document.getElementById("paperA4").textContent = (paper === "A4" ? "🔘 " : "⚪ ") + "A4";
-      document.getElementById("paperF4").textContent = (paper === "F4" ? "🔘 " : "⚪ ") + "F4";
-    }
-
-    // =========================================================================
-    // 4. TANGGAL & PERHITUNGAN LAMA PERJALANAN
-    // =========================================================================
-    function terbilang(n) {
-      n = Math.floor(Number(n) || 0);
-      if (n === 0) return "Nol";
-      const angka = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas"];
-      if (n < 12) return angka[n];
-      if (n < 20) return terbilang(n - 10) + " Belas";
-      if (n < 100) return (terbilang(Math.floor(n / 10)) + " Puluh " + (n % 10 ? terbilang(n % 10) : "")).trim();
-      if (n < 200) return ("Seratus " + (n % 100 ? terbilang(n % 100) : "")).trim();
-      if (n < 1000) return (terbilang(Math.floor(n / 100)) + " Ratus " + (n % 100 ? terbilang(n % 100) : "")).trim();
-      if (n < 2000) return ("Seribu " + (n % 1000 ? terbilang(n % 1000) : "")).trim();
-      if (n < 1000000) return (terbilang(Math.floor(n / 1000)) + " Ribu " + (n % 1000 ? terbilang(n % 1000) : "")).trim();
-      if (n < 1000000000) return (terbilang(Math.floor(n / 1000000)) + " Juta " + (n % 1000000 ? terbilang(n % 1000000) : "")).trim();
-      if (n < 1000000000000) return (terbilang(Math.floor(n / 1000000000)) + " Miliar " + (n % 1000000000 ? terbilang(n % 1000000000) : "")).trim();
-      return n.toString();
+    function terbilangAngka(n) {
+      const s = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+      n = Math.floor(Math.abs(n));
+      if (n < 12) return s[n];
+      if (n < 20) return s[n - 10] + ' Belas';
+      if (n < 100) return s[Math.floor(n / 10)] + ' Puluh' + (n % 10 ? ' ' + s[n % 10] : '');
+      return String(n);
     }
 
     function hitungLamaHari() {
-      const elBerangkat = document.getElementById("tglBerangkat");
-      const elKembali = document.getElementById("tglKembali");
-      const elLama = document.getElementById("lamaPerjalanan");
-      if (!elBerangkat || !elKembali || !elLama) return;
-
-      const parseTanggalLokal = nilai => {
-        if (!nilai) return null;
-        const [tahun, bulan, hari] = nilai.split("-").map(Number);
-        if (!tahun || !bulan || !hari) return null;
-        return new Date(tahun, bulan - 1, hari);
-      };
-
-      const t1 = parseTanggalLokal(elBerangkat.value);
-      const t2 = parseTanggalLokal(elKembali.value);
-      if (!t1 || !t2) {
-        elLama.value = "";
-        return;
-      }
-      if (t2 < t1) {
-        elLama.value = "Tanggal kembali tidak valid";
-        return;
-      }
-      const diff = Math.round((t2 - t1) / 86400000) + 1;
-      elLama.value = `Selama ${diff} (${terbilang(diff).trim()}) Hari`;
-      if (typeof sinkronkanDataSptKeRill === "function") sinkronkanDataSptKeRill();
-    }
-
-    function formatTanggalIndo(dateStr) {
-      if (!dateStr) return "Juni 2026";
-      const bulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-      const d = new Date(dateStr + "T00:00:00");
-      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
-    }
-
-    const BULAN_INDO = [
-      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-    ];
-
-    let activeCalInput = null;
-    let calViewYear = new Date().getFullYear();
-    let calViewMonth = new Date().getMonth();
-
-    function formatIsoLocal(dateObj) {
-      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`;
-    }
-
-    function updateBadgeUntukInput(inp) {
-      if (!inp) return;
-      const badge = inp.parentElement?.querySelector(".tgl-dmy-badge");
-      if (!badge) return;
-      if (!inp.value) {
-        badge.textContent = "";
-        return;
-      }
-      const [y, m, d] = inp.value.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      badge.textContent = new Intl.DateTimeFormat("id-ID", {
-        day: "numeric", month: "long", year: "numeric"
-      }).format(dt);
-    }
-
-    function terapkanNilaiTanggal(inp, isoVal) {
-      if (!inp || !isoVal) return;
-      inp.value = isoVal;
-      if (inp.id === "tglBerangkat") {
-        const elKembali = document.getElementById("tglKembali");
-        if (elKembali && (!elKembali.value || elKembali.value < isoVal)) {
-          elKembali.value = isoVal;
-          updateBadgeUntukInput(elKembali);
+      const tgl1 = document.getElementById('tglBerangkat').value;
+      const tgl2 = document.getElementById('tglKembali').value;
+      const lamaEl = document.getElementById('lamaPerjalanan');
+      if (tgl1 && tgl2) {
+        const d1 = new Date(tgl1 + 'T00:00:00');
+        const d2 = new Date(tgl2 + 'T00:00:00');
+        let diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+        if (diff < 1) {
+          diff = 1;
+          document.getElementById('tglKembali').value = tgl1;
         }
+        lamaEl.value = `Selama ${diff} (${terbilangAngka(diff)}) Hari`;
+        updateRillDaysFromSpt(diff);
       }
-      updateBadgeUntukInput(inp);
-      if (inp.id === "tglBerangkat" || inp.id === "tglKembali") {
-        hitungLamaHari();
+      sinkronkanDataSptKeRill();
+      sinkronkanDataSptKeLhp();
+    }
+
+    function setJenisSpt(jenis, btnEl) {
+      currentJenisSpt = jenis;
+      document.querySelectorAll('.signer-tab').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const btnPilih = document.getElementById('btnPilihPejabat');
+      const lbl = document.getElementById('pejabatTerpilihLabel');
+      const inputPejabat = document.getElementById('selectPejabat');
+      const nipEl = document.getElementById('nipPejabat');
+
+      if (jenis === 'BAPPEDA') {
+        const kb = masterPegawai.find(p => (p.jabatan || '').toLowerCase().includes('kepala badan')) || masterPegawai[0];
+        if (kb) {
+          inputPejabat.value = kb.nama;
+          lbl.textContent = kb.nama;
+          nipEl.value = kb.nip || '-';
+        }
+        btnPilih.disabled = true;
+      } else if (jenis === 'SEKDA') {
+        inputPejabat.value = 'MUHAMMAD IQBAL, S.STP., M.Si.';
+        lbl.textContent = 'MUHAMMAD IQBAL, S.STP., M.Si.';
+        nipEl.value = '19790814 199810 1 001';
+        btnPilih.disabled = false;
+      } else if (jenis === 'BUPATI') {
+        inputPejabat.value = 'ABDUL AZIS';
+        lbl.textContent = 'ABDUL AZIS';
+        nipEl.value = '-';
+        btnPilih.disabled = false;
       }
     }
 
-    function ensureCustomCalendarDom() {
-      let backdrop = document.getElementById("onituCalBackdrop");
-      if (backdrop) return backdrop;
-
-      backdrop = document.createElement("div");
-      backdrop.id = "onituCalBackdrop";
-      backdrop.className = "onitu-cal-backdrop";
-      backdrop.innerHTML = `
-        <div class="onitu-cal-popover" id="onituCalPopover" role="dialog" aria-label="Pilih Tanggal">
-          <div class="onitu-cal-head">
-            <div class="onitu-cal-title" id="onituCalTitle">Desember 2026</div>
-            <div class="onitu-cal-nav-group">
-              <button type="button" class="onitu-cal-nav-btn" id="onituCalPrev" title="Bulan Sebelumnya">‹</button>
-              <button type="button" class="onitu-cal-nav-btn" id="onituCalNext" title="Bulan Berikutnya">›</button>
-            </div>
-          </div>
-          <div class="onitu-cal-weekdays">
-            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
-          </div>
-          <div class="onitu-cal-days" id="onituCalDays"></div>
-          <div class="onitu-cal-foot">
-            <button type="button" class="onitu-cal-foot-btn" id="onituCalClose">Tutup</button>
-            <button type="button" class="onitu-cal-foot-btn" id="onituCalToday">Hari Ini</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(backdrop);
-
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) tutupKalenderPopup();
-      });
-      document.getElementById("onituCalClose").addEventListener("click", tutupKalenderPopup);
-      document.getElementById("onituCalPrev").addEventListener("click", () => {
-        calViewMonth -= 1;
-        if (calViewMonth < 0) {
-          calViewMonth = 11;
-          calViewYear -= 1;
-        }
-        renderCustomCalendarGrid();
-        posisikanKalenderDiAtasInput();
-      });
-      document.getElementById("onituCalNext").addEventListener("click", () => {
-        calViewMonth += 1;
-        if (calViewMonth > 11) {
-          calViewMonth = 0;
-          calViewYear += 1;
-        }
-        renderCustomCalendarGrid();
-        posisikanKalenderDiAtasInput();
-      });
-      document.getElementById("onituCalToday").addEventListener("click", () => {
-        if (!activeCalInput) return;
-        const todayIso = formatIsoLocal(new Date());
-        terapkanNilaiTanggal(activeCalInput, todayIso);
-        tutupKalenderPopup();
-      });
-
-      window.addEventListener("resize", () => {
-        if (backdrop.classList.contains("open")) posisikanKalenderDiAtasInput();
-        const tujMod = document.getElementById("modalTempatTujuan");
-        if (tujMod?.classList.contains("open") && window.innerWidth > 600) {
-          posisikanPopupKeAnchor(document.getElementById("tujuanPopoverCard"), document.getElementById("btnPilihTempatTujuan"), "above");
-        }
-        const pegMod = document.getElementById("modalPilihPegawai");
-        if (pegMod?.classList.contains("open")) {
-          posisikanPopupKeAnchor(pegMod.querySelector(".modal-box"), getAnchorPegawaiDitugaskan(), "below");
-        }
-        const pejMod = document.getElementById("modalPilihPejabat");
-        if (pejMod?.classList.contains("open")) {
-          samakanUkuranDanPosisiPejabatPopup(pejMod.querySelector(".modal-box"));
-        }
-        const navPegBtn = document.getElementById("btnNavDataPegawai") || getAnchorPegawaiDitugaskan();
-        const v53Mod = document.getElementById("v53MasterModal");
-        if (v53Mod?.classList.contains("open")) {
-          posisikanPopupKeAnchor(v53Mod.querySelector(".v53-master-dialog"), navPegBtn, "below");
-        }
-        const v53Frm = document.getElementById("v53FormOverlay");
-        if (v53Frm?.classList.contains("open")) {
-          posisikanPopupKeAnchor(v53Frm.querySelector(".v53-form-card"), navPegBtn, "below");
-        }
-      });
-
-      return backdrop;
+    function setJenisTtd(jenis) {
+      currentJenisTtd = jenis;
+      const optTte = document.getElementById('optTte');
+      const optBasah = document.getElementById('optBasah');
+      if (optTte) optTte.classList.toggle('active', jenis === 'TTE');
+      if (optBasah) optBasah.classList.toggle('active', jenis === 'BASAH');
     }
 
-    function renderCustomCalendarGrid() {
-      const titleEl = document.getElementById("onituCalTitle");
-      const daysEl = document.getElementById("onituCalDays");
-      if (!titleEl || !daysEl) return;
-
-      titleEl.textContent = `${BULAN_INDO[calViewMonth]} ${calViewYear}`;
-
-      const selectedVal = activeCalInput?.value || "";
-      const todayIso = formatIsoLocal(new Date());
-      const firstDayIndex = new Date(calViewYear, calViewMonth, 1).getDay();
-      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-      const daysInPrevMonth = new Date(calViewYear, calViewMonth, 0).getDate();
-
-      const cells = [];
-      for (let i = firstDayIndex - 1; i >= 0; i--) {
-        const dNum = daysInPrevMonth - i;
-        const prevMonthDate = new Date(calViewYear, calViewMonth - 1, dNum);
-        cells.push({ label: dNum, iso: formatIsoLocal(prevMonthDate), muted: true });
-      }
-      for (let dNum = 1; dNum <= daysInMonth; dNum++) {
-        const curDate = new Date(calViewYear, calViewMonth, dNum);
-        cells.push({ label: dNum, iso: formatIsoLocal(curDate), muted: false });
-      }
-      const trailingCount = (7 - (cells.length % 7)) % 7;
-      for (let dNum = 1; dNum <= trailingCount; dNum++) {
-        const nextMonthDate = new Date(calViewYear, calViewMonth + 1, dNum);
-        cells.push({ label: dNum, iso: formatIsoLocal(nextMonthDate), muted: true });
-      }
-
-      daysEl.innerHTML = cells.map(c => {
-        const cls = ["onitu-cal-day"];
-        if (c.muted) cls.push("is-muted");
-        if (c.iso === todayIso) cls.push("is-today");
-        if (c.iso === selectedVal) cls.push("is-selected");
-        return `<button type="button" class="${cls.join(" ")}" data-iso="${c.iso}">${c.label}</button>`;
-      }).join("");
-
-      daysEl.querySelectorAll(".onitu-cal-day").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const pickedIso = btn.getAttribute("data-iso");
-          if (activeCalInput && pickedIso) {
-            terapkanNilaiTanggal(activeCalInput, pickedIso);
-          }
-          tutupKalenderPopup();
-        });
-      });
+    function setPaper(p) {
+      currentPaper = p;
+      const a4 = document.getElementById('paperA4');
+      const f4 = document.getElementById('paperF4');
+      if (a4) a4.classList.toggle('active', p === 'A4');
+      if (f4) f4.classList.toggle('active', p === 'F4');
     }
 
-    function posisikanKalenderDiAtasInput() {
-      const popover = document.getElementById("onituCalPopover");
-      if (!popover || !activeCalInput) return;
-
-      const wrap = activeCalInput.parentElement?.classList.contains("tgl-dmy-wrap")
-        ? activeCalInput.parentElement
-        : activeCalInput;
-      const rect = wrap.getBoundingClientRect();
-      const popW = popover.offsetWidth || 268;
-      const popH = popover.offsetHeight || 276;
-      const margin = 8;
-
-      let left = rect.left;
-      if (left + popW > window.innerWidth - margin) {
-        left = window.innerWidth - popW - margin;
-      }
-      if (left < margin) left = margin;
-
-      let top = rect.top - popH - 6;
-      if (top < margin) {
-        top = rect.bottom + 6;
-      }
-      if (top + popH > window.innerHeight - margin) {
-        top = Math.max(margin, window.innerHeight - popH - margin);
-      }
-
-      popover.style.left = `${Math.round(left)}px`;
-      popover.style.top = `${Math.round(top)}px`;
-    }
-
-    function bukaKalenderDiAtasInput(inp) {
-      const backdrop = ensureCustomCalendarDom();
-      activeCalInput = inp;
-
-      const baseDate = inp.value
-        ? new Date(inp.value + "T00:00:00")
-        : new Date();
-      calViewYear = isNaN(baseDate.getTime()) ? new Date().getFullYear() : baseDate.getFullYear();
-      calViewMonth = isNaN(baseDate.getTime()) ? new Date().getMonth() : baseDate.getMonth();
-
-      backdrop.classList.add("open");
-      renderCustomCalendarGrid();
-      posisikanKalenderDiAtasInput();
-    }
-
-    function tutupKalenderPopup() {
-      const backdrop = document.getElementById("onituCalBackdrop");
-      if (backdrop) backdrop.classList.remove("open");
-      activeCalInput = null;
-    }
-
-    function sinkronkanTampilanTanggalDmy() {
-      const hariIni = formatIsoLocal(new Date());
-      ensureCustomCalendarDom();
-
-      ["tglBerangkat", "tglKembali", "tglDitetapkan"].forEach(id => {
-        const inp = document.getElementById(id);
-        if (!inp) return;
-        if (!inp.value) inp.value = hariIni;
-
-        let wrap = inp.parentElement;
-        if (!wrap.classList.contains("tgl-dmy-wrap")) {
-          wrap = document.createElement("div");
-          wrap.className = "tgl-dmy-wrap";
-          inp.parentNode.insertBefore(wrap, inp);
-          wrap.appendChild(inp);
-        }
-
-        let label = wrap.querySelector(".tgl-dmy-badge");
-        if (!label) {
-          label = document.createElement("span");
-          label.className = "tgl-dmy-badge";
-          wrap.appendChild(label);
-        }
-
-        updateBadgeUntukInput(inp);
-        if (inp.dataset.dmyBound === "1") return;
-        inp.dataset.dmyBound = "1";
-
-        const handleTanggalBerubah = () => {
-          if (id === "tglBerangkat" && inp.value) {
-            const elKembali = document.getElementById("tglKembali");
-            if (elKembali && (!elKembali.value || elKembali.value < inp.value)) {
-              elKembali.value = inp.value;
-              updateBadgeUntukInput(elKembali);
-            }
-          }
-          updateBadgeUntukInput(inp);
-          if (id === "tglBerangkat" || id === "tglKembali") hitungLamaHari();
-        };
-
-        inp.addEventListener("mousedown", (e) => {
-          e.preventDefault();
-          bukaKalenderDiAtasInput(inp);
-        });
-        inp.addEventListener("click", (e) => {
-          e.preventDefault();
-          bukaKalenderDiAtasInput(inp);
-        });
-        inp.addEventListener("input", handleTanggalBerubah);
-        inp.addEventListener("change", handleTanggalBerubah);
-      });
-      hitungLamaHari();
-    }
-
-    // =========================================================================
-    // 5. GENERATOR PDF SPT (jsPDF) — JABATAN TETAP SESUAI DATA PEGAWAI
-    // =========================================================================
-    function renderJustifiedTextJsPdf(doc, text, x, y, maxW, lineH, pageBottom) {
-      const words = String(text || "").trim().split(/\s+/).filter(Boolean);
-      if (words.length === 0) return y + lineH;
-      const lines = [];
-      let currentLine = [];
-
-      words.forEach(word => {
-        const testLine = [...currentLine, word].join(" ");
-        if (doc.getTextWidth(testLine) <= maxW || currentLine.length === 0) {
-          currentLine.push(word);
-        } else {
-          lines.push(currentLine);
-          currentLine = [word];
-        }
-      });
-      if (currentLine.length > 0) lines.push(currentLine);
-
-      lines.forEach((lineWords, idx) => {
-        if (y > pageBottom) {
-          doc.addPage();
-          y = 20;
-        }
-        const isLastLine = idx === lines.length - 1;
-        if (isLastLine || lineWords.length <= 1) {
-          doc.text(lineWords.join(" "), x, y);
-        } else {
-          const totalWordsW = lineWords.reduce((sum, w) => sum + doc.getTextWidth(w), 0);
-          const spaceW = (maxW - totalWordsW) / (lineWords.length - 1);
-          let curX = x;
-          lineWords.forEach((w, wIdx) => {
-            doc.text(w, curX, y);
-            curX += doc.getTextWidth(w) + (wIdx < lineWords.length - 1 ? spaceW : 0);
-          });
-        }
-        y += lineH;
-      });
-      return y;
-    }
-
-    function loadImgAsDataUrl(url, maxDim = 320) {
-      return new Promise((resolve) => {
-        if (!url) return resolve(null);
-        const img = new Image();
-        img.crossOrigin = "Anonymous";
-        img.onload = () => {
-          try {
-            const origW = img.naturalWidth || img.width;
-            const origH = img.naturalHeight || img.height;
-            const ratio = Math.min(1, maxDim / Math.max(origW, origH));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(origW * ratio));
-            canvas.height = Math.max(1, Math.round(origH * ratio));
-            const ctx = canvas.getContext("2d");
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = "high";
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/png"));
-          } catch (_) { resolve(null); }
-        };
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-    }
-
-    async function buatDokumenPdfSpt() {
-      updateKodePerjadin();
-      const { jsPDF } = window.jspdf;
-      const isF4 = jenisKertas.toUpperCase() === "F4";
-      const doc = isF4
-        ? new jsPDF({ orientation: "portrait", unit: "mm", format: [210, 330], compress: true })
-        : new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
-      const pageBottom = isF4 ? 305 : 272;
-
-      const PT_TO_MM = 25.4 / 72;
-      const ROW_STD = 15.75 * PT_TO_MM;
-      const ROW_SPASI = 6 * PT_TO_MM;
-      const ROW_TTE_QR = (4 * 15.75) * PT_TO_MM;
-      const ROW_BASAH = (4 * 15.75) * PT_TO_MM;
-
-      const isBasah = jenisTtd === "BASAH";
-      const noTengah = document.getElementById("nomorUrutSpt").value.trim();
-      const tahunBerjalan = new Date().getFullYear();
-      const nomorLengkap = noTengah
-        ? `800.1.11.1/${noTengah}/${kodePerjadin}/BAPPEDA/${tahunBerjalan}`
-        : `800.1.11.1/        /${kodePerjadin}/BAPPEDA/${tahunBerjalan}`;
-
-      const leftM = 18;
-      const rightM = 192;
-      let y = 14;
-
-      if (jenisSpt === "BUPATI") {
-        const garudaData = await loadImgAsDataUrl(LOGO_GARUDA);
-        const logoW = 24.5, logoH = 26.2;
-        if (garudaData) doc.addImage(garudaData, "PNG", 105 - logoW / 2, y, logoW, logoH, undefined, "FAST");
-        y += logoH + ROW_STD;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(14);
-        doc.text("BUPATI KOLAKA TIMUR", 105, y, { align: "center" });
-        y += ROW_STD + ROW_SPASI;
-      } else if (jenisSpt === "SEKDA") {
-        const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
-        if (koltimData) doc.addImage(koltimData, "PNG", 25.15, 20.32, 27.07, 29.40, undefined, "FAST");
-
-        const textCenterX = 120.44;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(16);
-        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, 24.90, { align: "center" });
-
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(27);
-        doc.text("SEKRETARIAT DAERAH", textCenterX, 36.70, { align: "center" });
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, 44.55, { align: "center" });
-        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 44.55 + (9.78 * PT_TO_MM), { align: "center" });
-
-        const yGarisSekda = 44.55 + (9.78 * PT_TO_MM) + ROW_SPASI;
-        doc.setLineWidth(0.30);
-        doc.line(25.28, yGarisSekda, 187.50, yGarisSekda);
-        doc.setLineWidth(0.90);
-        doc.line(25.28, yGarisSekda + 1.20, 187.50, yGarisSekda + 1.20);
-        y = yGarisSekda + 1.20 + ROW_STD + 1.2;
-      } else {
-        const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
-        const logoBappedaW = 27.07, logoBappedaH = 29.40;
-        const textCenterX = 117;
-
-        let kopY = y + ROW_STD;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(14);
-        doc.text("PEMERINTAH KABUPATEN KOLAKA TIMUR", textCenterX, kopY, { align: "center" });
-
-        kopY += ROW_STD;
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(14.5);
-        doc.text("BADAN PERENCANAAN PEMBANGUNAN DAERAH,", textCenterX, kopY, { align: "center" });
-
-        kopY += ROW_STD;
-        doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, kopY, { align: "center" });
-
-        kopY += ROW_STD;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(9);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, kopY, { align: "center" });
-
-        kopY += 4.2;
-        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, kopY, { align: "center" });
-
-        y = kopY + ROW_SPASI;
-        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y - logoBappedaH, logoBappedaW, logoBappedaH, undefined, "FAST");
-        doc.setLineWidth(0.35);
-        doc.line(leftM, y, rightM, y);
-        doc.setLineWidth(1.0);
-        doc.line(leftM, y + 1.2, rightM, y + 1.2);
-        y += 8.5;
-      }
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(12);
-      doc.text("SURAT TUGAS", 105, y, { align: "center" });
-      y += ROW_STD;
-      doc.text(`Nomor: ${nomorLengkap}`, 105, y, { align: "center" });
-      y += jenisSpt === "SEKDA" ? 10.1 : 9;
-
-      const colLabelX = leftM + 3;
-      const colColonX = leftM + 26;
-      const colNumX = leftM + 30;
-      const colBodyX = leftM + 36;
-      const bodyMaxW = rightM - colBodyX;
-      const lineH = 5.3;
-
-      const dasarValid = dasarSuratList.map(d => d.trim()).filter(Boolean);
-      doc.text("Dasar", colLabelX, y);
-      doc.text(":", colColonX, y);
-
-      if (dasarValid.length === 0) {
-        doc.text("1.", colNumX, y);
-        y += lineH + 2.5;
-      } else {
-        dasarValid.forEach((teksDasar, idx) => {
-          if (y > (isF4 ? 293 : 260)) { doc.addPage(); y = 20; }
-          doc.text(`${idx + 1}.`, colNumX, y);
-          const gapAfter = idx === dasarValid.length - 1 ? 4 : 1.5;
-          y = renderJustifiedTextJsPdf(doc, teksDasar, colBodyX, y, bodyMaxW, lineH, pageBottom) + gapAfter;
-        });
-      }
-
-      doc.setFont("helvetica", "bold");
-      doc.text("MEMERINTAHKAN:", 105, y, { align: "center" });
-      y += 8;
-
-      doc.setFont("helvetica", "normal");
-      doc.text("Kepada", colLabelX, y);
-      doc.text(":", colColonX, y);
-
-      const fieldColonX = colBodyX + 41;
-      const fieldValX = colBodyX + 44;
-      const fieldValMaxW = rightM - fieldValX;
-
-      const terpilih = urutkanPegawaiBerdasarkanKelompok(selectedIds.map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean));
-      if (terpilih.length === 0) {
-        doc.text("1.", colNumX, y);
-        doc.text("(Belum ada pegawai dipilih)", colBodyX, y);
-        y += 8;
-      } else {
-        terpilih.forEach((emp, idx) => {
-          if (y > (isF4 ? 279 : 246)) { doc.addPage(); y = 20; }
-          doc.text(`${idx + 1}.`, colNumX, y);
-          doc.text("Nama", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.nama || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("Pangkat/ Golongan", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.pangkatGol || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("NIP", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          doc.text(emp.nip || "-", fieldValX, y);
-          y += lineH;
-
-          doc.text("Jabatan", colBodyX, y);
-          doc.text(":", fieldColonX, y);
-          // Di SPT jabatan selalu sesuai data pegawai (Jabatan Utama), tidak menampilkan Jabatan Tambahan Bendahara
-          const jabLines = doc.splitTextToSize(emp.jabatan || "-", fieldValMaxW);
-          doc.text(jabLines, fieldValX, y);
-          y += jabLines.length * lineH + 2.8;
-        });
-      }
-
-      y += 1.5;
-      if (y > (isF4 ? 268 : 235)) { doc.addPage(); y = 20; }
-      const tujuan = document.getElementById("tempatTujuan").value;
-      const maksud = document.getElementById("maksudPerjalanan").value.trim();
-      const valTgl1 = document.getElementById("tglBerangkat").value;
-      const valTgl2 = document.getElementById("tglKembali").value;
-      const tgl1 = formatTanggalIndo(valTgl1);
-      const tgl2 = formatTanggalIndo(valTgl2);
-      const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
-
-      const rentangTanggalText = (valTgl1 === valTgl2)
-        ? `pada tanggal ${tgl1}`
-        : `pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
-      const kalimatUntuk = maksud
-        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan tersebut dilaksanakan di ${tujuan} ${rentangTanggalText}, ${lama}.`
-        : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText}, ${lama}.`;
-
-      doc.text("Untuk", colLabelX, y);
-      doc.text(":", colColonX, y);
-      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
-
-      const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
-      if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
-        doc.addPage();
-        y = 22;
-      }
-
-      const signX = 114;
-      const signColonX = 145;
-      const valTetap = document.getElementById("tglDitetapkan").value;
-      const namaBulanSpt = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-      const dTetap = valTetap ? new Date(valTetap + "T00:00:00") : new Date();
-      const dTetapValid = isNaN(dTetap.getTime()) ? new Date() : dTetap;
-      const tglTetap = `    ${namaBulanSpt[dTetapValid.getMonth()]} ${dTetapValid.getFullYear()}`;
-
-      const idxPejabat = document.getElementById("selectPejabat").value || 0;
-      const pejabat = (daftarPejabat[jenisSpt] || daftarPejabat.BAPPEDA)[idxPejabat];
-      const namaPenandatangan = jenisTtd === "TTE" ? pejabat.namaTte : pejabat.namaBasah;
-
-      doc.text("Dikeluarkan di", signX, y);
-      doc.text(": Tirawuta", signColonX, y);
-      y += ROW_STD;
-
-      doc.text("Pada tanggal", signX, y);
-      doc.text(`: ${tglTetap}`, signColonX, y);
-
-      y += ROW_STD + ROW_SPASI;
-
-      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
-      doc.text(jabSignLines, signX, y);
-
-      y += (jabSignLines.length * ROW_STD) + (isBasah ? ROW_BASAH : ROW_TTE_QR);
-
-      doc.text(namaPenandatangan || "", signX, y);
-      y += ROW_STD;
-
-      if (isBasah && jenisSpt !== "BUPATI") {
-        if (pejabat.pangkat) {
-          doc.text(pejabat.pangkat, signX, y);
-          y += ROW_STD;
-        }
-        if (pejabat.nip) {
-          doc.text(`NIP. ${pejabat.nip}`, signX, y);
-        }
-      }
-
-      const namaBulanSingkat = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-const formatTglNamaFile = (tgl1, tgl2) => {
-  if (!tgl1) return "";
-  const [y1, m1, d1] = tgl1.split("-").map(Number);
-  if (!tgl2 || tgl1 === tgl2) {
-    return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}`;
-  }
-  const [y2, m2, d2] = tgl2.split("-").map(Number);
-  if (y1 === y2 && m1 === m2) {
-    return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${y1}`;
-  }
-  if (y1 === y2) {
-    return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${y1}`;
-  }
-  return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}-${d2} ${namaBulanSingkat[m2 - 1]} ${y2}`;
-};
-
-const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
-  .trim()
-  .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
-  .replace(/[\\/:*?"<>|]/g, "")
-  .replace(/(\.pdf)+$/i, "")
-  .replace(/\s+/g, " ")
-  .toLowerCase()
-  .replace(/\b\w/g, c => c.toUpperCase());
-
-const tglNamaFile = formatTglNamaFile(
-  document.getElementById("tglBerangkat")?.value,
-  document.getElementById("tglKembali")?.value
-);
-
-const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
-      const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
-
-      const btnUnduh = document.getElementById("btnDownloadSpt");
-      if (btnUnduh) {
-        btnUnduh.textContent = "Unduh SPT";
-      }
-
-      return { doc, namaFilePdf, ukuranKb };
+    function syncNipPejabat() {
+      const val = document.getElementById('selectPejabat').value;
+      const found = masterPegawai.find(p => p.nama === val);
+      document.getElementById('nipPejabat').value = found ? (found.nip || '-') : (val === 'ABDUL AZIS' ? '-' : '19790814 199810 1 001');
     }
 
     function tampilkanDaftarLampiranSpt() {
-      const input = document.getElementById("sptLampiranInput");
-      const info = document.getElementById("sptLampiranInfo");
-      if (!input || !info) return;
-      const files = Array.from(input.files || []);
-      if (!files.length) {
-        info.textContent = "Tidak ada lampiran dipilih. SPT akan diunduh tanpa lampiran.";
+      const inp = document.getElementById('sptLampiranInput');
+      const info = document.getElementById('sptLampiranInfo');
+      if (!inp || !info) return;
+      if (!inp.files || inp.files.length === 0) {
+        info.textContent = 'Unggah Surat';
         return;
       }
-      const totalMB = files.reduce((sum, file) => sum + file.size, 0) / (1024 * 1024);
-      info.textContent = `${files.length} lampiran dipilih (${totalMB.toFixed(2)} MB). Lampiran PDF akan diletakkan setelah seluruh halaman SPT.`;
+      info.textContent = Array.from(inp.files).map(f => f.name).join(', ');
     }
 
-    function bacaFileSebagaiDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(new Error(`Gagal membaca file ${file.name}`));
-        reader.readAsDataURL(file);
+    // =========================================================
+    // 6. MODAL PILIH PEGAWAI, TEMPAT TUJUAN & PEJABAT
+    // =========================================================
+    let tempTempatTujuan = 'Kota Kendari';
+
+    function bukaModalTempatTujuan() {
+      tempTempatTujuan = document.getElementById('tempatTujuan').value || 'Kota Kendari';
+      const listEl = document.getElementById('tujuanPopoverList');
+      listEl.innerHTML = '';
+      Object.entries(DAFTAR_TEMPAT_TUJUAN).forEach(([grup, items]) => {
+        const gLabel = document.createElement('div');
+        gLabel.className = 'tujuan-group-label';
+        gLabel.textContent = grup;
+        listEl.appendChild(gLabel);
+        items.forEach(kota => {
+          const row = document.createElement('div');
+          row.className = 'tujuan-option-row' + (kota === tempTempatTujuan ? ' active' : '');
+          row.innerHTML = `<span>${kota}</span><span class="tujuan-radio-dot"></span>`;
+          row.onclick = () => {
+            tempTempatTujuan = kota;
+            listEl.querySelectorAll('.tujuan-option-row').forEach(r => r.classList.remove('active'));
+            row.classList.add('active');
+          };
+          listEl.appendChild(row);
+        });
       });
+      document.getElementById('modalTempatTujuan').classList.add('open');
+      document.body.classList.add('modal-open');
     }
 
-    function muatGambarDariDataUrl(dataUrl) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Gambar lampiran tidak dapat dibuka."));
-        img.src = dataUrl;
+    function tutupModalTempatTujuan() {
+      document.getElementById('modalTempatTujuan').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function konfirmasiTempatTujuan() {
+      document.getElementById('tempatTujuan').value = tempTempatTujuan;
+      document.getElementById('tempatTujuanLabel').textContent = tempTempatTujuan;
+      tutupModalTempatTujuan();
+      sinkronkanDataSptKeRill();
+      sinkronkanDataSptKeLhp();
+    }
+
+    function bukaModalPilih() {
+      const listEl = document.getElementById('modalPegawaiList');
+      listEl.innerHTML = '';
+      masterPegawai.forEach((p, idx) => {
+        const isChecked = selectedPegawaiIndices.includes(idx);
+        const item = document.createElement('div');
+        item.className = 'modal-emp-item' + (isChecked ? ' checked' : '');
+        item.innerHTML = `
+          <div>
+            <div class="modal-emp-name">${p.nama}</div>
+            <div class="modal-emp-meta">${p.nip || '-'} <span class="emp-separator">•</span> ${p.jabatan || '-'}</div>
+          </div>
+          <div class="employee-switch ${isChecked ? 'active' : ''}"><span></span></div>
+        `;
+        item.onclick = () => {
+          const pos = selectedPegawaiIndices.indexOf(idx);
+          if (pos === -1) {
+            selectedPegawaiIndices.push(idx);
+            item.classList.add('checked');
+            item.querySelector('.employee-switch').classList.add('active');
+          } else {
+            selectedPegawaiIndices.splice(pos, 1);
+            item.classList.remove('checked');
+            item.querySelector('.employee-switch').classList.remove('active');
+          }
+          renderAssignedEmployees();
+          sinkronkanDataSptKeRill();
+          sinkronkanDataSptKeLhp();
+        };
+        listEl.appendChild(item);
       });
+      const modal = document.getElementById('modalPilihPegawai');
+      modal.classList.add('open', 'calendar-popover');
+      document.body.classList.add('modal-open');
     }
 
-    async function ubahGambarLampiranKePdf(file, formatKertas) {
-      const { jsPDF } = window.jspdf;
-      const dataUrl = await bacaFileSebagaiDataUrl(file);
-      const img = await muatGambarDariDataUrl(dataUrl);
-      const maxSide = 1800;
-      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-      const ctx = canvas.getContext("2d", { alpha: false });
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const jpegData = canvas.toDataURL("image/jpeg", 0.68);
-
-      const isF4 = String(formatKertas).toUpperCase() === "F4";
-      const page = isF4 ? [210, 330] : "a4";
-      const docLampiran = new jsPDF({ orientation: "portrait", unit: "mm", format: page, compress: true });
-      const pageW = isF4 ? 210 : 210;
-      const pageH = isF4 ? 330 : 297;
-      const margin = 10;
-      const ratio = Math.min((pageW - margin * 2) / canvas.width, (pageH - margin * 2) / canvas.height);
-      const drawW = canvas.width * ratio;
-      const drawH = canvas.height * ratio;
-      docLampiran.addImage(jpegData, "JPEG", (pageW - drawW) / 2, (pageH - drawH) / 2, drawW, drawH, undefined, "MEDIUM");
-      return docLampiran.output("arraybuffer");
+    function renderAssignedEmployees() {
+      const listEl = document.getElementById('assignedEmployeesList');
+      const countEl = document.getElementById('selectedCountText');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      if (selectedPegawaiIndices.length === 0) {
+        listEl.innerHTML = '<div class="assigned-empty-state">Belum ada pegawai yang dipilih.</div>';
+      } else {
+        selectedPegawaiIndices.forEach((idx, i) => {
+          const p = masterPegawai[idx];
+          if (!p) return;
+          const row = document.createElement('div');
+          row.className = 'emp-row';
+          row.innerHTML = `
+            <div class="emp-name">${i + 1}. ${p.nama}</div>
+            <button type="button" class="icon-btn del" onclick="hapusAssignedPegawai(${idx})" title="Hapus">✕</button>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+      if (countEl) countEl.textContent = `${selectedPegawaiIndices.length} Pegawai Dipilih`;
     }
 
-    async function gabungkanSptDenganLampiran(docSpt, files) {
-      if (!window.PDFLib || !window.PDFLib.PDFDocument) {
-        throw new Error("Pustaka penggabung PDF belum termuat. Periksa koneksi internet lalu coba lagi.");
-      }
-      const { PDFDocument } = window.PDFLib;
-      const hasil = await PDFDocument.create();
-
-      // Halaman SPT selalu menjadi bagian pertama.
-      const pdfUtama = await PDFDocument.load(docSpt.output("arraybuffer"));
-      const halamanUtama = await hasil.copyPages(pdfUtama, pdfUtama.getPageIndices());
-      halamanUtama.forEach(page => hasil.addPage(page));
-
-      // Setiap surat PDF ditambahkan setelah seluruh halaman SPT.
-      for (const file of files) {
-        const isPdf = (file.type || "").toLowerCase() === "application/pdf" ||
-          file.name.toLowerCase().endsWith(".pdf");
-        if (!isPdf) {
-          throw new Error(`Lampiran "${file.name}" bukan file PDF. Hanya file PDF yang diperbolehkan.`);
-        }
-        const bytes = await file.arrayBuffer();
-        const pdfLampiran = await PDFDocument.load(bytes);
-        const pages = await hasil.copyPages(pdfLampiran, pdfLampiran.getPageIndices());
-        pages.forEach(page => hasil.addPage(page));
-      }
-
-      return await hasil.save({ useObjectStreams: true, addDefaultPage: false });
+    function hapusAssignedPegawai(idx) {
+      selectedPegawaiIndices = selectedPegawaiIndices.filter(i => i !== idx);
+      renderAssignedEmployees();
+      sinkronkanDataSptKeRill();
+      sinkronkanDataSptKeLhp();
     }
 
-    function simpanPdfAman(pdfBlob, namaFile, docFallback = null) {
-      const namaBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+    function bukaModalPilihPejabat() {
+      const listEl = document.getElementById('modalPejabatList');
+      listEl.innerHTML = '';
+      const opsi = currentJenisSpt === 'BUPATI'
+        ? [
+            { jab: 'Bupati Kolaka Timur', nama: 'ABDUL AZIS', nip: '-' },
+            { jab: 'Plt. Bupati Kolaka Timur', nama: 'YOSEP SAHAKA', nip: '-' },
+            { jab: 'Wakil Bupati Kolaka Timur', nama: 'YOSEP SAHAKA', nip: '-' }
+          ]
+        : [
+            { jab: 'Sekretaris Daerah', nama: 'MUHAMMAD IQBAL, S.STP., M.Si.', nip: '19790814 199810 1 001' },
+            { jab: 'Plh. Sekretaris Daerah', nama: 'Dr. H. Mustakim Darwis, S.P., M.P.', nip: '19740915 200502 1 004' }
+          ];
 
-      try {
-        // Langsung unduh file PDF tanpa memunculkan popup Share bawaan Windows/HP
-        const blobUrl = URL.createObjectURL(pdfBlob);
-        const link = document.createElement("a");
-        link.href = blobUrl;
-        link.download = namaBersih;
-        link.style.display = "none";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-        return true;
-      } catch (e) {
-        // Fallback terakhir bawaan jsPDF
-        if (docFallback && typeof docFallback.save === "function") {
-          docFallback.save(namaBersih);
-          return true;
-        }
-        throw e;
-      }
+      opsi.forEach(o => {
+        const item = document.createElement('div');
+        item.className = 'modal-emp-item';
+        item.innerHTML = `<div><div>${o.jab}</div><div>${o.nama}</div></div>`;
+        item.onclick = () => {
+          document.getElementById('selectPejabat').value = o.nama;
+          document.getElementById('pejabatTerpilihLabel').textContent = o.nama;
+          document.getElementById('nipPejabat').value = o.nip;
+          tutupModal('modalPilihPejabat');
+        };
+        listEl.appendChild(item);
+      });
+      const modal = document.getElementById('modalPilihPejabat');
+      modal.classList.add('open', 'calendar-popover');
+      document.body.classList.add('modal-open');
     }
 
-    function bukaWhatsAppAman(nomorTujuan, pesanTeks) {
-      const nomor = nomorTujuan ? String(nomorTujuan).replace(/\D/g, "") : "";
-      const urlWa = nomor
-        ? `https://wa.me/${nomor}?text=${encodeURIComponent(pesanTeks)}`
-        : `https://wa.me/?text=${encodeURIComponent(pesanTeks)}`;
-
-      // Gunakan tag <a> sementara agar WebView mengizinkan intent eksternal ke WhatsApp
-      const link = document.createElement("a");
-      link.href = urlWa;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    function tutupModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+      document.body.classList.remove('modal-open');
     }
 
-    async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
-      const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
-      const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
-      let file;
-      try {
-        file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
-      } catch (e) {
-        file = null;
-      }
-
-      // 1. Untuk HP/APK yang mendukung Web Share API untuk file
-      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            title: namaFileBersih.replace(/\.pdf$/i, ""),
-            text: pesanWa,
-            files: [file]
-          });
-          return true;
-        } catch (err) {
-          if (err && err.name === "AbortError") return false;
-        }
-      }
-
-      // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
-      simpanPdfAman(pdfBlob, namaFileBersih);
-      bukaWhatsAppAman("", pesanWa);
-      return true;
-    }
-
-    async function unduhPdfSptPersisIndex7(mode = "download") {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("Library pembuat PDF (jsPDF) belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
-        return;
-      }
-      if (!jenisSpt || !daftarPejabat[jenisSpt]) {
-        alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
-        return;
-      }
-
-      const tombol = document.getElementById(mode === "wa" ? "btnShareWaSpt" : "btnDownloadSpt");
-      const inputLampiran = document.getElementById("sptLampiranInput");
-      const files = Array.from(inputLampiran?.files || []);
-      const teksAwal = tombol?.textContent || (mode === "wa" ? "💬 Kirim WA" : "📥 Unduh");
-      try {
-        if (tombol) {
-          tombol.disabled = true;
-          tombol.textContent = files.length ? "Menggabungkan PDF..." : "Membuat PDF...";
-        }
-        const { doc, namaFilePdf } = await buatDokumenPdfSpt();
-        const namaFileBersih = namaFilePdf.replace(/(\.pdf)+$/i, "") + ".pdf";
-
-        let pdfBlob;
-        if (!files.length) {
-          pdfBlob = doc.output("blob");
-        } else {
-          const gabunganBytes = await gabungkanSptDenganLampiran(doc, files);
-          pdfBlob = new Blob([gabunganBytes], { type: "application/pdf" });
-          const ukuranKB = (pdfBlob.size / 1024).toFixed(1);
-          const info = document.getElementById("sptLampiranInfo");
-          if (info) info.textContent = `PDF gabungan berhasil dibuat (${ukuranKB} KB).`;
-        }
-
-        if (mode === "wa") {
-          await kirimSptKeWhatsApp(pdfBlob, namaFileBersih);
-        } else {
-          simpanPdfAman(pdfBlob, namaFileBersih, doc);
-        }
-      } catch (error) {
-        console.error("Gagal membuat PDF SPT + lampiran:", error);
-        alert(`Gagal membuat PDF SPT + lampiran. ${error.message || "Periksa file lampiran dan coba lagi."}`);
-      } finally {
-        if (tombol) {
-          tombol.disabled = false;
-          tombol.textContent = teksAwal;
-        }
-      }
-    }
-
-    // =========================================================================
-    // 6. MODUL BARU RILL (RINCIAN BIAYA RIIL — PDF F4, TANPA ESELON, 7 ITEM)
-    // =========================================================================
-    const RILL_ITEMS_CONFIG = [
-      { no: 1, label: "Uang Harian", unitLabel: "hari", hasQty: true },
-      { no: 2, label: "Representase", unitLabel: "hari", hasQty: false },
-      { no: 3, label: "Transport dari Tempat Kedudukan Ke Bandara dan dari Bandara ke Tempat Tujuan (PP)", unitLabel: "PP", hasQty: false },
-      { no: 4, label: "Transport", unitLabel: "kali", hasQty: false },
-      { no: 5, label: "Tiket (PP)", unitLabel: "PP", hasQty: false },
-      { no: 6, label: "Penginapan", unitLabel: "hari", isHotel: true, hasQty: true },
-      { no: 7, label: "Kontribusi", unitLabel: "kali", hasQty: false }
+    // =========================================================
+    // 7. MODUL RILL (7 POIN BIAYA & SINKRONISASI SPT)
+    // =========================================================
+    const RILL_ITEMS = [
+      { id: 'uang_harian', label: 'Uang Harian', hasQty: true, unit: 'hari', tarif: 380000, qty: 1 },
+      { id: 'representasi', label: 'Uang Representasi', hasQty: false, unit: 'hari', tarif: 0, qty: 1 },
+      { id: 'tiket_pp', label: 'Tiket Pesawat / Transportasi (PP)', hasQty: false, unit: 'ls', tarif: 0, qty: 1 },
+      { id: 'airport_tax', label: 'Airport Tax', hasQty: false, unit: 'ls', tarif: 0, qty: 1 },
+      { id: 'transport_lokal', label: 'Transportasi Lokal / Taksi / BBM', hasQty: false, unit: 'ls', tarif: 0, qty: 1 },
+      { id: 'penginapan', label: 'Biaya Penginapan', hasQty: true, unit: 'malam', tarif: 0, qty: 0, isHotel: true, tanpaBukti: true },
+      { id: 'lain_lain', label: 'Biaya Lain-lain', hasQty: false, unit: 'ls', tarif: 0, qty: 1 }
     ];
 
-    let rillState = {
-      selectedEmpId: null,
-      items: RILL_ITEMS_CONFIG.map(cfg => ({
-        no: cfg.no,
-        satuan: 0,
-        qty: cfg.hasQty ? (cfg.no === 1 ? 1 : 0) : 1,
-        tanpaBuktiHotel: cfg.no === 6 ? true : false
-      }))
-    };
-
     function formatRupiah(num) {
-      const val = Math.round(Number(num) || 0);
-      return val.toLocaleString("id-ID");
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     }
 
-    function parseAngkaInput(val) {
-      return Number(String(val || "").replace(/[^\d]/g, "")) || 0;
+    function renderRillCostList() {
+      const container = document.getElementById('rillCostContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      RILL_ITEMS.forEach((item, idx) => {
+        const sub = item.hasQty ? (item.tarif * item.qty) : item.tarif;
+        const row = document.createElement('div');
+        row.className = 'rill-cost-row';
+        row.innerHTML = `
+          <div class="rill-cost-head">
+            <span>${item.label}</span>
+            <span style="font-size:10.5px;opacity:.75;">${item.unit}</span>
+          </div>
+          <div class="rill-cost-inputs ${item.hasQty ? '' : 'no-qty'}">
+            <input type="number" class="glass-input" value="${item.tarif || ''}" placeholder="Tarif (Rp)" oninput="updateRillItem(${idx}, 'tarif', this.value)" />
+            ${item.hasQty ? `<input type="number" class="glass-input" value="${item.qty}" placeholder="Jml" min="0" oninput="updateRillItem(${idx}, 'qty', this.value)" />` : ''}
+            <div class="rill-subtotal-pill" id="rillSub_${idx}">${formatRupiah(sub)}</div>
+          </div>
+          ${item.isHotel ? `
+            <div class="rill-hotel-toggle">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" ${item.tanpaBukti ? 'checked' : ''} onchange="updateRillItem(${idx}, 'tanpaBukti', this.checked)" />
+                Tanpa Bukti Hotel (Berlaku Aturan 30%)
+              </label>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(row);
+      });
     }
 
-    function applyOs27Theme(mode) {
-      document.documentElement.setAttribute("data-theme", mode);
-      const knob = document.getElementById("os27ThemeKnob");
-      if (knob) knob.textContent = mode === "dark" ? "🌙" : "☀️";
-      try { localStorage.setItem("onitu_os27_theme", mode); } catch (_) {}
-    }
-    function toggleOs27Theme() {
-      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      applyOs27Theme(cur === "dark" ? "light" : "dark");
-    }
-    (function initSavedTheme() {
-      try {
-        const saved = localStorage.getItem("onitu_os27_theme") || "light";
-        applyOs27Theme(saved);
-      } catch (_) {}
-    })();
-
-    function switchOnituModule(mod) {
-  const wsDash = document.getElementById("workspaceDash");
-  const wsPegawai = document.getElementById("workspacePegawai");
-  const wsSpt = document.getElementById("workspaceSpt");
-  const wsRill = document.getElementById("workspaceRill");
-  const wsLhp = document.getElementById("workspaceLhp");
-
-  if (wsDash) wsDash.classList.toggle("workspace-hidden", mod !== "DASH");
-  if (wsPegawai) wsPegawai.classList.toggle("workspace-hidden", mod !== "PEGAWAI");
-  if (wsSpt) wsSpt.classList.toggle("workspace-hidden", mod !== "SPT");
-  if (wsRill) wsRill.classList.toggle("workspace-hidden", mod !== "RILL");
-  if (wsLhp) wsLhp.classList.toggle("workspace-hidden", mod !== "LHP");
-
-  document.body.classList.toggle("home-no-scroll", mod === "DASH");
-
-  document.getElementById("navBtnDash")?.classList.toggle("active", mod === "DASH");
-  document.getElementById("navBtnPegawai")?.classList.toggle("active", mod === "PEGAWAI");
-  document.getElementById("navBtnSpt")?.classList.toggle("active", mod === "SPT");
-  document.getElementById("navBtnRill")?.classList.toggle("active", mod === "RILL");
-  document.getElementById("navBtnLhp")?.classList.toggle("active", mod === "LHP");
-
-  if (mod === "PEGAWAI") {
-    if (typeof renderMasterPegawaiV53 === "function") renderMasterPegawaiV53();
-  } else if (mod === "RILL") {
-    sinkronkanDataSptKeRill();
-    renderRillDropdowns();
-    renderRillCostForm();
-  } else if (mod === "LHP") {
-    sinkronkanDataSptKeRill();
-    isiUlangDataLhp();
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-    document.addEventListener("DOMContentLoaded", function() {
-      document.body.classList.add("home-no-scroll");
-    });
-
-    function isiUlangDataLhp() {
-      const val = id => document.getElementById(id)?.value || "";
-      const set = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ""; };
-      set("lhpTujuan", val("tempatTujuan") || "Kota Kendari");
-      set("lhpBerangkat", val("tglBerangkat"));
-      set("lhpKembali", val("tglKembali"));
-      set("lhpMaksud", val("maksudPerjalanan"));
-      set("lhpTanggal", new Date().toLocaleDateString("id-ID", { day:"2-digit", month:"long", year:"numeric" }));
-      const dasar = Array.from(document.querySelectorAll("#dasarSuratContainer .dasar-input-inline"))
-        .map(el => el.value.trim()).filter(Boolean).map((v,i) => `${i+1}. ${v}`).join("\n");
-      set("lhpDasar", dasar);
-      const pegawaiTerpilih = (typeof selectedIds !== "undefined" ? selectedIds : [])
-        .map(id => masterPegawai.find(p => String(p.id) === String(id))).filter(Boolean);
-      set("lhpNama", pegawaiTerpilih.map(p => p.nama).join(", "));
-      const jabatan = [...new Set(pegawaiTerpilih.map(p => p.jabatan).filter(Boolean))];
-      set("lhpJabatan", jabatan.join(", "));
-    }
-
-    function unduhPdfLhp() {
-      if (!window.jspdf?.jsPDF) { alert("Pustaka PDF belum tersedia. Periksa koneksi internet lalu coba lagi."); return; }
-      const get = id => (document.getElementById(id)?.value || "").trim();
-      const required = ["lhpHasil", "lhpCapaian", "lhpSaran"];
-      const missing = required.filter(id => !get(id));
-      if (missing.length) { alert("Lengkapi bagian III. Hasil, IV. Manfaat yang diperoleh, dan V. Kesimpulan dan Saran sebelum mencetak LHP."); return; }
-      if (!get("lhpNama")) { alert("Pilih pegawai yang ditugaskan pada modul SPT terlebih dahulu."); return; }
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const pageW = 210, left = 20, right = 190;
-      let y = 18;
-      const line = (label, value) => {
-        doc.setFont("helvetica", "bold"); doc.text(label, left, y);
-        doc.setFont("helvetica", "normal");
-        const lines = doc.splitTextToSize(value || "-", 115);
-        doc.text(lines, 72, y); y += Math.max(7, lines.length * 5.5);
-      };
-      const section = (title, value) => {
-        y += 2; doc.setFont("helvetica", "bold"); doc.text(title, left, y); y += 6;
-        doc.setFont("helvetica", "normal");
-        const lines = doc.splitTextToSize(value || "-", 170);
-        lines.forEach(txt => { if (y > 275) { doc.addPage(); y = 20; } doc.text(txt, left, y); y += 5.2; });
-        y += 4;
-      };
-      doc.setFont("helvetica", "bold"); doc.setFontSize(14);
-      doc.text("LAPORAN HASIL PERJALANAN DINAS", pageW/2, y, { align:"center" }); y += 7;
-      doc.setFontSize(10); doc.setFont("helvetica", "normal");
-      doc.text("BAPPEDA LITBANG KAB. KOLAKA TIMUR", pageW/2, y, { align:"center" }); y += 5;
-      doc.setDrawColor(40); doc.line(left, y, right, y); y += 9;
-      doc.setFontSize(10);
-      line("Nama Pelaksana", get("lhpNama"));
-      line("Jabatan", get("lhpJabatan"));
-      line("Tempat Tujuan", get("lhpTujuan"));
-      line("Tanggal Berangkat", get("lhpBerangkat"));
-      line("Tanggal Kembali", get("lhpKembali"));
-      line("Tanggal Laporan", get("lhpTanggal"));
-      section("I. DASAR", get("lhpDasar"));
-      section("II. MAKSUD DAN TUJUAN", get("lhpMaksud"));
-      section("III. HASIL", get("lhpHasil"));
-      section("IV. MANFAAT YANG DIPEROLEH", get("lhpCapaian"));
-      section("V. KESIMPULAN DAN SARAN", get("lhpSaran"));
-      if (y > 245) { doc.addPage(); y = 20; }
-      y += 8; doc.text("Tirawuta, " + (get("lhpTanggal") || "........................"), right, y, { align:"right" });
-      y += 8; doc.text("Pelaksana Perjalanan Dinas,", right, y, { align:"right" });
-      y += 24; doc.setFont("helvetica", "bold"); doc.text(get("lhpNama"), right, y, { align:"right" });
-      doc.setFont("helvetica", "normal");
-      const safe = (get("lhpNama") || "Pelaksana").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"");
-      doc.save(`LHP_${safe || "Perjalanan_Dinas"}.pdf`);
-    }
-
-    function getJumlahHariSptAngka() {
-      const t1Val = document.getElementById("tglBerangkat")?.value;
-      const t2Val = document.getElementById("tglKembali")?.value;
-      if (!t1Val || !t2Val) return 1;
-      const [y1, m1, d1] = t1Val.split("-").map(Number);
-      const [y2, m2, d2] = t2Val.split("-").map(Number);
-      const t1 = new Date(y1, m1 - 1, d1);
-      const t2 = new Date(y2, m2 - 1, d2);
-      if (isNaN(t1) || isNaN(t2) || t2 < t1) return 1;
-      return Math.round((t2 - t1) / 86400000) + 1;
-    }
-
-    function sinkronkanDataSptKeRill(forceOverwrite = false) {
-      const tujuan = document.getElementById("tempatTujuan")?.value || "Kota Kendari";
-      const maksud = document.getElementById("maksudPerjalanan")?.value.trim() || "";
-      const jmlHari = getJumlahHariSptAngka();
-      const lamaFormatRill = `${jmlHari} (${terbilang(jmlHari).trim()}) hari`;
-
-      const elBerangkat = document.getElementById("rillBerangkat");
-      const elTujuan = document.getElementById("rillTujuan");
-      const elLama = document.getElementById("rillLama");
-      const elMaksud = document.getElementById("rillMaksud");
-
-      if (elBerangkat) elBerangkat.value = "Tirawuta";
-      if (elTujuan) elTujuan.value = tujuan;
-      if (elLama) elLama.value = lamaFormatRill;
-      if (elMaksud) elMaksud.value = maksud;
-
-      // Item 1 (Uang Harian) otomatis mengikuti jumlah hari perjalanan dinas
-      const itemUangHarian = rillState.items.find(it => it.no === 1);
-      if (itemUangHarian) {
-        itemUangHarian.qty = jmlHari;
-      }
-
-      // Item 6 (Penginapan) otomatis (jmlHari - 1) malam/hari dan otomatis ceklist Tanpa Bukti Hotel
-      const itemPenginapan = rillState.items.find(it => it.no === 6);
-      if (itemPenginapan) {
-        itemPenginapan.qty = Math.max(0, jmlHari - 1);
-        itemPenginapan.tanpaBuktiHotel = true;
-      }
-
-      if (document.getElementById("rillCostContainer")) {
-        renderRillCostForm();
-      }
-      isiUlangDataLhp();
-    }
-
-    function renderRillDropdowns() {
-      const wrapPegawai = document.getElementById("rillPilihPelaksanaWrap");
-      const selPegawai = document.getElementById("rillSelectPegawai");
-      const elBendahara = document.getElementById("rillBendaharaNama");
-      const elKepala = document.getElementById("rillMengetahuiNama");
-      if (!selPegawai) return;
-
-      const terpilihSpt = urutkanPegawaiBerdasarkanKelompok(
-        selectedIds
-          .map(id => masterPegawai.find(p => String(p.id) === String(id)))
-          .filter(Boolean)
-      );
-
-      if (terpilihSpt.length === 0) {
-        if (wrapPegawai) wrapPegawai.style.display = "none";
-        selPegawai.innerHTML = "";
-        selPegawai.value = "";
-        rillState.selectedEmpId = null;
+    function updateRillItem(idx, key, val) {
+      if (key === 'tanpaBukti') {
+        RILL_ITEMS[idx].tanpaBukti = Boolean(val);
       } else {
-        if (wrapPegawai) wrapPegawai.style.display = terpilihSpt.length > 1 ? "block" : "none";
-        selPegawai.innerHTML = terpilihSpt
-          .map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.nama)}</option>`)
-          .join("");
-
-        const adaYangLama = terpilihSpt.some(p => String(p.id) === String(rillState.selectedEmpId));
-        if (!adaYangLama) {
-          rillState.selectedEmpId = String(terpilihSpt[0].id);
-        }
-        selPegawai.value = String(rillState.selectedEmpId);
+        RILL_ITEMS[idx][key] = Number(val) || 0;
       }
+      const item = RILL_ITEMS[idx];
+      const sub = item.hasQty ? (item.tarif * item.qty) : item.tarif;
+      const subEl = document.getElementById(`rillSub_${idx}`);
+      if (subEl) subEl.textContent = formatRupiah(sub);
+    }
 
+    function updateRillDaysFromSpt(days) {
+      const uh = RILL_ITEMS.find(i => i.id === 'uang_harian');
+      if (uh) uh.qty = days;
+      const pg = RILL_ITEMS.find(i => i.id === 'penginapan');
+      if (pg) pg.qty = Math.max(0, days - 1);
+      renderRillCostList();
+    }
+
+    function syncBendaharaDanKepalaBadanRill() {
+      const bend = masterPegawai.find(p => (p.jabatanTambahan || '').toLowerCase().includes('bendahara'));
+      const kb = masterPegawai.find(p => (p.jabatan || '').toLowerCase().includes('kepala badan'));
+      const bendEl = document.getElementById('rillBendaharaNama');
+      const kbEl = document.getElementById('rillMengetahuiNama');
+      if (bendEl) bendEl.value = bend ? bend.nama : 'Belum diatur di Master Pegawai';
+      if (kbEl) kbEl.value = kb ? kb.nama : 'Belum diatur di Master Pegawai';
+    }
+
+    function sinkronkanDataSptKeRill() {
+      const tujuan = document.getElementById('tempatTujuan')?.value || '';
+      const lama = document.getElementById('lamaPerjalanan')?.value || '';
+      const maksud = document.getElementById('maksudPerjalanan')?.value || '';
+
+      if (document.getElementById('rillTujuan')) document.getElementById('rillTujuan').value = tujuan;
+      if (document.getElementById('rillLama')) document.getElementById('rillLama').value = lama;
+      if (document.getElementById('rillMaksud')) document.getElementById('rillMaksud').value = maksud;
+
+      const wrap = document.getElementById('rillPilihPelaksanaWrap');
+      const sel = document.getElementById('rillSelectPegawai');
+      if (!sel) return;
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+
+      const pool = selectedPegawaiIndices.length > 0
+        ? selectedPegawaiIndices.map(i => masterPegawai[i]).filter(Boolean)
+        : masterPegawai;
+
+      pool.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.nama;
+        opt.textContent = p.nama;
+        sel.appendChild(opt);
+      });
+
+      if (wrap) wrap.style.display = pool.length > 0 ? 'block' : 'none';
+      if (prevVal && pool.some(p => p.nama === prevVal)) {
+        sel.value = prevVal;
+      }
       pilihPegawaiRill();
-
-      const bend = getBendaharaAktif();
-      if (elBendahara) {
-        elBendahara.value = bend ? bend.nama : "Otomatis dari Master Pegawai";
-      }
-
-      const kep = getKepalaBadanAktif();
-      if (elKepala) {
-        elKepala.value = kep ? kep.nama : "Otomatis dari Master Pegawai";
-      }
+      if (typeof renderDaftarPelaksanaSPD === 'function') renderDaftarPelaksanaSPD();
     }
 
     function pilihPegawaiRill() {
-      const selPegawai = document.getElementById("rillSelectPegawai");
-      const valId = selPegawai?.value || "";
-      rillState.selectedEmpId = valId || null;
-
-      const emp = valId
-        ? masterPegawai.find(p => String(p.id) === String(valId))
-        : null;
-
-      if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
-      if (document.getElementById("rillPangkat")) document.getElementById("rillPangkat").value = emp?.pangkatGol || "";
-      if (document.getElementById("rillJabatan")) document.getElementById("rillJabatan").value = emp?.jabatan || "";
+      const sel = document.getElementById('rillSelectPegawai');
+      const nama = sel ? sel.value : '';
+      const p = masterPegawai.find(item => item.nama === nama);
+      if (document.getElementById('rillNama')) document.getElementById('rillNama').value = p ? p.nama : nama;
+      if (document.getElementById('rillPangkat')) document.getElementById('rillPangkat').value = p ? `${p.pangkat || '-'} / ${p.gol || '-'}` : '-';
+      if (document.getElementById('rillJabatan')) document.getElementById('rillJabatan').value = p ? (p.jabatan || '-') : '-';
+      const labelBtn = document.getElementById('label-pelaksana-terpilih');
+      if (labelBtn) labelBtn.textContent = nama || 'Pilih Pelaksana SPD...';
     }
 
-    function hitungSubtotalRillItem(it) {
-      const cfg = RILL_ITEMS_CONFIG.find(c => c.no === it.no);
-      const qtyEfektif = cfg?.hasQty ? (Number(it.qty) || 0) : 1;
-      const base = (Number(it.satuan) || 0) * qtyEfektif;
-      if (it.no === 6 && it.tanpaBuktiHotel) {
-        return Math.round(base * 0.3);
-      }
-      return Math.round(base);
+    function sinkronkanDataSptKeLhp() {
+      const dasarText = dasarSuratList.filter(Boolean).map((d, i) => `${i + 1}. ${d}`).join('\n');
+      if (document.getElementById('lhpDasar')) document.getElementById('lhpDasar').value = dasarText;
+      if (document.getElementById('lhpMaksud')) document.getElementById('lhpMaksud').value = document.getElementById('maksudPerjalanan')?.value || '';
+      if (document.getElementById('lhpTujuan')) document.getElementById('lhpTujuan').value = document.getElementById('tempatTujuan')?.value || '';
+      if (document.getElementById('lhpBerangkat')) document.getElementById('lhpBerangkat').value = document.getElementById('tglBerangkat')?.value || '';
+      if (document.getElementById('lhpKembali')) document.getElementById('lhpKembali').value = document.getElementById('tglKembali')?.value || '';
     }
 
-    function renderRillCostForm() {
-      const container = document.getElementById("rillCostContainer");
-      if (!container) return;
+    // =========================================================
+    // 8. DATA PEGAWAI (POPUP & CRUD)
+    // =========================================================
+    function updateStatistikPegawai() {
+      const total = masterPegawai.length;
+      const pns = masterPegawai.filter(p => p.status === 'PNS').length;
+      const pppkPenuh = masterPegawai.filter(p => p.status === 'PPPK Penuh Waktu').length;
+      const pppkParuh = masterPegawai.filter(p => p.status === 'PPPK Paruh Waktu').length;
 
-      container.innerHTML = RILL_ITEMS_CONFIG.map((cfg, idx) => {
-        const it = rillState.items[idx];
-        const subtotal = hitungSubtotalRillItem(it);
-        const satuanStr = it.satuan ? formatRupiah(it.satuan) : "";
-        const qtyStr = cfg.hasQty ? (it.qty ?? 0) : 1;
-
-        return `
-          <div class="rill-cost-row">
-            <div class="rill-cost-head">
-              <span>${escapeHtml(cfg.label)}</span>
-              ${cfg.isHotel && it.tanpaBuktiHotel ? `<span style="font-size:10px; padding:1px 6px; border-radius:99px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">30%</span>` : ""}
-            </div>
-            <div class="rill-cost-inputs ${cfg.hasQty ? '' : 'no-qty'}">
-              <input type="text" class="glass-input" inputmode="numeric" placeholder="Tarif (Rp)"
-                value="${satuanStr}"
-                oninput="updateRillItemSatuan(${idx}, this)" />
-              ${cfg.hasQty ? `
-                <input type="number" class="glass-input" min="0" step="1" placeholder="Jml"
-                  title="Jumlah ${cfg.unitLabel}"
-                  value="${qtyStr}"
-                  ${cfg.no === 1 ? 'readonly' : ''}
-                  ${cfg.no === 1 ? '' : `oninput="updateRillItemQty(${idx}, this.value)"`} />
-              ` : ''}
-              <div class="rill-subtotal-pill" id="rillSub_${cfg.no}">Rp ${formatRupiah(subtotal)}</div>
-            </div>
-            ${cfg.isHotel ? `
-              <div class="rill-hotel-toggle">
-                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
-                  <input type="checkbox" ${it.tanpaBuktiHotel ? "checked" : ""} onchange="toggleRillHotel30(${idx}, this.checked)" />
-                  <span>Tanpa Bukti Hotel (Otomatis 30%)</span>
-                </label>
-                <span id="rillHotelNote" style="font-size:10.5px; opacity:.85;">${it.tanpaBuktiHotel ? "Dihitung 30%" : "Dihitung 100%"}</span>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
-
-      updateRillGrandTotal();
+      ['statTotal', 'dashStatTotal'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = total; });
+      ['statPns', 'dashStatPns'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pns; });
+      ['statPppkPenuh', 'dashStatPppkPenuh'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pppkPenuh; });
+      ['statPppkParuh', 'dashStatPppkParuh'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = pppkParuh; });
     }
 
-    function updateRillItemSatuan(idx, inputEl) {
-      const angka = parseAngkaInput(inputEl.value);
-      rillState.items[idx].satuan = angka;
-      inputEl.value = angka ? formatRupiah(angka) : "";
-      const sub = hitungSubtotalRillItem(rillState.items[idx]);
-      const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
-      if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
-      updateRillGrandTotal();
+    function setFilterPegawaiPopup(filter, btnEl) {
+      currentFilterPegawaiPopup = filter;
+      document.querySelectorAll('.popup-stat-filter').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderMasterPegawaiPopup();
     }
 
-    function updateRillItemQty(idx, val) {
-      rillState.items[idx].qty = Math.max(0, Number(val) || 0);
-      const sub = hitungSubtotalRillItem(rillState.items[idx]);
-      const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
-      if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
-      updateRillGrandTotal();
-    }
+    function renderMasterPegawaiPopup() {
+      const listEl = document.getElementById('v53MasterList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
 
-    function toggleRillHotel30(idx, checked) {
-      rillState.items[idx].tanpaBuktiHotel = !!checked;
-      renderRillCostForm();
-    }
+      const filtered = masterPegawai.map((p, idx) => ({ ...p, _idx: idx }))
+        .filter(p => currentFilterPegawaiPopup === 'ALL' || p.status === currentFilterPegawaiPopup);
 
-    function updateRillGrandTotal() {
-      const total = rillState.items.reduce((sum, it) => sum + hitungSubtotalRillItem(it), 0);
-      const elTotal = document.getElementById("rillGrandTotalText");
-      const elTerbilang = document.getElementById("rillTerbilangText");
-      if (elTotal) elTotal.textContent = `Rp ${formatRupiah(total)}`;
-      if (elTerbilang) {
-        elTerbilang.textContent = total > 0
-          ? `Terbilang: ${terbilang(total)} Rupiah`
-          : "Terbilang: Nol Rupiah";
-      }
-      return total;
-    }
-
-    function resetBiayaRill() {
-      const jmlHari = getJumlahHariSptAngka();
-      rillState.items.forEach(it => {
-        it.satuan = 0;
-        if (it.no === 1) {
-          it.qty = jmlHari;
-        } else if (it.no === 6) {
-          it.qty = Math.max(0, jmlHari - 1);
-          it.tanpaBuktiHotel = true;
-        } else {
-          it.qty = 1;
-        }
-      });
-      renderRillCostForm();
-    }
-
-    function getRillPayloadData() {
-      const empId = document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || "";
-      const emp = masterPegawai.find(p => String(p.id) === String(empId)) || null;
-      const bend = getBendaharaAktif();
-      const kep = getKepalaBadanAktif();
-      const total = rillState.items.reduce((sum, it) => sum + hitungSubtotalRillItem(it), 0);
-
-      const t1Val = document.getElementById("tglBerangkat")?.value || "";
-      const t2Val = document.getElementById("tglKembali")?.value || "";
-      const tglSptVal = document.getElementById("tglDitetapkan")?.value || "";
-      const noTengah = (document.getElementById("nomorUrutSpt")?.value || "").trim();
-      const tahun = tglSptVal ? String(tglSptVal).slice(0, 4) : String(new Date().getFullYear());
-      const kode = kecamatanDalamDaerah.includes(document.getElementById("tempatTujuan")?.value || "") ? "ST.DD" : "ST.DL";
-      const nomorSptLengkap = noTengah
-        ? `800.1.11.1/${noTengah}/${kode}/BAPPEDA/${tahun}`
-        : `800.1.11.1/        /${kode}/BAPPEDA/${tahun}`;
-
-      const dasarValid = Array.from(document.querySelectorAll("#dasarSuratContainer .dasar-input-inline"))
-        .map(el => el.value.trim())
-        .filter(Boolean);
-      const daftarPenandatangan = daftarPejabat[jenisSpt] || [];
-      const indeksPenandatangan = Number(document.getElementById("selectPejabat")?.value || 0);
-      const pejabatSpt = daftarPenandatangan[indeksPenandatangan] || daftarPenandatangan[0] || null;
-
-      return {
-        nomorSptLengkap,
-        tanggalSpt: tglSptVal ? formatTanggalIndo(tglSptVal) : formatTanggalIndo(formatIsoLocal(new Date())),
-        nama: emp?.nama || document.getElementById("rillNama")?.value || "",
-        nip: emp?.nip || "",
-        pangkatGol: emp?.pangkatGol || document.getElementById("rillPangkat")?.value || "",
-        jabatan: emp?.jabatan || document.getElementById("rillJabatan")?.value || "",
-        eselon: emp?.eselon || emp?.extra_data?.eselon || emp?.tingkatEselon || "",
-        tempatBerangkat: document.getElementById("rillBerangkat")?.value || "Tirawuta",
-        tempatTujuan: document.getElementById("rillTujuan")?.value || document.getElementById("tempatTujuan")?.value || "Kota Kendari",
-        tglBerangkat: t1Val ? formatTanggalIndo(t1Val) : "",
-        tglKembali: t2Val ? formatTanggalIndo(t2Val) : "",
-        tglBerangkatIso: t1Val,
-        tglKembaliIso: t2Val,
-        lamaPerjalanan: document.getElementById("rillLama")?.value || "",
-        maksudPerjalanan: document.getElementById("rillMaksud")?.value || document.getElementById("maksudPerjalanan")?.value || "",
-        dasarSurat: dasarValid,
-        lhpHasil: (document.getElementById("lhpHasil")?.value || "").trim(),
-        lhpCapaian: (document.getElementById("lhpCapaian")?.value || "").trim(),
-        lhpSaran: (document.getElementById("lhpSaran")?.value || "").trim(),
-        // Identitas pejabat dipisahkan berdasarkan fungsi dokumen.
-        bendahara: bend ? { nama: bend.nama, nip: bend.nip || "", pangkatGol: bend.pangkatGol || "", jabatan: bend.jabatan || "" } : { nama: "", nip: "" },
-        mengetahui: kep ? { nama: kep.nama, nip: kep.nip || "", pangkatGol: kep.pangkatGol || "", jabatan: kep.jabatan || "" } : { nama: "", nip: "" },
-        penandatanganSpt: pejabatSpt ? {
-          kategori: jenisSpt,
-          label: pejabatSpt.label || "",
-          nama: jenisTtd === "BASAH" ? (pejabatSpt.namaBasah || pejabatSpt.namaTte || "") : (pejabatSpt.namaTte || pejabatSpt.namaBasah || ""),
-          namaBasah: pejabatSpt.namaBasah || pejabatSpt.namaTte || "",
-          namaTte: pejabatSpt.namaTte || pejabatSpt.namaBasah || "",
-          nip: pejabatSpt.nip || "",
-          pangkat: pejabatSpt.pangkat || "",
-          jabatan: pejabatSpt.jabatan || "",
-          jenisTandaTangan: jenisTtd
-        } : null,
-        items: rillState.items.map((it, idx) => ({
-          no: it.no,
-          label: RILL_ITEMS_CONFIG[idx].label,
-          unitLabel: RILL_ITEMS_CONFIG[idx].unitLabel,
-          hasQty: RILL_ITEMS_CONFIG[idx].hasQty,
-          satuan: Number(it.satuan) || 0,
-          qty: Number(it.qty) || 0,
-          tanpaBuktiHotel: !!it.tanpaBuktiHotel,
-          subtotal: hitungSubtotalRillItem(it)
-        })),
-        total,
-        terbilang: total > 0 ? `${terbilang(total)} Rupiah` : "Nol Rupiah",
-                pegawaiList: urutkanPegawaiBerdasarkanKelompok(
-          selectedIds
-            .map(id => masterPegawai.find(p => String(p.id) === String(id)))
-            .filter(Boolean)
-        ).map(p => ({
-            nama: p.nama || "",
-            nip: p.nip || ""
-        })),
-
-        savedAt: new Date().toISOString()
-    };
-		
-}
-
-function bukaDokumenHtml(fileName) {
-      try {
-        const payload = getRillPayloadData();
-        localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
-        sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
-      } catch (e) {
-        console.warn("Gagal menyimpan payload ke storage:", e);
-      }
-      window.open(fileName, "_blank");
-    }
-
-    // =========================================================================
-    // 7. KELOLA MASTER PEGAWAI (POPUP PICKER + FILTER + CRUD SUPABASE)
-    // =========================================================================
-    const URUTAN_KELOMPOK_JABATAN = [
-      "Kepala Badan",
-      "Sekretaris",
-      "Kepala Bidang",
-      "Kepala Sub Bagian",
-      "Fungsional Perencana",
-      "Pelaksana/Staf PNS",
-      "PPPK Penuh Waktu",
-      "PPPK Paruh Waktu"
-    ];
-
-    let activePopupPegawaiFilter = "ALL";
-    let popupPegawaiSearchQuery = "";
-
-    function detectGroupV53(emp) {
-      const explicitGroup = String(emp?.extra_data?.employee_group || emp?.employee_group || "").trim();
-      if (explicitGroup && URUTAN_KELOMPOK_JABATAN.includes(explicitGroup)) return explicitGroup;
-
-      const status = String(emp?.status || "").trim();
-      const jab = String(emp?.jabatan || "").toLowerCase();
-
-      if (status === "PPPK Paruh Waktu") return "PPPK Paruh Waktu";
-      if (status === "PPPK Penuh Waktu") return "PPPK Penuh Waktu";
-      if (jab.includes("kepala bappeda") || jab.includes("kepala badan")) return "Kepala Badan";
-      if (jab.includes("sekretaris")) return "Sekretaris";
-      if (jab.includes("kepala bidang")) return "Kepala Bidang";
-      if (jab.includes("kepala sub bagian") || jab.includes("kasubag")) return "Kepala Sub Bagian";
-      if (jab.includes("fungsional perencana") || jab.includes("perencana ahli")) return "Fungsional Perencana";
-      return "Pelaksana/Staf PNS";
-    }
-
-        function urutkanPegawaiBerdasarkanKelompok(daftar) {
-      return [...daftar].sort((a, b) => {
-        const gA = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(a));
-        const gB = URUTAN_KELOMPOK_JABATAN.indexOf(detectGroupV53(b));
-        const idxA = gA === -1 ? 99 : gA;
-        const idxB = gB === -1 ? 99 : gB;
-        if (idxA !== idxB) return idxA - idxB;
-
-        const nipA = String(a.nip || "").replace(/\s+/g, "");
-        const nipB = String(b.nip || "").replace(/\s+/g, "");
-        if (nipA && nipB) return nipA.localeCompare(nipB);
-        if (nipA) return -1;
-        if (nipB) return 1;
-        return String(a.nama || "").localeCompare(String(b.nama || ""));
-      });
-    }
-
-          function setFilterPegawaiPopup(filterKey, btnEl) {
-      activePopupPegawaiFilter = filterKey || "ALL";
-      document.querySelectorAll(".popup-stat-filter").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderMasterPegawaiV53();
-    }
-
-
-    function bukaMasterPegawaiV53() {
-      const modal = document.getElementById("v53MasterModal");
-      if (!modal) return;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      updateStatistik();
-      renderMasterPegawaiV53();
-      const dialog = modal.querySelector(".v53-master-dialog");
-      const anchor = document.getElementById("btnNavDataPegawai");
-      requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, anchor, "below"));
-    }
-
-    function tutupMasterPegawaiV53() {
-      const modal = document.getElementById("v53MasterModal");
-      if (!modal) return;
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
-function nilaiGolonganPNS(gol) {
-  const s = String(gol || "").toUpperCase();
-  const match = s.match(/\b(IV|III|II|I)\s*\/\s*([A-E])\b/);
-  if (!match) return 0;
-  const tingkat = { IV: 40, III: 30, II: 20, I: 10 }[match[1]] || 0;
-  const ruang = { E: 5, D: 4, C: 3, B: 2, A: 1 }[match[2]] || 0;
-  return tingkat + ruang;
-}
-
-function nilaiGolonganPPPK(gol) {
-  const s = String(gol || "").toUpperCase();
-  const match = s.match(/GOL\.?\s*(XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\b/);
-  if (!match) return 0;
-  const map = {
-    I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9,
-    X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16, XVII: 17
-  };
-  return map[match[1]] || 0;
-}
-
-function bersihNip(nip) {
-  return String(nip || "").replace(/\D/g, "");
-}
-    function renderMasterPegawaiV53() {
-      const list = document.getElementById("v53MasterList");
-      if (!list) return;
-
-      const isPppkPenuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Penuh Waktu";
-      const isPppkParuh = p => String(p?.extra_data?.employee_group || p?.status || "") === "PPPK Paruh Waktu";
-
-      const q = popupPegawaiSearchQuery.trim().toLowerCase();
-      const filtered = masterPegawai.filter(p => {
-        if (activePopupPegawaiFilter === "PNS" && (isPppkPenuh(p) || isPppkParuh(p))) return false;
-        if (activePopupPegawaiFilter === "PPPK Penuh Waktu" && !isPppkPenuh(p)) return false;
-        if (activePopupPegawaiFilter === "PPPK Paruh Waktu" && !isPppkParuh(p)) return false;
-        if (q) {
-          const hay = `${p.nama || ""} ${p.nip || ""} ${p.jabatan || ""} ${p.pangkatGol || ""}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-filtered.sort((a, b) => {
-  const grpA = String(detectGroupV53(a) || "").toLowerCase();
-  const grpB = String(detectGroupV53(b) || "").toLowerCase();
-
-  const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
-  const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
-
-  const isPppkPenuhA = grpA.includes("pppk penuh");
-  const isPppkPenuhB = grpB.includes("pppk penuh");
-  const isPppkParuhA = grpA.includes("pppk paruh");
-  const isPppkParuhB = grpB.includes("pppk paruh");
-
-  if (!isPppkPenuhA && !isPppkParuhA && !isPppkPenuhB && !isPppkParuhB) {
-    // Sama-sama PNS
-    const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
-    if (diff !== 0) return diff;
-  } else if (isPppkPenuhA && isPppkPenuhB) {
-    // Sama-sama PPPK Penuh Waktu
-    const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
-    if (diff !== 0) return diff;
-  }
-
-  return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-});
-      const grouped = Object.fromEntries(URUTAN_KELOMPOK_JABATAN.map(g => [g, []]));
+      const groups = {};
       filtered.forEach(p => {
-        const g = detectGroupV53(p);
-        if (!grouped[g]) grouped[g] = [];
-        grouped[g].push(p);
+        const g = (p.jabatan || '').toLowerCase().includes('kepala badan') ? 'Kepala Badan' :
+                  (p.jabatan || '').toLowerCase().includes('sekretaris') ? 'Sekretaris' :
+                  (p.jabatan || '').toLowerCase().includes('kepala bidang') ? 'Kepala Bidang' :
+                  (p.jabatan || '').toLowerCase().includes('kepala sub bagian') ? 'Kepala Sub Bagian' :
+                  p.status;
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(p);
       });
 
-Object.keys(grouped).forEach(namaKelompok => {
-  const k = namaKelompok.toLowerCase();
-  grouped[namaKelompok].sort((a, b) => {
-    const golA = a.pangkatGol || a.pangkat_gol || a.pangkat_golongan || "";
-    const golB = b.pangkatGol || b.pangkat_gol || b.pangkat_golongan || "";
-    if (k.includes("paruh")) {
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-    } else if (k.includes("pppk")) {
-      const diff = nilaiGolonganPPPK(golB) - nilaiGolonganPPPK(golA);
-      if (diff !== 0) return diff;
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
-    } else {
-      const diff = nilaiGolonganPNS(golB) - nilaiGolonganPNS(golA);
-      if (diff !== 0) return diff;
-      return bersihNip(a.nip).localeCompare(bersihNip(b.nip));
+      Object.entries(groups).forEach(([gName, items]) => {
+        const card = document.createElement('div');
+        card.className = 'v53-group';
+        card.innerHTML = `<h3>${gName}</h3>`;
+        items.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'v53-emp-row';
+          row.innerHTML = `
+            <div>
+              <div class="v53-emp-name">${p.nama}</div>
+              <div class="v53-emp-meta">${p.nip || '-'} • ${p.gol || '-'} • ${p.jabatan || '-'}</div>
+            </div>
+            <div class="v53-actions">
+              <button type="button" onclick="bukaFormMasterV53(${p._idx})">Edit</button>
+              <button type="button" class="danger" onclick="hapusMasterV53(${p._idx})">Hapus</button>
+            </div>
+          `;
+          card.appendChild(row);
+        });
+        listEl.appendChild(card);
+      });
     }
-  });
-});
-      const groupsToShow = URUTAN_KELOMPOK_JABATAN.filter(g => grouped[g].length > 0);
-      if (groupsToShow.length === 0) {
-        list.innerHTML = `<div class="assigned-empty-state" style="margin:12px 0;">Tidak ada pegawai yang sesuai filter.</div>`;
-        return;
+
+    function sinkronGolonganStatus() {
+      const status = document.getElementById('v53Status').value;
+      const golSel = document.getElementById('v53Gol');
+      golSel.innerHTML = '<option value="-">-</option>';
+      if (status === 'PNS') {
+        Object.keys(DAFTAR_PANGKAT_PNS).forEach(g => {
+          golSel.innerHTML += `<option value="${g}">${g} - ${DAFTAR_PANGKAT_PNS[g]}</option>`;
+        });
+      } else if (status === 'PPPK Penuh Waktu') {
+        DAFTAR_GOL_PPPK.forEach(g => {
+          golSel.innerHTML += `<option value="${g}">${g}</option>`;
+        });
       }
-
-      list.innerHTML = groupsToShow.map(g => `
-        <div class="v53-group">
-          <h3>${escapeHtml(g)}</h3>
-          ${grouped[g].map(p => {
-            const masterIdx = masterPegawai.findIndex(x => String(x.id) === String(p.id));
-            const jabTamb = getJabatanTambahanPegawai(p);
-            const badgeBend = jabTamb === "Bendahara Pengeluaran"
-              ? `<span class="badge-bendahara">Bendahara</span>`
-              : "";
-            return `
-              <div class="v53-emp-row">
-                <div style="min-width:0;">
-                  <div class="v53-emp-name">${escapeHtml(p.nama)}${badgeBend}</div>
-                  <div class="v53-emp-meta">
-                    NIP. ${escapeHtml(p.nip || "-")} • ${escapeHtml(p.pangkatGol || "-")}<br>
-                    ${escapeHtml(p.jabatan || "-")}
-                  </div>
-                </div>
-                <div class="v53-actions">
-                  <button type="button" onclick="bukaFormMasterV53(${masterIdx})">Edit</button>
-                  <button type="button" class="danger" onclick="hapusPegawaiV53(${masterIdx})">Hapus</button>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `).join("");
     }
 
-    function bukaFormMasterV53(index) {
-      const overlay = document.getElementById("v53FormOverlay");
-      if (!overlay) return;
-
-      document.getElementById("v53EditIndex").value = String(index);
-      const isEdit = index >= 0 && masterPegawai[index];
-      document.getElementById("v53FormTitle").textContent = isEdit ? "Edit Data Pegawai" : "Tambah Pegawai";
-
-      if (isEdit) {
-        const p = masterPegawai[index];
-        document.getElementById("v53Nama").value = p.nama || "";
-        document.getElementById("v53Nip").value = p.nip || "";
-        document.getElementById("v53Group").value = detectGroupV53(p);
-        document.getElementById("v53Pangkat").value = p.pangkatGol || "";
-        document.getElementById("v53Jabatan").value = p.jabatan || "";
-        document.getElementById("v53JabatanTambahan").value = getJabatanTambahanPegawai(p);
-        document.getElementById("v53Eselon").value = p.eselon || p?.extra_data?.eselon || "";
+    function bukaFormMasterV53(idx) {
+      document.getElementById('v53EditIndex').value = idx;
+      document.getElementById('v53FormTitle').textContent = idx >= 0 ? '🧑‍💼 Edit Data Pegawai' : '🧑‍💼 Tambah Pegawai Baru';
+      if (idx >= 0 && masterPegawai[idx]) {
+        const p = masterPegawai[idx];
+        document.getElementById('v53Nama').value = p.nama || '';
+        document.getElementById('v53Nip').value = p.nip || '';
+        document.getElementById('v53Status').value = p.status || 'PNS';
+        sinkronGolonganStatus();
+        document.getElementById('v53Gol').value = p.gol || '-';
+        document.getElementById('v53Eselon').value = p.eselon || '-';
+        document.getElementById('v53Jabatan').value = p.jabatan || '';
+        document.getElementById('v53JabatanTambahan').value = p.jabatanTambahan || '-';
       } else {
-        document.getElementById("v53Nama").value = "";
-        document.getElementById("v53Nip").value = "";
-        document.getElementById("v53Group").value = "Pelaksana/Staf PNS";
-        document.getElementById("v53Pangkat").value = "";
-        document.getElementById("v53Jabatan").value = "Staf Bappeda Litbang";
-        document.getElementById("v53JabatanTambahan").value = "";
-        document.getElementById("v53Eselon").value = "";
+        document.getElementById('v53Nama').value = '';
+        document.getElementById('v53Nip').value = '';
+        document.getElementById('v53Status').value = 'PNS';
+        sinkronGolonganStatus();
+        document.getElementById('v53Gol').value = '-';
+        document.getElementById('v53Eselon').value = '-';
+        document.getElementById('v53Jabatan').value = '';
+        document.getElementById('v53JabatanTambahan').value = '-';
       }
-
-      overlay.classList.add("open");
-      overlay.setAttribute("aria-hidden", "false");
-      const card = overlay.querySelector(".v53-form-card");
-      const anchor = document.getElementById("btnNavDataPegawai");
-      requestAnimationFrame(() => posisikanPopupKeAnchor(card, anchor, "below"));
+      document.getElementById('v53FormOverlay').classList.add('open');
+      document.body.classList.add('modal-open');
     }
 
     function tutupFormMasterV53() {
-      const overlay = document.getElementById("v53FormOverlay");
-      if (!overlay) return;
-      overlay.classList.remove("open");
-      overlay.setAttribute("aria-hidden", "true");
+      document.getElementById('v53FormOverlay').classList.remove('open');
+      document.body.classList.remove('modal-open');
     }
 
-    async function hapusPegawaiV53(index) {
-      const emp = masterPegawai[index];
-      if (!emp) return;
-      if (!confirm(`Hapus pegawai "${emp.nama}" dari Data Pegawai?`)) return;
-
-      const targetId = String(emp.id);
-      masterPegawai.splice(index, 1);
-      selectedIds = selectedIds.filter(id => String(id) !== targetId);
-
-      updateStatistik();
-      renderMasterPegawaiV53();
-      renderAssignedEmployees();
-      renderRillDropdowns();
-
-      if (window.onituDb) {
-        try {
-          await window.onituDb.from("master_pegawai").delete().eq("id", emp.id);
-        } catch (err) {
-          console.warn("Gagal hapus dari Supabase:", err);
-        }
-      }
-    }
-
-    document.getElementById("v53EmployeeForm")?.addEventListener("submit", async (e) => {
+    function simpanFormMasterV53(e) {
       e.preventDefault();
-      const idx = Number(document.getElementById("v53EditIndex").value);
-      const nama = document.getElementById("v53Nama").value.trim();
-      const nip = document.getElementById("v53Nip").value.trim();
-      const group = document.getElementById("v53Group").value;
-      const pangkatGol = document.getElementById("v53Pangkat").value.trim() || "-";
-      const jabatan = document.getElementById("v53Jabatan").value.trim() || "Staf Bappeda Litbang";
-      const jabatanTambahan = document.getElementById("v53JabatanTambahan").value;
-      const eselon = document.getElementById("v53Eselon").value;
-
-      if (!nama) return alert("Nama lengkap wajib diisi.");
-
-      const status = (group === "PPPK Penuh Waktu" || group === "PPPK Paruh Waktu") ? group : "PNS";
-      const nipClean = nip.replace(/\s+/g, "");
-
-      if (jabatanTambahan === "Bendahara Pengeluaran") {
-        masterPegawai.forEach(p => {
-          p.jabatanTambahan = "";
-          if (p.extra_data) p.extra_data.jabatan_tambahan = "";
-        });
-        setLocalBendaharaOverride(nipClean);
-      }
-
-      const isEdit = idx >= 0 && masterPegawai[idx];
-      if (isEdit) {
-        const target = masterPegawai[idx];
-        target.nama = nama;
-        target.nip = nip;
-        target.status = status;
-        target.pangkatGol = pangkatGol;
-        target.jabatan = jabatan;
-        target.jabatanTambahan = jabatanTambahan;
-        target.eselon = eselon;
-        target.extra_data = {
-          ...(target.extra_data || {}),
-          employee_group: group,
-          jabatan_tambahan: jabatanTambahan,
-          eselon: eselon
-        };
+      const idx = parseInt(document.getElementById('v53EditIndex').value, 10);
+      const gol = document.getElementById('v53Gol').value;
+      const obj = {
+        nama: document.getElementById('v53Nama').value.trim(),
+        nip: document.getElementById('v53Nip').value.trim(),
+        status: document.getElementById('v53Status').value,
+        gol,
+        pangkat: DAFTAR_PANGKAT_PNS[gol] || '-',
+        eselon: document.getElementById('v53Eselon').value,
+        jabatan: document.getElementById('v53Jabatan').value.trim(),
+        jabatanTambahan: document.getElementById('v53JabatanTambahan').value
+      };
+      if (idx >= 0 && masterPegawai[idx]) {
+        masterPegawai[idx] = { ...masterPegawai[idx], ...obj };
       } else {
-        const maxId = masterPegawai.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
-        const newEmp = {
-          id: maxId + 1,
-          nama,
-          nip,
-          status,
-          pangkatGol,
-          jabatan,
-          jabatanTambahan,
-          eselon,
-          extra_data: {
-            employee_group: group,
-            jabatan_tambahan: jabatanTambahan,
-            eselon: eselon
-          }
-        };
-        masterPegawai.push(newEmp);
+        masterPegawai.push(obj);
       }
-
-      updateStatistik();
-      renderMasterPegawaiV53();
-      renderAssignedEmployees();
-      renderRillDropdowns();
+      simpanMasterPegawaiLokal();
       tutupFormMasterV53();
-
-      if (window.onituDb) {
-        try {
-          const payload = isEdit ? masterPegawai[idx] : masterPegawai[masterPegawai.length - 1];
-          await window.onituDb.from("master_pegawai").upsert({
-            id: payload.id,
-            nama: payload.nama,
-            nip: payload.nip,
-            status: payload.status,
-            pangkat_gol: payload.pangkatGol,
-            jabatan: payload.jabatan,
-            extra_data: payload.extra_data
-          });
-        } catch (err) {
-          console.warn("Gagal simpan pegawai ke Supabase:", err);
-        }
-      }
-    });
-
-    // =========================================================================
-    // 8. KONEKSI SUPABASE & REALTIME SESSION
-    // =========================================================================
-    const SUPABASE_URL = "https://tamsqfagwgvfvsowqzco.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_Jb3ai20xwbIHrn26TvVT1w_MhO6Ekr5";
-    let supabaseClient = null;
-    let channelSesi = null;
-
-    function setStatusNetBadge(online, text) {
-      const el = document.getElementById("onituNetStatus");
-      if (!el) return;
-      if (online === true) {
-        el.style.background = "rgba(34,197,94,0.18)";
-        el.style.color = "#15803d";
-        el.textContent = text || "🟢 ONITU-CLOUD";
-      } else if (online === false) {
-        el.style.background = "rgba(239,68,68,0.18)";
-        el.style.color = "#b91c1c";
-        el.textContent = text || "🔴 Mode Lokal";
-      } else {
-        el.style.background = "rgba(245,158,11,0.18)";
-        el.style.color = "#b45309";
-        el.textContent = text || "🟡 Mengecek DB...";
-      }
     }
 
-    async function cekKoneksiSupabase() {
-      setStatusNetBadge(null, "🟡 Mengecek DB...");
-      if (!window.supabase?.createClient) {
-        setStatusNetBadge(false, "🔴 Mode Lokal");
+    function hapusMasterV53(idx) {
+      if (!confirm(`Hapus pegawai "${masterPegawai[idx]?.nama}"?`)) return;
+      masterPegawai.splice(idx, 1);
+      simpanMasterPegawaiLokal();
+    }
+
+    // =========================================================
+    // 9. EXPORT / BUKA DOKUMEN HTML & PDF
+    // =========================================================
+    function simpanPayloadKeSession() {
+      const pegawaiTerpilih = selectedPegawaiIndices.map(i => masterPegawai[i]).filter(Boolean);
+      const payload = {
+        dasarSurat: dasarSuratList.filter(Boolean),
+        maksudPerjalanan: document.getElementById('maksudPerjalanan')?.value || '',
+        tempatTujuan: document.getElementById('tempatTujuan')?.value || '',
+        tglBerangkat: document.getElementById('tglBerangkat')?.value || '',
+        tglKembali: document.getElementById('tglKembali')?.value || '',
+        lamaPerjalanan: document.getElementById('lamaPerjalanan')?.value || '',
+        nomorUrutSpt: document.getElementById('nomorUrutSpt')?.value || '',
+        tglDitetapkan: document.getElementById('tglDitetapkan')?.value || '',
+        jenisSpt: currentJenisSpt,
+        jenisTtd: currentJenisTtd,
+        pejabatNama: document.getElementById('selectPejabat')?.value || '',
+        pejabatNip: document.getElementById('nipPejabat')?.value || '',
+        pegawai: pegawaiTerpilih,
+        pelaksanaSpd: document.getElementById('rillSelectPegawai')?.value || document.getElementById('rillNama')?.value || '',
+        rillItems: RILL_ITEMS,
+        lhp: {
+          hasil: document.getElementById('lhpHasil')?.value || '',
+          capaian: document.getElementById('lhpCapaian')?.value || '',
+          saran: document.getElementById('lhpSaran')?.value || ''
+        }
+      };
+      try {
+        localStorage.setItem('onitu_active_payload', JSON.stringify(payload));
+      } catch (_) {}
+      return payload;
+    }
+
+    function bukaDokumenHtml(fileName) {
+      simpanPayloadKeSession();
+      window.open(`./${fileName}`, '_blank');
+    }
+
+    async function unduhPdfSptPersisIndex7(mode) {
+      const payload = simpanPayloadKeSession();
+      if (payload.pegawai.length === 0) {
+        alert('Silakan pilih minimal 1 pegawai yang ditugaskan terlebih dahulu.');
         return;
       }
-      try {
-        if (!supabaseClient) {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-          window.onituDb = supabaseClient;
-        }
-        const { data, error } = await supabaseClient.from("master_pegawai").select("*").limit(100);
-        if (error) {
-          setStatusNetBadge(false, "🔴 Mode Lokal");
+      if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+        alert('Library jsPDF belum termuat.');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: currentPaper === 'A4' ? 'a4' : [215, 330] });
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      doc.text('PEMERINTAH KABUPATEN KOLAKA TIMUR', 107.5, 18, { align: 'center' });
+      doc.text('BADAN PERENCANAAN PEMBANGUNAN DAERAH,', 107.5, 24, { align: 'center' });
+      doc.text('PENELITIAN DAN PENGEMBANGAN', 107.5, 30, { align: 'center' });
+      doc.setFontSize(11);
+      doc.text('SURAT PERINTAH TUGAS', 107.5, 42, { align: 'center' });
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text(`Nomor: ${payload.nomorUrutSpt || '800.1.11.1/               /BAPPEDA/2026'}`, 107.5, 48, { align: 'center' });
+
+      const namaFile = `SPT-${payload.jenisSpt}-${(payload.tempatTujuan || 'TUJUAN').replace(/\s+/g, '_')}.pdf`;
+      if (mode === 'wa' && navigator.share) {
+        try {
+          const blob = doc.output('blob');
+          const file = new File([blob], namaFile, { type: 'application/pdf' });
+          await navigator.share({ files: [file], title: namaFile });
           return;
-        }
-        if (Array.isArray(data) && data.length > 0) {
-          masterPegawai = data.map(row => ({
-            id: row.id,
-            nama: row.nama || "",
-            nip: row.nip || "",
-            status: row.status || "PNS",
-            pangkatGol: row.pangkat_gol || row.pangkatGol || "-",
-            jabatan: row.jabatan || "",
-            jabatanTambahan: row?.extra_data?.jabatan_tambahan || "",
-            eselon: row.eselon || row?.extra_data?.eselon || "",
-            extra_data: row.extra_data || {}
-          }));
-          updateStatistik();
-          renderAssignedEmployees();
-          renderRillDropdowns();
-        }
-        setStatusNetBadge(true, "🟢 ONITU-CLOUD");
-      } catch (e) {
-        setStatusNetBadge(false, "🔴 Mode Lokal");
+        } catch (_) {}
       }
+      doc.save(namaFile);
     }
 
-    async function aktifkanSesiBaru(email) {
-      const token = (window.crypto?.randomUUID?.() || (Date.now() + "-" + Math.random().toString(36).slice(2)));
-      localStorage.setItem("onitu_session_token", token);
-    }
+    // =========================================================
+    // 10. INISIALISASI AWAL
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      if (!document.getElementById('tglBerangkat').value) document.getElementById('tglBerangkat').value = today;
+      if (!document.getElementById('tglKembali').value) document.getElementById('tglKembali').value = today;
+      if (!document.getElementById('tglDitetapkan').value) document.getElementById('tglDitetapkan').value = today;
 
-    // =========================================================================
-    // 9. INISIALISASI HALAMAN
-    // =========================================================================
-    function initOnituApp() {
-      const now = new Date();
-      const elDate = document.getElementById("pageDate");
-      if (elDate) {
-        elDate.textContent = new Intl.DateTimeFormat("id-ID", {
-          weekday: "long", day: "numeric", month: "long", year: "numeric"
-        }).format(now);
+      const pageDate = document.getElementById('pageDate');
+      if (pageDate) {
+        pageDate.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       }
 
+      if (localStorage.getItem('onitu_logged_in') === 'true') {
+        document.getElementById('loginSuperAdmin').style.display = 'none';
+      }
+
+      urutkanMasterPegawai();
+      updateStatistikPegawai();
       renderDasarSurat();
       renderAssignedEmployees();
-      updateKodePerjadin();
-      updateStatistik();
-      sinkronkanTampilanTanggalDmy();
-      sinkronkanDataSptKeRill();
-      renderRillDropdowns();
-      renderRillCostForm();
+      renderRillCostList();
+      syncBendaharaDanKepalaBadanRill();
+      setJenisSpt('BAPPEDA', document.querySelector('.signer-tab'));
+      hitungLamaHari();
 
-      // Cek sesi login aktif
-      try {
-        const saved = JSON.parse(sessionStorage.getItem("onitu_sesi") || "null");
-        if (saved && saved.role) {
-          terapkanSesiLogin(saved.role, saved.nama);
-        }
-      } catch (_) {}
-
-      cekKoneksiSupabase();
-
-      // Tutup modal saat klik backdrop
-      ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "v53MasterModal", "v53FormOverlay"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener("click", (e) => {
-          if (e.target === el) {
-            el.classList.remove("open");
-            el.setAttribute("aria-hidden", "true");
-          }
-        });
+      cekKoneksiSupabase().then(ok => {
+        if (ok) sinkronisasiDataPegawaiDariSupabase();
       });
-    }
 
-  document.addEventListener("DOMContentLoaded", initOnituApp);
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
 
-// Auto-hide bottom nav saat scroll ke bawah di menu Pegawai, SPT, RILL, LHP
-(function() {
-  let lastScrollY = window.scrollY;
-  window.addEventListener("scroll", function() {
-    const bottomNav = document.querySelector(".onitu-bottom-nav");
-    if (!bottomNav) return;
-
-    const isHome = document.getElementById("navBtnDash")?.classList.contains("active");
-    if (isHome) {
-      bottomNav.classList.remove("nav-auto-hidden");
-      return;
-    }
-
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY && currentScrollY > 60) {
-      bottomNav.classList.add("nav-auto-hidden");
-    } else if (currentScrollY < lastScrollY) {
-      bottomNav.classList.remove("nav-auto-hidden");
-    }
-    lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
-  }, { passive: true });
-})();
-</script>
-
-  <!-- FLOATING BOTTOM NAVIGATION BAR (PEGAWAI DI ANTARA HOME DAN SPT) -->
-  <nav class="onitu-bottom-nav" role="tablist" aria-label="Pilih Modul Dokumen">
-    <button type="button" class="onitu-nav-btn active" id="navBtnDash" onclick="switchOnituModule('DASH')">
+  <!-- FLOATING BOTTOM NAVIGATION BAR -->
+  <nav class="onitu-bottom-nav" aria-label="Navigasi Utama">
+    <button type="button" class="onitu-nav-btn active" id="bottomNavBtnDash" onclick="switchOnituModule('DASH')">
       <span class="nav-ico">🏠</span><span>Home</span>
     </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnPegawai" onclick="switchOnituModule('PEGAWAI')">
+    <button type="button" class="onitu-nav-btn" id="bottomNavBtnPegawai" onclick="switchOnituModule('PEGAWAI')">
       <span class="nav-ico">👥</span><span>Pegawai</span>
     </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnSpt" onclick="switchOnituModule('SPT')">
+    <button type="button" class="onitu-nav-btn" id="bottomNavBtnSpt" onclick="switchOnituModule('SPT')">
       <span class="nav-ico">📋</span><span>SPT</span>
     </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">
+    <button type="button" class="onitu-nav-btn" id="bottomNavBtnRill" onclick="switchOnituModule('RILL')">
       <span class="nav-ico">💳</span><span>RILL</span>
     </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">
+    <button type="button" class="onitu-nav-btn" id="bottomNavBtnLhp" onclick="switchOnituModule('LHP')">
       <span class="nav-ico">📄</span><span>LHP</span>
     </button>
   </nav>
-  
-<script>
-(function initCustomSelects() {
-  document.querySelectorAll('.v53-form-grid select').forEach(select => {
-    if (select.dataset.csReady) return;
-    select.dataset.csReady = '1';
 
-    const wrap = document.createElement('div');
-    wrap.className = 'cs-wrap';
+  <!-- PATCH: MODAL POPUP PILIH PELAKSANA SPD (TOGGLE SWITCH) -->
+  <div id="modal-pelaksana-spd" class="spd-modal-overlay" onclick="tutupJikaLuar(event)">
+    <div class="spd-modal-box">
+      <div class="spd-modal-header">
+        <strong>Pilih Pelaksana SPD</strong>
+        <button type="button" onclick="tutupPopupSPD()" class="spd-modal-close">&times;</button>
+      </div>
+      <div class="spd-modal-body" id="container-toggle-spd"></div>
+    </div>
+  </div>
 
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'cs-trigger';
+  <!-- PATCH: JS SINKRONISASI POPUP PELAKSANA SPD -->
+  <script>
+    function renderDaftarPelaksanaSPD() {
+      const select = document.getElementById('rillSelectPegawai');
+      const container = document.getElementById('container-toggle-spd');
+      const labelBtn = document.getElementById('label-pelaksana-terpilih');
+      if (!select || !container) return;
 
-    const menu = document.createElement('div');
-    menu.className = 'cs-menu';
+      const currentValue = select.value;
+      const selectedOpt = select.options[select.selectedIndex];
+      if (labelBtn) {
+        labelBtn.textContent = (selectedOpt && selectedOpt.value !== '') ? selectedOpt.textContent.trim() : 'Pilih Pelaksana SPD...';
+      }
 
-    const syncLabel = () => {
-      const opt = select.options[select.selectedIndex];
-      trigger.textContent = opt ? opt.textContent : '';
-      menu.querySelectorAll('.cs-item').forEach((el, i) => {
-        el.classList.toggle('active', i === select.selectedIndex);
+      container.innerHTML = '';
+      Array.from(select.options).forEach((opt) => {
+        if (opt.value === '' && /pilih/i.test(opt.textContent)) return;
+        const isActive = opt.value === currentValue;
+        const item = document.createElement('div');
+        item.className = 'spd-toggle-item' + (isActive ? ' active' : '');
+        item.innerHTML = `
+          <span>${opt.textContent.trim()}</span>
+          <span class="spd-switch"></span>
+        `;
+        item.addEventListener('click', () => {
+          select.value = opt.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          const rillNama = document.getElementById('rillNama');
+          if (rillNama) {
+            rillNama.value = opt.textContent.trim();
+          }
+          updateLabelPelaksanaSPD(opt.textContent.trim());
+        });
+        container.appendChild(item);
       });
-    };
+    }
 
-    Array.from(select.options).forEach((opt, idx) => {
-      const item = document.createElement('div');
-      item.className = 'cs-item';
-      item.textContent = opt.textContent;
-      item.addEventListener('click', (e) => {
-        e.stopPropagation();
-        select.selectedIndex = idx;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        syncLabel();
-        wrap.classList.remove('open');
-      });
-      menu.appendChild(item);
+    function bukaPopupSPD() {
+      renderDaftarPelaksanaSPD();
+      const modal = document.getElementById('modal-pelaksana-spd');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function tutupPopupSPD() {
+      const modal = document.getElementById('modal-pelaksana-spd');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function tutupJikaLuar(event) {
+      if (event.target.id === 'modal-pelaksana-spd') {
+        tutupPopupSPD();
+      }
+    }
+
+    function updateLabelPelaksanaSPD(namaPegawai) {
+      const label = document.getElementById('label-pelaksana-terpilih');
+      if (label) label.textContent = namaPegawai;
+      tutupPopupSPD();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDaftarPelaksanaSPD();
+      const select = document.getElementById('rillSelectPegawai');
+      if (select) {
+        select.addEventListener('change', () => {
+          const selectedOpt = select.options[select.selectedIndex];
+          const label = document.getElementById('label-pelaksana-terpilih');
+          if (label) {
+            label.textContent = (selectedOpt && selectedOpt.value !== '') ? selectedOpt.textContent.trim() : 'Pilih Pelaksana SPD...';
+          }
+        });
+      }
     });
-
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.querySelectorAll('.cs-wrap.open').forEach(w => {
-        if (w !== wrap) w.classList.remove('open');
-      });
-      wrap.classList.toggle('open');
-    });
-
-    select.addEventListener('change', syncLabel);
-    syncLabel();
-
-    wrap.appendChild(trigger);
-    wrap.appendChild(menu);
-    select.parentNode.insertBefore(wrap, select.nextSibling);
-  });
-
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.cs-wrap.open').forEach(w => w.classList.remove('open'));
-  });
-})();
-</script>
+  </script>
 
 </body>
 </html>
