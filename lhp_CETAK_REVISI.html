@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Hasil Perjalanan Dinas (LHP) - F4</title>
+  <style>
+    @page {
+      size: 215mm 330mm;
+      margin: 12mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e5e7eb;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+    }
+
+    .toolbar {
+      max-width: 215mm;
+      margin: 0 auto 12px auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-f4 {
+      width: 215mm;
+      min-height: 330mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 14mm 16mm;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ---- KOP SURAT (ARIAL) ---- */
+    .kop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Arial, Helvetica, sans-serif;
+      margin-bottom: 2pt;
+    }
+    .kop-logo-cell {
+      width: 68pt;
+      vertical-align: middle;
+      text-align: left;
+      padding-bottom: 4pt;
+    }
+    .kop-logo-cell img {
+      width: 58pt;
+      height: auto;
+      display: block;
+    }
+    .kop-text-cell {
+      vertical-align: middle;
+      text-align: center;
+      padding-right: 48pt;
+      padding-bottom: 4pt;
+      line-height: 1.18;
+    }
+    .kop-pemkab {
+      font-size: 12.5pt;
+      font-weight: 700;
+      letter-spacing: 0.3pt;
+    }
+    .kop-opd {
+      font-size: 13.5pt;
+      font-weight: 700;
+    }
+    .kop-alamat {
+      font-size: 8.5pt;
+      font-weight: 400;
+      margin-top: 2pt;
+    }
+    .kop-line-thin {
+      border-top: 1px solid #000;
+      margin-bottom: 1.5pt;
+    }
+    .kop-line-thick {
+      border-top: 2.5px solid #000;
+      margin-bottom: 18pt;
+    }
+
+    /* ---- ISI LHP ---- */
+    .doc-lhp {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.4;
+      color: #000;
+    }
+
+    .lhp-title {
+      text-align: center;
+      font-size: 12pt;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-bottom: 18pt;
+      letter-spacing: 0.3pt;
+    }
+
+    .lhp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16pt;
+    }
+    .lhp-table td {
+      vertical-align: top;
+      padding: 4pt 2pt;
+    }
+    .lhp-rom {
+      width: 24pt;
+    }
+    .lhp-lbl {
+      width: 148pt;
+    }
+    .lhp-col {
+      width: 12pt;
+      text-align: center;
+    }
+    .lhp-val {
+      text-align: justify;
+    }
+
+    .dasar-list {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .dasar-list td {
+      padding: 0 0 3pt 0;
+      vertical-align: top;
+    }
+    .dasar-no {
+      width: 16pt;
+    }
+
+    .lhp-closing {
+      text-align: justify;
+      text-indent: 32pt;
+      margin-top: 10pt;
+      margin-bottom: 24pt;
+    }
+
+    /* ---- TANDA TANGAN ---- */
+    .lhp-sign {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10pt;
+      font-size: 11pt;
+    }
+    .lhp-sign td {
+      vertical-align: top;
+      padding: 0;
+    }
+    .lhp-sign-left {
+  width: 50%;
+  padding-right: 45pt;
+  text-align: center;
+}
+    .lhp-sign-right {
+  width: 50%;
+  padding-left: 45pt;
+}
+    .sign-space-pa {
+      height: 54pt;
+    }
+    .sign-name {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .pelaksana-item {
+      margin-top: 28pt;
+    }
+    .pelaksana-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .pelaksana-table td {
+      vertical-align: top;
+      padding: 0;
+    }
+    .p-no {
+      width: 18pt;
+    }
+
+    @media print {
+      @page {
+        size: 215mm 330mm;
+        margin: 8mm 12mm;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .page-f4 {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        zoom: 98% !important;
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF (F4)</button>
+  </div>
+
+  <div class="page-f4">
+    <!-- KOP SURAT (ARIAL) -->
+    <table class="kop-table">
+      <tr>
+        <td class="kop-logo-cell">
+          <img src="https://raw.githubusercontent.com/uwatO/onitu/main/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo Kolaka Timur" onerror="this.style.visibility='hidden'" />
+        </td>
+        <td class="kop-text-cell">
+          <div class="kop-pemkab">PEMERINTAH KABUPATEN KOLAKA TIMUR</div>
+          <div class="kop-opd">BADAN PERENCANAAN PEMBANGUNAN DAERAH,<br />PENELITIAN DAN PENGEMBANGAN</div>
+          <div class="kop-alamat">
+            Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,<br />
+            Sulawesi Tenggara, Email: bappeda@kolakatimurkab.go.id
+          </div>
+        </td>
+      </tr>
+    </table>
+    <div class="kop-line-thin"></div>
+    <div class="kop-line-thick"></div>
+
+    <!-- BODY LHP -->
+    <div class="doc-lhp">
+      <div class="lhp-title">LAPORAN HASIL PERJALANAN DINAS</div>
+
+      <table class="lhp-table">
+        <!-- I. DASAR -->
+        <tr>
+          <td class="lhp-rom">I</td>
+          <td class="lhp-lbl">Dasar</td>
+          <td class="lhp-col">:</td>
+          <td class="lhp-val">
+            <table class="dasar-list">
+              <tr>
+                <td class="dasar-no">1.</td>
+                <td>Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.</td>
+              </tr>
+              <tr>
+                <td class="dasar-no">2.</td>
+                <td>Surat Sekretaris Daerah Provinsi Sulawesi Tenggara Nomor: 000.1.5 /8511 tanggal 14 Desember 2026, Hal: Undangan.</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- II. MAKSUD DAN TUJUAN -->
+        <tr>
+          <td class="lhp-rom">II</td>
+          <td class="lhp-lbl">Maksud dan Tujuan</td>
+          <td class="lhp-col">:</td>
+          <td class="lhp-val">
+            Menghadiri kegiatan Konsultasi Publik Penyusunan Dokumen Rencana Aksi Daerah Perkebunan Kelapa Sawit Berkelanjutan (RAD-KSB) Provinsi Sulawesi Tenggara Tahun 2025-2029.
+          </td>
+        </tr>
+
+        <!-- III. HASIL -->
+        <tr>
+          <td class="lhp-rom">III</td>
+          <td class="lhp-lbl">Hasil</td>
+          <td class="lhp-col">:</td>
+          <td class="lhp-val">
+            Data: sekumpulan keterangan yg benar atau nyata mengenai karakteristik suatu objek yaitu berupa angka, simbol atau gambar. Statistik: himpunan data berbentuk angka dan disajikan dalam bentuk agregat. Informasi: data yg telah mengalami pengolahan, penyusunan, analisis, dan penyajian sehingga menjadi keterangan yg bermakna.
+          </td>
+        </tr>
+
+        <!-- IV. MANFAAT YANG DIPEROLEH -->
+        <tr>
+          <td class="lhp-rom">IV</td>
+          <td class="lhp-lbl">Manfaat yang diperoleh</td>
+          <td class="lhp-col">:</td>
+          <td class="lhp-val">
+            Data-data dari BPS dapat dijadikan sebagai rujukan program di masing-masing unit kerja yaitu dalam hal Penyusunan Program Kegiatan, Monitoring dan Evaluasi.
+          </td>
+        </tr>
+
+        <!-- V. KESIMPULAN DAN SARAN -->
+        <tr>
+          <td class="lhp-rom">V</td>
+          <td class="lhp-lbl">Kesimpulan dan Saran</td>
+          <td class="lhp-col">:</td>
+          <td class="lhp-val">
+            Data BPS belum sempurna karena: 1) tidak ada data statistik yg sempurna; 2) karena statistik hitungan untuk hal yg &quot;tidak bisa dihitung&quot;; 3) level kesempurnaan statistik sebanding dengan level budaya masyarakatnya.
+          </td>
+        </tr>
+      </table>
+
+      <div class="lhp-closing">
+        Demikian laporan hasil perjalanan dinas dibuat, sebagai bahan pengambilan kebijakan lebih lanjut.
+      </div>
+
+      <!-- TANDA TANGAN -->
+      <table class="lhp-sign" style="width:100%;">
+        <tr>
+          <td class="lhp-sign-left" style="width:45%; padding-right:28px; text-align:center; vertical-align:top;">
+            <br />
+            Mengetahui :<br />
+            Kepala Bappeda Litbang
+            <div class="sign-space-pa"></div>
+            <div class="sign-name">Ferry Armeinus, S.T., M.Eng.Sc.</div>
+            <div>Pembina Tk. I, Gol. IV/b</div>
+            <div>NIP. 19770515 200112 1 006</div>
+          </td>
+          <td class="lhp-sign-right" style="width:55%; padding-left:48px; text-align:left; vertical-align:top;">
+            Tirawuta, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Desember 2026<br />
+            Pelaksana SPD,
+            <div class="pelaksana-item">
+              <table class="pelaksana-table">
+                <tr>
+                  <td class="p-no">1.</td>
+                  <td>
+                    <div class="sign-name">I Made Ariawan, S.Si.</div>
+                    <div>NIP. 19811208 201504 1 001</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+            <div class="pelaksana-item">
+              <table class="pelaksana-table">
+                <tr>
+                  <td class="p-no">2.</td>
+                  <td>
+                    <div class="sign-name">Elvika Litard, S.Pd.</div>
+                    <div>NIP. 19900826 202521 1 024</div>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+
+<script>
+(function () {
+  "use strict";
+  let data = null;
+  try {
+    data = JSON.parse(
+      localStorage.getItem("onitu_last_rill_payload") ||
+      sessionStorage.getItem("onitu_last_rill_payload") ||
+      "null"
+    );
+  } catch (_) {}
+  if (!data) {
+    console.warn("Data ONITU belum tersedia. Buka dokumen melalui menu ONITU.");
+    return;
+  }
+
+  const txt = (el, value) => { if (el) el.textContent = value == null ? "" : String(value); };
+
+  // Ambil HANYA baris utama .lhp-table (abaikan tr di dalam .dasar-list)
+  const tbody = document.querySelector(".lhp-table > tbody") || document.querySelector(".lhp-table");
+  const rows = Array.from(tbody.children).filter(el => el.tagName === "TR");
+
+  // I. Dasar
+  const basis = Array.isArray(data.dasarSurat) ? data.dasarSurat : [];
+  const dasar = rows[0]?.querySelector(".dasar-list");
+  if (dasar && basis.length) {
+    dasar.innerHTML = "";
+    basis.forEach((v, i) => {
+      const tr = document.createElement("tr");
+      const no = document.createElement("td");
+      no.className = "dasar-no";
+      no.textContent = (i + 1) + ".";
+      const td = document.createElement("td");
+      td.textContent = v;
+      tr.append(no, td);
+      dasar.appendChild(tr);
+    });
+  }
+
+  // II. Maksud dan Tujuan
+  txt(rows[1]?.querySelector(":scope > .lhp-val"), data.maksudPerjalanan || "");
+
+  // III. Hasil, IV. Manfaat yang diperoleh, V. Kesimpulan dan Saran
+  txt(rows[2]?.querySelector(":scope > .lhp-val"), data.lhpHasil || "");
+  txt(rows[3]?.querySelector(":scope > .lhp-val"), data.lhpCapaian || "");
+  txt(rows[4]?.querySelector(":scope > .lhp-val"), data.lhpSaran || "");
+
+  // Tanda Tangan
+  const sign = document.querySelector(".lhp-sign");
+  if (sign) {
+    const left = sign.querySelector(".lhp-sign-left");
+    const right = sign.querySelector(".lhp-sign-right");
+    const n = left?.querySelector(".sign-name");
+    txt(n, data.mengetahui?.nama || "");
+    txt(n?.nextElementSibling, data.mengetahui?.pangkatGol || "");
+    txt(n?.nextElementSibling?.nextElementSibling, "NIP. " + (data.mengetahui?.nip || ""));
+
+    if (right) {
+          const listPegawai = Array.isArray(data.pegawaiList) && data.pegawaiList.length > 0
+            ? data.pegawaiList
+            : [{ nama: data.nama || "", nip: data.nip || "" }];
+
+          const tglBulanTahun = String(data.tanggalSpt || "").replace(/^\s*\d+\s*/, "");
+let html = `Tirawuta, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${tglBulanTahun}<br />Pelaksana SPD,`;
+          listPegawai.forEach((p, idx) => {
+            html += `
+              <div class="pelaksana-item">
+                <table class="pelaksana-table">
+                  <tr>
+                    <td class="p-no">${idx + 1}.</td>
+                    <td>
+                      <div class="sign-name">${p.nama || ""}</div>
+                      <div>NIP. ${p.nip || ""}</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            `;
+          });
+          right.innerHTML = html;
+        }
+  }
+})();
+</script>
+
+</body>
+</html>
