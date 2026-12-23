@@ -5983,29 +5983,24 @@ Object.keys(grouped).forEach(namaKelompok => {
           }
 
     function samakanUkuranDanPosisiPejabatPopup(box) {
-      const anchor = document.getElementById("btnPilihPejabat") || document.getElementById("pejabatTerpilihLabel");
-      if (!box || !anchor) return;
-      const rect = anchor.getBoundingClientRect();
-      const margin = 8;
-      const baseW = Math.max(150, Math.round(rect.width));
-      const baseH = Math.max(28, Math.round(rect.height));
+  if (!box) return;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const margin = 16;
 
-      box.style.width = `${baseW}px`;
-      box.style.maxWidth = `${baseW}px`;
-      box.style.height = "auto";
-      box.style.minHeight = `${baseH}px`;
-      box.style.maxHeight = `${Math.max(baseH, rect.top - margin - 6)}px`;
+  // Lebar proporsional dan rapi di HP maupun PC
+  const targetW = Math.min(vw - margin * 2, 420);
+  box.style.width = `${targetW}px`;
+  box.style.maxWidth = `${targetW}px`;
+  box.style.height = "auto";
+  box.style.maxHeight = `${vh - margin * 2}px`;
 
-      let left = rect.left;
-      if (left + baseW > window.innerWidth - margin) left = window.innerWidth - baseW - margin;
-      if (left < margin) left = margin;
-
-      const actualH = Math.max(baseH, Math.round(box.getBoundingClientRect().height));
-      const top = Math.max(margin, rect.top - actualH - 6);
-
-      box.style.left = `${Math.round(left)}px`;
-      box.style.top = `${Math.round(top)}px`;
-    }
+  // Posisikan tepat di tengah layar (horizontal & vertikal)
+  box.style.position = "fixed";
+  box.style.left = "50%";
+  box.style.top = "50%";
+  box.style.transform = "translate(-50%, -50%)";
+  }
 
     function bukaModalPilihPejabat() {
       if (jenisSpt !== "BUPATI") return;
