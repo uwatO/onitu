@@ -2744,6 +2744,9 @@
         width: auto !important;
         max-width: calc(100vw - 20px) !important;
         max-height: 84dvh !important;
+        transform: none !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
       }
 
       .v53-form-grid {
@@ -4893,6 +4896,52 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
   }
 }
 	  
+
+
+    /* FINAL FIX: POSISI DAN AREA SCROLL POPUP PEGAWAI DI HP */
+    @media (max-width: 600px) {
+      #modalPilihPegawai.calendar-popover {
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+      }
+
+      #modalPilihPegawai.calendar-popover .modal-box {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translate(-50%, -50%) !important;
+        width: calc(100vw - 24px) !important;
+        max-width: 468px !important;
+        height: auto !important;
+        max-height: 84dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+
+      #modalPilihPegawai.calendar-popover .card-header {
+        flex: 0 0 auto !important;
+      }
+
+      #modalPilihPegawai.calendar-popover .modal-list {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+
+      #modalPilihPegawai.calendar-popover .modal-box > div:last-child {
+        flex: 0 0 auto !important;
+        padding-bottom: 2px !important;
+      }
+    }
+
 </style>
 </head>
 <body>
