@@ -6749,37 +6749,47 @@ Object.keys(grouped).forEach(namaKelompok => {
       }
 
       const namaBulanSingkat = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-const formatTglNamaFile = (tgl1, tgl2) => {
-  if (!tgl1) return "";
-  const [y1, m1, d1] = tgl1.split("-").map(Number);
-  if (!tgl2 || tgl1 === tgl2) {
-    return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}`;
-  }
-  const [y2, m2, d2] = tgl2.split("-").map(Number);
-  if (y1 === y2 && m1 === m2) {
-    return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${y1}`;
-  }
-  if (y1 === y2) {
-    return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${y1}`;
-  }
-  return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}-${d2} ${namaBulanSingkat[m2 - 1]} ${y2}`;
-};
+            const formatTglNamaFile = (tgl1, tgl2) => {
+              if (!tgl1) return "";
+              const [y1, m1, d1] = tgl1.split("-").map(Number);
+              const thn1 = String(y1).slice(-2);
+              if (!tgl2 || tgl1 === tgl2) {
+                return `${d1} ${namaBulanSingkat[m1 - 1]} ${thn1}`;
+              }
+              const [y2, m2, d2] = tgl2.split("-").map(Number);
+              const thn2 = String(y2).slice(-2);
+              if (y1 === y2 && m1 === m2) {
+                return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${thn1}`;
+              }
+              if (y1 === y2) {
+                return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${thn1}`;
+              }
+              return `${d1} ${namaBulanSingkat[m1 - 1]} ${thn1}-${d2} ${namaBulanSingkat[m2 - 1]} ${thn2}`;
+            };
 
-const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
-  .trim()
-  .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
-  .replace(/[\\/:*?"<>|]/g, "")
-  .replace(/(\.pdf)+$/i, "")
-  .replace(/\s+/g, " ")
-  .toLowerCase()
-  .replace(/\b\w/g, c => c.toUpperCase());
+            const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
+              .trim()
+              .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
+              .replace(/[\\/:*?"<>|]/g, "")
+              .replace(/(\.pdf)+$/i, "")
+              .replace(/\s+/g, " ")
+              .toLowerCase()
+              .replace(/\b\w/g, c => c.toUpperCase());
 
-const tglNamaFile = formatTglNamaFile(
-  document.getElementById("tglBerangkat")?.value,
-  document.getElementById("tglKembali")?.value
-);
+            const tipePenandatangan = String(jenisSpt || "").toUpperCase();
+            let labelPenandatangan = "Bappeda";
+            if (tipePenandatangan.includes("BUPATI")) {
+              labelPenandatangan = "Bupati";
+            } else if (tipePenandatangan.includes("SEKDA")) {
+              labelPenandatangan = "Sekda";
+            }
 
-const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
+            const tglNamaFile = formatTglNamaFile(
+              document.getElementById("tglBerangkat")?.value,
+              document.getElementById("tglKembali")?.value
+            );
+
+            const namaFilePdf = `SPT ${labelPenandatangan} ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
