@@ -4504,8 +4504,10 @@ body::before {
   overflow: hidden !important;
   padding: 6px 0 0 0 !important;
   margin: 0 !important;
-  display: flex !important;
   flex-direction: column !important;
+}
+#workspaceLhp:not(.workspace-hidden) {
+  display: flex !important;
 }
 
 #workspaceLhp .card,
@@ -4677,7 +4679,57 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
     font-size: 12px !important;
   }
 }	
-.workspace-hidden { display: none !important; }	  
+
+
+/* V15 — Baseline jarak bawah seragam mengikuti SPT: 34px dari konten terakhir ke navigasi. */
+:root {
+  --onitu-bottom-nav-gap: 34px;
+  --onitu-bottom-nav-clearance: 112px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-bottom: calc(var(--onitu-bottom-nav-clearance) + env(safe-area-inset-bottom)) !important;
+  }
+
+  #workspaceDash,
+  #workspacePegawai,
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    box-sizing: border-box !important;
+    padding-bottom: var(--onitu-bottom-nav-gap) !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Hilangkan aturan tinggi tetap LHP yang memotong isi dan tombol. */
+  #workspaceLhp {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex-direction: column !important;
+  }
+  #workspaceLhp:not(.workspace-hidden) {
+    display: flex !important;
+  }
+
+  #workspaceLhp > .col-stack {
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+  }
+
+  #workspaceLhp #rillLhpCard {
+    margin-bottom: 0 !important;
+  }
+
+  #workspaceLhp .lhp-textarea {
+    height: 54px !important;
+    min-height: 54px !important;
+  }
+}
+
+.workspace-hidden { display: none !important; }
 </style>
 </head>
 <body>
@@ -5066,7 +5118,7 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
-  .workspace-hidden { display: none !important; }
+<main class="workspace-grid workspace-hidden" id="workspaceLhp">
     <div class="col-stack">
       <!-- ISIAN LHP -->
       <div class="glass-card master-style-card" id="rillLhpCard">
