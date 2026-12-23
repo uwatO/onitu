@@ -4730,6 +4730,156 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
 }
 
 .workspace-hidden { display: none !important; }
+
+/* ONITU: pemilih tunggal Pelaksana SPD pada kartu RILL */
+#workspaceRill .rill-pelaksana-picker {
+  position: relative;
+  z-index: 30;
+}
+#workspaceRill .rill-pelaksana-picker > select#rillSelectPegawai {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#workspaceRill .rill-pelaksana-trigger {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--glass-border, #b9cbd5);
+  border-radius: 16px;
+  background: var(--glass-input-bg, rgba(255,255,255,.82));
+  color: var(--text-primary, #172b3d);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#workspaceRill .rill-pelaksana-trigger:focus-visible {
+  outline: 3px solid rgba(0,153,220,.25);
+  border-color: #079bd4;
+}
+#workspaceRill .rill-pelaksana-chevron {
+  flex: 0 0 auto;
+  font-size: 20px;
+}
+#workspaceRill .rill-pelaksana-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: min(52vh, 420px);
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background: #303033;
+  color: #f5f5f7;
+  box-shadow: 0 18px 42px rgba(0,0,0,.28);
+  overscroll-behavior: contain;
+}
+#workspaceRill .rill-pelaksana-popup[hidden] {
+  display: none !important;
+}
+#workspaceRill .rill-pelaksana-option {
+  width: 100%;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#workspaceRill .rill-pelaksana-option:last-child {
+  border-bottom: 0;
+}
+#workspaceRill .rill-pelaksana-option:focus-visible {
+  outline: 2px solid #65b5ff;
+  outline-offset: -3px;
+}
+#workspaceRill .rill-pelaksana-switch {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: #77797d;
+  transition: background .18s ease;
+}
+#workspaceRill .rill-pelaksana-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .18s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,.22);
+}
+#workspaceRill .rill-pelaksana-option[aria-checked="true"] .rill-pelaksana-switch {
+  background: #168fe0;
+}
+#workspaceRill .rill-pelaksana-option[aria-checked="true"] .rill-pelaksana-switch::after {
+  transform: translateX(20px);
+}
+#workspaceRill .rill-pelaksana-name {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  #workspaceRill .rill-pelaksana-option {
+    min-height: 62px;
+    padding: 12px 14px;
+  }
+}
+
+
+
+/* PERBAIKAN KHUSUS LHP — ruang isian dan jarak tombol ke navigasi
+   Hanya mengatur tiga kotak isian LHP pada layar HP.
+   Header, dua field otomatis, tombol, navigasi, dan fungsi lain tetap. */
+@media (max-width: 600px) {
+  #workspaceLhp #lhpHasil,
+  #workspaceLhp #lhpCapaian,
+  #workspaceLhp #lhpSaran {
+    height: 82px !important;
+    min-height: 82px !important;
+    max-height: 82px !important;
+    resize: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+
+/* PERBAIKAN KHUSUS TAB LHP:
+   Kunci scroll halaman hanya ketika menu LHP aktif.
+   Tab lain tetap menggunakan perilaku scroll sebelumnya. */
+@media (max-width: 600px) {
+  html:has(#workspaceLhp:not(.workspace-hidden)),
+  body:has(#workspaceLhp:not(.workspace-hidden)) {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+
+  body:has(#workspaceLhp:not(.workspace-hidden)) {
+    touch-action: pan-x !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5043,15 +5193,19 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
             <div class="card-title">🧾 Pelaksanaan Perjalanan</div>
           </div>
 
-          <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
+          <div id="rillPilihPelaksanaWrap" class="rill-pelaksana-picker" style="margin-bottom:8px; display:none;">
             <label class="field-label">Pilih Pelaksana SPD (Dari Pegawai Ditugaskan / Master)</label>
-            <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
+            <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()" aria-hidden="true" tabindex="-1"></select>
+            <button type="button" id="rillPelaksanaTrigger" class="rill-pelaksana-trigger" aria-haspopup="true" aria-expanded="false" onclick="toggleRillPelaksanaPopup()">
+              <span id="rillPelaksanaTerpilih">Pilih Pelaksana SPD</span>
+              <span class="rill-pelaksana-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="rillPelaksanaPopup" class="rill-pelaksana-popup" role="group" aria-label="Pilih satu Pelaksana SPD" hidden></div>
           </div>
 
           <div class="form-grid-2" style="margin-bottom:0px;">
-            <div>
-              <label class="field-label">Nama Pegawai</label>
-              <input type="text" id="rillNama" class="glass-input" readonly />
+            <div style="display:none !important;">
+              <input type="hidden" id="rillNama" readonly />
             </div>
             <div style="display:none;">
               <div>
@@ -7034,7 +7188,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
         selPegawai.value = "";
         rillState.selectedEmpId = null;
       } else {
-        if (wrapPegawai) wrapPegawai.style.display = terpilihSpt.length > 1 ? "block" : "none";
+        if (wrapPegawai) wrapPegawai.style.display = "block";
         selPegawai.innerHTML = terpilihSpt
           .map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.nama)}</option>`)
           .join("");
@@ -7047,6 +7201,7 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       }
 
       pilihPegawaiRill();
+      renderRillPelaksanaPopup(terpilihSpt);
 
       const bend = getBendaharaAktif();
       if (elBendahara) {
@@ -7071,6 +7226,46 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
       if (document.getElementById("rillPangkat")) document.getElementById("rillPangkat").value = emp?.pangkatGol || "";
       if (document.getElementById("rillJabatan")) document.getElementById("rillJabatan").value = emp?.jabatan || "";
+      const labelTerpilih = document.getElementById("rillPelaksanaTerpilih");
+      if (labelTerpilih) labelTerpilih.textContent = emp?.nama || "Pilih Pelaksana SPD";
+      document.querySelectorAll("#rillPelaksanaPopup .rill-pelaksana-option").forEach(btn => {
+        btn.setAttribute("aria-checked", String(String(btn.dataset.empId) === String(valId)));
+      });
+    }
+
+    function renderRillPelaksanaPopup(pegawaiList) {
+      const popup = document.getElementById("rillPelaksanaPopup");
+      if (!popup) return;
+      popup.innerHTML = (pegawaiList || []).map(p => {
+        const id = String(p.id);
+        const aktif = id === String(rillState.selectedEmpId || "");
+        return `<button type="button" class="rill-pelaksana-option" role="radio" aria-checked="${aktif}" data-emp-id="${escapeHtml(id)}" onclick="pilihPelaksanaRillPopup('${escapeHtml(id)}')">
+          <span class="rill-pelaksana-switch" aria-hidden="true"></span>
+          <span class="rill-pelaksana-name">${escapeHtml(p.nama || "")}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function toggleRillPelaksanaPopup() {
+      const popup = document.getElementById("rillPelaksanaPopup");
+      const trigger = document.getElementById("rillPelaksanaTrigger");
+      if (!popup || !trigger) return;
+      const akanBuka = popup.hidden;
+      popup.hidden = !akanBuka;
+      trigger.setAttribute("aria-expanded", String(akanBuka));
+    }
+
+    function pilihPelaksanaRillPopup(empId) {
+      const selPegawai = document.getElementById("rillSelectPegawai");
+      if (!selPegawai) return;
+      const ada = Array.from(selPegawai.options).some(opt => String(opt.value) === String(empId));
+      if (!ada) return;
+      selPegawai.value = String(empId);
+      pilihPegawaiRill();
+      const popup = document.getElementById("rillPelaksanaPopup");
+      const trigger = document.getElementById("rillPelaksanaTrigger");
+      if (popup) popup.hidden = true;
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
     }
 
     function hitungSubtotalRillItem(it) {
