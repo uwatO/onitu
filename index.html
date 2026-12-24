@@ -8333,6 +8333,75 @@ updateJamBioKondi();
 setInterval(updateJamBioKondi, 15000);
 muatCuacaTirawuta();
 </script>
+	
+<script>
+(function () {
+    const DRAFT_KEY = "onitu_auto_draft_v1";
+
+    function simpanDraftOtomatis() {
+        const data = {};
+        document.querySelectorAll("input, textarea, select").forEach((el) => {
+            if (!el.id || el.type === "file" || el.type === "password") return;
+            data[el.id] = (el.type === "checkbox" || el.type === "radio") ? el.checked : el.value;
+        });
+
+        // Simpan juga ID halaman/tab yang sedang aktif (kalau ada elemen dengan class .active)
+        const tabAktif = document.querySelector(".tab-pane.active, .page.active, .section.active, [data-page].active");
+        const payload = {
+            fields: data,
+            activeId: tabAktif ? tabAktif.id : null,
+            savedAt: Date.now()
+        };
+        try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    function pulihkanDraftOtomatis() {
+        let raw;
+        try {
+            raw = localStorage.getItem(DRAFT_KEY);
+            if (!raw) return;
+        } catch (e) {
+            return;
+        }
+
+        let payload;
+        try {
+            payload = JSON.parse(raw);
+        } catch (e) {
+            return;
+        }
+
+        // Pulihkan isian form
+        if (payload && payload.fields) {
+            Object.entries(payload.fields).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (el.type === "checkbox" || el.type === "radio") {
+                    el.checked = Boolean(val);
+                } else {
+                    el.value = val;
+                }
+                el.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+        }
+    }
+
+    // Simpan otomatis setiap kali user mengetik, memilih dropdown, atau sebelum meninggalkan halaman
+    document.addEventListener("input", simpanDraftOtomatis, true);
+    document.addEventListener("change", simpanDraftOtomatis, true);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") simpanDraftOtomatis();
+    });
+    window.addEventListener("pagehide", simpanDraftOtomatis);
+
+    // Pulihkan otomatis saat halaman selesai dimuat
+    window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(pulihkanDraftOtomatis, 300);
+    });
+})();
+</script>
 
 </body>
 </html>
