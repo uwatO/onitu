@@ -5922,6 +5922,7 @@ function prosesLogoutOnitu() {
 
       document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
       if (typeof renderRillDropdowns === "function") renderRillDropdowns();
+      localStorage.setItem("onitu_selected_ids_v1", JSON.stringify(selectedIds));
     }
 
     function togglePilihPegawai(id) {
@@ -8385,6 +8386,20 @@ muatCuacaTirawuta();
                 }
                 el.dispatchEvent(new Event("change", { bubbles: true }));
             });
+			        // Pulihkan daftar Pegawai yang Ditugaskan
+        try {
+            const savedIds = localStorage.getItem("onitu_selected_ids_v1");
+            if (savedIds && typeof selectedIds !== "undefined") {
+                const parsed = JSON.parse(savedIds);
+                if (Array.isArray(parsed)) {
+                    selectedIds = parsed;
+                    if (typeof renderAssignedEmployees === "function") {
+                        renderAssignedEmployees();
+                    }
+                }
+            }
+        } catch (e) {}
+
         }
     }
 
