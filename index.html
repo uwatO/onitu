@@ -8637,6 +8637,39 @@ muatCuacaTirawuta();
     background-color: rgba(255,255,255,0.85) !important;
 }
 
+
+/* FINAL OVERRIDE - HILANGKAN SEMUA BINGKAI LOGIN */
+#loginSuperAdmin > div.login-content,
+#loginSuperAdmin > div.login-content > div {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Hilangkan dekorasi pembungkus */
+#loginSuperAdmin > div.login-content::before,
+#loginSuperAdmin > div.login-content::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Pertahankan tampilan kolom input */
+#loginSuperAdmin .login-content input {
+    background: rgba(255,255,255,0.85) !important;
+    border: 1px solid #9ca3af !important;
+    border-radius: 14px !important;
+}
+
+/* Pertahankan tombol login */
+#loginSuperAdmin .login-content button {
+    background-color: #078fc5 !important;
+    border-radius: 12px !important;
+}
+
 </style>
 </body>
 </html>
