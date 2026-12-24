@@ -8637,8 +8637,11 @@ muatCuacaTirawuta();
     background-color: rgba(255,255,255,0.85) !important;
 }
 
-
-/* FINAL OVERRIDE - HILANGKAN SEMUA BINGKAI LOGIN */
+/* FINAL OVERRIDE - HILANGKAN SEMUA BINGKAI LOGIN (MENGALAHKAN ATURAN DATA-THEME) */
+html[data-theme="dark"] #loginSuperAdmin > div.login-content,
+html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content,
+html[data-theme="dark"] #loginSuperAdmin > div.login-content > div,
+html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
 #loginSuperAdmin > div.login-content,
 #loginSuperAdmin > div.login-content > div {
     background: transparent !important;
@@ -8647,6 +8650,8 @@ muatCuacaTirawuta();
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border-radius: 0 !important;
 }
 
@@ -8669,7 +8674,7 @@ muatCuacaTirawuta();
     background-color: #078fc5 !important;
     border-radius: 12px !important;
 }
-
+	
 </style>
 </body>
 </html>
