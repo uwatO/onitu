@@ -8602,6 +8602,41 @@ muatCuacaTirawuta();
         max-width: 460px !important;
     }
 }
+	
+/* FINAL FIX - HAPUS BINGKAI PUTIH LOGIN */
+#loginSuperAdmin .login-content {
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+
+/* Hilangkan lapisan dekoratif pembungkus */
+#loginSuperAdmin .login-content::before,
+#loginSuperAdmin .login-content::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Pastikan bagian judul transparan */
+#loginSuperAdmin .login-content > div:first-child {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Pertahankan warna putih kolom input */
+#loginSuperAdmin input {
+    background-color: rgba(255,255,255,0.85) !important;
+}
+
 </style>
 </body>
 </html>
