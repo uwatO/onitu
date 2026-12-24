@@ -8457,6 +8457,51 @@ muatCuacaTirawuta();
     padding: 0 !important;
 }
 </style>
+	
+<style>
+/* 1. Atur jarak tepi atas layar ke logo = 110px (tanpa memaksa display:flex) */
+#loginSuperAdmin {
+    flex-direction: column;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-top: 110px !important;
+}
 
+/* 2. Hilangkan bingkai kotak putih besar */
+#loginSuperAdmin > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 24px !important;
+    margin-top: 0 !important;
+}
+
+/* 3. Hilangkan bingkai kotak 84px di belakang logo kumbang & bebaskan ukurannya */
+#loginSuperAdmin > div > div:first-child {
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto 28px auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* 4. Ukuran logo kumbang tepat 100px dan tanpa bingkai */
+#loginSuperAdmin > div > div:first-child img {
+    width: 100px !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+</style>
+	
 </body>
 </html>
