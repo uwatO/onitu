@@ -1,4 +1,4 @@
-const CACHE_NAME = "onitu-mu-offline-v6";
+const CACHE_NAME = "onitu-mu-offline-v7";
 
 const CORE_ASSETS = [
   "./",
