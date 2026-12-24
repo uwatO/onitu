@@ -4942,6 +4942,66 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
       }
     }
 
+
+/* === GAYA HOME BIO KONDI (BENTO SOFT GLASS) === */
+.biokondi-wrap {
+  padding: 6px 2px 100px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  color: #0f172a;
+}
+body.dark-mode .biokondi-wrap,
+html.dark .biokondi-wrap {
+  color: #f8fafc;
+}
+.bk-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+body.dark-mode .bk-card,
+html.dark .bk-card {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+.bk-grid-top {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.bk-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bk-weather-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 245px;
+}
+.bk-loc { font-size: 11.5px; color: #475569; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.bk-temp { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin: 8px 0; color: inherit; }
+.bk-weather-icon { font-size: 62px; text-align: center; margin: 6px 0; filter: drop-shadow(0 8px 14px rgba(59, 130, 246, 0.25)); }
+.bk-weather-desc { font-size: 13px; font-weight: 700; color: inherit; }
+.bk-weather-meta { font-size: 11px; color: #64748b; margin-top: 3px; }
+.bk-mini-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(226, 232, 240, 0.8); color: #475569; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-bottom: 8px; }
+.bk-clock-val { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+.bk-clock-zone { font-size: 12px; font-weight: 700; color: #475569; margin-top: 2px; }
+.bk-mini-foot { font-size: 11.5px; color: #64748b; margin-top: 8px; }
+.bk-wind-val { font-size: 15px; font-weight: 800; color: inherit; }
+.bk-alt-val { font-size: 12px; color: #475569; font-weight: 600; margin-top: 4px; }
+.bk-sun-title { font-size: 13px; font-weight: 700; color: inherit; display: flex; align-items: center; gap: 6px; }
+.bk-sun-arc { width: 100%; height: 62px; margin: 6px 0 2px; }
+.bk-sun-row { display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; color: #64748b; }
+.bk-sun-row b { display: block; font-size: 14px; color: inherit; margin-top: 2px; }
+.bk-sun-next { font-size: 11px; color: #64748b; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25); }
+body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-val { color: #cbd5e1; }
 </style>
 </head>
 <body>
@@ -5005,70 +5065,99 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div {
     </div>
   </header>
       
-  <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT - TAMPIL AWAL) -->
+<style>
+  #workspaceDash .biokondi-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    height: calc(100dvh - 170px) !important; /* atur jarak ke bottom navbar */
+    gap: 12px !important;
+    overflow: hidden !important;
+  }
+  #workspaceDash .bk-grid-top {
+    flex: 1 1 auto !important; /* 3 kotak atas yang menyesuaikan/memanjang */
+  }
+  #workspaceDash .bk-weather-card {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+  #workspaceDash .bk-right-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    gap: 12px !important;
+  }
+  #workspaceDash .bk-right-stack > .bk-card {
+    flex: 1 1 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #workspaceDash .biokondi-wrap > .bk-card {
+    flex: 0 0 auto !important; /* kartu Siklus Matahari tetap ukuran normal */
+    padding: 18px 20px !important;
+  }
   
-  <!-- DASHBOARD UTAMA (iOS 27 LIQUID GLASS — TAMPIL AWAL) -->
-  <section class="dashboard-container" id="workspaceDash">
-    <div class="dash-stats-row">
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">Total Pegawai</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatTotal">38</span>
-          <span class="stat-badge-asn">ASN</span>
+</style>
+
+<!-- DASHBOARD UTAMA (iOS 27 LIQUID GLASS - TAMPIL AWAL) -->
+<section class="dashboard-container" id="workspaceDash">
+  <div class="biokondi-wrap">
+    <!-- Bento Grid Utama -->
+    <div class="bk-grid-top">
+      <!-- Kolom Kiri: Cuaca Tirawuta -->
+      <div class="bk-card bk-weather-card">
+        <div>
+          <div class="bk-loc">📍 Tirawuta, Kolaka Timur</div>
+          <div class="bk-temp" id="bk-suhu">--°C</div>
+        </div>
+        <div class="bk-weather-icon" id="bk-cuaca-ikon">🌤️</div>
+        <div>
+          <div class="bk-weather-desc" id="bk-cuaca-ket">Memuat cuaca...</div>
+          <div class="bk-weather-meta" id="bk-cuaca-detail">Kelembapan --% • ---- hPa</div>
         </div>
       </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PNS</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPns">16</span>
-          <span class="stat-badge-aktif">Aktif</span>
+
+      <!-- Kolom Kanan: Jam WITA + Angin & Ketinggian -->
+      <div class="bk-right-stack">
+        <div class="bk-card">
+          <div class="bk-mini-icon">🕒</div>
+          <div class="bk-clock-val" id="bk-jam">--:--</div>
+          <div class="bk-clock-zone">WITA</div>
+          <div class="bk-mini-foot" id="bk-waktu-ket">Siang Hari</div>
         </div>
-      </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PPPK Penuh Waktu</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPppkPenuh">13</span>
-          <span class="stat-badge-aktif">Aktif</span>
-        </div>
-      </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PPPK Paruh Waktu</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPppkParuh">9</span>
-          <span class="stat-badge-warn">Aktif</span>
+        <div class="bk-card">
+          <div class="bk-mini-icon">🧭</div>
+          <div class="bk-wind-val" id="bk-angin">-- km/j • --</div>
+          <div class="bk-alt-val" id="bk-ketinggian">▲ 142 MDPL</div>
+          <div class="bk-mini-foot" id="bk-angin-ket">Angin Sepoi / Stabil</div>
         </div>
       </div>
     </div>
 
-    <div class="dash-menu-grid">
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('SPT')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon spt">📋</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">SPT / Surat Tugas</div>
-        <div class="dash-menu-desc">Susun dasar surat, pilih pegawai, atur tujuan &amp; tanggal, lalu unduh atau kirim PDF lewat WhatsApp.</div>
-      </button>
-
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('RILL')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon rill">💳</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">RINCIAN (RILL / TBK / SPD)</div>
-        <div class="dash-menu-desc">Hitung 7 poin biaya riil, aturan 30% penginapan tanpa bukti hotel, serta cetak RILL, TBK, dan SPD.</div>
-      </button>
-
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('LHP')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon lhp">📄</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">Laporan Hasil Perjalanan (LHP)</div>
-        <div class="dash-menu-desc">Isi hasil kegiatan, manfaat yang diperoleh, kesimpulan dan saran, lalu cetak dokumen LHP.</div>
-      </button>
+    <!-- Kartu Siklus Matahari -->
+    <div class="bk-card">
+      <div class="bk-sun-title">☀️ Siklus Matahari • Hari Ini</div>
+      <svg class="bk-sun-arc" viewBox="0 0 300 65" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="50%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <path d="M 18 55 Q 150 -5 282 55" fill="none" stroke="url(#sunGrad)" stroke-width="3" stroke-linecap="round"/>
+        <circle id="bk-sun-dot" cx="150" cy="25" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
+      </svg>
+      <div class="bk-sun-row">
+        <div>🌅 Terbit <b id="bk-terbit">06:02</b></div>
+        <div style="text-align:right;">🌇 Terbenam <b id="bk-terbenam">18:09</b></div>
+      </div>
+      <div class="bk-sun-next" id="bk-terbit-besok">Hari berikutnya: Terbit 06:03 WITA</div>
     </div>
-  </section>
+  </div>
+</section>
 
   <main class="workspace-grid workspace-hidden" id="workspaceSpt">
 
@@ -5701,7 +5790,7 @@ function prosesLogoutOnitu() {
 
     let selectedIds = [];
     let dasarSuratList = [
-      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kab. Kolaka Timur Tahun Anggaran 2026.",
+      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
       ""
     ];
     let jenisSpt = "";
@@ -7043,7 +7132,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
         bukaWhatsAppAman("", pesanWa);
         return true;
     }
-	  
+
     async function unduhPdfSptPersisIndex7(mode = "download") {
       if (!window.jspdf || !window.jspdf.jsPDF) {
         alert("Library pembuat PDF (jsPDF) belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
@@ -8164,6 +8253,85 @@ Object.keys(grouped).forEach(namaKelompok => {
     document.querySelectorAll('.cs-wrap.open').forEach(w => w.classList.remove('open'));
   });
 })();
+
+// === BIO KONDI: JAM WITA, CUACA TIRAWUTA & SENSOR ===
+function updateJamBioKondi() {
+  const now = new Date();
+  const wita = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Makassar' }));
+  const jam = String(wita.getHours()).padStart(2, '0');
+  const mnt = String(wita.getMinutes()).padStart(2, '0');
+  const elJam = document.getElementById('bk-jam');
+  if (elJam) elJam.textContent = `${jam}:${mnt}`;
+
+  const h = wita.getHours();
+  let ketWaktu = 'Malam Hari';
+  if (h >= 5 && h < 11) ketWaktu = 'Pagi Hari';
+  else if (h >= 11 && h < 15) ketWaktu = 'Siang Hari';
+  else if (h >= 15 && h < 18) ketWaktu = 'Sore Hari';
+  const elKet = document.getElementById('bk-waktu-ket');
+  if (elKet) elKet.textContent = ketWaktu;
+
+  const menitHari = h * 60 + wita.getMinutes();
+  const t = Math.max(0, Math.min(1, (menitHari - 360) / (1080 - 360)));
+  const cx = (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 150 + t * t * 282;
+  const cy = (1 - t) * (1 - t) * 55 + 2 * (1 - t) * t * (-5) + t * t * 55;
+  const dot = document.getElementById('bk-sun-dot');
+  if (dot) {
+    dot.setAttribute('cx', cx.toFixed(1));
+    dot.setAttribute('cy', cy.toFixed(1));
+  }
+}
+
+async function muatCuacaTirawuta() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-4.0289&longitude=121.8894&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,weather_code,is_day&daily=sunrise,sunset&timezone=Asia%2FMakassar&forecast_days=2';
+    const res = await fetch(url);
+    const data = await res.json();
+    const cur = data.current;
+    const suhu = Math.round(cur.temperature_2m);
+    const lembap = Math.round(cur.relative_humidity_2m);
+    const tekanan = Math.round(cur.surface_pressure);
+    const angin = Math.round(cur.wind_speed_10m);
+    const arahList = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
+    const arah = arahList[Math.round(cur.wind_direction_10m / 45) % 8];
+    const isDay = cur.is_day === 1;
+
+    let ikon = isDay ? '⛅' : '☁️🌙';
+    let ket = 'Cerah Berawan';
+    if (cur.weather_code === 0) { ikon = isDay ? '☀️' : '🌙'; ket = 'Cerah'; }
+    else if (cur.weather_code >= 51 && cur.weather_code <= 67) { ikon = '🌧️'; ket = 'Hujan Ringan'; }
+    else if (cur.weather_code >= 80) { ikon = '⛈️'; ket = 'Hujan Lebat'; }
+
+    if (document.getElementById('bk-suhu')) document.getElementById('bk-suhu').textContent = `${suhu}°C`;
+    if (document.getElementById('bk-cuaca-ikon')) document.getElementById('bk-cuaca-ikon').textContent = ikon;
+    if (document.getElementById('bk-cuaca-ket')) document.getElementById('bk-cuaca-ket').textContent = `${ket} • ${suhu <= 26 ? 'Sejuk' : 'Hangat'}`;
+    if (document.getElementById('bk-cuaca-detail')) document.getElementById('bk-cuaca-detail').textContent = `Kelembapan ${lembap}% • ${tekanan} hPa`;
+    if (document.getElementById('bk-angin')) document.getElementById('bk-angin').textContent = `${angin} km/j • ${arah}`;
+    if (document.getElementById('bk-angin-ket')) document.getElementById('bk-angin-ket').textContent = angin <= 15 ? 'Angin Sepoi / Stabil' : 'Angin Cukup Kencang';
+
+    if (data.daily && data.daily.sunrise) {
+      document.getElementById('bk-terbit').textContent = data.daily.sunrise[0].split('T')[1];
+      document.getElementById('bk-terbenam').textContent = data.daily.sunset[0].split('T')[1];
+      if (data.daily.sunrise[1]) {
+        document.getElementById('bk-terbit-besok').textContent = `Hari berikutnya: Terbit ${data.daily.sunrise[1].split('T')[1]} WITA`;
+      }
+    }
+  } catch (e) {
+    console.warn('Gagal memuat cuaca Tirawuta:', e);
+  }
+}
+
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(pos => {
+    if (pos.coords.altitude !== null && document.getElementById('bk-ketinggian')) {
+      document.getElementById('bk-ketinggian').textContent = `⛰ ${Math.round(pos.coords.altitude)} MDPL`;
+    }
+  });
+}
+
+updateJamBioKondi();
+setInterval(updateJamBioKondi, 15000);
+muatCuacaTirawuta();
 </script>
 
 </body>
