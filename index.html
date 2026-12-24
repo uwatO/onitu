@@ -6999,35 +6999,51 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
     }
 
     async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
-      const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
-      const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
-      let file;
-      try {
-        file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
-      } catch (e) {
-        file = null;
-      }
+        const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+        const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
 
-      // 1. Untuk HP/APK yang mendukung Web Share API untuk file
-      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            title: namaFileBersih.replace(/\.pdf$/i, ""),
-            text: pesanWa,
-            files: [file]
-          });
-          return true;
-        } catch (err) {
-          if (err && err.name === "AbortError") return false;
+        // 0. Khusus APK Android: langsung kirim sebagai file PDF lewat AndroidBridge
+        if (window.AndroidBridge && typeof window.AndroidBridge.shareBase64File === "function") {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                    window.AndroidBridge.shareBase64File(reader.result, namaFileBersih, "application/pdf");
+                    resolve(true);
+                };
+                reader.onerror = function () {
+                    resolve(false);
+                };
+                reader.readAsDataURL(pdfBlob);
+            });
         }
-      }
 
-      // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
-      simpanPdfAman(pdfBlob, namaFileBersih);
-      bukaWhatsAppAman("", pesanWa);
-      return true;
+        let file;
+        try {
+            file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
+        } catch (e) {
+            file = null;
+        }
+
+        // 1. Untuk HP/browser biasa yang mendukung Web Share API untuk file
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({
+                    title: namaFileBersih.replace(/\.pdf$/i, ""),
+                    text: pesanWa,
+                    files: [file]
+                });
+                return true;
+            } catch (err) {
+                if (err && err.name === "AbortError") return false;
+            }
+        }
+
+        // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
+        simpanPdfAman(pdfBlob, namaFileBersih);
+        bukaWhatsAppAman("", pesanWa);
+        return true;
     }
-
+	  
     async function unduhPdfSptPersisIndex7(mode = "download") {
       if (!window.jspdf || !window.jspdf.jsPDF) {
         alert("Library pembuat PDF (jsPDF) belum termuat. Periksa koneksi internet lalu muat ulang halaman.");
