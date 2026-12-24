@@ -6768,13 +6768,14 @@ Object.keys(grouped).forEach(namaKelompok => {
                 y += lineH;
             });
 
-            y += 8;
+            y += 4;
 
-      const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
-      if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
-        doc.addPage();
-        y = 22;
-      }
+const butuhPangkatNip = (isBasah && jenisSpt !== "BUPATI") ? (ROW_STD * 2) : 0;
+const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + butuhPangkatNip;
+if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
+  doc.addPage();
+  y = 22;
+}
 
       const signX = 114;
       const signColonX = 145;
