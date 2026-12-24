@@ -8417,6 +8417,51 @@ muatCuacaTirawuta();
     });
 })();
 </script>
+	
+<style>
+/* Kunci posisi seluruh elemen login mulai dari atas layar (110px) */
+#loginScreen,
+#loginSuperAdmin {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-top: 110px !important; /* Jarak tepi atas layar ke logo */
+}
+
+/* Hilangkan bingkai kotak halaman login */
+.login-card,
+.auth-card,
+#loginCard,
+#loginScreen > div,
+#loginSuperAdmin > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Logo kumbang 100px tanpa bingkai */
+.login-logo,
+.login-logo-box,
+.login-icon,
+.auth-logo,
+#loginCard img,
+#loginScreen img,
+#loginSuperAdmin img {
+    width: 100px !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 36px !important; /* Jarak logo ke "Welcome, Onitu!" */
+}
+</style>
 
 </body>
 </html>
