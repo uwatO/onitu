@@ -6816,12 +6816,12 @@ Object.keys(grouped).forEach(namaKelompok => {
       const tgl2 = formatTanggalIndo(valTgl2);
       const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
 
-      const rentangTanggalText = (valTgl1 === valTgl2)
-        ? `pada tanggal ${tgl1}`
-        : `pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
-      const kalimatUntuk = maksud
-        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan tersebut dilaksanakan di ${tujuan} ${rentangTanggalText}, ${lama}.`
-        : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText}, ${lama}.`;
+     const rentangTanggalText = (valTgl1 === valTgl2)
+    ? `pada ${tgl1}`
+    : `pada ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+     const kalimatUntuk = maksud
+    ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan dilaksanakan di ${tujuan} ${rentangTanggalText} ${lama}.`
+    : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText} ${lama}.`;
 
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
