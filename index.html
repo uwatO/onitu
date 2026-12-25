@@ -8749,6 +8749,10 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
     font-size: 14px;
     cursor: pointer;
   }
+	.theme-switch,
+#themeToggle {
+  display: none !important;
+}	
 </style>
 
 <div id="customAlertOverlay">
@@ -8770,6 +8774,22 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
       overlay.style.display = 'none';
     };
   };
+	function terapkanTemaOtomatis(sunriseStr = "05:41", sunsetStr = "18:03") {
+  const sekarang = new Date();
+  const menitSekarang = sekarang.getHours() * 60 + sekarang.getMinutes();
+
+  const [srJam, srMnt] = sunriseStr.split(":").map(Number);
+  const [ssJam, ssMnt] = sunsetStr.split(":").map(Number);
+
+  const menitTerbit = srJam * 60 + srMnt;
+  const menitTerbenam = ssJam * 60 + ssMnt;
+
+  const isSiang = menitSekarang >= menitTerbit && menitSekarang < menitTerbenam;
+  document.documentElement.setAttribute("data-theme", isSiang ? "light" : "dark");
+}
+
+terapkanTemaOtomatis();
+setInterval(() => terapkanTemaOtomatis(), 60000);
 </script>
 
 </body>
