@@ -3,7 +3,7 @@
 <head>
 	<script>
   (function() {
-    const savedTheme = localStorage.getItem('onitu_theme') || localStorage.getItem('theme') || 'dark';
+    const savedTheme = localStorage.getItem('onitu_clean_daylight_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
   })();
 </script>
@@ -7261,7 +7261,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       document.documentElement.setAttribute("data-theme", mode);
       const knob = document.getElementById("os27ThemeKnob");
       if (knob) knob.textContent = mode === "dark" ? "🌙" : "☀️";
-      try { localStorage.setItem("onitu_os27_theme", mode); } catch (_) {}
+      try { localStorage.setItem("onitu_clean_daylight_theme", mode); } catch (_) {}
     }
     function toggleOs27Theme() {
       const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -7269,7 +7269,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
     }
     (function initSavedTheme() {
       try {
-        const saved = localStorage.getItem("onitu_os27_theme") || "light";
+        const saved = localStorage.getItem("onitu_clean_daylight_theme") || "light";
         applyOs27Theme(saved);
       } catch (_) {}
     })();
@@ -8832,8 +8832,8 @@ input, select, textarea {
   document.documentElement.setAttribute("data-theme", isSiang ? "light" : "dark");
 }
 
-terapkanTemaOtomatis();
-setInterval(() => terapkanTemaOtomatis(), 60000);
+// Clean Daylight: tema dipilih melalui tombol mode yang sudah ada.
+  // Tidak ada pergantian otomatis siang/malam agar tampilan tidak berubah sendiri.
 </script>
 <script>
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
@@ -8843,5 +8843,339 @@ setInterval(() => terapkanTemaOtomatis(), 60000);
     }
   }, { passive: false });
 </script>
+
+<style id="onitu-clean-daylight-theme">
+/* ONITU — CLEAN DAYLIGHT
+   Penyesuaian visual saja: tidak mengubah layout, fungsi, data, atau proses PDF. */
+:root {
+  --bg-deep: #eaf2fb;
+  --bg-mid: #f8fbff;
+  --card-bg: rgba(255,255,255,.88);
+  --card-border: rgba(148,181,215,.48);
+  --input-bg: #ffffff;
+  --accent-blue: #1d4ed8;
+  --accent-cyan: #38bdf8;
+  --accent-glow: rgba(29,78,216,.16);
+  --text-main: #172b4d;
+  --text-muted: #64748b;
+}
+html:not([data-theme="dark"]) {
+  background: #eef5fc !important;
+  color-scheme: light;
+}
+html:not([data-theme="dark"]) body {
+  background:
+    radial-gradient(ellipse 620px 360px at 8% 2%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 72%),
+    radial-gradient(ellipse 560px 430px at 94% 8%, rgba(191,220,250,.42) 0%, rgba(191,220,250,0) 72%),
+    linear-gradient(135deg,#f8fbff 0%,#eef5fc 55%,#e5effa 100%) !important;
+  color: #172b4d !important;
+}
+html:not([data-theme="dark"]) .topbar {
+  background: rgba(255,255,255,.88) !important;
+  border-bottom-color: rgba(148,181,215,.48) !important;
+  box-shadow: 0 5px 18px rgba(36,74,115,.07), inset 0 1px 0 #fff !important;
+}
+html:not([data-theme="dark"]) .glass-card,
+html:not([data-theme="dark"]) .master-style-card {
+  background: linear-gradient(155deg,rgba(255,255,255,.96) 0%,rgba(250,253,255,.91) 58%,rgba(239,247,255,.88) 100%) !important;
+  border-color: rgba(160,188,218,.58) !important;
+  box-shadow: 0 10px 26px rgba(36,74,115,.08), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+html:not([data-theme="dark"]) .stat-box,
+html:not([data-theme="dark"]) .dasar-item,
+html:not([data-theme="dark"]) .emp-row,
+html:not([data-theme="dark"]) .assigned-empty-state,
+html:not([data-theme="dark"]) .rill-cost-row,
+html:not([data-theme="dark"]) .rill-archive-item {
+  background: rgba(255,255,255,.94) !important;
+  border-color: rgba(167,192,220,.55) !important;
+  box-shadow: 0 3px 10px rgba(36,74,115,.045), inset 0 1px 0 #fff !important;
+}
+html:not([data-theme="dark"]) .glass-input,
+html:not([data-theme="dark"]) .glass-select,
+html:not([data-theme="dark"]) .glass-textarea,
+html:not([data-theme="dark"]) .v53-form-grid input,
+html:not([data-theme="dark"]) .v53-form-grid select,
+html:not([data-theme="dark"]) .tgl-dmy-wrap input[type="date"] {
+  background: #fff !important;
+  border-color: #c5d6e9 !important;
+  color: #172b4d !important;
+}
+html:not([data-theme="dark"]) .card-title,
+html:not([data-theme="dark"]) .brand-instansi-utama,
+html:not([data-theme="dark"]) .page-header-left h2,
+html:not([data-theme="dark"]) .emp-name,
+html:not([data-theme="dark"]) .stat-num,
+html:not([data-theme="dark"]) .dash-menu-title,
+html:not([data-theme="dark"]) .dash-stat-num {
+  color: #172b4d !important;
+}
+html:not([data-theme="dark"]) .onitu-header-year,
+html:not([data-theme="dark"]) .onitu-header-date,
+html:not([data-theme="dark"]) label.field-label,
+html:not([data-theme="dark"]) .stat-label,
+html:not([data-theme="dark"]) .selected-counter-bar {
+  color: #64748b !important;
+}
+html:not([data-theme="dark"]) .btn-primary,
+html:not([data-theme="dark"]) .btn-download-big,
+html:not([data-theme="dark"]) .signer-tab.active,
+html:not([data-theme="dark"]) .tte-option.active,
+html:not([data-theme="dark"]) .onitu-nav-btn.active,
+html:not([data-theme="dark"]) .onitu-bottom-nav .onitu-nav-btn.active {
+  background: linear-gradient(135deg,#1d4ed8 0%,#1677e8 55%,#38bdf8 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 14px rgba(29,78,216,.20), inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+html:not([data-theme="dark"]) .onitu-bottom-nav {
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,247,255,.97)) !important;
+  border-color: rgba(160,188,218,.62) !important;
+  box-shadow: 0 10px 28px rgba(36,74,115,.12), inset 0 1px 0 #fff !important;
+}
+html:not([data-theme="dark"]) .rill-subtotal-pill,
+html:not([data-theme="dark"]) .rill-total-box {
+  background: linear-gradient(135deg,#eaf4ff,#f7fbff) !important;
+  border-color: #b8d7f5 !important;
+  color: #1d4ed8 !important;
+}
+html:not([data-theme="dark"]) body::after {
+  background: linear-gradient(to bottom,rgba(238,245,252,0) 0%,rgba(238,245,252,.88) 42%,#e5effa 100%) !important;
+}
+</style>
+
+
+<style id="onitu-clean-daylight-home-layout">
+/* HOME ONLY — susunan Bento mengikuti referensi Clean Daylight.
+   Tidak mengubah markup/fungsi modul Pegawai, SPT, RILL, atau LHP. */
+html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap {
+  gap: 12px !important;
+  padding: 8px 2px calc(92px + env(safe-area-inset-bottom)) !important;
+  height: calc(100dvh - 158px) !important;
+  overflow: hidden !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows: minmax(178px,1.35fr) minmax(112px,.85fr) !important;
+  gap: 11px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-right-stack {
+  display: contents !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
+  grid-column: 1 / -1 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(110px,.9fr) !important;
+  grid-template-rows: 1fr auto !important;
+  align-items: center !important;
+  gap: 4px 10px !important;
+  padding: 18px 20px !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  border-radius: 24px !important;
+  color: #102b55 !important;
+  background: linear-gradient(130deg,#d9efff 0%,#a9dcff 48%,#42a9f5 100%) !important;
+  box-shadow: 0 9px 24px rgba(45,120,190,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  z-index: 1;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card > div:last-child {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  z-index: 1;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-icon {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: clamp(62px,16vw,92px) !important;
+  margin: 0 !important;
+  filter: drop-shadow(0 8px 12px rgba(29,78,216,.18)) !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-loc,
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-desc,
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-meta {
+  color: #17365f !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-temp {
+  color: #102b55 !important;
+  font-size: clamp(42px,11vw,54px) !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 13px 14px !important;
+  justify-content: center !important;
+  border-radius: 20px !important;
+  background: rgba(255,255,255,.91) !important;
+  border: 1px solid rgba(255,255,255,.96) !important;
+  box-shadow: 0 6px 18px rgba(45,83,125,.09), inset 0 1px 0 #fff !important;
+  color: #142b50 !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card .bk-mini-icon {
+  background: #e7f2ff !important;
+  color: #1d4ed8 !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-clock-zone,
+html:not([data-theme="dark"]) #workspaceDash .bk-alt-val,
+html:not([data-theme="dark"]) #workspaceDash .bk-mini-foot {
+  color: #64748b !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap > .bk-card {
+  flex: 0 0 auto !important;
+  padding: 15px 18px !important;
+  min-height: 138px !important;
+  border-radius: 22px !important;
+  background: rgba(255,255,255,.94) !important;
+  border: 1px solid rgba(255,255,255,.98) !important;
+  box-shadow: 0 7px 20px rgba(45,83,125,.09), inset 0 1px 0 #fff !important;
+  color: #172b4d !important;
+}
+html:not([data-theme="dark"]) #workspaceDash .bk-sun-arc {
+  height: 54px !important;
+  margin: 4px 0 0 !important;
+}
+@media (max-width: 420px) {
+  html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap {
+    height: calc(100dvh - 150px) !important;
+    gap: 10px !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
+    grid-template-rows: minmax(168px,1.3fr) minmax(108px,.8fr) !important;
+    gap: 9px !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
+    padding: 15px 16px !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card {
+    padding: 11px 12px !important;
+  }
+}
+</style>
+
+<style id="onitu-home-card-order-final">
+/* HOME ONLY: cuaca satu baris penuh; jam dan angin berdampingan; matahari di bawahnya. */
+@media (min-width: 1px) {
+  html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(178px, 1.35fr) minmax(112px, .85fr) !important;
+    align-items: stretch !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
+    grid-column: 1 / 3 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card:first-child {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card:last-child {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
+  html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap > .bk-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+  }
+}
+</style>
+
+
+<style id="onitu-home-layout-all-themes-and-rill-compact">
+/* HOME ONLY: tata letak tetap sama pada mode terang maupun gelap.
+   Cuaca penuh di atas, jam + angin berdampingan, siklus matahari di bawah. */
+#workspaceDash .biokondi-wrap > .bk-grid-top {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows: auto auto !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+#workspaceDash .bk-right-stack {
+  display: contents !important;
+}
+#workspaceDash .bk-weather-card {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 210px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+#workspaceDash .bk-right-stack > .bk-card:first-child {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#workspaceDash .bk-right-stack > .bk-card:last-child {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#workspaceDash .biokondi-wrap > .bk-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 420px) {
+  #workspaceDash .bk-weather-card {
+    min-height: 190px !important;
+  }
+  #workspaceDash .bk-grid-top {
+    gap: 9px !important;
+  }
+}
+
+/* RILL ONLY: kurangi ketebalan/ruang kartu Pelaksanaan Perjalanan.
+   Fungsi dropdown dan pilihan pelaksana tidak diubah. */
+#workspaceRill .rill-pelaksanaan-section {
+  padding: 7px 10px 9px !important;
+  border-width: 1px !important;
+  border-radius: 12px !important;
+  margin-bottom: 7px !important;
+}
+#workspaceRill .rill-pelaksanaan-heading {
+  margin-bottom: 5px !important;
+}
+#workspaceRill .rill-pelaksana-trigger {
+  min-height: 48px !important;
+  padding: 9px 13px !important;
+  border-width: 1px !important;
+  border-radius: 13px !important;
+}
+html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
+  padding: 7px 10px 9px !important;
+  border-width: 1px !important;
+  border-radius: 12px !important;
+  margin-bottom: 7px !important;
+}
+</style>
+
 </body>
 </html>
