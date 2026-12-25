@@ -7476,12 +7476,15 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const selPegawai = document.getElementById("rillSelectPegawai");
       const valId = selPegawai?.value || "";
       rillState.selectedEmpId = valId || null;
-
-      const emp = valId
+      try {
+        if (valId) {
+          localStorage.setItem("onitu_rill_emp_id_v1", String(valId));
+        }
+      } catch (_) {}
+	  const emp = valId
         ? masterPegawai.find(p => String(p.id) === String(valId))
         : null;
-
-      if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
+	  if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
       if (document.getElementById("rillPangkat")) document.getElementById("rillPangkat").value = emp?.pangkatGol || "";
       if (document.getElementById("rillJabatan")) document.getElementById("rillJabatan").value = emp?.jabatan || "";
       const labelTerpilih = document.getElementById("rillPelaksanaTerpilih");
@@ -7719,6 +7722,10 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
 
 function bukaDokumenHtml(fileName) {
       try {
+		  localStorage.setItem("onitu_selected_ids_v1", JSON.stringify(selectedIds));
+        if (rillState.selectedEmpId) {
+          localStorage.setItem("onitu_rill_emp_id_v1", String(rillState.selectedEmpId));
+        }
         const payload = getRillPayloadData();
         localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
         sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
@@ -8153,6 +8160,18 @@ Object.keys(grouped).forEach(namaKelompok => {
     // 9. INISIALISASI HALAMAN
     // =========================================================================
     function initOnituApp() {
+	// PULIHKAN PILIHAN PEGAWAI & PELAKSANA RILL SEBELUM RENDER
+      try {
+        const savedIds = JSON.parse(localStorage.getItem("onitu_selected_ids_v1") || "[]");
+        if (Array.isArray(savedIds) && savedIds.length > 0) {
+          selectedIds = savedIds;
+        }
+        const savedRillEmp = localStorage.getItem("onitu_rill_emp_id_v1");
+        if (savedRillEmp) {
+          rillState.selectedEmpId = savedRillEmp;
+        }
+      } catch (_) {}
+
       const now = new Date();
       const elDate = document.getElementById("pageDate");
       if (elDate) {
