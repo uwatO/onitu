@@ -5002,6 +5002,33 @@ html.dark .bk-card {
 .bk-sun-row b { display: block; font-size: 14px; color: inherit; margin-top: 2px; }
 .bk-sun-next { font-size: 11px; color: #64748b; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25); }
 body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-val { color: #cbd5e1; }
+
+
+    /* DETAIL PERJALANAN APK: PERTAHANKAN 2 KOLOM PADA LAYAR HP */
+    .detail-perjalanan-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 9px 10px !important;
+      width: 100%;
+    }
+    .detail-perjalanan-grid > div {
+      min-width: 0;
+    }
+    .detail-perjalanan-grid .pejabat-picker-btn,
+    .detail-perjalanan-grid .glass-input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .detail-perjalanan-grid input[type="date"] {
+      font-size: 13px !important;
+      padding-left: 7px !important;
+      padding-right: 5px !important;
+    }
+    .detail-perjalanan-grid #lamaPerjalanan {
+      font-size: 13px !important;
+      padding-left: 7px !important;
+      padding-right: 7px !important;
+    }
 </style>
 </head>
 <body>
@@ -5200,7 +5227,7 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
           <div class="card-header">
             <div class="card-title">🗓️ Detail Perjalanan</div>
           </div>
-          <div class="form-grid-2">
+          <div class="form-grid-2 detail-perjalanan-grid">
             <div>
               <label class="field-label">Tempat Tujuan</label>
               <button type="button" id="btnPilihTempatTujuan" class="pejabat-picker-btn" onclick="bukaModalTempatTujuan()">
@@ -5208,6 +5235,10 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
                 <span class="picker-chevron">▾</span>
               </button>
               <input type="hidden" id="tempatTujuan" value="Kota Kendari" />
+            </div>
+            <div>
+              <label class="field-label">Lama Perjalanan</label>
+              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
             </div>
             <div>
               <label class="field-label">Tanggal Berangkat</label>
@@ -5218,16 +5249,12 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
               <input type="date" id="tglKembali" class="glass-input" onchange="hitungLamaHari()" />
             </div>
             <div>
-              <label class="field-label">Lama Perjalanan</label>
-              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+              <label class="field-label">Tanggal SPT</label>
+              <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
             <div>
               <label class="field-label">Nomor Surat Tugas</label>
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
-            </div>
-            <div>
-              <label class="field-label">Tanggal SPT</label>
-              <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
           </div>
         </div>
