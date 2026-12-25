@@ -8,7 +8,7 @@
   })();
 </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ONITU MU</title>
   <meta name="theme-color" content="#078ecb" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -8752,6 +8752,17 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
 	.theme-switch,
 #themeToggle {
   display: none !important;
+}
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden !important;
+  touch-action: pan-y;
+  -webkit-text-size-adjust: 100%;
+}
+
+input, select, textarea {
+  font-size: 16px !important;
 }	
 </style>
 
@@ -8791,6 +8802,13 @@ html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
 terapkanTemaOtomatis();
 setInterval(() => terapkanTemaOtomatis(), 60000);
 </script>
-
+<script>
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+</script>
 </body>
 </html>
