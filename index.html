@@ -6930,8 +6930,9 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
 
       y += ROW_STD + ROW_SPASI;
 
-      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
-      doc.text(jabSignLines, signX, y);
+      const jabatanX = signX - 40;
+      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - jabatanX);
+      doc.text(jabSignLines, jabatanX, y);
 
       y += (jabSignLines.length * ROW_STD) + (isBasah ? ROW_BASAH : ROW_TTE_QR);
 
