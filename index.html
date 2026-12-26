@@ -1599,9 +1599,8 @@
       display: flex;
     }
     .tujuan-popover-card {
-      position: fixed;
-      width: min(320px, calc(100vw - 24px));
-      max-width: calc(100vw - 24px);
+      width: min(460px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
       border-radius: 18px;
       padding: 12px 13px 11px;
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.96));
@@ -2770,16 +2769,27 @@
       }
 
       .tujuan-popover-card {
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: min(310px, calc(100vw - 24px)) !important;
-        max-width: calc(100vw - 24px) !important;
-      }
+    position: fixed !important;
+
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    width: calc(100vw - 32px) !important;
+    max-width: 460px !important;
+
+    max-height: 85vh !important;
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+}
 
       .tujuan-popover-list {
-        max-height: 195px !important;
-      }
+    max-height: min(52vh, 420px) !important;
+    overflow-y: auto !important;
+     }
 
       /* HALAMAN LOGIN DI HP */
       #loginSuperAdmin {
@@ -5043,6 +5053,129 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
 #loginSuperAdmin .login-form {
   transform: translateY(-45px);
 }
+
+/* REVISI POPUP PENANDATANGAN + PENYAMAAN UKURAN FIELD TANGGAL SPT */
+.detail-perjalanan-grid #tglDitetapkan,
+.detail-perjalanan-grid #btnPilihJenisSpt {
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+.detail-perjalanan-grid #btnPilihJenisSpt {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.detail-perjalanan-grid #btnPilihJenisSpt #jenisSptTerpilihLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Popup penandatangan mengikuti tema terang */
+#modalPilihJenisSpt .modal-box,
+#modalPilihPejabat .modal-box {
+  background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(235,245,253,.97)) !important;
+  color: #172638 !important;
+  border: 1px solid rgba(133,177,207,.58) !important;
+  box-shadow: 0 20px 48px rgba(15,42,68,.24) !important;
+}
+#modalPilihJenisSpt .card-title,
+#modalPilihPejabat .card-title {
+  color: #17324d !important;
+}
+#modalPilihJenisSpt .modal-emp-item,
+#modalPilihPejabat .modal-emp-item {
+  background: rgba(255,255,255,.82) !important;
+  color: #17324d !important;
+  border: 1px solid rgba(102,145,177,.32) !important;
+}
+
+/* Popup penandatangan mengikuti tema gelap ONITU */
+html[data-theme="dark"] #modalPilihJenisSpt .modal-box,
+html[data-theme="dark"] #modalPilihPejabat .modal-box,
+body.dark-mode #modalPilihJenisSpt .modal-box,
+body.dark-mode #modalPilihPejabat .modal-box,
+html.dark #modalPilihJenisSpt .modal-box,
+html.dark #modalPilihPejabat .modal-box {
+  background: linear-gradient(155deg, rgba(20,32,52,.98), rgba(10,20,37,.98)) !important;
+  color: #eef6ff !important;
+  border: 1px solid rgba(148,197,233,.28) !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html[data-theme="dark"] #modalPilihJenisSpt .card-title,
+html[data-theme="dark"] #modalPilihPejabat .card-title,
+body.dark-mode #modalPilihJenisSpt .card-title,
+body.dark-mode #modalPilihPejabat .card-title,
+html.dark #modalPilihJenisSpt .card-title,
+html.dark #modalPilihPejabat .card-title {
+  color: #f1f7ff !important;
+}
+html[data-theme="dark"] #modalPilihJenisSpt .btn-ghost,
+html[data-theme="dark"] #modalPilihPejabat .btn-ghost,
+body.dark-mode #modalPilihJenisSpt .btn-ghost,
+body.dark-mode #modalPilihPejabat .btn-ghost,
+html.dark #modalPilihJenisSpt .btn-ghost,
+html.dark #modalPilihPejabat .btn-ghost {
+  background: rgba(51,70,94,.9) !important;
+  color: #e7f1fc !important;
+  border-color: rgba(148,197,233,.24) !important;
+}
+html[data-theme="dark"] #modalPilihJenisSpt .modal-emp-item,
+html[data-theme="dark"] #modalPilihPejabat .modal-emp-item,
+body.dark-mode #modalPilihJenisSpt .modal-emp-item,
+body.dark-mode #modalPilihPejabat .modal-emp-item,
+html.dark #modalPilihJenisSpt .modal-emp-item,
+html.dark #modalPilihPejabat .modal-emp-item {
+  background: linear-gradient(145deg, rgba(28,44,68,.96), rgba(19,32,52,.96)) !important;
+  color: #edf6ff !important;
+  border: 1px solid rgba(148,197,233,.24) !important;
+}
+html[data-theme="dark"] #modalPilihJenisSpt .modal-emp-item strong,
+html[data-theme="dark"] #modalPilihPejabat .modal-emp-item strong,
+body.dark-mode #modalPilihJenisSpt .modal-emp-item strong,
+body.dark-mode #modalPilihPejabat .modal-emp-item strong,
+html.dark #modalPilihJenisSpt .modal-emp-item strong,
+html.dark #modalPilihPejabat .modal-emp-item strong {
+  color: #f3f8ff !important;
+}
+
+
+
+/* REVISI: TANGGAL SPT & PENANDATANGAN RINGKAS, SETARA FIELD LAIN */
+.detail-perjalanan-grid #tglDitetapkan,
+.detail-perjalanan-grid #btnPilihJenisSpt {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  box-sizing: border-box !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+
+.detail-perjalanan-grid #tglDitetapkan {
+  padding-left: 7px !important;
+  padding-right: 5px !important;
+}
+
+.detail-perjalanan-grid #btnPilihJenisSpt {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+}
+
 </style>
 </head>
 <body>
@@ -5267,68 +5400,35 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
               <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
             <div>
-              <label class="field-label">Nomor Surat Tugas</label>
-              <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KOLOM TENGAH -->
-    <div class="col-stack">
-     
-      <!-- PENANDATANGANAN SPT -->
-      <div class="glass-card master-style-card card-bottom-sym">
-        <div>
-          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-            <div class="card-title">✒️ Penandatangan</div>
-            <label class="ttd-switch" title="ON: TTE | OFF: TTB">
-              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
-              <span class="ttd-slider"></span>
-            </label>
-          </div>
-
-          <div class="signer-tabs">
-            <button type="button" class="signer-tab" onclick="setJenisSpt('BAPPEDA', this)">
-              <strong>BAPPEDA</strong>
-              <span>Kepala Badan</span>
-            </button>
-            <button type="button" class="signer-tab" onclick="setJenisSpt('SEKDA', this)">
-              <strong>SEKDA</strong>
-              <span>Sekretaris Daerah</span>
-            </button>
-            <button type="button" class="signer-tab" onclick="setJenisSpt('BUPATI', this)">
-              <strong>BUPATI</strong>
-              <span>Kepala Daerah</span>
-            </button>
-          </div>
-
-          <div class="form-grid-2" id="wrapPejabatNip" style="display: none; margin-bottom: 10px;">
-            <div>
-              <label class="field-label">Pejabat Penandatangan</label>
-              <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
-                <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Penandatangan</span>
+              <label class="field-label">Penandatangan</label>
+              <button type="button" id="btnPilihJenisSpt" class="pejabat-picker-btn"
+                style="width:100%; min-height:58px; justify-content:space-between;"
+                onclick="bukaModalPilihJenisSpt()" aria-haspopup="dialog">
+                <span id="jenisSptTerpilihLabel">Pilih Penandatangan</span>
                 <span class="picker-chevron">▾</span>
               </button>
-              <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
             </div>
-            <div>
-              <label class="field-label">NIP</label>
-              <input type="text" id="nipPejabat" class="glass-input" readonly />
+            <div style="display:none;">
+              <label class="field-label">Nomor Surat Tugas</label>
+              <input type="text" id="nomorUrutSpt" class="glass-input" value="" />
             </div>
           </div>
 
-          <!-- Disembunyikan agar fungsi setJenisTtd() di JS tidak error -->
-          <div style="display: none;">
-            <label class="field-label">Jenis Tanda Tangan</label>
+          <!-- Elemen internal dipertahankan untuk kompatibilitas data dan PDF -->
+          <div style="display:none;">
+            <div class="form-grid-2" id="wrapPejabatNip">
+              <div>
+                <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
+                  <span id="pejabatTerpilihLabel">Penandatangan</span>
+                  <span class="picker-chevron">▾</span>
+                </button>
+                <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
+              </div>
+              <div><input type="text" id="nipPejabat" class="glass-input" readonly /></div>
+            </div>
             <div class="tte-grid">
-              <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
-                Tanda Tangan Elektronik
-              </div>
-              <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
-                Tanda Tangan Basah
-              </div>
+              <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">Tanda Tangan Elektronik</div>
+              <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">Tanda Tangan Basah</div>
             </div>
           </div>
         </div>
@@ -5339,8 +5439,12 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
     <div class="col-stack">
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
-        <div class="card-header">
+        <div class="card-header" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
           <div class="card-title">💾 Unduh SPT</div>
+          <label class="ttd-switch" title="ON: TTE | OFF: TTB" style="margin-left:auto;">
+            <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+            <span class="ttd-slider"></span>
+          </label>
         </div>
         <div style="display: none;">
   <label class="field-label">Margins</label>
@@ -5542,11 +5646,35 @@ body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-va
     </div>
   </div>
 
+  <!-- MODAL PILIH JENIS PENANDATANGAN -->
+  <div class="modal-backdrop" id="modalPilihJenisSpt">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="judulPilihJenisSpt">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-title" id="judulPilihJenisSpt">Pilih Penandatangan SPT</div>
+        <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihJenisSpt')">Tutup</button>
+      </div>
+      <div class="modal-list">
+        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('BAPPEDA')">
+          <span><strong>BAPPEDA</strong></span>
+          <span class="picker-chevron">›</span>
+        </button>
+        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('SEKDA')">
+          <span><strong>SEKDA</strong></span>
+          <span class="picker-chevron">›</span>
+        </button>
+        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('BUPATI')">
+          <span><strong>BUPATI</strong></span>
+          <span class="picker-chevron">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PILIH PEJABAT PENANDATANGAN -->
   <div class="modal-backdrop" id="modalPilihPejabat">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">Pejabat</div>
+        <div class="card-title">Pilih Penandatangan Bupati</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPejabatList"></div>
@@ -5804,7 +5932,7 @@ function prosesLogoutOnitu() {
         items: kecamatanDalamDaerah
       },
       {
-        grup: "Luar Daerah Kab. Kolaka Timur",
+        grup: "",
         items: [
           "Kota Kendari", "Prov. Sultra", "Kota Bau-Bau", "Raha", "Konawe",
           "Bombana", "Wakatobi", "Buton", "Buton Utara", "Konawe Selatan",
@@ -5849,8 +5977,8 @@ function prosesLogoutOnitu() {
       ],
       BUPATI: [
         { label: "Bupati Kolaka Timur", namaTte: "ABDUL AZIS-NON AKTIF", namaBasah: "Abdul Azis Non-Aktif", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
-        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
-        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
+        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" },
+        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" }
       ]
     };
 
@@ -6153,28 +6281,37 @@ Object.keys(grouped).forEach(namaKelompok => {
       tutupModalTempatTujuan();
     }
 
-    function setJenisSpt(jenis, btn) {
+    function bukaModalPilihJenisSpt() {
+      const modal = document.getElementById("modalPilihJenisSpt");
+      if (modal) modal.classList.add("open");
+    }
+
+    function pilihJenisSptDariPopup(jenis) {
       jenisSpt = jenis;
-      document.querySelectorAll(".signer-tab").forEach(el => el.classList.remove("active"));
-      btn.classList.add("active");
-
+      const label = document.getElementById("jenisSptTerpilihLabel");
+      const labelJenis = {
+        BAPPEDA: "BAPPEDA",
+        SEKDA: "SEKDA",
+        BUPATI: "BUPATI"
+      };
+      if (label) label.textContent = labelJenis[jenis] || "Pilih Penandatangan";
       const inputIdx = document.getElementById("selectPejabat");
-      const btnPicker = document.getElementById("btnPilihPejabat");
-      const isBupati = (jenis === "BUPATI");
+      if (inputIdx) inputIdx.value = "0";
+      syncNipPejabat();
+      tutupModal("modalPilihJenisSpt");
 
-      if (btnPicker) {
-        btnPicker.disabled = !isBupati;
-        btnPicker.classList.toggle("pejabat-terkunci", !isBupati);
-        btnPicker.setAttribute("aria-disabled", String(!isBupati));
-        btnPicker.tabIndex = isBupati ? 0 : -1;
+      if (jenis === "BUPATI") {
+        requestAnimationFrame(() => bukaModalPilihPejabat());
+      } else {
+        const wrap = document.getElementById("wrapPejabatNip");
+        if (wrap) wrap.style.display = "none";
       }
+    }
 
-                  inputIdx.value = "0";
-            syncNipPejabat();
-            if (isBupati) {
-              bukaModalPilihPejabat();
-            }
-          }
+    function setJenisSpt(jenis) {
+      // Kompatibilitas jika fungsi lama masih dipanggil dari bagian lain.
+      pilihJenisSptDariPopup(jenis);
+    }
 
     function samakanUkuranDanPosisiPejabatPopup(box) {
   if (!box) return;
@@ -6259,7 +6396,12 @@ Object.keys(grouped).forEach(namaKelompok => {
       if (labelEl) {
         labelEl.textContent = pejabat ? pejabat.label : "-- Pilih Penandatangan SPT --";
       }
-      document.getElementById("nipPejabat").value = pejabat ? pejabat.nip : "";
+      const jenisLabel = document.getElementById("jenisSptTerpilihLabel");
+      if (jenisLabel && jenisSpt) {
+        jenisLabel.textContent = jenisSpt;
+      }
+      const nipEl = document.getElementById("nipPejabat");
+      if (nipEl) nipEl.value = pejabat ? pejabat.nip : "";
     }
 
     function setJenisTtd(mode) {
@@ -6900,7 +7042,7 @@ Object.keys(grouped).forEach(namaKelompok => {
                 y += lineH;
             });
 
-            y += 4;
+            y += 4 + (lineH * 1);
 
 const butuhPangkatNip = (isBasah && jenisSpt !== "BUPATI") ? (ROW_STD * 2) : 0;
 const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + butuhPangkatNip;
@@ -8253,7 +8395,7 @@ Object.keys(grouped).forEach(namaKelompok => {
       } catch (_) {}
 
       // Tutup modal saat klik backdrop
-      ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "v53MasterModal", "v53FormOverlay"].forEach(id => {
+      ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "modalPilihJenisSpt", "v53MasterModal", "v53FormOverlay"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", (e) => {
