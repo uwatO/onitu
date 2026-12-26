@@ -7248,6 +7248,42 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       }))
     };
 
+
+    // Simpan pilihan pelaksana dan nominal RILL secara terpisah dari payload PDF.
+    const RILL_STATE_KEY = "onitu_rill_state_v1";
+    function simpanRillState() {
+      try {
+        localStorage.setItem(RILL_STATE_KEY, JSON.stringify({
+          selectedEmpId: rillState.selectedEmpId,
+          items: rillState.items,
+          savedAt: Date.now()
+        }));
+      } catch (e) {
+        console.warn("Gagal menyimpan isian biaya RILL:", e);
+      }
+    }
+    function pulihkanRillState() {
+      try {
+        const raw = localStorage.getItem(RILL_STATE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.items)) {
+          rillState.items = RILL_ITEMS_CONFIG.map((cfg, idx) => {
+            const old = saved.items.find(item => Number(item.no) === cfg.no) || saved.items[idx] || {};
+            return {
+              no: cfg.no,
+              satuan: Math.max(0, Number(old.satuan) || 0),
+              qty: Math.max(0, Number(old.qty) || 0),
+              tanpaBuktiHotel: cfg.no === 6 ? old.tanpaBuktiHotel !== false : false
+            };
+          });
+        }
+        if (saved.selectedEmpId) rillState.selectedEmpId = String(saved.selectedEmpId);
+      } catch (e) {
+        console.warn("Gagal memulihkan isian biaya RILL:", e);
+      }
+    }
+
     function formatRupiah(num) {
       const val = Math.round(Number(num) || 0);
       return val.toLocaleString("id-ID");
@@ -7275,6 +7311,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
     })();
 
     function switchOnituModule(mod) {
+  try { localStorage.setItem("onitu_active_module_v1", mod); } catch (_) {}
   const wsDash = document.getElementById("workspaceDash");
   const wsPegawai = document.getElementById("workspacePegawai");
   const wsSpt = document.getElementById("workspaceSpt");
@@ -7476,6 +7513,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const selPegawai = document.getElementById("rillSelectPegawai");
       const valId = selPegawai?.value || "";
       rillState.selectedEmpId = valId || null;
+      simpanRillState();
       try {
         if (valId) {
           localStorage.setItem("onitu_rill_emp_id_v1", String(valId));
@@ -7592,6 +7630,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
       if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
       updateRillGrandTotal();
+      simpanRillState();
     }
 
     function updateRillItemQty(idx, val) {
@@ -7600,10 +7639,12 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
       if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
       updateRillGrandTotal();
+      simpanRillState();
     }
 
     function toggleRillHotel30(idx, checked) {
       rillState.items[idx].tanpaBuktiHotel = !!checked;
+      simpanRillState();
       renderRillCostForm();
     }
 
@@ -7633,6 +7674,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
           it.qty = 1;
         }
       });
+      simpanRillState();
       renderRillCostForm();
     }
 
@@ -7722,6 +7764,8 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
 
 function bukaDokumenHtml(fileName) {
       try {
+          localStorage.setItem("onitu_active_module_v1", "RILL");
+          simpanRillState();
 		  localStorage.setItem("onitu_selected_ids_v1", JSON.stringify(selectedIds));
         if (rillState.selectedEmpId) {
           localStorage.setItem("onitu_rill_emp_id_v1", String(rillState.selectedEmpId));
@@ -8171,6 +8215,7 @@ Object.keys(grouped).forEach(namaKelompok => {
           rillState.selectedEmpId = savedRillEmp;
         }
       } catch (_) {}
+      pulihkanRillState();
 
       const now = new Date();
       const elDate = document.getElementById("pageDate");
@@ -8198,6 +8243,14 @@ Object.keys(grouped).forEach(namaKelompok => {
       } catch (_) {}
 
       cekKoneksiSupabase();
+
+      // Pulihkan modul terakhir; setelah kembali dari PDF, tetap berada di RILL.
+      try {
+        const modulTerakhir = localStorage.getItem("onitu_active_module_v1");
+        if (["DASH", "PEGAWAI", "SPT", "RILL", "LHP"].includes(modulTerakhir)) {
+          switchOnituModule(modulTerakhir);
+        }
+      } catch (_) {}
 
       // Tutup modal saat klik backdrop
       ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "v53MasterModal", "v53FormOverlay"].forEach(id => {
@@ -8468,9 +8521,15 @@ muatCuacaTirawuta();
     document.addEventListener("input", simpanDraftOtomatis, true);
     document.addEventListener("change", simpanDraftOtomatis, true);
     document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") simpanDraftOtomatis();
+        if (document.visibilityState === "hidden") {
+            simpanDraftOtomatis();
+            if (typeof simpanRillState === "function") simpanRillState();
+        }
     });
-    window.addEventListener("pagehide", simpanDraftOtomatis);
+    window.addEventListener("pagehide", () => {
+        simpanDraftOtomatis();
+        if (typeof simpanRillState === "function") simpanRillState();
+    });
 
     // Pulihkan otomatis saat halaman selesai dimuat
     window.addEventListener("DOMContentLoaded", () => {
